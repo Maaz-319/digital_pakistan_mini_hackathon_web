@@ -126,7 +126,7 @@ concurrent requests cannot both claim the same available donation.
   - donor and receiver participation sections;
   - calls to action and footer;
   - explicitly labelled illustrative impact metrics.
-- Supabase environment-variable configuration placeholder only:
+- Supabase environment-variable configuration at
   `app/src/config/supabase.js`; a lazy Supabase JS client is created only when
   URL and public anon key are available.
 - Supabase email/password sign-in and registration service functions are
@@ -141,21 +141,29 @@ concurrent requests cannot both claim the same available donation.
 - Registration stores the chosen role in user-editable Supabase
   `user_metadata.requested_role` as a request/profile detail only. It must not
   be trusted for authorization; trusted roles and RLS remain future work.
-- Focused Node test suite covers form validation and the no-public-admin guard.
+- Focused Node tests cover auth form validation, the no-public-admin guard, and
+  donation/image validation.
 - README and `submission.yml` reflect the current scaffold, landing page, and
   authentication screens.
-- The scaffold/landing-page work is already pushed to
-  `vision-47-food-share`; this Login/Registration feature is currently
-  uncommitted and will be validated and pushed before starting the next
-  requested feature, following the user's workflow.
+- A versioned Supabase migration defines trusted profiles and roles, donations,
+  requests, private pickup details, event history, RLS policies, atomic request
+  decisions, signup profile provisioning, and a private donation-image bucket.
+- Reusable Supabase service modules cover donation listings/creation/updates,
+  request creation and decisions, private pickup details, and image uploads,
+  temporary URLs, and deletion. Input checks and storage path validation are
+  covered by focused Node tests.
+- The scaffold/landing page (`7223ea3`) and authentication (`83201a8`) work
+  were pushed to the `vision-47-food-share` branch. The current database and
+  Storage foundation remains uncommitted.
 
 ### Not implemented yet
 
-- Supabase database schema, Storage, RLS, migrations, Edge Functions, or RPCs.
+- Applying the local Supabase migration to a live/development project and
+  verifying its policies against real Supabase roles and data.
 - Trusted role provisioning, auth state context, protected routes, sign-out,
   and enforcing role-based access.
-- Donation CRUD, requests, acceptance/rejection, pickup-code confirmation,
-  expiry/missed-pickup processing, and history.
+- Connecting the available donation/request services to donation forms and
+  dashboards; pickup-code confirmation and expiry/missed-pickup processing.
 - Admin functionality, Leaflet map, Urdu/English localization, food-safety
   screens, and workflow/RLS tests.
 - Donation-related landing-page links still lead to placeholder pages.
@@ -202,10 +210,21 @@ All paths below are relative to `submissions/vision-47-food-share/app/`.
 - `src/config/supabase.js` — reads Supabase environment settings.
 - `src/lib/supabaseClient.js` — lazy Supabase JS client creation.
 - `src/services/authService.js` — email/password sign-in and signup requests.
+- `src/services/donationService.js` — donation listing, creation, and updates.
+- `src/services/donationRequestService.js` — request creation and donor decisions.
+- `src/services/donationPrivateDetailsService.js` — protected exact pickup details.
+- `src/services/donationImageService.js` — private image upload, signed URLs,
+  and deletion.
+- `src/services/supabaseServiceHelpers.js` — explicit Supabase error and
+  authenticated-user handling.
 - `src/hooks/useAuthAction.js` — shared auth-form loading/error/success state.
 - `src/utils/authValidation.js` — login and registration validation.
+- `src/utils/donationValidation.js` and `src/utils/storageValidation.js` —
+  donation and storage input validation.
 - `src/components/auth/` — shared auth layout, fields, and feedback components.
-- `supabase/migrations/` — reserved for future schema migrations.
+- `supabase/migrations/20261223201500_foodshare_core.sql` — current local
+  schema, RLS, RPC, signup trigger, and Storage migration; not yet applied to a
+  Supabase project.
 - `supabase/functions/` — reserved for future Edge Functions.
 - `tests/authValidation.test.js` — focused validation and admin-role guard tests.
 
@@ -237,7 +256,8 @@ Current verification record:
   not been tested.
 - Auth pages have no horizontal overflow at tested 375px mobile and 1440px
   desktop widths.
-- `npm test` passes all seven focused authentication validation and role guard tests.
+- `npm test` passes the focused authentication, donation input, and Storage
+  validation tests.
 - Browser console had no errors in the final checked render.
 - No dedicated lint script exists yet.
 - The temporary local Vite server used for browser validation was stopped.
@@ -268,16 +288,16 @@ covers future changes.
 
 ## Suggested next steps
 
-1. Configure a real Supabase project locally with `.env` values and verify its
-   email-confirmation settings; do not commit credentials.
-2. Confirm MVP rules and status transitions for donations, requests, accepted
-   claims, completed pickups, cancellations, and missed pickups.
-3. Design Supabase migrations, constraints, indexes, storage layout, and RLS
-   policies; review role/admin provisioning and private-address access.
-4. Implement trusted profiles/roles, auth state context, sign-out, and
-   protected role-aware routes.
-5. Build donation creation/management and receiver browsing/request workflows.
-6. Make acceptance atomic; implement safe pickup-code confirmation and history.
-7. Add admin moderation, food-safety guidance, map, and Urdu/English support.
-8. Add focused authorization/workflow tests, update documentation and actual
+1. Apply the local migration to a development Supabase project; inspect the
+   resulting schema, trigger behavior, storage policies, and RLS with donor,
+   receiver, and admin test accounts.
+2. Configure local `.env` values and verify auth signup against that project;
+   never commit credentials.
+3. Implement auth state context, sign-out, and protected role-aware routes.
+4. Build donation creation/management and receiver browsing/request workflows
+   using the new services.
+5. Implement safe pickup-code confirmation, completed/missed handover history,
+   and admin moderation.
+6. Add food-safety guidance, maps, and Urdu/English support.
+7. Add focused authorization/workflow tests, update documentation and actual
    submission features, then verify the production build and responsive UI.
