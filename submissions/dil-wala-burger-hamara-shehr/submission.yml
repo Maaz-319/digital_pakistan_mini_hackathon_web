@@ -1,0 +1,19 @@
+# Do not write people's names, phone numbers or emails here.
+
+team_name: Dil Wala Burger           # for example Coders
+problem: 6                      # problem number, 1 to 8
+principle: Discipline, Duty & Public Service          # Quaid's principle, for example Discipline
+live_url:                       # your website link, if you have one. If not, leave it empty
+
+# Only list features that work. Aim for 4 to 7.
+features:
+  - Report a problem with a photo, automatic GPS location and a tracking ID
+  - Public map and list with search and filters
+  - Neighbours confirm reports, and three confirmations start a deadline
+  - Officers must upload a repair photo, and only a citizen can mark it Resolved
+  - Tamper-evident public history for every complaint
+  - Reports saved offline and sent when the internet returns
+  - English and Urdu with right-to-left layout
+
+# Tools you used and what for, or "none"
+ai_tools: Claude Code, for planning, writing and testing the code

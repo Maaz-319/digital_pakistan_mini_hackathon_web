@@ -1,0 +1,206 @@
+/** Runs the whole complaint lifecycle over HTTP against a temporary database. */
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, before, test } from 'node:test';
+
+const dir = mkdtempSync(join(tmpdir(), 'hamara-shehr-test-'));
+process.env.DATA_DIR = dir;
+process.env.GEOCODER_URL = '';
+const { createApp } = await import('../src/app.ts');
+const { db, get, run } = await import('../src/db.ts');
+const { DEMO_PASSWORD, seed } = await import('../src/seed.ts');
+const { sweepUnconfirmed } = await import('../src/services/complaints.ts');
+
+let base = '';
+let server: ReturnType<ReturnType<typeof createApp>['listen']>;
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+
+class Client {
+  cookie = '';
+  async call(method: string, path: string, body?: unknown) {
+    const form = body instanceof FormData;
+    const r = await fetch(`${base}/api${path}`, { method, headers: { cookie: this.cookie, ...(body && !form ? { 'content-type': 'application/json' } : {}) }, body: form ? body : body ? JSON.stringify(body) : undefined });
+    const set = r.headers.get('set-cookie');
+    if (set) this.cookie = set.split(';')[0];
+    return { status: r.status, body: (await r.json()) as any };
+  }
+  get = (p: string) => this.call('GET', p);
+  post = (p: string, b?: unknown) => this.call('POST', p, b ?? {});
+}
+const as = async (email: string) => {
+  const c = new Client();
+  assert.equal((await c.post('/auth/login', { email, password: DEMO_PASSWORD })).status, 200, email);
+  return c;
+};
+const form = (fields: Record<string, string | number>, photo: Buffer | null = PNG, name = 'p.png') => {
+  const f = new FormData();
+  for (const [k, v] of Object.entries(fields)) f.set(k, String(v));
+  if (photo) f.append('photos', new Blob([new Uint8Array(photo)], { type: 'image/png' }), name);
+  return f;
+};
+const report = (over: Record<string, string | number> = {}) => form({ title: 'Garbage outside the gate', description: 'A large pile of garbage outside the main gate.', categoryId: cat('garbage'), lat: 31.4712, lng: 74.2701, accuracy: 12, locationSource: 'GPS', address: 'Test street', severity: 3, impact: 2, ...over });
+const cat = (k: string) => get('SELECT id FROM categories WHERE key = ?', k)!.id as number;
+
+let ayesha: Client, bilal: Client, sana: Client, hamza: Client, officer: Client, admin: Client;
+before(async () => {
+  seed();
+  server = createApp().listen(0);
+  await new Promise((r) => server.once('listening', r));
+  base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  [ayesha, bilal, sana, hamza, officer, admin] = await Promise.all(['citizen', 'citizen2', 'citizen3', 'citizen4', 'officer', 'admin'].map((n) => as(`${n}@demo.example`)));
+});
+after(async () => {
+  await new Promise((r) => server.close(r));
+  db.close();
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('report → verify → accept → assign → progress → resolve → confirm', async () => {
+  const before = (await ayesha.get('/analytics')).body.totals;
+  const made = await ayesha.post('/complaints', report());
+  assert.equal(made.status, 201, JSON.stringify(made.body));
+  const id = made.body.ref;
+  assert.match(id, /^HS-\d{4,}$/);
+  assert.ok((await new Client().get('/complaints/map')).body.items.some((c: any) => c.ref === id), 'visible on the public map');
+
+  assert.equal((await ayesha.post(`/complaints/${id}/verify`, form({}, null))).status, 403, 'cannot confirm own report');
+  const low = (await bilal.get(`/complaints/${id}`)).body.priority.score;
+  assert.equal((await bilal.post(`/complaints/${id}/verify`, form({ note: 'I saw it' }, null))).body.confirmations, 1);
+  assert.equal((await bilal.post(`/complaints/${id}/verify`, form({}, null))).status, 409, 'one confirmation per account');
+  assert.ok((await bilal.get(`/complaints/${id}`)).body.priority.score > low, 'confirmation raises priority');
+  assert.equal((await ayesha.get('/contributions')).body.items.some((p: any) => p.ref === id), false, 'no points before verification');
+  await sana.post(`/complaints/${id}/verify`, form({}, null));
+  const v = await hamza.post(`/complaints/${id}/verify`, form({}, PNG));
+  assert.equal(v.body.status, 'VERIFIED');
+  assert.ok(v.body.dueAt, 'deadline starts once verified');
+  assert.equal((await ayesha.get('/contributions')).body.items.filter((p: any) => p.ref === id).length, 1);
+
+  assert.equal((await officer.post(`/complaints/${id}/resolve`, form({ note: 'Done already' }))).status, 409, 'cannot skip steps');
+  assert.equal((await officer.post(`/complaints/${id}/accept`)).body.status, 'ACCEPTED');
+  const worker = (await officer.get('/officer/workers')).body.items[0].id;
+  assert.equal((await officer.post(`/complaints/${id}/assign`, { workerId: worker })).body.status, 'ASSIGNED');
+  assert.equal((await officer.post(`/complaints/${id}/progress`, form({ note: 'Loader on site' }, null))).body.status, 'IN_PROGRESS');
+  assert.equal((await officer.post(`/complaints/${id}/resolve`, form({ note: 'Cleared the pile' }, null))).status, 400, 'photo is required');
+  assert.equal((await officer.post(`/complaints/${id}/resolve`, form({ note: 'Cleared the pile' }))).body.status, 'AWAITING_CONFIRMATION');
+
+  assert.ok((await ayesha.get('/notifications')).body.items.some((n: any) => n.ref === id && n.type === 'RESOLUTION'));
+  assert.equal((await officer.post(`/complaints/${id}/resolution-vote`, form({ vote: 'CONFIRM' }, null))).status, 403, 'officers cannot close their own work');
+  const done = await ayesha.post(`/complaints/${id}/resolution-vote`, form({ vote: 'CONFIRM' }, null));
+  assert.equal(done.body.status, 'RESOLVED');
+  assert.equal(done.body.ledger.intact, true);
+  const now = (await ayesha.get('/analytics')).body.totals;
+  assert.equal(now.resolved, before.resolved + 1);
+  assert.equal(now.total, before.total + 1);
+  assert.equal((await ayesha.get('/contributions')).body.items.filter((p: any) => p.ref === id).length, 1, 'no duplicate reward');
+});
+
+async function toResolution(over = {}) {
+  const id = (await ayesha.post('/complaints', report(over))).body.ref;
+  await bilal.post(`/complaints/${id}/verify`, form({}, null));
+  await officer.post(`/complaints/${id}/accept`);
+  await officer.post(`/complaints/${id}/assign`, { workerId: (await officer.get('/officer/workers')).body.items[0].id });
+  assert.equal((await officer.post(`/complaints/${id}/resolve`, form({ note: 'Work finished' }))).body.status, 'AWAITING_CONFIRMATION');
+  return id as string;
+}
+
+test('one rejection goes to admin review and two reopen the complaint', async () => {
+  const id = await toResolution({ lat: 31.475, lng: 74.275 });
+  assert.equal((await sana.post(`/complaints/${id}/resolution-vote`, form({ vote: 'CONFIRM' }, null))).status, 403, 'uninvolved citizens cannot vote');
+  assert.equal((await ayesha.post(`/complaints/${id}/resolution-vote`, form({ vote: 'REJECT', comment: 'Still dirty' }, null))).body.status, 'DISPUTED');
+  assert.ok((await admin.get('/admin/disputes')).body.items.some((d: any) => d.ref === id));
+  assert.equal((await ayesha.post(`/complaints/${id}/resolution-vote`, form({ vote: 'REJECT', comment: 'Still dirty' }, null))).status, 403, 'one answer per repair');
+  assert.equal((await bilal.post(`/complaints/${id}/resolution-vote`, form({ vote: 'REJECT', comment: 'Nothing changed' }, null))).body.status, 'REOPENED');
+});
+
+test('an admin can rule on a dispute', async () => {
+  const id = await toResolution({ lat: 31.476, lng: 74.276 });
+  await ayesha.post(`/complaints/${id}/resolution-vote`, form({ vote: 'REJECT', comment: 'Still dirty' }, null));
+  assert.equal((await officer.post(`/admin/disputes/${id}`, { decision: 'ACCEPT_FIX', note: 'Looks clean to me' })).status, 403);
+  assert.equal((await admin.post(`/admin/disputes/${id}`, { decision: 'ACCEPT_FIX', note: 'Photos show the site is clean' })).status, 200);
+  const c = (await ayesha.get(`/complaints/${id}`)).body;
+  assert.equal(c.status, 'RESOLVED_UNCONFIRMED');
+  assert.equal(c.viewer.canVote, false);
+});
+
+test('silence for 7 days closes as unconfirmed, not resolved', async () => {
+  const id = await toResolution({ lat: 31.477, lng: 74.277 });
+  assert.equal(sweepUnconfirmed(Date.now() + 6.9 * 86_400_000) >= 0, true);
+  assert.equal((await ayesha.get(`/complaints/${id}`)).body.status, 'AWAITING_CONFIRMATION');
+  sweepUnconfirmed(Date.now() + 7.01 * 86_400_000);
+  assert.equal((await ayesha.get(`/complaints/${id}`)).body.status, 'RESOLVED_UNCONFIRMED');
+});
+
+test('a safety hazard skips verification and gets a 24 hour deadline', async () => {
+  const id = (await bilal.post('/complaints', report({ categoryId: cat('sewerage'), hazard: 'OPEN_MANHOLE', severity: 1, impact: 1 }))).body.ref;
+  const c = (await bilal.get(`/complaints/${id}`)).body;
+  assert.equal(c.priority.level, 'CRITICAL');
+  assert.ok(Math.abs(c.dueAt - c.createdAt - 86_400_000) < 1000);
+});
+
+test('nearby reports in the same category become candidates and are never merged automatically', async () => {
+  const a = (await ayesha.post('/complaints', report({ lat: 31.46, lng: 74.26 }))).body.ref;
+  assert.equal((await bilal.get(`/complaints/nearby-duplicates?lat=31.4601&lng=74.26&categoryId=${cat('garbage')}`)).body.items[0].ref, a);
+  assert.equal((await bilal.get(`/complaints/nearby-duplicates?lat=31.4604&lng=74.26&categoryId=${cat('garbage')}`)).body.items.length, 0, '44 metres is too far');
+  const b = (await bilal.post('/complaints', report({ lat: 31.4601, lng: 74.26 }))).body.ref;
+  const c = (await officer.get(`/complaints/${b}`)).body;
+  assert.equal(c.status, 'PENDING');
+  assert.equal(c.duplicates[0].ref, a);
+  assert.equal((await officer.post(`/complaints/${b}/duplicates/${c.duplicates[0].id}`, { decision: 'CONFIRMED' })).body.status, 'REJECTED');
+});
+
+test('uploads are checked by content, not by name', async () => {
+  const f = report();
+  f.delete('photos');
+  f.append('photos', new Blob(['<script>alert(1)</script>........'], { type: 'image/png' }), 'evil.png');
+  assert.equal((await ayesha.post('/complaints', f)).status, 400);
+  assert.equal((await ayesha.post('/complaints', report({ title: 'x' }))).body.fields.title.length > 0, true);
+  assert.equal((await ayesha.post('/complaints', report({ lat: 51.5, lng: 0 }))).status, 400, 'outside Pakistan');
+});
+
+test('a retried submission does not create a second complaint', async () => {
+  const clientKey = crypto.randomUUID();
+  const a = await ayesha.post('/complaints', report({ clientKey, lat: 31.48, lng: 74.28 }));
+  const b = await ayesha.post('/complaints', report({ clientKey, lat: 31.48, lng: 74.28 }));
+  assert.equal(a.body.ref, b.body.ref);
+  assert.equal(b.status, 200);
+});
+
+test('roles and departments are enforced on the server', async () => {
+  const anon = new Client();
+  assert.equal((await anon.post('/complaints', report())).status, 401);
+  assert.equal((await ayesha.get('/admin/users')).status, 403);
+  assert.equal((await officer.get('/admin/users')).status, 403);
+  assert.equal((await officer.post('/complaints', report())).status, 403);
+  const id = (await ayesha.post('/complaints', report({ categoryId: cat('road'), lat: 31.49, lng: 74.29 }))).body.ref;
+  assert.equal((await officer.post(`/complaints/${id}/accept`)).status, 403, 'sanitation cannot act on a road complaint');
+  const reg = await anon.post('/auth/register', { name: 'New Person', email: 'new@test.example', password: 'abcd12345', role: 'ADMIN' });
+  assert.equal(reg.body.user.role, 'CITIZEN', 'role cannot be chosen at registration');
+  assert.equal((await new Client().post('/auth/login', { email: 'new@test.example', password: 'wrong-password1' })).status, 401);
+});
+
+test('suspending an account ends its session immediately', async () => {
+  const c = new Client();
+  const uid = (await c.post('/auth/register', { name: 'Short Stay', email: 'short@test.example', password: 'abcd12345' })).body.user.id;
+  assert.equal((await admin.call('PATCH', `/admin/users/${uid}`, { active: false })).status, 200);
+  assert.equal((await c.get('/auth/me')).body.user, null);
+  assert.equal((await c.get('/notifications')).status, 401);
+});
+
+test('history cannot be edited or deleted, even directly in the database', () => {
+  assert.throws(() => run("UPDATE events SET note = 'changed' WHERE id = 1"), /append-only/);
+  assert.throws(() => run('DELETE FROM events WHERE id = 1'), /append-only/);
+  assert.throws(() => run('DELETE FROM complaints WHERE id = 1001'), /cannot be deleted/);
+});
+
+test('seeded areas show scores, or say there is not enough data', async () => {
+  const items = (await ayesha.get('/health-scores')).body.items;
+  assert.equal(items.find((a: any) => a.name === 'Township').health.state, 'INSUFFICIENT');
+  assert.equal(items.find((a: any) => a.name === 'Gulberg').health.state, 'OK');
+  for (const p of ['/admin/overview', '/admin/flags', '/admin/duplicates', '/admin/departments', '/admin/areas', '/admin/audit?q=HS-1001', '/admin/users?q=resident', '/admin/complaints'])
+    assert.equal((await admin.get(p)).status, 200, p);
+  assert.equal((await officer.get('/dashboard/officer')).status, 200);
+  assert.equal((await ayesha.get('/dashboard/citizen')).status, 200);
+});
