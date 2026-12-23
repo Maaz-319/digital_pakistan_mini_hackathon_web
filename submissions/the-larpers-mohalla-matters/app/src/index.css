@@ -1,5 +1,9 @@
 @import "tailwindcss";
-body { background: #f4f7f5; color: #12261d; font-family: system-ui, sans-serif; }
+body { background: #f4f7f5; color: #12261d; font-family: system-ui, sans-serif; overflow-x: hidden; }
 html[lang="ur"] body { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", Tahoma, sans-serif; line-height: 2; }
-button, select, input { min-height: 44px; }
-.btn { border: 1px solid #14532d; border-radius: 6px; padding: 0 12px; background: #fff; }
+button, select, input, textarea { min-height: 44px; }
+input, select, textarea { font-size: 16px; }
+.btn { border: 1px solid #14532d; border-radius: 8px; padding: 0 12px; background: #fff; font-weight: 500; cursor: pointer; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: #14532d; color: #fff; border-color: #14532d; }
+.card { border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; }

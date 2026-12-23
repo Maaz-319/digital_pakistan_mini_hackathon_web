@@ -62,7 +62,12 @@ export function reducer(s: State, a: Action): State {
     case 'SUPPORT': {
       const t = find(a.id)
       if (!t || !isResident || !isNeighbour(t, me.mohallaId) || t.reporterId === me.userId || t.supporterIds.includes(me.userId)) return s
-      return put({ ...t, supporterIds: [...t.supporterIds, me.userId] })
+      const supporterIds = [...t.supporterIds, me.userId]
+      const levels = ['low', 'medium', 'high', 'critical'] as const
+      const urgency = supporterIds.length === 3
+        ? levels[Math.min(levels.indexOf(t.urgency) + 1, levels.length - 1)]
+        : t.urgency
+      return put({ ...t, supporterIds, urgency })
     }
     case 'PLEDGE': {
       const t = find(a.id)

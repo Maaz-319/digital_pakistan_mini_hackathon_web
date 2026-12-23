@@ -1,0 +1,53 @@
+const en = {
+  appName: 'Mohalla Matters',
+  demoData: 'Demo data',
+  language: 'اردو',
+  tabMap: 'Map',
+  tabReport: 'Report',
+  tabIssues: 'Issues',
+  tabBudget: 'Budget',
+  tabEvents: 'Events',
+  role: 'Role',
+  resident: 'Resident',
+  mohalla: 'Mohalla',
+  citizen: 'Resident',
+  reporter: 'Reporter',
+  leader: 'Leader',
+  auditor: 'Auditor',
+  demoControls: 'Demo controls',
+  demoDate: 'Demo date',
+  plus24h: '+24h',
+  plus5d: '+5 days',
+  reset: 'Reset',
+  confirmReset: 'Tap again to reset',
+  cancel: 'Cancel',
+}
+
+type ShellDict = Record<keyof typeof en, string>
+
+const ur: ShellDict = {
+  appName: 'محلہ میٹرز',
+  demoData: 'نمونہ ڈیٹا',
+  language: 'English',
+  tabMap: 'نقشہ',
+  tabReport: 'رپورٹ',
+  tabIssues: 'مسائل',
+  tabBudget: 'بجٹ',
+  tabEvents: 'تقریبات',
+  role: 'کردار',
+  resident: 'رہائشی',
+  mohalla: 'محلہ',
+  citizen: 'رہائشی',
+  reporter: 'رپورٹ دہندہ',
+  leader: 'محلہ لیڈر',
+  auditor: 'آڈیٹر',
+  demoControls: 'ڈیمو کنٹرول',
+  demoDate: 'ڈیمو تاریخ',
+  plus24h: '+24 گھنٹے',
+  plus5d: '+5 دن',
+  reset: 'ری سیٹ',
+  confirmReset: 'دوبارہ دبائیں',
+  cancel: 'منسوخ',
+}
+
+export const S = { en, ur } as const
