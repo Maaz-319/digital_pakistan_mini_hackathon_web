@@ -77,8 +77,7 @@ The three application roles are:
 
 ### Planned backend and mapping
 
-- **Supabase, not Firebase** — this was explicitly chosen after an earlier
-  Firebase suggestion.
+- **Supabase is the sole backend platform for this project.**
 - Supabase Auth for accounts and sessions.
 - Supabase PostgreSQL for application data, with Row Level Security (RLS).
 - Supabase Storage for donation images, protected by storage policies.
@@ -86,9 +85,9 @@ The three application roles are:
   need atomicity or server-side secrets.
 - Leaflet + OpenStreetMap for maps, with required attribution.
 
-The backend integrations above are **planned, not implemented**. Never add a
-Firebase SDK or Firebase-specific configuration unless the user explicitly
-changes the backend decision.
+Database, storage, and mapping integrations above are **planned or in
+progress**; keep all backend services on Supabase unless the user explicitly
+changes the architecture.
 
 ### Proposed database entities
 
@@ -128,20 +127,38 @@ concurrent requests cannot both claim the same available donation.
   - calls to action and footer;
   - explicitly labelled illustrative impact metrics.
 - Supabase environment-variable configuration placeholder only:
-  `app/src/config/supabase.js`.
+  `app/src/config/supabase.js`; a lazy Supabase JS client is created only when
+  URL and public anon key are available.
+- Supabase email/password sign-in and registration service functions are
+  separated from the page components in `src/services/authService.js`.
+- Responsive Login and Register pages include client validation, loading,
+  visible error/success feedback, password visibility controls, and shared
+  auth-page/form components.
+- Registration collects name, email, password, phone, city, Donor/Receiver
+  choice, and community-guideline acceptance. Admin is not an allowed public
+  signup role; the service independently rejects roles outside donor/receiver.
 - `.env.example` contains empty Supabase URL and public anon-key fields.
-- README and `submission.yml` reflect the current scaffold/landing-page state.
+- Registration stores the chosen role in user-editable Supabase
+  `user_metadata.requested_role` as a request/profile detail only. It must not
+  be trusted for authorization; trusted roles and RLS remain future work.
+- Focused Node test suite covers form validation and the no-public-admin guard.
+- README and `submission.yml` reflect the current scaffold, landing page, and
+  authentication screens.
+- The scaffold/landing-page work is already pushed to
+  `vision-47-food-share`; this Login/Registration feature is currently
+  uncommitted and will be validated and pushed before starting the next
+  requested feature, following the user's workflow.
 
 ### Not implemented yet
 
-- Supabase client package/initialization, Auth, database, Storage, RLS,
-  migrations, Edge Functions, or RPCs.
-- Registration/login flows or enforced role-based access.
+- Supabase database schema, Storage, RLS, migrations, Edge Functions, or RPCs.
+- Trusted role provisioning, auth state context, protected routes, sign-out,
+  and enforcing role-based access.
 - Donation CRUD, requests, acceptance/rejection, pickup-code confirmation,
   expiry/missed-pickup processing, and history.
 - Admin functionality, Leaflet map, Urdu/English localization, food-safety
-  screens, and application-specific tests.
-- Landing-page CTA destinations currently lead to placeholder pages.
+  screens, and workflow/RLS tests.
+- Donation-related landing-page links still lead to placeholder pages.
 
 Do not present any item in the “Not implemented” list as a working feature.
 Update the submission feature list when functionality changes.
@@ -153,8 +170,8 @@ Declared in `app/src/app/App.jsx`:
 | Route | Current state |
 | --- | --- |
 | `/` | Implemented landing page |
-| `/login` | Placeholder |
-| `/register` | Placeholder |
+| `/login` | Supabase email/password sign-in form; requires project environment variables |
+| `/register` | Supabase sign-up form for Donor/Receiver; requires project environment variables |
 | `/donor/dashboard` | Placeholder |
 | `/receiver/dashboard` | Placeholder |
 | `/admin/dashboard` | Placeholder |
@@ -163,7 +180,8 @@ Declared in `app/src/app/App.jsx`:
 | `/profile` | Placeholder |
 | unmatched path | Not Found placeholder |
 
-Dashboard navigation is preview-only. Authentication and role checks are not
+Dashboard navigation is preview-only. Login/signup call Supabase Auth when
+configured, but application-wide session state and role authorization are not
 connected.
 
 ## Code map
@@ -181,10 +199,15 @@ All paths below are relative to `submissions/vision-47-food-share/app/`.
 - `src/layouts/PublicLayout.jsx` — shared public page shell.
 - `src/layouts/DashboardLayout.jsx` — preview dashboard shell.
 - `src/index.css` and `tailwind.config.js` — global styles and design tokens.
-- `src/config/supabase.js` — environment settings only; no client or queries.
+- `src/config/supabase.js` — reads Supabase environment settings.
+- `src/lib/supabaseClient.js` — lazy Supabase JS client creation.
+- `src/services/authService.js` — email/password sign-in and signup requests.
+- `src/hooks/useAuthAction.js` — shared auth-form loading/error/success state.
+- `src/utils/authValidation.js` — login and registration validation.
+- `src/components/auth/` — shared auth layout, fields, and feedback components.
 - `supabase/migrations/` — reserved for future schema migrations.
 - `supabase/functions/` — reserved for future Edge Functions.
-- `tests/` — reserved for future tests.
+- `tests/authValidation.test.js` — focused validation and admin-role guard tests.
 
 Other reserved folders include `assets`, `components/forms`, `context`,
 `features`, `hooks`, `i18n`, `lib`, `services`, `styles`, `utils`, and `public`.
@@ -201,13 +224,22 @@ npm run build
 
 Current verification record:
 
-- `npm install` completed; the install reported 0 vulnerabilities at that time.
-- `npm run build` succeeded after the landing-page changes.
+- `npm install @supabase/supabase-js` completed; npm reported 0 vulnerabilities.
+- `npm run build` succeeds with route-level auth code splitting and no chunk-size warning.
 - Browser check confirmed the hero image loaded, the mobile menu opens/closes,
   in-page navigation scrolls to the anchor, and there is no horizontal overflow
   at tested desktop/mobile widths.
+- Browser check confirmed registration validation, absence of an Admin option,
+  explicit missing-Supabase-config feedback, and login configuration errors.
+- Mocked Supabase Auth responses exercised signup confirmation, login success,
+  request payload role metadata, and the submit loading state. No live Supabase
+  project credentials are configured, so actual provider authentication has
+  not been tested.
+- Auth pages have no horizontal overflow at tested 375px mobile and 1440px
+  desktop widths.
+- `npm test` passes all seven focused authentication validation and role guard tests.
 - Browser console had no errors in the final checked render.
-- No dedicated lint or test script exists yet.
+- No dedicated lint script exists yet.
 - The temporary local Vite server used for browser validation was stopped.
 
 Re-run validation after changing code; do not assume this historical result
@@ -236,13 +268,14 @@ covers future changes.
 
 ## Suggested next steps
 
-1. Confirm MVP rules and status transitions for donations, requests, accepted
+1. Configure a real Supabase project locally with `.env` values and verify its
+   email-confirmation settings; do not commit credentials.
+2. Confirm MVP rules and status transitions for donations, requests, accepted
    claims, completed pickups, cancellations, and missed pickups.
-2. Design Supabase migrations, constraints, indexes, storage layout, and RLS
+3. Design Supabase migrations, constraints, indexes, storage layout, and RLS
    policies; review role/admin provisioning and private-address access.
-3. Add Supabase client setup using environment variables and safe missing-config
-   handling; never put service credentials in the frontend.
-4. Implement registration/login, profiles, and protected role-aware routes.
+4. Implement trusted profiles/roles, auth state context, sign-out, and
+   protected role-aware routes.
 5. Build donation creation/management and receiver browsing/request workflows.
 6. Make acceptance atomic; implement safe pickup-code confirmation and history.
 7. Add admin moderation, food-safety guidance, map, and Urdu/English support.

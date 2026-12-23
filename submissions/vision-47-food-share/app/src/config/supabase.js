@@ -1,4 +1,6 @@
+const environment = import.meta.env ?? {};
+
 export const supabaseConfig = Object.freeze({
-  url: import.meta.env.VITE_SUPABASE_URL ?? "",
-  anonKey: import.meta.env.VITE_SUPABASE_ANON_KEY ?? "",
+  url: environment.VITE_SUPABASE_URL ?? "",
+  anonKey: environment.VITE_SUPABASE_ANON_KEY ?? "",
 });

@@ -10,7 +10,8 @@ features:
   - "Responsive FoodShare landing page with mobile-friendly navigation"
   - "Food sharing process, donation categories, and donor/receiver information"
   - "Illustrative impact metrics clearly labelled as demo data"
-  - "React Router pages with reusable public and dashboard layouts"
+  - "Supabase email/password sign-in and Donor/Receiver registration, with Admin signup excluded"
+  - "Validated auth forms with loading, error, and success feedback"
 
 # Tools you used and what for, or "none"
 ai_tools: "GitHub Copilot for planning, scaffold generation and code assistance"
