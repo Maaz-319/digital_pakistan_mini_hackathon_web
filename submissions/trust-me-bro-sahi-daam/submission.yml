@@ -7,11 +7,13 @@ live_url:                       # your website link, if you have one. If not, le
 
 # Only list features that work. Aim for 4 to 7.
 features:
-  - Search seven demo grocery products and compare shop prices with clearly labelled sample DC rates
-  - Browse ranked shop profiles and compare listed product prices
-  - Filter shops that offer delivery
+  - Search twenty demo grocery products and compare shop prices with clearly labelled sample DC rates
+  - Check a market quote against a sample reference and open the Punjab Qeemat portal for a high price
+  - Rank seller photo cards by sample distance and rating without requiring GPS
+  - Filter sellers who offer online delivery
   - Create a demo shop profile and add grocery prices saved in this browser
-  - View the full sample rate board and price comparison verdicts
+  - Use the dedicated DC rates page for price checks and the clearly labelled sample grocery rate board
+  - Browse real grocery, vendor profile and banner photos from a separate SQLite sample catalog
 
 # Tools you used and what for, or "none"
 ai_tools: Copilot SDK in VS Code for implementation assistance
