@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Compare Lahore grocery shop prices with sample daily DC rates on Sahi Daam."
+    />
+    <meta name="theme-color" content="#f6f7f2" />
+    <title>Sahi Daam — Shop with confidence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Sahi Daam home" data-page-link="bazaar">
+          <span class="brand-mark" aria-hidden="true">sd</span>
+          <span class="brand-copy">
+            <strong>Sahi Daam</strong>
+            <span lang="ur" dir="rtl">صحیح دام</span>
+          </span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> A fairer way to shop</div>
+        <button class="location-button" type="button" aria-label="Current area: Lahore">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+          Lahore, Pakistan
+          <span class="location-chevron">⌄</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="page active" id="bazaarPage" aria-labelledby="pageTitle">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"><span aria-hidden="true">✦</span> YOUR NEIGHBOURHOOD, FAIRER</span>
+              <h1 id="pageTitle">Good groceries.<br /><span>Honest prices.</span></h1>
+              <p>Compare what shops charge with the daily DC rate, then find a shop you can trust.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <span class="art-sun"></span>
+              <span class="produce produce-tomato">🍅</span>
+              <span class="produce produce-pepper">🫑</span>
+              <span class="produce produce-carrot">🥕</span>
+              <span class="produce produce-leaf">🌿</span>
+              <span class="art-basket"></span>
+            </div>
+            <div class="hero-footnote"><span>✦</span> Honesty looks good on everyone.</div>
+          </div>
+
+          <div class="content-grid">
+            <div class="main-column">
+              <section class="search-panel" aria-labelledby="searchTitle">
+                <div class="section-kicker"><span class="kicker-icon">⌕</span> PRICE CHECK</div>
+                <h2 id="searchTitle">What’s on your list?</h2>
+                <p class="muted">Search a grocery to see how local shops compare.</p>
+                <form class="search-form" id="searchForm" role="search">
+                  <label class="sr-only" for="productSearch">Search groceries</label>
+                  <span class="search-icon" aria-hidden="true">⌕</span>
+                  <input id="productSearch" name="product" placeholder="Try tomato, potato or sugar" autocomplete="off" />
+                  <button class="button button-dark" type="submit">Find prices <span aria-hidden="true">→</span></button>
+                </form>
+                <div class="quick-picks">
+                  <span>Popular today</span>
+                  <div id="quickPicks" class="chip-list"></div>
+                </div>
+                <div class="shopping-toggle" role="group" aria-label="Filter by shopping method">
+                  <button class="toggle-button selected" id="walkInToggle" type="button" aria-pressed="true"><span aria-hidden="true">⌂</span> All shops</button>
+                  <button class="toggle-button" id="deliveryToggle" type="button" aria-pressed="false"><span aria-hidden="true">↗</span> Delivery only</button>
+                </div>
+              </section>
+
+              <section class="results-section" aria-labelledby="shopsTitle">
+                <div class="section-heading">
+                  <div>
+                    <span class="section-kicker">GOOD SHOPS, FAIR DEALS</span>
+                    <h2 id="shopsTitle">Top shops near you</h2>
+                  </div>
+                  <span class="sort-label"><span aria-hidden="true">✦</span> Fair prices rank first</span>
+                </div>
+                <p class="result-caption" id="resultCaption" aria-live="polite"></p>
+                <div class="shop-list" id="shopList"></div>
+              </section>
+            </div>
+
+            <aside class="side-column">
+              <section class="rate-card" aria-labelledby="rateTitle">
+                <div class="rate-card-top">
+                  <span class="rate-icon" aria-hidden="true">▤</span>
+                  <span class="sample-badge"><span></span> DEMO RATES</span>
+                </div>
+                <p class="section-kicker">LAHORE · DAILY REFERENCE</p>
+                <h2 id="rateTitle">DC rate board</h2>
+                <p class="rate-date" id="rateDate"></p>
+                <div id="ratePreview" class="rate-preview"></div>
+                <button class="text-button" type="button" data-page-link="rates">View all sample rates <span aria-hidden="true">→</span></button>
+                <p class="rate-disclaimer">Illustrative demo data only — not official government rates.</p>
+              </section>
+              <section class="honesty-card">
+                <span class="honesty-icon" aria-hidden="true">♡</span>
+                <div>
+                  <strong>Honesty is good business.</strong>
+                  <p>We show our rate source clearly, so you can make up your own mind.</p>
+                </div>
+              </section>
+              <section class="neighbour-card">
+                <div class="neighbour-avatars" aria-hidden="true"><span>AM</span><span>RK</span><span>+</span></div>
+                <p><strong>Good neighbours,</strong><br />better bazaar.</p>
+                <span aria-hidden="true">✳</span>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page secondary-page" id="ratesPage" aria-labelledby="ratesPageTitle" hidden>
+          <div class="subpage-heading">
+            <span class="section-kicker">CLEAR. DAILY. HONEST.</span>
+            <h1 id="ratesPageTitle">The sample rate board</h1>
+            <p>Use these illustrative reference prices to see how the comparison works.</p>
+          </div>
+          <div class="rate-page-card">
+            <div class="table-heading"><div><span class="rate-icon">▤</span><strong>Lahore grocery reference</strong></div><span class="sample-badge"><span></span> DEMO DATA</span></div>
+            <div class="rate-table" id="fullRateList"></div>
+            <p class="rate-disclaimer">These are sample values for this demo. They are not verified or published by the Government of Punjab or any DC office.</p>
+          </div>
+          <div class="honesty-note"><span>✦</span><p><strong>Our promise: be clear about the source.</strong><br />A real service should show the date and source of every official rate update.</p></div>
+        </section>
+
+        <section class="page secondary-page" id="vendorPage" aria-labelledby="vendorPageTitle" hidden>
+          <div class="subpage-heading">
+            <span class="section-kicker">FOR LOCAL GROCERS</span>
+            <h1 id="vendorPageTitle">Put your shop on the map.</h1>
+            <p>Create a demo shop profile and list prices customers can compare.</p>
+          </div>
+          <div class="setup-layout">
+            <form class="form-card" id="vendorForm">
+              <div class="form-card-heading"><span class="rate-icon">✳</span><div><h2>Your shop profile</h2><p>Saved only in this browser for the demo.</p></div></div>
+              <label>Shop name<input name="shopName" required maxlength="50" placeholder="e.g. Rehmat General Store" /></label>
+              <div class="form-row">
+                <label>Your name<input name="ownerName" required maxlength="50" placeholder="Shop owner" /></label>
+                <label>Neighbourhood<input name="area" required maxlength="40" placeholder="e.g. Anarkali" /></label>
+              </div>
+              <label>Contact number<input name="phone" type="tel" required maxlength="20" placeholder="03XX-XXXXXXX" autocomplete="tel" /></label>
+              <label class="checkbox-label"><input name="delivery" type="checkbox" /> We offer home delivery</label>
+              <button class="button button-dark full-button" type="submit">Save shop profile <span aria-hidden="true">→</span></button>
+              <p class="form-message" id="vendorMessage" aria-live="polite"></p>
+            </form>
+            <form class="form-card listing-form" id="listingForm">
+              <div class="form-card-heading"><span class="rate-icon">＋</span><div><h2>Add a grocery price</h2><p>Compare your price with the sample rate.</p></div></div>
+              <label>Grocery<select name="product" id="vendorProduct"></select></label>
+              <label>Your price<input name="price" type="number" min="1" step="0.5" required placeholder="e.g. 120" /></label>
+              <button class="button button-outline full-button" type="submit">Add price <span aria-hidden="true">＋</span></button>
+              <p class="form-message" id="listingMessage" aria-live="polite"></p>
+              <div id="vendorListings" class="vendor-listings"></div>
+            </form>
+          </div>
+          <p class="privacy-note"><span aria-hidden="true">ⓘ</span> This is a front-end demo. Your profile is saved on this device only; there is no account service, server, or real ordering.</p>
+        </section>
+
+        <section class="page secondary-page" id="accountPage" aria-labelledby="accountPageTitle" hidden>
+          <div class="subpage-heading">
+            <span class="section-kicker">YOUR SAHI DAAM</span>
+            <h1 id="accountPageTitle">Shopping with confidence starts here.</h1>
+            <p>This hackathon preview keeps things simple: browse shops and compare prices without creating an account.</p>
+          </div>
+          <div class="account-card">
+            <span class="account-illustration" aria-hidden="true">🧺</span>
+            <div><h2>No sign-in needed</h2><p>Search local groceries, check demo rates, and open shop profiles right away. Account registration and real delivery ordering need a secure service, which is not part of this demo.</p><button class="button button-dark" type="button" data-page-link="bazaar">Explore the bazaar <span aria-hidden="true">→</span></button></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>© Sahi Daam · Built on the principle of honesty.</span><span>Demo preview · Shops, ratings and prices are illustrative</span></footer>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-button active" type="button" data-page-link="bazaar"><span aria-hidden="true">⌂</span><span>Bazaar</span></button>
+      <button class="nav-button" type="button" data-page-link="rates"><span aria-hidden="true">▤</span><span>DC rates</span></button>
+      <button class="nav-button" type="button" data-page-link="vendor"><span aria-hidden="true">✳</span><span>For shops</span></button>
+      <button class="nav-button" type="button" data-page-link="account"><span aria-hidden="true">○</span><span>About</span></button>
+    </nav>
+
+    <dialog class="shop-dialog" id="shopDialog" aria-labelledby="dialogShopName">
+      <form method="dialog"><button class="dialog-close" aria-label="Close shop profile">×</button></form>
+      <div id="shopDetails"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

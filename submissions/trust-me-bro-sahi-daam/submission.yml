@@ -1,0 +1,17 @@
+# Do not write people's names, phone numbers or emails here.
+
+team_name: Trust Me Bro           # for example Coders
+problem: 7                      # problem number, 1 to 8
+principle: Honesty           # Quaid's principle, for example Discipline
+live_url:                       # your website link, if you have one. If not, leave it empty
+
+# Only list features that work. Aim for 4 to 7.
+features:
+  - Search seven demo grocery products and compare shop prices with clearly labelled sample DC rates
+  - Browse ranked shop profiles and compare listed product prices
+  - Filter shops that offer delivery
+  - Create a demo shop profile and add grocery prices saved in this browser
+  - View the full sample rate board and price comparison verdicts
+
+# Tools you used and what for, or "none"
+ai_tools: Copilot SDK in VS Code for implementation assistance
