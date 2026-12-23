@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.dataset.route = 'focal-application';</script>
+  <title>CultureBridge — Full Application</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/editorial.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span data-i18n="appName">CultureBridge</span>
+      </div>
+      <span class="topbar-meta" data-i18n="topbarMeta">LOCAL EXCHANGE / SECURE</span>
+      <nav class="editorial-nav" aria-label="Application sections">
+        <a href="#dossier-academic"><span>01</span><span data-i18n="navIdentity">Identity</span></a>
+        <a href="#dossier-activities"><span>02</span><span data-i18n="navActivities">Activities</span></a>
+        <a href="#dossier-courses"><span>03</span><span data-i18n="navAlignment">Alignment</span></a>
+        <a href="#dossier-decision"><span>04</span><span data-i18n="navDecision">Decision</span></a>
+      </nav>
+      <span class="route-progress" aria-hidden="true"><span data-route-current>03</span><i></i><span data-route-next>04</span></span>
+      <span class="role-indicator" data-i18n="roleFocal">Focal Person</span>
+      <div class="topbar-actions">
+        <button id="langToggle" type="button" class="btn btn-outline btn-sm" data-i18n="langToggle">اردو</button>
+        <button id="logoutBtn" type="button" class="btn btn-outline btn-sm" data-i18n="logout">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <a class="back-link" href="/focal" data-i18n="backToDashboard">Back to dashboard</a>
+
+    <div id="pageMessage" class="alert" role="alert" hidden></div>
+
+    <div id="appContent" class="form-stack" hidden>
+      <section class="card hero-card">
+        <div class="applicant-hero">
+          <img id="applicantPhoto" class="applicant-avatar" alt="Applicant photo" hidden />
+          <div>
+            <p class="eyebrow" data-i18n="fullAppEyebrow">Full Application Review</p>
+            <h1 id="applicantName" data-i18n="loading">Loading...</h1>
+            <p id="applicantMeta" class="muted"></p>
+            <div id="applicantBadges" class="badge-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="dossier-grid">
+        <div class="dossier-pane dossier-left">
+          <section id="dossier-academic" class="card">
+            <h2 data-i18n="fullAppAcademicTitle">Academic &amp; Identity Details</h2>
+            <div id="academicFacts" class="profile-facts"></div>
+          </section>
+          <section id="dossier-documents" class="card">
+            <h2 data-i18n="fullAppDocsTitle">Uploaded Documents (Protected)</h2>
+            <div id="docsSection" class="doc-grid"></div>
+          </section>
+        </div>
+        <div class="dossier-pane dossier-right">
+          <section id="dossier-activities" class="card">
+            <h2 data-i18n="cocurricularTitle">Co-curricular Activities &amp; Culture Sharing</h2>
+            <div id="activitiesSection"></div>
+          </section>
+          <section id="dossier-courses" class="card">
+            <h2 data-i18n="fullAppCoursesTitle">Course Alignment Breakdown</h2>
+            <div id="coursesSection" class="match-meta-grid"></div>
+          </section>
+          <section id="nocReviewCard" class="card" hidden>
+            <h2 data-i18n="nocReviewTitle">NOC review</h2>
+            <div id="nocReviewSection" class="form-stack"></div>
+          </section>
+          <section id="dossier-decision" class="card">
+            <h2 data-i18n="fullAppDecisionTitle">Decision</h2>
+            <div id="notesSection" class="form-stack"></div>
+            <div id="decisionMessage" class="alert" role="alert" hidden></div>
+            <div id="decisionArea" class="form-stack"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note" data-i18n="offlineNote">Team Doom</p>
+  </main>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/focal-application.js"></script>
+  <script src="/js/transitions.js"></script>
+</body>
+</html>

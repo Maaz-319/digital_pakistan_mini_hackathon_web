@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.dataset.route = 'auth';</script>
+  <title>CultureBridge</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/editorial.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span data-i18n="appName">CultureBridge</span>
+      </div>
+      <span class="topbar-meta" data-i18n="topbarMeta">LOCAL EXCHANGE / SECURE</span>
+      <span class="route-progress" aria-hidden="true"><span data-route-current>01</span><i></i><span data-route-next>02</span></span>
+      <div class="topbar-actions">
+        <button id="langToggle" type="button" class="btn btn-outline btn-sm" data-i18n="langToggle">اردو</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page narrow">
+    <section class="card">
+      <p class="eyebrow" data-i18n="clearanceTerminal">Clearance terminal / Team Doom</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="tabSignIn" type="button" class="auth-tab active" role="tab" aria-selected="true" data-i18n="tabSignIn">Sign in</button>
+        <button id="tabSignUp" type="button" class="auth-tab" role="tab" aria-selected="false" data-i18n="tabSignUp">Student Sign-up</button>
+      </div>
+
+      <h1 id="authHeading" data-i18n="loginTitle">Sign in to CultureBridge</h1>
+      <p id="authSubtitle" class="muted support-copy" data-i18n="loginSubtitle">Explore matching semester exchange programs in other provinces.</p>
+
+      <div id="loginError" class="alert" role="alert" hidden></div>
+
+      <form id="loginForm" class="form-stack" autocomplete="on">
+        <div class="field">
+          <label for="email" data-i18n="emailLabel">University email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            inputmode="email"
+            required
+            autocomplete="username"
+            data-i18n-placeholder="emailPlaceholder"
+            placeholder="you@university.edu.pk"
+          />
+        </div>
+
+        <div class="field">
+          <label for="password" data-i18n="passwordLabel">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            data-i18n-placeholder="passwordPlaceholder"
+            placeholder="Enter password"
+          />
+        </div>
+
+        <button id="submitBtn" type="submit" class="btn btn-primary btn-block" data-i18n="signInBtn">
+          Sign in
+        </button>
+      </form>
+
+      <form id="signupForm" class="form-stack" hidden autocomplete="on">
+        <div class="field">
+          <label for="signupName" data-i18n="fullNameLabel">Full name</label>
+          <input
+            id="signupName"
+            type="text"
+            required
+            minlength="2"
+            maxlength="100"
+            autocomplete="name"
+            data-i18n-placeholder="fullNamePlaceholder"
+            placeholder="e.g. Ali Raza"
+          />
+        </div>
+
+        <div class="field">
+          <label for="signupUniversity" data-i18n="universityLabel">University</label>
+          <select id="signupUniversity" required></select>
+          <span id="domainHint" class="muted small"></span>
+        </div>
+
+        <div class="field">
+          <label for="signupEmail" data-i18n="emailLabel">University email</label>
+          <input
+            id="signupEmail"
+            type="email"
+            inputmode="email"
+            required
+            autocomplete="email"
+            placeholder="name@pu.edu.pk"
+          />
+        </div>
+
+        <div class="field">
+          <label for="signupPassword" data-i18n="passwordLabel">Password</label>
+          <input
+            id="signupPassword"
+            type="password"
+            required
+            minlength="6"
+            maxlength="100"
+            autocomplete="new-password"
+            data-i18n-placeholder="passwordMinHint"
+            placeholder="At least 6 characters"
+          />
+        </div>
+
+        <button id="signupSubmitBtn" type="submit" class="btn btn-primary btn-block" data-i18n="createAccountBtn">
+          Create student account
+        </button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="demoTitle">Quick Demo Login</h2>
+      <div id="demoAccounts" class="demo-group">
+        <p class="muted small" data-i18n="loading">Loading...</p>
+      </div>
+    </section>
+
+    <p class="footer-note" data-i18n="offlineNote">Team Doom</p>
+  </main>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+  <script src="/js/transitions.js"></script>
+</body>
+</html>

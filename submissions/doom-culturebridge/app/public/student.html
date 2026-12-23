@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.dataset.route = ({ '/student/overview': 'student-overview', '/student/matches': 'student-matches', '/student/city-guide': 'student-city-guide' })[location.pathname] || 'student-overview';</script>
+  <title>CultureBridge — Student</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/editorial.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span data-i18n="appName">CultureBridge</span>
+      </div>
+      <span class="topbar-meta" data-i18n="topbarMeta">LOCAL EXCHANGE / SECURE</span>
+      <nav class="editorial-nav" aria-label="Student sections">
+        <a href="/student/overview"><span>01</span><span data-i18n="navOverview">Overview</span></a>
+        <a href="/student/matches"><span>02</span><span data-i18n="navMatching">Programs</span></a>
+        <a href="/student/city-guide"><span>03</span><span data-i18n="navIntel">Sector intel</span></a>
+      </nav>
+      <span class="route-progress" aria-hidden="true"><span data-route-current>01</span><i></i><span data-route-next>02</span></span>
+      <span class="role-indicator" data-i18n="roleStudent">Student</span>
+      <div class="topbar-actions">
+        <button id="langToggle" type="button" class="btn btn-outline btn-sm" data-i18n="langToggle">اردو</button>
+        <button id="logoutBtn" type="button" class="btn btn-outline btn-sm" data-i18n="logout">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="student-overview" class="card hero-card">
+      <p class="eyebrow" data-i18n="studentEyebrow">Student Dashboard</p>
+      <h1 id="welcomeHeading" data-i18n="loading">Loading...</h1>
+      <div id="profileBadges" class="badge-row"></div>
+    </section>
+
+    <section class="lifecycle-panel" aria-labelledby="lifecycleHeading">
+      <p id="lifecycleHeading" class="eyebrow" data-i18n="lifecycleLabel">Exchange lifecycle</p>
+      <ol class="lifecycle-stepper">
+        <li data-stage="profile"><span class="step-index">01</span><span data-i18n="lifecycleProfile">Profile locked</span></li>
+        <li data-stage="host"><span class="step-index">02</span><span data-i18n="lifecycleHost">Host review</span></li>
+        <li data-stage="home"><span class="step-index">03</span><span data-i18n="lifecycleHome">Home final approval</span></li>
+      </ol>
+    </section>
+
+    <section id="student-profile" class="card">
+      <div class="field-header">
+        <h2 data-i18n="appProfileTitle">One-Time Application Profile</h2>
+        <span id="appProfileStatusBadge" class="badge" hidden data-i18n="appProfileLockedTitle">Submitted &amp; Locked</span>
+      </div>
+      <div class="alert warning" data-i18n="demoDocsWarning">Demo only: do not upload real documents</div>
+      <div id="appProfileMessage" class="alert" role="alert" hidden></div>
+
+      <form id="appProfileForm" class="form-stack" hidden>
+        <div class="field-row">
+          <div class="field">
+            <label for="apFullName" data-i18n="fullNameLabel">Full name</label>
+            <input id="apFullName" type="text" required minlength="2" maxlength="100" />
+          </div>
+          <div class="field">
+            <label for="apCgpa" data-i18n="cgpaLabel">CGPA (0.00 – 4.00)</label>
+            <input id="apCgpa" type="number" step="0.01" min="0" max="4" required data-i18n-placeholder="cgpaPlaceholder" placeholder="e.g. 3.20" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="apStudentRollNumber" data-i18n="studentRollLabel">University roll number</label>
+          <input id="apStudentRollNumber" type="text" required minlength="2" maxlength="30" data-i18n-placeholder="studentRollPlaceholder" placeholder="e.g. NED-2024-CS-12345" />
+        </div>
+
+        <div class="field">
+          <label for="apDomicileProvince" data-i18n="domicileProvinceLabel">Domicile province</label>
+          <select id="apDomicileProvince" required></select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="apMatricMarks" data-i18n="matricMarksLabel">Matric marks</label>
+            <input id="apMatricMarks" type="text" required maxlength="20" data-i18n-placeholder="matricMarksPlaceholder" placeholder="e.g. 980/1100" />
+          </div>
+          <div class="field">
+            <label for="apMatricRoll" data-i18n="matricRollLabel">Matric roll number</label>
+            <input id="apMatricRoll" type="text" required minlength="2" maxlength="30" data-i18n-placeholder="matricRollPlaceholder" placeholder="e.g. 104210" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="apInterMarks" data-i18n="interMarksLabel">Inter marks</label>
+            <input id="apInterMarks" type="text" required maxlength="20" data-i18n-placeholder="interMarksPlaceholder" placeholder="e.g. 950/1100" />
+          </div>
+          <div class="field">
+            <label for="apInterRoll" data-i18n="interRollLabel">Inter roll number</label>
+            <input id="apInterRoll" type="text" required minlength="2" maxlength="30" data-i18n-placeholder="interRollPlaceholder" placeholder="e.g. 208840" />
+          </div>
+        </div>
+
+        <p class="muted small" data-i18n="uploadRuleHint">JPG or PNG only, max 500 KB per file.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="apPhotoFile" data-i18n="photoUploadLabel">Passport photo (JPG/PNG)</label>
+            <input id="apPhotoFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required />
+          </div>
+          <div class="field">
+            <label for="apCnicFile" data-i18n="cnicUploadLabel">B-form / CNIC (JPG/PNG)</label>
+            <input id="apCnicFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="apDomicileFile" data-i18n="domicileUploadLabel">Domicile certificate (JPG/PNG)</label>
+          <input id="apDomicileFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required />
+        </div>
+
+        <div class="field">
+          <label data-i18n="cocurricularTitle">Co-curricular Activities &amp; Culture Sharing</label>
+          <p class="muted small" data-i18n="cocurricularDesc">Select activities you participate in and add a short description (max 200 chars each).</p>
+          <div id="apActivityPicker" class="activity-picker"></div>
+        </div>
+
+        <div class="field">
+          <label for="apCultureShare" data-i18n="cultureShareLabel">What from your culture would you share with your host university?</label>
+          <textarea
+            id="apCultureShare"
+            maxlength="300"
+            data-i18n-placeholder="cultureSharePlaceholder"
+            placeholder="Short answer (max 300 chars)"
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button id="submitAppProfileBtn" type="submit" class="btn btn-primary" data-i18n="submitAppProfileBtn">
+            Submit one-time profile
+          </button>
+        </div>
+      </form>
+
+      <div id="appProfileReadonly" hidden>
+        <p class="muted small support-copy" data-i18n="appProfileLockedDesc"></p>
+        <form id="missingStudentRollForm" class="form-stack" hidden>
+          <div class="field">
+            <label for="missingStudentRollInput" data-i18n="studentRollLabel">University roll number</label>
+            <input id="missingStudentRollInput" type="text" required minlength="2" maxlength="30" data-i18n-placeholder="studentRollPlaceholder" placeholder="e.g. NED-2024-CS-12345" />
+          </div>
+          <div class="form-actions">
+            <button id="saveStudentRollBtn" type="submit" class="btn btn-primary" data-i18n="saveStudentRollBtn">Save roll number</button>
+          </div>
+        </form>
+        <form id="missingCgpaForm" class="form-stack" hidden>
+          <div class="alert warning" data-i18n="cgpaRequiredMsg">
+            Enter your CGPA once below before applying to exchange programs.
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="missingCgpaInput" data-i18n="cgpaLabel">CGPA (0.00 – 4.00)</label>
+              <input id="missingCgpaInput" type="number" step="0.01" min="0" max="4" required data-i18n-placeholder="cgpaPlaceholder" placeholder="e.g. 3.20" />
+            </div>
+            <div class="field" style="justify-content: flex-end;">
+              <button id="saveMissingCgpaBtn" type="submit" class="btn btn-primary" data-i18n="saveCgpaBtn">Save CGPA</button>
+            </div>
+          </div>
+        </form>
+        <form id="missingCocurricularForm" class="form-stack" hidden>
+          <div class="alert warning" data-i18n="cocurricularOnceMsg">
+            Add your co-curricular activities and culture answer once below.
+          </div>
+          <div class="field">
+            <label data-i18n="cocurricularTitle">Co-curricular Activities &amp; Culture Sharing</label>
+            <p class="muted small" data-i18n="cocurricularDesc">Select activities you participate in and add a short description (max 200 chars each).</p>
+            <div id="missingActivityPicker" class="activity-picker"></div>
+          </div>
+          <div class="field">
+            <label for="missingCultureShare" data-i18n="cultureShareLabel">What from your culture would you share with your host university?</label>
+            <textarea
+              id="missingCultureShare"
+              maxlength="300"
+              data-i18n-placeholder="cultureSharePlaceholder"
+              placeholder="Short answer (max 300 chars)"
+            ></textarea>
+          </div>
+          <div class="form-actions">
+            <button id="saveMissingCocurricularBtn" type="submit" class="btn btn-primary" data-i18n="saveCocurricularBtn">
+              Save activities &amp; culture answer
+            </button>
+          </div>
+        </form>
+        <div id="appProfileSummary"></div>
+      </div>
+    </section>
+
+    <section id="student-course-profile" class="card">
+      <h2 data-i18n="studentProfileTitle">My Semester &amp; Current Courses</h2>
+
+      <div id="profileMessage" class="alert" role="alert" hidden></div>
+
+      <form id="profileForm" class="form-stack">
+        <div class="field">
+          <label for="semesterSelect" data-i18n="semesterSelectLabel">Current semester</label>
+          <select id="semesterSelect" name="semester" required></select>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label data-i18n="coursesSelectLabel">Current courses</label>
+            <span id="courseCountBadge" class="badge"></span>
+          </div>
+          <div id="coursePicker" class="course-picker">
+            <p class="muted small" data-i18n="loading">Loading...</p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="saveProfileBtn" type="submit" class="btn btn-primary" data-i18n="saveProfileBtn">
+            Save semester &amp; courses
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section id="student-matching" class="card">
+      <h2 id="matchingHeading" data-i18n="studentMatchesTitle">Matching Programs (Other Provinces)</h2>
+      <p id="matchesDesc" class="muted support-copy"></p>
+      <div id="appProfileRequiredBanner" class="alert warning" hidden data-i18n="appProfileRequiredMsg">
+        Submit your one-time application profile above before applying.
+      </div>
+      <div id="cgpaRequiredBanner" class="alert warning" hidden data-i18n="cgpaRequiredMsg">
+        Enter your CGPA once below before applying to exchange programs.
+      </div>
+      <div id="finalApprovalBanner" class="notice-bar" hidden data-i18n="finalApprovalLockMsg">
+        You already have a final approved exchange program. New applications are closed.
+      </div>
+      <div id="matchMessage" class="alert" role="alert" hidden></div>
+      <div id="matchesList" class="program-list">
+        <p class="muted small" data-i18n="loading">Loading...</p>
+      </div>
+    </section>
+
+    <section id="student-applications" class="card">
+      <h2 data-i18n="studentAppsTitle">My Applications</h2>
+      <div id="applicationsList" class="program-list">
+        <p class="muted small" data-i18n="loading">Loading...</p>
+      </div>
+    </section>
+
+    <p class="footer-note" data-i18n="offlineNote">Team Doom</p>
+  </main>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/student.js"></script>
+  <script src="/js/transitions.js"></script>
+</body>
+</html>

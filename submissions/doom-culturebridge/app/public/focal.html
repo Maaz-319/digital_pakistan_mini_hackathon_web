@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.dataset.route = location.pathname === '/focal/home-approvals' ? 'focal-home-approvals' : 'focal-queue';</script>
+  <title>CultureBridge — Focal Person</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/editorial.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span data-i18n="appName">CultureBridge</span>
+      </div>
+      <span class="topbar-meta" data-i18n="topbarMeta">LOCAL EXCHANGE / SECURE</span>
+      <nav class="editorial-nav" aria-label="Focal sections">
+        <a href="/focal/queue"><span>01</span><span data-i18n="navHostQueue">Host queue</span></a>
+        <a href="/focal/home-approvals"><span>02</span><span data-i18n="navHomeQueue">Home approvals</span></a>
+      </nav>
+      <span class="route-progress" aria-hidden="true"><span data-route-current>01</span><i></i><span data-route-next>02</span></span>
+      <span class="role-indicator" data-i18n="roleFocal">Focal Person</span>
+      <div class="topbar-actions">
+        <button id="langToggle" type="button" class="btn btn-outline btn-sm" data-i18n="langToggle">اردو</button>
+        <button id="logoutBtn" type="button" class="btn btn-outline btn-sm" data-i18n="logout">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="focal-overview" class="card hero-card">
+      <p class="eyebrow" data-i18n="focalEyebrow">Focal Person Dashboard</p>
+      <h1 id="welcomeHeading" data-i18n="loading">Loading...</h1>
+      <div id="profileBadges" class="badge-row"></div>
+    </section>
+
+    <section id="host-queue" class="card">
+      <h2 data-i18n="focalHostQueueTitle">Host Queue (Incoming Applications)</h2>
+      <div class="toolbar-grid">
+        <div class="field">
+          <label for="hostSortSelect" data-i18n="sortByLabel">Sort by</label>
+          <select id="hostSortSelect">
+            <option value="default" data-i18n="sortDefault">Status &amp; newest</option>
+            <option value="cgpa_desc" data-i18n="sortCgpaDesc">CGPA (high to low)</option>
+            <option value="activities_desc" data-i18n="sortActivitiesDesc">Activities (high to low)</option>
+          </select>
+        </div>
+        <div class="field host-filter-source">
+          <label id="hostActivityLabel" for="hostActivityFilter" data-i18n="filterActivityLabel">Filter by activity</label>
+          <select id="hostActivityFilter"></select>
+        </div>
+      </div>
+      <div id="hostActivityChips" class="filter-chip-row" aria-labelledby="hostActivityLabel"></div>
+      <div id="hostQueueMessage" class="alert" role="alert" hidden></div>
+      <div id="hostQueueList" class="program-list">
+        <p class="muted small" data-i18n="loading">Loading...</p>
+      </div>
+    </section>
+
+    <section id="home-queue" class="card">
+      <h2 data-i18n="focalHomeQueueTitle">Home Queue (Outgoing Approvals)</h2>
+      <div id="homeQueueMessage" class="alert" role="alert" hidden></div>
+      <div id="homeQueueList" class="program-list">
+        <p class="muted small" data-i18n="loading">Loading...</p>
+      </div>
+    </section>
+
+    <section id="program-editor" class="card">
+      <h2 id="programFormTitle" data-i18n="programFormNewTitle">Post New Program</h2>
+      <div id="programMessage" class="alert" role="alert" hidden></div>
+
+      <form id="programForm" class="form-stack">
+        <div class="field-row">
+          <div class="field">
+            <label for="titleEn" data-i18n="programTitleEnLabel">Program title (English)</label>
+            <input
+              id="titleEn"
+              type="text"
+              required
+              minlength="3"
+              maxlength="120"
+              data-i18n-placeholder="programTitleEnPlaceholder"
+              placeholder="e.g. BSCS Semester 4 Exchange"
+            />
+          </div>
+          <div class="field">
+            <label for="titleUr" data-i18n="programTitleUrLabel">Program title (Urdu, optional)</label>
+            <input
+              id="titleUr"
+              type="text"
+              maxlength="120"
+              dir="rtl"
+              data-i18n-placeholder="programTitleUrPlaceholder"
+              placeholder="اختیاری اردو عنوان"
+            />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="department" data-i18n="departmentLabel">Department</label>
+            <input
+              id="department"
+              type="text"
+              required
+              minlength="2"
+              maxlength="80"
+              data-i18n-placeholder="departmentPlaceholder"
+              placeholder="e.g. Computer Science"
+            />
+          </div>
+          <div class="field">
+            <label for="programSemester" data-i18n="programSemesterLabel">Target semester</label>
+            <select id="programSemester" required></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="programMinCgpa" data-i18n="minCgpaLabel">Minimum CGPA (optional, 0.00 – 4.00)</label>
+          <input
+            id="programMinCgpa"
+            type="number"
+            step="0.01"
+            min="0"
+            max="4"
+            data-i18n-placeholder="minCgpaPlaceholder"
+            placeholder="Leave blank for no minimum"
+          />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="descriptionEn" data-i18n="programDescEnLabel">Short description (English, optional)</label>
+            <textarea
+              id="descriptionEn"
+              maxlength="500"
+              data-i18n-placeholder="programDescEnPlaceholder"
+              placeholder="Brief overview of the exchange program"
+            ></textarea>
+          </div>
+          <div class="field">
+            <label for="descriptionUr" data-i18n="programDescUrLabel">Short description (Urdu, optional)</label>
+            <textarea
+              id="descriptionUr"
+              maxlength="500"
+              dir="rtl"
+              data-i18n-placeholder="programDescUrPlaceholder"
+              placeholder="پروگرام کا مختصر تعارف"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label data-i18n="offeredCoursesLabel">Offered courses</label>
+            <span id="courseCountBadge" class="badge"></span>
+          </div>
+          <div id="coursePicker" class="course-picker">
+            <p class="muted small" data-i18n="loading">Loading...</p>
+          </div>
+        </div>
+
+        <label class="toggle-line">
+          <input id="programActive" type="checkbox" checked />
+          <span data-i18n="programActiveLabel">Active (visible for matching)</span>
+        </label>
+
+        <div class="form-actions">
+          <button id="saveProgramBtn" type="submit" class="btn btn-primary" data-i18n="createProgramBtn">
+            Post program
+          </button>
+          <button id="cancelEditBtn" type="button" class="btn btn-outline" hidden data-i18n="cancelEditBtn">
+            Cancel edit
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section id="focal-programs" class="card">
+      <h2 data-i18n="focalProgramsTitle">My University Exchange Programs</h2>
+      <div id="programsList" class="program-list">
+        <p class="muted small" data-i18n="loading">Loading...</p>
+      </div>
+    </section>
+
+    <section id="sector-intel" class="card">
+      <h2 data-i18n="focalUniversityBadge">Read-only university profile &amp; city guide</h2>
+      <div id="ownCityGuide"></div>
+    </section>
+
+    <p class="footer-note" data-i18n="offlineNote">Team Doom</p>
+  </main>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/focal.js"></script>
+  <script src="/js/transitions.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "culturebridge",
+  "version": "0.1.0",
+  "description": "Offline-first inter-provincial university exchange platform (Team Doom)",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/db/seed.js",
+    "reset-db": "node src/db/seed.js --reset"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
