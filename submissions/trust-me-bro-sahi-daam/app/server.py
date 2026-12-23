@@ -35,20 +35,16 @@ def read_catalog() -> dict:
                 "unit": row["unit"],
                 "dc": row["sample_dc_rate"],
                 "image": row["image_path"],
-                "imageCredit": row["image_credit"],
-                "imageSource": row["image_source"],
             }
             for row in connection.execute(
-                """SELECT id, name, name_ur, category, unit, sample_dc_rate, image_path,
-                          image_credit, image_source
+                """SELECT id, name, name_ur, category, unit, sample_dc_rate, image_path
                    FROM products ORDER BY rowid"""
             )
         ]
         vendors = []
         for row in connection.execute(
             """SELECT id, name, owner, area, rating, review_count, sample_distance_km,
-                      offers_delivery, bio, profile_image_path, profile_credit, profile_source,
-                      banner_image_path, banner_credit, banner_source, demo_phone
+                      offers_delivery, bio, profile_image_path, banner_image_path, demo_phone
                FROM vendors ORDER BY name"""
         ):
             prices = {
@@ -70,11 +66,7 @@ def read_catalog() -> dict:
                     "delivery": bool(row["offers_delivery"]),
                     "bio": row["bio"],
                     "profileImage": row["profile_image_path"],
-                    "profileCredit": row["profile_credit"],
-                    "profileSource": row["profile_source"],
                     "bannerImage": row["banner_image_path"],
-                    "bannerCredit": row["banner_credit"],
-                    "bannerSource": row["banner_source"],
                     "demoPhone": row["demo_phone"],
                     "prices": prices,
                 }

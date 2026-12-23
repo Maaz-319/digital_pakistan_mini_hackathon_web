@@ -7,9 +7,9 @@ live_url:                       # your website link, if you have one. If not, le
 
 # Only list features that work. Aim for 4 to 7.
 features:
-  - Search twenty demo grocery products and compare shop prices with clearly labelled sample DC rates
+  - Search 20 groceries and 30 seller profiles by product, shop name, owner, or neighborhood
   - Check a market quote against a sample reference and open the Punjab Qeemat portal for a high price
-  - Rank seller photo cards by sample distance and rating without requiring GPS
+  - Browse dynamic seller cards ranked by illustrative distance and rating, with animated loading states
   - Filter sellers who offer online delivery
   - Create a demo shop profile and add grocery prices saved in this browser
   - Use the dedicated DC rates page for price checks and the clearly labelled sample grocery rate board

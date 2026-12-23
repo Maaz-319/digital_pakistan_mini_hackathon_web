@@ -40,14 +40,15 @@
             </div>
             <div class="search-row">
               <form class="search-form" id="searchForm" role="search">
-                <label class="sr-only" for="productSearch">Search groceries</label>
+                <label class="sr-only" for="productSearch">Search groceries, shops, owners, or neighborhoods</label>
                 <svg class="search-icon icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg>
-                <input id="productSearch" name="product" placeholder="Search tomatoes, rice, milk..." autocomplete="off" />
-                <button class="button button-dark" type="submit">Find prices</button>
+                <input id="productSearch" name="product" list="catalogSuggestions" placeholder="Search groceries, shops, owners, or areas..." autocomplete="off" />
+                <datalist id="catalogSuggestions"></datalist>
+                <button class="button button-dark" id="searchButton" type="submit" disabled>Search</button>
               </form>
               <label class="delivery-switch">
-                <span>Online delivery</span>
-                <input id="deliveryToggle" type="checkbox" role="switch" aria-label="Show shops with online delivery only" />
+                <span>Home delivery</span>
+                <input id="deliveryToggle" type="checkbox" role="switch" aria-label="Show shops with home delivery only" />
                 <span class="switch-track" aria-hidden="true"></span>
               </label>
             </div>
@@ -67,7 +68,7 @@
                   <span class="sort-label" id="rankingLabel">Distance &amp; rating</span>
                 </div>
                 <p class="result-caption" id="resultCaption" aria-live="polite"></p>
-                <div class="shop-list" id="shopList"></div>
+                <div class="shop-list" id="shopList" aria-live="polite" aria-busy="true"></div>
               </section>
             </div>
 

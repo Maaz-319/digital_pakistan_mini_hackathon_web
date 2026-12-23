@@ -403,8 +403,6 @@ VENDORS.extend(
     ]
 )
 
-PHOTO_STYLE_IDS = ("al-madina", "rehmat-store", "green-basket", "bismillah")
-
 KNOWN_PRICES = {
     "tomato": (115, 120, 125, 118),
     "potato": (78, 80, 82, 76),
@@ -461,9 +459,8 @@ def seed_database() -> None:
 
         vendor_rows = []
         for vendor_index, vendor in enumerate(VENDORS):
-            photo_style = PHOTO_STYLE_IDS[vendor_index % len(PHOTO_STYLE_IDS)]
-            profile_path = f"assets/vendors/{photo_style}-profile.jpg"
-            banner_path = f"assets/vendors/{photo_style}-banner.jpg"
+            profile_path = f"assets/vendors/{vendor['id']}-profile.jpg"
+            banner_path = f"assets/vendors/{vendor['id']}-banner.jpg"
             for asset_path in (profile_path, banner_path):
                 if not (APP / asset_path).is_file():
                     raise FileNotFoundError(f"Missing photo asset: {APP / asset_path}")
@@ -491,7 +488,11 @@ def seed_database() -> None:
 
         vendor_prices = []
         for vendor_index, vendor in enumerate(VENDORS):
-            for product in PRODUCTS:
+            for product_index, product in enumerate(PRODUCTS):
+                # Stable stock gaps give shops varied product selections across searches.
+                if (vendor_index * 7 + product_index * 11) % 23 < 4:
+                    continue
+
                 product_id, _, _, _, _, dc_rate = product
                 known = KNOWN_PRICES.get(product_id)
                 if known and vendor_index < len(known):

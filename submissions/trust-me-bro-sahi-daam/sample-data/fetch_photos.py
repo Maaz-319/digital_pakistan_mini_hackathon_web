@@ -4,11 +4,12 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
-from urllib.error import URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
-from urllib.request import Request, urlopen
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -34,24 +35,41 @@ def image_url(source: dict) -> str:
 def download(source: dict) -> int:
     destination = APP / source["assetPath"]
     destination.parent.mkdir(parents=True, exist_ok=True)
-    request = Request(
-        image_url(source),
-        headers={"User-Agent": "SahiDaamDemo/1.0", "Accept": "image/jpeg"},
-    )
+    temporary_path = None
     try:
-        with urlopen(request, timeout=30) as response:
-            content_type = response.headers.get_content_type()
-            payload = response.read(MAX_IMAGE_BYTES + 1)
-    except (OSError, URLError) as error:
-        raise RuntimeError(f"Could not download {source['sourcePage']}: {error}") from error
+        with tempfile.NamedTemporaryFile(dir=destination.parent, suffix=".download", delete=False) as temporary:
+            temporary_path = Path(temporary.name)
 
-    if content_type != "image/jpeg" or not payload.startswith(b"\xff\xd8"):
-        raise RuntimeError(f"Unexpected image response for {source['sourcePage']}: {content_type}")
-    if len(payload) > MAX_IMAGE_BYTES:
-        raise RuntimeError(f"Image exceeds {MAX_IMAGE_BYTES} bytes: {source['sourcePage']}")
+        response = subprocess.run(
+            [
+                "curl", "-fsS", "--max-time", "30",
+                "--max-filesize", str(MAX_IMAGE_BYTES),
+                "-H", "User-Agent: SahiDaamDemo/1.0",
+                "-H", "Accept: image/jpeg",
+                "-o", str(temporary_path),
+                "-w", "%{content_type}",
+                image_url(source),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        content_type = response.stdout
+        payload = temporary_path.read_bytes()
+        if content_type != "image/jpeg" or not payload.startswith(b"\xff\xd8"):
+            raise RuntimeError(f"Unexpected image response for {source['sourcePage']}: {content_type}")
+        if len(payload) > MAX_IMAGE_BYTES:
+            raise RuntimeError(f"Image exceeds {MAX_IMAGE_BYTES} bytes: {source['sourcePage']}")
 
-    destination.write_bytes(payload)
-    return len(payload)
+        os.replace(temporary_path, destination)
+        temporary_path = None
+        return len(payload)
+    except (OSError, subprocess.CalledProcessError) as error:
+        detail = error.stderr.strip() if isinstance(error, subprocess.CalledProcessError) and error.stderr else str(error)
+        raise RuntimeError(f"Could not download {source['sourcePage']}: {detail}") from error
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
 
 
 def main() -> int:
