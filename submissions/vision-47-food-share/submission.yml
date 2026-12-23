@@ -1,0 +1,16 @@
+# Do not write people's names, phone numbers or emails here.
+
+team_name: Vision 47
+problem: 6
+principle: "Discipline, duty and public service"
+live_url:                       # your website link, if you have one. If not, leave it empty
+
+# Only list features that work. Aim for 4 to 7.
+features:
+  - "Responsive FoodShare landing page with mobile-friendly navigation"
+  - "Food sharing process, donation categories, and donor/receiver information"
+  - "Illustrative impact metrics clearly labelled as demo data"
+  - "React Router pages with reusable public and dashboard layouts"
+
+# Tools you used and what for, or "none"
+ai_tools: "GitHub Copilot for planning, scaffold generation and code assistance"
