@@ -102,7 +102,7 @@ function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="container-page flex flex-wrap justify-between gap-x-8 gap-y-2 py-5 text-sm text-muted">
-          <p>{t('Built for the Digital Pakistan Mini Hackathon 2026.')}</p>
+          <p>{t('Built by team Dil Wala Burger for the Digital Pakistan Mini Hackathon 2026.')}</p>
           <p>{t('Independent student prototype. Not affiliated with any government body.')}</p>
         </div>
       </div>

@@ -35,7 +35,7 @@ export default function Landing() {
   return (
     <>
       <section className="relative isolate flex min-h-[min(100svh,56rem)] flex-col overflow-hidden bg-[linear-gradient(#F3F5F2_35%,#EAF0EB)] pt-32">
-        <div className="container-page relative z-10">
+        <div className={cx('container-page relative z-10', lang === 'ur' && 'pb-14')}>
           <h1 className={cx('anim-page font-bold', lang === 'en' ? 'text-[clamp(2.6rem,6.6vw,4.9rem)] leading-[1.03]! tracking-[-0.035em]!' : 'text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.75]!')}>
             <span className="block">{t('Your City.')}</span><span className="block">{t('Your Voice.')}</span><span className="block text-emerald">{t('Your Responsibility.')}</span>
           </h1>

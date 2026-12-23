@@ -22,6 +22,7 @@ export default function AdminUsers() {
   const r = useApi<Paged<Row>>(`/admin/users${qs({ q, role, page, pageSize: 15 })}`);
   const [detail, setDetail] = useState<Row | null>(null);
   const [adding, setAdding] = useState(false);
+  const [sure, setSure] = useState(false);
   const [v, setV] = useState({ name: '', email: '', password: '', departmentId: '' });
   const [dept, setDept] = useState('');
   const [err, setErr] = useState<ApiError | null>(null);
@@ -32,7 +33,7 @@ export default function AdminUsers() {
     try { await fn(); toast(done); setDetail(null); setAdding(false); r.reload(); } catch (e) { setErr(e as ApiError); } finally { setBusy(false); }
   };
   const e = err?.fields ?? {};
-  const show = (u: Row) => { setErr(null); setDept(String(u.departmentId ?? '')); setDetail(u); };
+  const show = (u: Row) => { setErr(null); setDept(String(u.departmentId ?? '')); setSure(false); setDetail(u); };
   return (
     <>
       <PageHead title="Users and officers" action={<Button icon={UserPlus} onClick={() => { setErr(null); setV({ name: '', email: '', password: '', departmentId: '' }); setAdding(true); }}>Add officer</Button>}>Suspending an account signs it out immediately. Its reports stay on the public record.</PageHead>
@@ -40,7 +41,7 @@ export default function AdminUsers() {
         <div className="flex flex-wrap gap-3 border-b border-line p-3"><SearchBox value={q} onChange={search} label="Search by name or email" /><Pick label="Role" all="Any role" value={role} onChange={(x) => { setP(x ? { role: x } : {}, { replace: true }); setPage(1); }} options={Object.entries(ROLE)} /></div>
         <Async q={r}>{(d) => d.items.length ? (
           <>
-            <div className="overflow-x-auto"><table className="w-full min-w-[46rem] text-sm">
+            <div className="relative overflow-x-auto"><table className="w-full min-w-[46rem] text-sm">
               <thead><tr className="text-muted [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-start [&_th]:font-medium [&_th]:first:ps-5"><th>Name</th><th>Role</th><th>Department or area</th><th>Last active</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>{d.items.map((u) => (
                 <tr key={u.id} className="border-t border-line [&_td]:px-3 [&_td]:py-3 [&_td]:first:ps-5">
@@ -54,8 +55,9 @@ export default function AdminUsers() {
         ) : <Empty icon={Users} title="No accounts match" />}</Async>
       </section>
       {detail && (
-        <Modal title={detail.name} onClose={() => setDetail(null)} footer={detail.id === user?.id ? <p className="text-sm text-muted">This is your account.</p> : <Button variant={detail.active ? 'danger' : 'primary'} busy={busy} onClick={() => act(() => api(`/admin/users/${detail.id}`, { method: 'PATCH', body: { active: !detail.active } }), detail.active ? 'Account suspended.' : 'Account restored.')}>{detail.active ? 'Suspend account' : 'Restore account'}</Button>}>
+        <Modal title={detail.name} onClose={() => setDetail(null)} footer={detail.id === user?.id ? <p className="text-sm text-muted">This is your account.</p> : <Button variant={detail.active ? 'danger' : 'primary'} busy={busy} onClick={() => (detail.active && !sure ? setSure(true) : act(() => api(`/admin/users/${detail.id}`, { method: 'PATCH', body: { active: !detail.active } }), detail.active ? 'Account suspended.' : 'Account restored.'))}>{!detail.active ? 'Restore account' : sure ? 'Yes, suspend it' : 'Suspend account'}</Button>}>
           {err && <div className="mb-3"><Notice tone="danger" title={err.message} /></div>}
+          {sure && <div className="mb-4"><Notice tone="warn" title={`Suspend ${detail.name}?`}>They are signed out at once and cannot sign in until you restore the account.</Notice></div>}
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 [&_dt]:text-muted"><dt>Email</dt><dd className="break-all">{detail.email}</dd><dt>Role</dt><dd>{ROLE[detail.role]} {detail.isDemo ? <DemoTag>Demo account</DemoTag> : null}</dd><dt>Joined</dt><dd>{f.date(detail.createdAt)}</dd>{detail.role === 'CITIZEN' && <><dt>Home area</dt><dd>{detail.area ?? 'Not set'}</dd><dt>Reports</dt><dd>{detail.reports}</dd><dt>Confirmations</dt><dd>{detail.confirmations}</dd></>}</dl>
           {detail.role === 'OFFICER' && <div className="mt-5 flex items-end gap-2"><div className="flex-1"><Field label="Department">{(x) => <select {...x} value={dept} onChange={(ev) => setDept(ev.target.value)}>{meta?.departments.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}</select>}</Field></div><Button variant="secondary" disabled={dept === String(detail.departmentId)} busy={busy} onClick={() => act(() => api(`/admin/users/${detail.id}`, { method: 'PATCH', body: { departmentId: Number(dept) } }), 'Officer moved.')}>Move</Button></div>}
         </Modal>

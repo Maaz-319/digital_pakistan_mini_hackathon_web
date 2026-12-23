@@ -1,6 +1,7 @@
 /** Runs the whole complaint lifecycle over HTTP against a temporary database. */
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,6 +11,7 @@ const dir = mkdtempSync(join(tmpdir(), 'hamara-shehr-test-'));
 process.env.DATA_DIR = dir;
 process.env.GEOCODER_URL = '';
 const { createApp } = await import('../src/app.ts');
+const { config } = await import('../src/config.ts');
 const { db, get, run } = await import('../src/db.ts');
 const { DEMO_PASSWORD, seed } = await import('../src/seed.ts');
 const { sweepUnconfirmed } = await import('../src/services/complaints.ts');
@@ -149,6 +151,41 @@ test('nearby reports in the same category become candidates and are never merged
   assert.equal(c.status, 'PENDING');
   assert.equal(c.duplicates[0].ref, a);
   assert.equal((await officer.post(`/complaints/${b}/duplicates/${c.duplicates[0].id}`, { decision: 'CONFIRMED' })).body.status, 'REJECTED');
+});
+
+test('an upheld flag closes the report, or is recorded as upheld if it is already closed', async () => {
+  const made = async (lng: number) => {
+    const id = (await ayesha.post('/complaints', report({ lat: 31.455, lng }))).body.ref;
+    assert.equal((await bilal.post(`/complaints/${id}/flag`, { reason: 'There is nothing at this place' })).status, 200);
+    return { id, flag: (await admin.get('/admin/flags')).body.items.find((x: any) => x.ref === id).id };
+  };
+  const open = await made(74.25);
+  await admin.post(`/admin/flags/${open.flag}`, { decision: 'UPHELD', note: 'Checked on site, nothing there' });
+  assert.equal((await ayesha.get(`/complaints/${open.id}`)).body.status, 'REJECTED');
+
+  const closed = await made(74.255);
+  await officer.post(`/complaints/${closed.id}/reject`, { reason: 'We visited and found no garbage' });
+  await admin.post(`/admin/flags/${closed.flag}`, { decision: 'UPHELD', note: 'Agreed with the department' });
+  const types = (await ayesha.get(`/complaints/${closed.id}`)).body.events.map((e: any) => e.type);
+  assert.ok(types.includes('FLAG_UPHELD') && !types.includes('FLAG_DISMISSED'), types.join());
+});
+
+test('a report sent without an address gets one afterwards', async () => {
+  const osm = createServer((_q, r) => r.setHeader('content-type', 'application/json').end(JSON.stringify({ address: { road: 'Canal Road', suburb: 'Johar Town', city: 'Lahore' } }))).listen(0);
+  await new Promise((r) => osm.once('listening', r));
+  config.geocoderUrl = `http://127.0.0.1:${(osm.address() as AddressInfo).port}`;
+  try {
+    const id = (await ayesha.post('/complaints', report({ address: '', lat: 31.4655, lng: 74.2655 }))).body.ref;
+    let address = '';
+    for (let i = 0; i < 40 && !address; i++) {
+      await new Promise((r) => setTimeout(r, 50));
+      address = (await ayesha.get(`/complaints/${id}`)).body.address;
+    }
+    assert.equal(address, 'Canal Road, Johar Town, Lahore');
+  } finally {
+    config.geocoderUrl = '';
+    osm.close();
+  }
 });
 
 test('uploads are checked by content, not by name', async () => {

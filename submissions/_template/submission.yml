@@ -1,8 +1,8 @@
 # Do not write people's names, phone numbers or emails here.
 
-team_name: WRITE HERE           # for example Coders
-problem: 0                      # problem number, 1 to 8
-principle: WRITE HERE           # Quaid's principle, for example Discipline
+team_name: Dil Wala Burger          # for example Coders
+problem: 6                     # problem number, 1 to 8
+principle: Discipline, Duty & Public Service          # Quaid's principle, for example Discipline
 live_url:                       # your website link, if you have one. If not, leave it empty
 
 # Only list features that work. Aim for 4 to 7.

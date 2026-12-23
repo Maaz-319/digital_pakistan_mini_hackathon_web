@@ -90,7 +90,8 @@ dialog[open] { animation: pop 200ms var(--ease-calm); }
 dialog::backdrop { background: rgb(23 28 25 / 0.38); animation: fade 200ms ease-out; }
 
 /* ---------- Map ---------- */
-.leaflet-container { font: inherit; background: #e8ece8; z-index: 0; }
+/* Doubled selector: Leaflet's own stylesheet loads later and would otherwise win. */
+.leaflet-container.leaflet-container { font: inherit; background: #e8ece8; z-index: 0; }
 .leaflet-tile-pane { filter: saturate(0.5) brightness(1.03) contrast(0.96); }
 .leaflet-control-attribution { font-size: 10px; }
 .leaflet-bar { border: 1px solid var(--color-line-strong) !important; border-radius: 10px !important; overflow: hidden; box-shadow: var(--shadow-panel); }

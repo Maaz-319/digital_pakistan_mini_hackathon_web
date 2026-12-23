@@ -16,7 +16,7 @@ const PointMap = lazy(() => import('../components/PointMap.tsx'));
 
 const EVENT: Record<string, string> = {
   SUBMITTED: 'Report submitted', SAFETY_ESCALATION: 'Sent to the department as a safety hazard', CONFIRMED_BY_CITIZEN: 'A citizen confirmed the problem', COMMUNITY_VERIFIED: 'Community verified',
-  FLAGGED: 'Flagged as possibly false', FLAG_DISMISSED: 'Flag reviewed and dismissed', ACCEPTED: 'Accepted by the department', REJECTED: 'Rejected', ASSIGNED: 'Assigned to a field team',
+  FLAGGED: 'Flagged as possibly false', FLAG_DISMISSED: 'Flag reviewed and dismissed', FLAG_UPHELD: 'Flag reviewed and upheld', ACCEPTED: 'Accepted by the department', REJECTED: 'Rejected', ASSIGNED: 'Assigned to a field team',
   WORK_STARTED: 'Work started', PROGRESS_NOTE: 'Progress update', DEADLINE_CHANGED: 'Deadline changed', RESOLUTION_SUBMITTED: 'Repair submitted with photo', FIX_CONFIRMED: 'A citizen confirmed the repair',
   FIX_REJECTED: 'A citizen said it is not fixed', REOPENED: 'Complaint reopened', DISPUTE_DISMISSED: 'Admin reviewed the dispute and accepted the repair', WINDOW_EXPIRED: 'Confirmation period ended without an answer', DUPLICATE_DISMISSED: 'Reviewed: not a duplicate',
 };

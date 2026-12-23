@@ -7,6 +7,7 @@ import { homeFor, useSession } from '../lib/session.tsx';
 
 const DEMO = [
   ['Citizen', 'Reports problems', 'citizen@demo.example'], ['Citizen 2', 'Confirms reports', 'citizen2@demo.example'],
+  ['Citizen 3', 'Confirms reports', 'citizen3@demo.example'], ['Citizen 4', 'Confirms reports', 'citizen4@demo.example'],
   ['Officer', 'Sanitation department', 'officer@demo.example'], ['Admin', 'Reviews disputes', 'admin@demo.example'],
 ];
 /** Public demo password, also printed in the README. It protects nothing real. */
@@ -72,13 +73,13 @@ export default function Auth({ mode }: { mode: 'login' | 'register' }) {
           <p className="mt-1.5 text-ink/70">{t('One tap signs you in. Everything you do uses the real system.')}</p>
           <div className="mt-5 grid gap-2">
             {DEMO.map(([name, what, email]) => (
-              <button key={email} type="button" disabled={Boolean(busy)} onClick={() => send('/auth/login', { email, password: DEMO_PASSWORD }, email)} className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-gold/40 bg-surface px-4 py-2 text-start transition-colors hover:border-gold disabled:opacity-60">
+              <button key={email} type="button" disabled={Boolean(busy)} onClick={() => send('/auth/login', { email, password: DEMO_PASSWORD }, email)} className="flex min-h-13 items-center justify-between gap-3 rounded-xl border border-gold/40 bg-surface px-4 py-2 text-start transition-colors hover:border-gold disabled:opacity-60">
                 <span><span className="block font-semibold">{t(name)}</span><span className="text-sm text-muted">{t(what)}</span></span>
                 <span className="text-sm font-semibold text-emerald">{busy === email ? t('Signing in…') : t('Sign in')}</span>
               </button>
             ))}
           </div>
-          <p className="mt-4 text-sm text-ink/70">{t('More officer and citizen accounts are listed in the README.')}</p>
+          <p className="mt-4 text-sm text-ink/70">{t('A report needs three confirmations, so three neighbours are listed.')} {t('More officer and citizen accounts are listed in the README.')}</p>
         </aside>
       )}
     </div>

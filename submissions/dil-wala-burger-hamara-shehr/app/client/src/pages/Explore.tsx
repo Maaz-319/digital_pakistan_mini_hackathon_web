@@ -1,5 +1,5 @@
 import { List, LocateFixed, Map as MapIcon, Search, SlidersHorizontal, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { GROUP_LABEL, PRIORITIES, PRIORITY_LABEL, STATUS_GROUPS, type StatusGroup } from '../../../shared/rules.ts';
 import CivicMap, { PIN, pinStyle } from '../components/CivicMap.tsx';
@@ -51,6 +51,8 @@ function Legend() {
   );
 }
 
+const FILTERS = ['category', 'group', 'priority', 'areaId'];
+
 export default function Explore() {
   const { t } = useI18n();
   const f = useFormat();
@@ -62,17 +64,19 @@ export default function Explore() {
   const [filters, setFilters] = useState(false);
   const view = get('view') === 'list' ? 'list' : 'map';
   const selected = get('id') || null;
+  // The delayed search must write to the latest address-bar state. Otherwise choosing a report right after typing is undone.
+  const search = useRef(() => {});
+  search.current = () => { if (text.trim() !== get('q')) set('q', text.trim()); };
   useEffect(() => {
-    const h = setTimeout(() => text !== get('q') && set('q', text.trim()), 300);
+    const h = setTimeout(() => search.current(), 300);
     return () => clearTimeout(h);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text]);
   const query = qs({ q: get('q'), category: get('category'), group: get('group'), priority: get('priority'), areaId: get('areaId') });
   const q = useApi<{ items: MapItem[] }>(`/complaints/map${query}`);
   const items = useMemo(() => q.data?.items ?? [], [q.data]);
   const { geo, locate } = useGeolocation(false);
   const here = useMemo(() => (geo.state === 'ok' ? geo : null), [geo]);
-  const active = ['category', 'group', 'priority', 'areaId'].filter((k) => get(k)).length;
+  const active = FILTERS.filter((k) => get(k)).length;
   const demo = items.filter((i) => i.isDemo).length;
 
   const select = (k: string, label: string, options: [string, string][]) => (
@@ -108,7 +112,7 @@ export default function Explore() {
             {select('group', t('Status'), (Object.keys(STATUS_GROUPS) as StatusGroup[]).map((g) => [g, t(GROUP_LABEL[g])]))}
             {select('priority', t('Priority'), PRIORITIES.map((p) => [p, t(PRIORITY_LABEL[p])]))}
             {select('areaId', t('Area'), (meta?.areas ?? []).map((a) => [String(a.id), f.name(a)]))}
-            <Button variant="ghost" size="sm" disabled={!active} onClick={() => setParams(view === 'list' ? { view } : {}, { replace: true })}>{t('Clear')}</Button>
+            <Button variant="ghost" size="sm" disabled={!active} onClick={() => setParams((p) => { const n = new URLSearchParams(p); FILTERS.forEach((k) => n.delete(k)); return n; }, { replace: true })}>{t('Clear')}</Button>
           </div>
         )}
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">

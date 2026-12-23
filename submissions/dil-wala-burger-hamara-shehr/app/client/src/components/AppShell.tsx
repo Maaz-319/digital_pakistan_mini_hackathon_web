@@ -146,6 +146,8 @@ function Account() {
   const f = useFormat();
   const nav = useNavigate();
   const { open, setOpen, ref } = usePopover();
+  // Leave the private page before the session ends. Otherwise its guard can win and send people to the sign-in page.
+  const signOut = async () => { await nav('/'); await logout(); };
   if (!user) return null;
   return (
     <div ref={ref} className="relative">
@@ -160,7 +162,7 @@ function Account() {
             <p className="mt-1 text-sm text-muted">{t(ROLE_LABEL[user.role])}{user.department ? ` · ${user.department.name}` : user.area ? ` · ${f.name(user.area)}` : ''}</p>
           </div>
           <Link to="/" className="mt-1 block rounded-lg px-2.5 py-2 hover:bg-ink/5">{t('Public home page')}</Link>
-          <button type="button" onClick={() => logout().then(() => nav('/'))} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-start hover:bg-ink/5"><LogOut size={16} aria-hidden />{t('Sign out')}</button>
+          <button type="button" onClick={signOut} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-start hover:bg-ink/5"><LogOut size={16} aria-hidden />{t('Sign out')}</button>
         </div>
       )}
     </div>

@@ -35,11 +35,11 @@ export default function AdminAreas() {
       <PageHead title="Areas" action={<Button icon={Plus} onClick={() => { setErr(null); setForm({ name: '', nameUr: '', lat: 31.515, lng: 74.315, radiusM: '1500', population: '', populationSource: '' }); }}>Add area</Button>}>Boundaries decide which area a report counts towards. They are circles in this prototype.</PageHead>
       <Async q={q}>
         {(d) => (
-          <div className="panel overflow-x-auto"><table className="w-full min-w-[46rem] text-sm">
+          <div className="panel relative overflow-x-auto"><table className="w-full min-w-[46rem] text-sm">
             <thead><tr className="text-muted [&_th]:px-3 [&_th]:py-3 [&_th]:text-start [&_th]:font-medium [&_th]:first:ps-5"><th>Area</th><th>Radius</th><th>Residents used</th><th>Reports</th><th>Active users</th><th>Civic Health</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{d.items.map((a) => (
               <tr key={a.id} className="border-t border-line [&_td]:px-3 [&_td]:py-3 [&_td]:first:ps-5">
-                <td><p className="font-semibold">{a.name}</p><p lang="ur" className="text-muted">{a.nameUr}</p></td><td className="tnum">{f.n(a.radiusM)} m</td><td className="max-w-56"><p className="tnum">{a.population ? f.n(a.population) : 'Not set'}</p><p className="text-xs text-muted">{a.populationSource}</p></td><td className="tnum">{a.total}</td><td className="tnum">{a.health.activeUsers}</td>
+                <td><p className="font-semibold">{a.name}</p><p lang="ur" className="text-muted">{a.nameUr}</p></td><td className="tnum whitespace-nowrap">{f.n(a.radiusM)} m</td><td className="max-w-56"><p className="tnum">{a.population ? f.n(a.population) : 'Not set'}</p><p className="text-xs text-muted">{a.populationSource}</p></td><td className="tnum">{a.total}</td><td className="tnum">{a.health.activeUsers}</td>
                 <td>{a.health.state === 'OK' ? <span className="flex items-center gap-3"><span className="tnum text-lg font-semibold">{a.health.score}</span><BandLabel band={a.health.band} /></span> : <span className="text-muted">Insufficient Data</span>}</td>
                 <td className="text-end"><Button size="sm" variant="secondary" onClick={() => { setErr(null); setForm({ id: a.id, name: a.name, nameUr: a.nameUr ?? '', lat: a.lat, lng: a.lng, radiusM: String(a.radiusM), population: a.population ? String(a.population) : '', populationSource: a.populationSource }); }}>Edit</Button></td>
               </tr>

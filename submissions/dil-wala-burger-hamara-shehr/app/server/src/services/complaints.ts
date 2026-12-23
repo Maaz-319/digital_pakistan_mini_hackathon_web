@@ -360,8 +360,9 @@ export function decideFlag(actor: Actor, flagId: number, decision: 'UPHELD' | 'D
     if (f.status !== 'OPEN') throw conflict('This flag was already reviewed.');
     const c = load(f.complaint_id);
     run('UPDATE flags SET status = ?, decided_by = ?, decision_note = ? WHERE id = ?', decision, actor.id, note, flagId);
-    if (decision === 'UPHELD' && !CLOSED.includes(c.status)) closeAs(c, actor, note, at);
-    else record(c.id, actor, 'FLAG_DISMISSED', null, null, note, at);
+    if (decision === 'DISMISSED') record(c.id, actor, 'FLAG_DISMISSED', null, null, note, at);
+    else if (CLOSED.includes(c.status)) record(c.id, actor, 'FLAG_UPHELD', null, null, note, at);
+    else closeAs(c, actor, note, at);
   });
 }
 
@@ -372,6 +373,7 @@ export function decideDuplicate(actor: Actor, dupId: number, decision: 'CONFIRME
     const c = load(d.complaint_id);
     if (!(actor.role === 'ADMIN' || (actor.role === 'OFFICER' && actor.department_id === c.department_id))) throw forbidden();
     if (d.status !== 'OPEN') throw conflict('This match was already reviewed.');
+    if (decision === 'CONFIRMED' && CLOSED.includes(c.status)) throw conflict('This complaint is already closed. Mark the match as two separate problems instead.');
     if (decision === 'CONFIRMED' && !['PENDING', 'VERIFIED', 'ACCEPTED'].includes(c.status)) throw conflict('Work on this complaint has already started, so it can no longer be merged.');
     run('UPDATE duplicates SET status = ?, decided_by = ? WHERE id = ?', decision, actor.id, dupId);
     if (decision === 'CONFIRMED') closeAs(c, actor, `Duplicate of ${ref(d.other_id)}. Please follow that report instead.`, at);

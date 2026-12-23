@@ -7,6 +7,7 @@ import { bad } from '../lib/errors.ts';
 import { id, optionalText, paging, parse, text, upload, withPhotos, writeLimit } from '../lib/http.ts';
 import { LIST_SQL, detail, summary } from '../lib/views.ts';
 import * as svc from '../services/complaints.ts';
+import { fillAddress } from '../services/geocode.ts';
 
 export const complaints = Router();
 complaints.use(writeLimit);
@@ -106,6 +107,7 @@ complaints.post('/', requireRole('CITIZEN'), upload, (req, res) => {
   const out = withPhotos(req, (photos) =>
     svc.createComplaint(req.user!, { ...b, accuracy: b.locationSource === 'GPS' ? (b.accuracy ?? null) : null, hazard: b.hazard ?? null, photos }),
   );
+  if (!b.address && !out.replay) void fillAddress(out.id, b.lat, b.lng);
   res.status(out.replay ? 200 : 201).json({ ref: svc.ref(out.id), id: out.id });
 });
 

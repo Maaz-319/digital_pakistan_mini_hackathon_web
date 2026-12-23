@@ -6,6 +6,7 @@ import { all, get, run } from '../db.ts';
 import { requireAuth, requireRole } from '../lib/auth.ts';
 import { geoLimit, parse } from '../lib/http.ts';
 import { areaFor, ref } from '../services/complaints.ts';
+import { reverseGeocode } from '../services/geocode.ts';
 import { analytics, groupCounts, healthScores } from '../services/stats.ts';
 import { page, parseFilters, search } from './complaints.ts';
 
@@ -28,34 +29,11 @@ general.get('/health-scores', (_req, res) => {
 
 /* ---------- Reverse geocoding (OpenStreetMap Nominatim) ---------- */
 
-let nextSlot = 0;
 general.get('/geocode/reverse', geoLimit, async (req, res) => {
   const b = parse(z.object({ lat: z.coerce.number().min(-90).max(90), lng: z.coerce.number().min(-180).max(180), lang: z.enum(['en', 'ur']).default('en') }), req.query);
   const area = areaFor(b.lat, b.lng);
-  const fallback = { address: null, area: area ? { name: area.name, nameUr: area.name_ur } : null };
-  const key = `${b.lang}:${b.lat.toFixed(4)},${b.lng.toFixed(4)}`;
-  const hit = get('SELECT address FROM geocode_cache WHERE key = ?', key);
-  if (hit) return void res.json({ ...fallback, address: hit.address });
-  if (!config.geocoderUrl) return void res.json(fallback);
-  // The public service allows one request per second.
-  const wait = Math.max(0, nextSlot - Date.now());
-  if (wait > 5000) return void res.json(fallback);
-  nextSlot = Date.now() + wait + 1100;
-  await new Promise((r) => setTimeout(r, wait));
-  try {
-    const u = new URL('/reverse', config.geocoderUrl);
-    u.search = new URLSearchParams({ format: 'jsonv2', lat: b.lat.toFixed(5), lon: b.lng.toFixed(5), zoom: '18', 'accept-language': b.lang }).toString();
-    const r = await fetch(u, { headers: { 'User-Agent': config.geocoderAgent }, signal: AbortSignal.timeout(8000) });
-    const j: any = r.ok ? await r.json() : null;
-    const a = j?.address ?? {};
-    const parts = [a.road ?? a.pedestrian ?? j?.name, a.neighbourhood ?? a.quarter, a.suburb ?? a.residential, a.city ?? a.town ?? a.village ?? a.county].filter(Boolean);
-    const address = [...new Set(parts)].join(', ') || j?.display_name || null;
-    if (address) run('INSERT OR REPLACE INTO geocode_cache VALUES (?,?,?)', key, address, Date.now());
-    res.json({ ...fallback, address });
-  } catch {
-    // The form says plainly that no address was found; the coordinates are still saved.
-    res.json(fallback);
-  }
+  // Without an address the form says so plainly; the coordinates are still saved.
+  res.json({ address: await reverseGeocode(b.lat, b.lng, b.lang), area: area ? { name: area.name, nameUr: area.name_ur } : null });
 });
 
 /* ---------- Notifications and points ---------- */

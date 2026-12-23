@@ -10,6 +10,7 @@ Prototype for the Digital Pakistan Mini Hackathon 2026, Problem 6. It is an inde
 - [Five-minute walkthrough](#five-minute-walkthrough)
 - [What Quaid's principle changed](#what-quaids-principle-changed)
 - [Features](#features)
+- [Test it](#test-it)
 - [What is simulated or limited](#what-is-simulated-or-limited)
 - [How it works](#how-it-works)
 
@@ -37,7 +38,7 @@ Map pictures and street addresses need an internet connection. Everything else w
 
 ### Demo accounts
 
-Every demo account uses the password `HamaraDemo2026`. The sign-in page also has buttons for the main ones. These accounts exist only in the demo data.
+Every demo account uses the password `HamaraDemo2026`. The sign-in page has one-tap buttons for the first four citizens, the Sanitation officer and the administrator. These accounts exist only in the demo data.
 
 | Role | Email |
 | --- | --- |
@@ -86,6 +87,7 @@ All of these work in this version.
 - Four-step report with photo, automatic GPS, accuracy in metres and address lookup. If GPS fails, you can retry or place the pin by hand, and the report is then marked "Set by hand"
 - Photos made smaller on the phone before upload, to save mobile data
 - Offline saving with automatic sending later, without creating duplicates
+- If the address was not ready when a report was sent, the server looks it up afterwards
 - Warning when a similar report exists within 30 metres
 - Dashboard, report history, notifications and contribution points
 - English and Urdu, including seven guides in the Awareness Centre
@@ -101,8 +103,20 @@ All of these work in this version.
 
 **Administrators**
 - Decide disputed repairs, false-report flags and possible duplicates
-- Manage users, officers, departments, field teams, categories and areas
+- Manage users, officers, departments, field teams, categories and areas. Suspending an account, retiring a team or hiding a category asks for confirmation first
 - Search the audit log
+
+## Test it
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+`npm test` starts the real API on a temporary database, so it never touches your own data. It covers the priority and health formulas, the full complaint lifecycle, disputes and reopening, the 7-day rule, safety hazards, duplicates, false-report flags, upload checks, roles, and the locked history.
+
+To check the interface by hand, follow the [walkthrough](#five-minute-walkthrough). To see the location fallback, block location access for the site and open **Report an Issue**.
 
 ## What is simulated or limited
 
