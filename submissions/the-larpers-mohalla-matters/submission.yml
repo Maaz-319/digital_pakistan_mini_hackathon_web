@@ -2,7 +2,7 @@
 team_name: The Larpers
 problem: 6
 principle: "Discipline, duty and public service"
-live_url:
+live_url: https://digital-pakistan-mini-hackathon-web.vercel.app
 features:
   - Neighbour confirmation of reported issues (3 needed)
   - Issue status tracking with neighbour check of the fix
