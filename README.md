@@ -1,72 +1,60 @@
-# Digital Pakistan Mini Hackathon: Web
+# Azm-e-Hunar
 
-Welcome! Fork this repo, build inside your own folder, and open a pull request (PR). That is your submission.
+**Team name:** Boosterz
+**Members:** Amna And Noor
 
-**Deadline: December 24, 11:00 AM sharp. No late submissions.**
+## Quaid's principle
 
-## How to submit
+**Hard work, self-reliance and fair economic opportunity.**
 
-### 1. Fork this repo
-One team member clicks **Fork** at the top of this page. Then add your teammate in your fork: **Settings > Collaborators > Add people**.
+What we built differently because of it:
 
-### 2. Make your folder
-Copy the folder `submissions/_template`. Rename the copy with your team name and project name:
+- **The worker pays nothing.** No commission is cut from earnings. Only the hiring side uses hire points.
+- **No smartphone needed.** A trusted local person, such as a shopkeeper, can add a worker and receive requests for them.
+- **Trust is earned by work.** Trust points are given only after a job is completed.
 
-```
-submissions/coders-green-lahore
-```
+## The problem
 
-- `coders` is the team name
-- `green-lahore` is the project name
-- Use small letters, numbers and hyphens (-) only. No spaces.
+Home cooks, tailors, mehndi artists, potters, painters and jewellery makers have skills, but few people outside their family and street know about them. Many work from home and have little experience of online selling. Today they depend on word of mouth, so they get few orders. People who need these skills also do not know whom to trust nearby.
 
-If your team name has two words, like "The Coders", write `the-coders-green-lahore`.
+## Our solution
 
-### 3. Build your project
-Put your code in the `app` folder. Your folder should look like this:
+Azm-e-Hunar connects local skilled people with people who want to hire them, in Urdu and English.
 
-```
-submissions/coders-green-lahore/
-  submission.yml   <- your project details
-  README.md        <- your one-page summary
-  app/             <- your code
-```
+Features:
 
-Change files **only inside your own folder**.
+1. Find workers by skill and area
+2. Add a worker, by the worker or by a trusted helper
+3. Send a hire request with the date and details
+4. Worker or helper accepts or declines the request
+5. The worker's phone number stays hidden until the request is accepted
+6. Mark a job complete and rate it, which adds trust points
+7. Hire points: each accepted hire uses one point
+8. Urdu and English switch
 
-### 4. Live link (if you have one)
-You can put your project online with free hosting, such as Vercel or Netlify. When it asks for the root or base directory, choose your `app` folder. Then add the link to `submission.yml`.
+## Who benefits
 
-No live link? Leave `live_url` empty, and explain in your README how to run your project.
+- Home-based workers, especially women, and hobby makers who want to earn
+- Families, event organisers and small shops that need these skills
+- Local helpers who connect their community
 
-### 5. Open your pull request
-Open a PR from your fork to the `main` branch of this repo. Use your folder name as the title.
+## How to test it
 
-You can open it early, even if your project is not finished. Every time you push, the PR updates by itself. You can keep pushing until the deadline.
+No login or demo account is needed. The app uses made-up sample data, saved only on your own device.
 
-### 6. Look at the check
-A check runs on your PR. Green means your files are in order. Red means something needs fixing: click **Details** to see what. The check does not give marks.
+1. Open the project link (or open `index.html` in Chrome).
+2. Choose **I want to hire**. Search for "mehndi" and pick an area.
+3. Open a worker and send a hire request.
+4. Switch to **I am a worker / helper**. Accept the request. One hire point is used and the phone number appears to the hirer.
+5. Mark the job complete, then switch back and rate it. The worker's trust points go up.
+6. Add a new worker and find them in search.
+7. Switch between Urdu and English.
 
-## Before the deadline
+Limit of this prototype: data is not shared between two phones, and hire points are not real money.
 
-- [ ] My PR is open and the check is green
-- [ ] My README explains how to run and test my project
-- [ ] If I have a live link, it opens on a phone, in a private window
-- [ ] `submission.yml` lists only features that work
-- [ ] `README.md` is filled in
-- [ ] No real passwords, API keys, phone numbers or CNIC numbers in my files. A demo login for judges is allowed
+## Credits
 
-At 11:00 AM we save the last version in your PR and close the PR. We judge that version. A closed PR is normal. It does not mean you are rejected. Please do not change your live site after that.
-
-## Common problems
-
-| Problem | Fix |
-| --- | --- |
-| The check says I changed files outside my folder | Undo those changes. Only touch your own folder |
-| The check says `node_modules` is included | Delete it from Git: `git rm -r --cached <path to node_modules>`, then commit and push |
-| The check says a folder has its own Git inside | Your code was not uploaded. Delete the hidden `.git` folder inside that folder (not the one in the main folder of the repo). Then run the commands that the check shows |
-| The check says my folder name is wrong | Start it with the same team name as in `submission.yml`, in small letters |
-| The check is waiting for approval | An organizer has to approve it. Tell the help desk |
-| My live site shows an error page | Check that the root directory is your `app` folder |
-
-Still stuck? Ask the help desk before the deadline, not after.
+- Built with plain HTML, CSS and JavaScript. No outside libraries, templates or images.
+- Fonts already on the device.
+- No quotes are used.
+- AI (Claude) was used as a helper for planning, code and writing.
