@@ -9,6 +9,7 @@
     />
     <meta name="theme-color" content="#f6f7f2" />
     <title>Sahi Daam — Shop with confidence</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
   </head>
@@ -24,6 +25,12 @@
             <span lang="ur" dir="rtl">صحیح دام</span>
           </span>
         </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <button class="nav-button active" type="button" data-page-link="bazaar" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Bazaar</span></button>
+          <button class="nav-button" type="button" data-page-link="rates"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>DC rates</span></button>
+          <button class="nav-button" type="button" data-page-link="vendor"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1 10H5L4 10Zm-1 0 2-6h14l2 6"/></svg><span>For shops</span></button>
+          <button class="nav-button" type="button" data-page-link="account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>About</span></button>
+        </nav>
         <div class="topbar-note">A fairer way to shop</div>
       </header>
 
@@ -46,11 +53,39 @@
                 <datalist id="catalogSuggestions"></datalist>
                 <button class="button button-dark" id="searchButton" type="submit" disabled>Search</button>
               </form>
-              <label class="delivery-switch">
-                <span>Home delivery</span>
-                <input id="deliveryToggle" type="checkbox" role="switch" aria-label="Show shops with home delivery only" />
-                <span class="switch-track" aria-hidden="true"></span>
-              </label>
+              <div class="filter-control" id="filterControl">
+                <button class="filter-button" id="filterButton" type="button" aria-expanded="false" aria-controls="filterMenu">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5L4 5Z"/></svg>
+                  <span>Filters</span>
+                </button>
+                <div class="filter-menu" id="filterMenu" role="region" aria-labelledby="filterTitle" hidden>
+                  <div class="filter-menu-header">
+                    <strong id="filterTitle">Filter and prioritize</strong>
+                    <button class="filter-close" id="filterClose" type="button" aria-label="Close filters">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                  </div>
+                  <label class="filter-delivery">
+                    <input id="homeDeliveryFilter" type="checkbox" />
+                    <span>Home delivery only</span>
+                  </label>
+                  <fieldset class="filter-priorities">
+                    <legend>Prioritize</legend>
+                    <label>
+                      <input type="radio" name="shopPriority" value="closest" checked />
+                      <span><strong>Closest match</strong><small>Nearest shop by sample distance</small></span>
+                    </label>
+                    <label>
+                      <input id="cheapestPriority" type="radio" name="shopPriority" value="cheapest" disabled />
+                      <span><strong>Cheapest price</strong><small>Lowest price for the searched grocery</small></span>
+                    </label>
+                    <label>
+                      <input type="radio" name="shopPriority" value="best-rated" />
+                      <span><strong>Best rated</strong><small>Rating first, then review count</small></span>
+                    </label>
+                  </fieldset>
+                </div>
+              </div>
             </div>
             <div class="search-tools">
               <div class="quick-picks"><span>Popular</span><div id="quickPicks" class="chip-list"></div></div>
@@ -63,45 +98,21 @@
                 <div class="section-heading">
                   <div>
                     <span class="section-kicker">GOOD SHOPS, FAIR DEALS</span>
-                    <h2 id="shopsTitle">Top sellers</h2>
+                    <h2 id="shopsTitle">Suggested vendors</h2>
                   </div>
-                  <span class="sort-label" id="rankingLabel">Distance &amp; rating</span>
+                  <span class="sort-label" id="rankingLabel" hidden>Closest match</span>
                 </div>
-                <p class="result-caption" id="resultCaption" aria-live="polite"></p>
+                <p class="result-caption" id="resultCaption" aria-live="polite">A few local shops to explore.</p>
                 <div class="shop-list" id="shopList" aria-live="polite" aria-busy="true"></div>
               </section>
             </div>
 
-            <aside class="side-column">
-              <section class="rate-card" aria-labelledby="rateTitle">
-                <div class="rate-card-top">
-                  <span class="rate-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span>
-                </div>
-                <p class="section-kicker">LAHORE · DAILY REFERENCE</p>
-                <h2 id="rateTitle">DC rate board</h2>
-                <p class="rate-date" id="rateDate"></p>
-                <div id="ratePreview" class="rate-preview"></div>
-                <button class="text-button" type="button" data-page-link="rates">View all rates <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-                <p class="rate-disclaimer">Reference figures are illustrative, not official government rates.</p>
-              </section>
-              <section class="honesty-card">
-                <span class="honesty-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M20 8.8c0 5.2-8 10-8 10s-8-4.8-8-10a4.2 4.2 0 0 1 8-1.7 4.2 4.2 0 0 1 8 1.7Z"/></svg></span>
-                <div>
-                  <strong>Honesty is good business.</strong>
-                  <p>We show our rate source clearly, so you can make up your own mind.</p>
-                </div>
-              </section>
-              <section class="neighbour-card">
-                <img src="assets/vendors/al-madina-banner.jpg" alt="" loading="lazy" />
-                <p><strong>Good neighbours,</strong><br />better bazaar.</p>
-              </section>
-            </aside>
           </div>
         </section>
 
         <section class="page secondary-page shop-profile-page" id="shopPage" aria-labelledby="shopProfileName" hidden>
           <button class="back-button" type="button" data-page-link="bazaar">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11"/></svg>
+            <img class="icon-image" src="assets/icons/arrow-left.svg" alt="" />
             Back to shops
           </button>
           <div id="shopProfileDetails"></div>
@@ -110,7 +121,7 @@
         <section class="page secondary-page" id="ratesPage" aria-labelledby="ratesPageTitle" hidden>
           <div class="subpage-heading">
             <span class="section-kicker">LAHORE · GROCERY PRICE CHECK</span>
-            <h1 id="ratesPageTitle">DC rates &amp; price checker</h1>
+            <h1 id="ratesPageTitle">DC rate board</h1>
             <p>Compare a market quote with the reference rate, then open the Punjab price-monitoring portal if it looks high.</p>
           </div>
           <section class="dc-check-hero" aria-labelledby="dcCheckTitle">
@@ -137,6 +148,7 @@
           </section>
           <div class="rate-page-card">
             <div class="table-heading"><div><span class="rate-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><strong>Common grocery reference rates</strong></div></div>
+            <p class="rate-date" id="rateDate"></p>
             <p class="rate-disclaimer">Figures are illustrative, not verified government prices. <a href="https://qeemat.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">Check Punjab Qeemat</a></p>
             <div class="rate-table" id="fullRateList"></div>
           </div>
@@ -191,7 +203,7 @@
     </div>
 
     <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="nav-button active" type="button" data-page-link="bazaar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Bazaar</span></button>
+      <button class="nav-button active" type="button" data-page-link="bazaar" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Bazaar</span></button>
       <button class="nav-button" type="button" data-page-link="rates"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>DC rates</span></button>
       <button class="nav-button" type="button" data-page-link="vendor"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1 10H5L4 10Zm-1 0 2-6h14l2 6"/></svg><span>For shops</span></button>
       <button class="nav-button" type="button" data-page-link="account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>About</span></button>

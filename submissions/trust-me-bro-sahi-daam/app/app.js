@@ -5,6 +5,7 @@ let shops = [];
 
 const STORAGE_KEY = "sahi-daam-demo-vendor-v1";
 const ROLE_KEY = "sahi-daam-demo-role-v1";
+const SUGGESTED_SHOP_LIMIT = 6;
 const money = (amount) => `Rs ${Number(amount).toLocaleString("en-PK")}`;
 const getProduct = (id) => products.find((product) => product.id === id);
 const storedVendor = () => {
@@ -19,16 +20,22 @@ const storedVendor = () => {
 
 let activeProduct = null;
 let homeDeliveryOnly = false;
+let shopPriority = "closest";
 let selectedShop = null;
 let vendorSearchQuery = "";
 let toastTimer;
 
 const quickPicks = document.querySelector("#quickPicks");
-const ratePreview = document.querySelector("#ratePreview");
 const fullRateList = document.querySelector("#fullRateList");
 const shopList = document.querySelector("#shopList");
 const resultCaption = document.querySelector("#resultCaption");
 const rankingLabel = document.querySelector("#rankingLabel");
+const filterControl = document.querySelector("#filterControl");
+const filterButton = document.querySelector("#filterButton");
+const filterMenu = document.querySelector("#filterMenu");
+const filterClose = document.querySelector("#filterClose");
+const homeDeliveryFilter = document.querySelector("#homeDeliveryFilter");
+const cheapestPriority = document.querySelector("#cheapestPriority");
 const searchInput = document.querySelector("#productSearch");
 const dcPriceForm = document.querySelector("#dcPriceForm");
 const vendorForm = document.querySelector("#vendorForm");
@@ -44,7 +51,7 @@ function renderRateRows(container, items) {
 
 function renderQuickPicks() {
   quickPicks.innerHTML = products.slice(0, 4).map((product) => `
-    <button class="quick-chip${product.id === activeProduct.id ? " selected" : ""}" type="button" data-product="${product.id}">${product.name}</button>
+    <button class="quick-chip${product.id === activeProduct?.id ? " selected" : ""}" type="button" data-product="${product.id}">${product.name}</button>
   `).join("");
 }
 
@@ -75,6 +82,7 @@ function findProduct(query) {
 
 function renderCatalogLoading() {
   resultCaption.textContent = "Loading grocery shops…";
+  rankingLabel.hidden = true;
   shopList.setAttribute("aria-busy", "true");
   shopList.innerHTML = Array.from({ length: 6 }, () => `
     <div class="shop-skeleton" aria-hidden="true">
@@ -90,7 +98,7 @@ function renderCatalogLoading() {
     </div>`).join("");
 }
 
-function getVisibleShops() {
+function getAllShops() {
   const allShops = [...shops];
   const vendor = storedVendor();
   if (vendor?.shopName && vendor.prices && Object.keys(vendor.prices).length) {
@@ -102,30 +110,54 @@ function getVisibleShops() {
       bio: "Your local shop profile.", phone: vendor.phone, prices: vendor.prices, isDemoVendor: true,
     });
   }
-  if (!activeProduct) return [];
-  return allShops
+
+  return allShops;
+}
+
+function getVisibleShops() {
+  const shopsToRank = getAllShops()
     .filter((shop) => !homeDeliveryOnly || shop.delivery)
     .filter((shop) => !vendorSearchQuery || matchesSearch(vendorSearchQuery, shop.name, shop.owner, shop.area))
-    .filter((shop) => Number.isFinite(Number(shop.prices[activeProduct.id])))
+    .filter((shop) => !activeProduct || Number.isFinite(Number(shop.prices[activeProduct.id])))
     .map((shop) => {
       const sampleDistanceKm = Number(shop.sampleDistanceKm);
       return {
         ...shop,
         distanceKm: Number.isFinite(sampleDistanceKm) && sampleDistanceKm >= 0 ? sampleDistanceKm : null,
       };
-    })
-    .sort((a, b) => {
-      if (a.distanceKm === null && b.distanceKm !== null) return 1;
-      if (b.distanceKm === null && a.distanceKm !== null) return -1;
-      if (a.distanceKm !== null && b.distanceKm !== null && a.distanceKm !== b.distanceKm) {
-        return a.distanceKm - b.distanceKm;
-      }
-      if (b.rating !== a.rating) return b.rating - a.rating;
-      const aDifference = Number(a.prices[activeProduct.id]) - activeProduct.dc;
-      const bDifference = Number(b.prices[activeProduct.id]) - activeProduct.dc;
-      const aFair = aDifference <= 0 ? 0 : 1;
-      const bFair = bDifference <= 0 ? 0 : 1;
-      return aFair - bFair || aDifference - bDifference || b.rating - a.rating;
+    });
+
+  const compareDistance = (a, b) => {
+    if (a.distanceKm === null) return b.distanceKm === null ? 0 : 1;
+    if (b.distanceKm === null) return -1;
+    return a.distanceKm - b.distanceKm;
+  };
+  const compareRating = (a, b) => b.rating - a.rating || b.reviews - a.reviews;
+  const comparePrice = (a, b) => activeProduct
+    ? Number(a.prices[activeProduct.id]) - Number(b.prices[activeProduct.id])
+    : 0;
+
+  return shopsToRank.sort((a, b) => {
+    if (shopPriority === "cheapest" && activeProduct) {
+      return comparePrice(a, b) || compareDistance(a, b) || compareRating(a, b);
+    }
+    if (shopPriority === "best-rated") {
+      return compareRating(a, b) || compareDistance(a, b) || comparePrice(a, b);
+    }
+    return compareDistance(a, b) || compareRating(a, b) || comparePrice(a, b);
+  });
+}
+
+function getSuggestedShops() {
+  return getAllShops()
+    .filter((shop) => !homeDeliveryOnly || shop.delivery)
+    .slice(0, SUGGESTED_SHOP_LIMIT)
+    .map((shop) => {
+      const sampleDistanceKm = Number(shop.sampleDistanceKm);
+      return {
+        ...shop,
+        distanceKm: Number.isFinite(sampleDistanceKm) && sampleDistanceKm >= 0 ? sampleDistanceKm : null,
+      };
     });
 }
 
@@ -138,42 +170,106 @@ function verdict(price, dc) {
   };
 }
 
-function renderShops() {
-  if (!activeProduct) {
-    renderCatalogLoading();
-    return;
+function sellerTrustAssessment(shop) {
+  const rating = Number(shop.rating);
+  const reviews = Number(shop.reviews);
+  let level = "average";
+  let label = "Average";
+
+  if (Number.isFinite(rating) && Number.isFinite(reviews)) {
+    if (rating < 3.5 && reviews >= 10) {
+      level = "doubtful";
+      label = "Doubtful";
+    } else if (rating >= 4.8 && reviews >= 100) {
+      level = "very-honest";
+      label = "Very honest";
+    } else if (rating >= 4.6 && reviews >= 50) {
+      level = "honest";
+      label = "Honest";
+    } else if (rating >= 4.3 && reviews >= 25) {
+      level = "mostly-honest";
+      label = "Mostly honest";
+    }
   }
+
+  const evidence = Number.isFinite(rating) && Number.isFinite(reviews) && reviews > 0
+    ? `Based on a ${rating.toFixed(1)} average rating from ${reviews} reviews`
+    : "No customer feedback yet";
+  return { level, label, evidence };
+}
+
+function renderTrustTag(shop, placementClass) {
+  const assessment = sellerTrustAssessment(shop);
+  return `<span class="trust-tag trust-${assessment.level} ${placementClass}" title="${escapeHtml(assessment.evidence)}">${assessment.label}</span>`;
+}
+
+function renderShops() {
   shopList.setAttribute("aria-busy", "false");
-  const visibleShops = getVisibleShops();
+  if (!activeProduct && shopPriority === "cheapest") {
+    shopPriority = "closest";
+    document.querySelector('input[name="shopPriority"][value="closest"]').checked = true;
+  }
+  cheapestPriority.disabled = !activeProduct;
+  const hasSearch = Boolean(activeProduct || vendorSearchQuery);
+  const visibleShops = hasSearch ? getVisibleShops() : getSuggestedShops();
   const comparisonType = homeDeliveryOnly ? "home-delivery shops" : "shops";
-  rankingLabel.textContent = homeDeliveryOnly
-    ? "Home delivery · distance & rating"
-    : "Distance & rating";
-  resultCaption.textContent = vendorSearchQuery
-    ? `${visibleShops.length} matching ${comparisonType} · ${activeProduct.name} per ${activeProduct.unit}`
-    : `${visibleShops.length} ${comparisonType} · Comparing ${activeProduct.name.toLowerCase()} per ${activeProduct.unit}`;
+  const priorityLabels = {
+    closest: "Closest match",
+    cheapest: "Cheapest price",
+    "best-rated": "Best rated",
+  };
+  document.querySelector("#shopsTitle").textContent = !hasSearch
+    ? "Suggested vendors"
+    : activeProduct
+      ? `Top shops for ${activeProduct.name.toLowerCase()}`
+      : `Shops matching “${vendorSearchQuery}”`;
+  rankingLabel.hidden = !hasSearch;
+  rankingLabel.textContent = `${priorityLabels[shopPriority]}${homeDeliveryOnly ? " · Home delivery" : ""}`;
+  resultCaption.textContent = !hasSearch
+    ? `${visibleShops.length} local vendors to explore`
+    : vendorSearchQuery
+      ? `${visibleShops.length} matching ${comparisonType}`
+      : `${visibleShops.length} ${comparisonType} · Comparing ${activeProduct.name.toLowerCase()} per ${activeProduct.unit}`;
 
   if (!visibleShops.length) {
-    shopList.innerHTML = vendorSearchQuery
+    shopList.innerHTML = !hasSearch
+      ? '<div class="empty-state">No vendors match these filters. Try changing your filters.</div>'
+      : vendorSearchQuery
       ? `<div class="empty-state">No groceries or shops match “${escapeHtml(vendorSearchQuery)}”. Try a product, shop name, or neighborhood.</div>`
       : `<div class="empty-state">No shops have listed ${activeProduct.name.toLowerCase()}${homeDeliveryOnly ? " with home delivery" : ""} yet. Try another grocery or browse all shops.</div>`;
     return;
   }
 
   shopList.innerHTML = visibleShops.map((shop, index) => {
-    const price = Number(shop.prices[activeProduct.id]);
-    const comparison = verdict(price, activeProduct.dc);
-    const awardRank = ["1st", "2nd", "3rd"][index];
+    const price = activeProduct ? Number(shop.prices[activeProduct.id]) : null;
+    const comparison = activeProduct ? verdict(price, activeProduct.dc) : null;
+    const trustTag = renderTrustTag(shop, "shop-trust-tag");
+    const awardRank = hasSearch ? ["1st", "2nd", "3rd"][index] : null;
     const rankAward = awardRank
       ? `<span class="rank-award rank-award-${index + 1}" role="img" aria-label="${awardRank} place"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 3 4-3 3 2-2 5H7L5 5l3-2Zm4 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm-2.5 9.3L8 22l4-2 4 2-1.5-2.7"/></svg><span>${awardRank}</span></span>`
       : "";
     const distanceText = shop.distanceKm === null
       ? "Distance unavailable"
       : `~${shop.distanceKm.toFixed(1)} km`;
-    const badgeIcon = comparison.kind === "fair"
+    const badgeIcon = !comparison
+      ? ""
+      : comparison.kind === "fair"
       ? '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>'
       : '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
-    const badgeText = comparison.text;
+    const productCard = activeProduct ? `
+      <span class="shop-card-footer">
+        <span class="shop-product-card">
+          <img class="shop-product-image" src="${escapeHtml(activeProduct.image)}" alt="" loading="lazy" />
+          <span class="shop-product-info">
+            <strong>${escapeHtml(activeProduct.name)}</strong>
+            <small>Per ${escapeHtml(activeProduct.unit)}</small>
+          </span>
+          <span class="shop-product-price">
+            <strong>${money(price)}</strong>
+            <span class="honest-badge ${comparison.kind === "above" ? "above" : ""}">${badgeIcon}${comparison.text}</span>
+          </span>
+        </span>
+      </span>` : "";
     const ratingIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>';
     return `
       <button class="shop-card" type="button" data-shop="${shop.id}" style="--card-index:${Math.min(index, 9)}" aria-label="View ${escapeHtml(shop.name)} details">
@@ -183,13 +279,11 @@ function renderShops() {
             <span class="shop-avatar"><img src="${escapeHtml(shop.profileImage)}" alt="" loading="lazy" /></span>
             <span class="shop-info">
               <span class="shop-title-line"><h3>${escapeHtml(shop.name)}</h3><span class="shop-rating">${ratingIcon}${shop.rating.toFixed(1)}</span></span>
-              <span class="shop-meta"><span>${escapeHtml(shop.area)}</span><span class="shop-distance">${escapeHtml(distanceText)}</span>${shop.delivery ? '<span class="delivery-tag">Home delivery</span>' : '<span>In-store</span>'}</span>
+              <span class="shop-trust-line">${trustTag}</span>
+              <span class="shop-meta"><span>${escapeHtml(shop.area)}</span><span class="shop-distance"><img class="meta-icon" src="assets/icons/map-pin.svg" alt="" />${escapeHtml(distanceText)}</span>${shop.delivery ? '<span class="delivery-tag"><img class="meta-icon" src="assets/icons/truck.svg" alt="" />Home delivery</span>' : '<span class="store-tag"><img class="meta-icon" src="assets/icons/store.svg" alt="" />In-store</span>'}</span>
             </span>
           </span>
-          <span class="shop-card-footer">
-            <span class="honest-badge ${comparison.kind === "above" ? "above" : ""}">${badgeIcon}${badgeText}</span>
-            <span class="shop-price"><small>/${activeProduct.unit}</small><strong>${money(price)}</strong><span class="price-sub">shop price</span></span>
-          </span>
+          ${productCard}
         </span>
       </button>`;
   }).join("");
@@ -220,6 +314,8 @@ function showToast(message) {
 
 function renderShopProfile(shop) {
   const productsWithPrices = products.filter((product) => Number.isFinite(Number(shop.prices[product.id])));
+  const trustTag = renderTrustTag(shop, "profile-trust-tag");
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name}, ${shop.area}, Lahore, Pakistan`)}`;
   const productCards = productsWithPrices.map((product) => {
     const price = Number(shop.prices[product.id]);
     const comparison = verdict(price, product.dc);
@@ -244,23 +340,36 @@ function renderShopProfile(shop) {
         <div class="profile-heading-copy">
           <span class="section-kicker">LOCAL GROCERY SHOP</span>
           <h1 id="shopProfileName">${escapeHtml(shop.name)}</h1>
-          <p>${escapeHtml(shop.area)} · Shopkeeper ${escapeHtml(shop.owner)}</p>
+          <p class="profile-location"><img class="profile-location-icon" src="assets/icons/map-pin.svg" alt="" />${escapeHtml(shop.area)} · Shopkeeper ${escapeHtml(shop.owner)}</p>
+          ${trustTag}
         </div>
         <span class="profile-rating">${ratingIcon}${shop.rating.toFixed(1)} <small>(${shop.reviews} reviews)</small></span>
       </div>
       <div class="profile-body">
         <section class="profile-about">
-          <div>
-            <h2>About this shop</h2>
-            <p>${escapeHtml(shop.bio)}</p>
+          <div class="profile-about-copy">
+            <div class="profile-about-description">
+              <h2>About this shop</h2>
+              <p>${escapeHtml(shop.bio)}</p>
+            </div>
+            <div class="profile-delivery">
+              <span class="profile-delivery-tag ${shop.delivery ? "available" : "in-store"}">
+                <img src="assets/icons/${shop.delivery ? "truck" : "store"}.svg" alt="" />
+                ${shop.delivery ? "Home delivery" : "In-store shopping"}
+              </span>
+            </div>
           </div>
-          <div class="profile-delivery">
-            <span class="delivery-status ${shop.delivery ? "available" : ""}"></span>
-            ${shop.delivery ? "Home delivery available" : "In-store shopping"}
+          <div class="profile-actions">
+            <div class="profile-action-buttons">
+              <a class="button button-outline profile-maps" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">
+                <img class="profile-action-icon" src="assets/icons/map-pin.svg" alt="" />
+                Search Google Maps
+                <img class="profile-external-icon" src="assets/icons/external-link.svg" alt="" />
+              </a>
+              <button class="button button-dark profile-contact" type="button" data-contact="${escapeHtml(shop.id)}">View contact number</button>
+            </div>
+            <div class="contact-reveal" id="contactReveal" aria-live="polite"></div>
           </div>
-          ${shop.isDemoVendor ? "" : '<p class="contact-note">Contact details are placeholders, not actual shop numbers.</p>'}
-          <button class="button button-dark profile-contact" type="button" data-contact="${escapeHtml(shop.id)}">View contact number</button>
-          <div class="contact-reveal" id="contactReveal" aria-live="polite"></div>
         </section>
         <section class="profile-listings" aria-labelledby="profileProductsTitle">
           <div class="profile-listings-heading"><div><h2 id="profileProductsTitle">Products &amp; prices</h2><p>Compared with the reference rate.</p></div></div>
@@ -328,10 +437,9 @@ function handleSearch(event) {
   const query = searchInput.value.trim();
   if (!query) {
     vendorSearchQuery = "";
-    if (activeProduct) {
-      document.querySelector("#shopsTitle").textContent = "Top sellers";
-      renderShops();
-    }
+    activeProduct = null;
+    renderQuickPicks();
+    renderShops();
     showToast("Search for a grocery, shop, or neighborhood.");
     searchInput.focus();
     return;
@@ -339,20 +447,18 @@ function handleSearch(event) {
 
   const normalizedQuery = normalizeSearch(query);
   const found = findProduct(query);
-  vendorSearchQuery = "";
-  const hasShopMatch = getVisibleShops().some((shop) => matchesSearch(query, shop.name, shop.owner, shop.area));
   const exactProductMatch = found && [
     found.name,
     found.nameUr,
     found.id,
   ].some((value) => normalizeSearch(value) === normalizedQuery);
+  const hasShopMatch = getAllShops().some((shop) => matchesSearch(query, shop.name, shop.owner, shop.area));
   if (found && (exactProductMatch || !hasShopMatch)) {
     setProduct(found);
-    document.querySelector("#shopsTitle").textContent = `Top shops for ${found.name.toLowerCase()}`;
   } else {
+    activeProduct = null;
     vendorSearchQuery = query;
-    const hasVisibleMatch = getVisibleShops().length > 0;
-    document.querySelector("#shopsTitle").textContent = hasVisibleMatch ? `Shops matching “${query}”` : "Search results";
+    renderQuickPicks();
     renderShops();
   }
   document.querySelector("#shopsTitle").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -388,11 +494,10 @@ async function loadCatalog() {
 
     products = catalog.products;
     shops = catalog.vendors;
-    activeProduct = products.find((product) => product.id === "tomato") || products[0];
+    activeProduct = null;
     document.querySelector("#rateDate").textContent = new Intl.DateTimeFormat("en-PK", {
       day: "numeric", month: "long", year: "numeric",
     }).format(new Date(`${catalog.rateDate}T00:00:00`));
-    renderRateRows(ratePreview, products.slice(0, 4));
     renderRateRows(fullRateList, products);
     renderQuickPicks();
     renderShops();
@@ -415,6 +520,38 @@ if (!sessionStorage.getItem(ROLE_KEY)) {
 }
 
 document.querySelector("#searchForm").addEventListener("submit", handleSearch);
+filterButton.addEventListener("click", () => {
+  filterMenu.hidden = !filterMenu.hidden;
+  filterButton.setAttribute("aria-expanded", String(!filterMenu.hidden));
+});
+filterClose.addEventListener("click", () => {
+  filterMenu.hidden = true;
+  filterButton.setAttribute("aria-expanded", "false");
+  filterButton.focus();
+});
+filterMenu.addEventListener("change", (event) => {
+  if (event.target === homeDeliveryFilter) {
+    homeDeliveryOnly = homeDeliveryFilter.checked;
+  } else if (event.target.name === "shopPriority") {
+    shopPriority = event.target.value;
+  } else {
+    return;
+  }
+  renderShops();
+});
+document.addEventListener("click", (event) => {
+  if (!filterMenu.hidden && !filterControl.contains(event.target)) {
+    filterMenu.hidden = true;
+    filterButton.setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !filterMenu.hidden) {
+    filterMenu.hidden = true;
+    filterButton.setAttribute("aria-expanded", "false");
+    filterButton.focus();
+  }
+});
 dcPriceForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const formData = new FormData(dcPriceForm);
@@ -459,10 +596,6 @@ quickPicks.addEventListener("click", (event) => {
     document.querySelector("#shopsTitle").textContent = `Top shops for ${product.name.toLowerCase()}`;
     setProduct(product);
   }
-});
-document.querySelector("#deliveryToggle").addEventListener("change", (event) => {
-  homeDeliveryOnly = event.currentTarget.checked;
-  renderShops();
 });
 shopList.addEventListener("click", (event) => {
   const card = event.target.closest("[data-shop]");
