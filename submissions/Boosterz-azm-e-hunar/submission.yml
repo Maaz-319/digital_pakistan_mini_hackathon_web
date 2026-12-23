@@ -1,0 +1,12 @@
+team_name: Boosterz
+problem: 5
+principle: Hard work, self-reliance and fair economic opportunity
+live_url:
+features:
+  - Find workers by skill and area
+  - Add a worker by worker or trusted helper
+  - Send and accept or decline hire requests
+  - Phone number hidden until request accepted
+  - Job completion rating adds trust points
+  - Hire points system with Urdu and English switch
+ai_tools: Claude
