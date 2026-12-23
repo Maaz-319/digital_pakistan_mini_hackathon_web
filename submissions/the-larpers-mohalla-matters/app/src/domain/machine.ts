@@ -9,6 +9,11 @@ export const bucket = (s: Status) =>
   : s === 'VERIFIED_100_RELEASED' || s === 'AUDIT_RELEASED' ? 'resolved'
   : s === 'DISPUTED' ? 'disputed' : 'inProgress'
 
+/** A report is neighbour-confirmed after 3 residents other than the reporter agree. */
+export const isConfirmed = (t: Ticket) => t.supporterIds.length >= 3
+export const pledged = (t: Ticket) => (t.pledges ?? []).reduce((n, p) => n + p.amount, 0)
+export const isNeighbour = (t: Ticket, m: string) => t.shares.some(x => x.mohallaId === m)
+
 /** Reporter + 2 random neighbours. Cluster: reporter + 1 lead + 1 co-signer. Call before dispatch. */
 export function pickVerifiers(t: Ticket, residents: Resident[]): string[] {
   const chosen = [t.reporterId]
@@ -49,15 +54,21 @@ export function reducer(s: State, a: Action): State {
     case 'SET_SESSION': return { ...s, session: a.session }
     case 'RESET': return s // handled in the store, which builds a fresh seed
     case 'ADD_TICKET': {
-      if (!isResident || find(a.ticket.id)) return s
+      if (!isResident || a.ticket.leadMohallaId !== me.mohallaId || find(a.ticket.id)) return s
       const t: Ticket = { ...a.ticket, status: 'OPEN', createdAt: at, dueAt: at + 48 * HOUR,
-        round: 0, verifierIds: [], votes: [] }
+        round: 0, verifierIds: [], votes: [], reporterId: me.userId, supporterIds: [], pledges: [] }
       return { ...s, tickets: [t, ...s.tickets] }
     }
     case 'SUPPORT': {
       const t = find(a.id)
-      if (!t || !isResident || t.reporterId === me.userId || t.supporterIds.includes(me.userId)) return s
+      if (!t || !isResident || !isNeighbour(t, me.mohallaId) || t.reporterId === me.userId || t.supporterIds.includes(me.userId)) return s
       return put({ ...t, supporterIds: [...t.supporterIds, me.userId] })
+    }
+    case 'PLEDGE': {
+      const t = find(a.id)
+      if (!t || !isResident || !isNeighbour(t, me.mohallaId) || !t.quote || bucket(t.status) === 'resolved') return s
+      if (!Number.isInteger(a.amount) || a.amount <= 0 || pledged(t) + a.amount > t.quote) return s
+      return put({ ...t, pledges: [...(t.pledges ?? []), { residentId: me.userId, amount: a.amount }] })
     }
     case 'BENCHMARK': {
       const t = find(a.id)

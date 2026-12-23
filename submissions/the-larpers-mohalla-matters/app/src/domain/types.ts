@@ -22,6 +22,7 @@ export interface Ticket {
   quote?: number; justification?: string; outOfRange?: boolean
   spend: { label: Text; amount: number }[]
   round: number; verifierIds: string[]; votes: Vote[]
+  pledges?: { residentId: string; amount: number }[]
 }
 export interface LedgerEntry { id: string; ticketId: string; mohallaId: MohallaId; tranche: 1 | 2; amount: number; at: number; by: string }
 export interface LocalEvent { id: string; kind: 'cleanup' | 'meeting'; title: Text; place: Text; mohallaId: MohallaId; startsAt: number; rsvpIds: string[] }
@@ -37,6 +38,7 @@ export type Action =
   | { type: 'SET_SESSION'; session: Session }
   | { type: 'ADD_TICKET'; ticket: Ticket }
   | { type: 'SUPPORT'; id: string }
+  | { type: 'PLEDGE'; id: string; amount: number }
   | { type: 'BENCHMARK'; id: string; quote: number; justification?: string }
   | { type: 'ESCALATE'; id: string }
   | { type: 'RELEASE_T1'; id: string }

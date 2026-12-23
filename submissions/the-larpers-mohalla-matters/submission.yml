@@ -1,0 +1,12 @@
+# Do not write people's names, phone numbers or emails here.
+team_name: The Larpers
+problem: 6
+principle: "Discipline, duty and public service"
+live_url:
+features:
+  - Neighbour confirmation of reported issues (3 needed)
+  - Issue status tracking with neighbour check of the fix
+  - Budget trail with pledges and two-step simulated release
+  - Community event sign-up
+  - English and Urdu (right-to-left) interface
+ai_tools: "Claude for planning and initial Phase 0/1 scaffold; Gemini (Antigravity) for repo review, Phase 0/1 cleanup and verification. No AI inside the app."

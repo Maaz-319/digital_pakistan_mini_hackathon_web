@@ -1,7 +1,7 @@
 // Temporary Phase 1 debug screen. Phase 2 replaces it.
 import { useStore } from './store/store'
 import { useT } from './i18n'
-import { bucket, pickVerifiers } from './domain/machine'
+import { bucket, isConfirmed, isNeighbour, pickVerifiers, pledged } from './domain/machine'
 import { pkr, timeLeft, tx } from './domain/format'
 import { rateCard } from './domain/rateCard'
 import type { MohallaId, Role, Session, Ticket } from './domain/types'
@@ -23,8 +23,13 @@ export default function App() {
     const id = k.id
     const leads = me.role === 'leader' && me.mohallaId === k.leadMohallaId
     const resident = me.role === 'citizen' || me.role === 'reporter'
+    if (resident && isNeighbour(k, me.mohallaId) && k.reporterId !== me.userId && !k.supporterIds.includes(me.userId))
+      list.push([t.confirm, () => dispatch({ type: 'SUPPORT', id })])
+    if (resident && isNeighbour(k, me.mohallaId) && k.quote && bucket(k.status) !== 'resolved' && pledged(k) + 500 <= k.quote)
+      list.push([t.pledge, () => dispatch({ type: 'PLEDGE', id, amount: 500 })])
     if (leads && k.status === 'OPEN') {
       list.push(['Benchmark', () => dispatch({ type: 'BENCHMARK', id, quote: rateCard[k.category][0] })])
+      list.push(['Out-of-range quote', () => dispatch({ type: 'BENCHMARK', id, quote: rateCard[k.category][1] + 1000, justification: 'Demo reason' })])
       list.push(['Escalate', () => dispatch({ type: 'ESCALATE', id })])
     }
     if (k.status === 'REVIEWED_BENCHMARKED' && (k.outOfRange ? me.role === 'auditor' : leads))
@@ -76,6 +81,8 @@ export default function App() {
                 {t[bucket(k.status)]} <bdi>({k.status})</bdi>
                 {due && <> · <bdi>{due.hours}h</bdi> {due.overdue && <b className="text-red-700">{t.overdue}</b>}</>}
               </p>
+              <p className="text-sm">{t.confirmations}: <bdi>{k.supporterIds.length}/3</bdi>{isConfirmed(k) && <b> ✓ {t.confirmed}</b>}</p>
+              {k.quote && <p className="text-sm">{t.pledged}: <bdi>{pkr(pledged(k))} / {pkr(k.quote)}</bdi></p>}
               {paid.length > 0 && <p className="text-sm" dir="ltr">{paid.join(' | ')}</p>}
               {k.status === 'PENDING_VERIFICATION' && <p className="text-sm" dir="ltr">Verifiers: {k.verifierIds.join(', ')}</p>}
               <div className="mt-2 flex flex-wrap gap-2">
@@ -84,6 +91,17 @@ export default function App() {
             </li>
           )
         })}
+      </ul>
+      <h2 className="mt-4 text-lg font-bold">{t.events}</h2>
+      <ul>
+        {state.events.map(e => (
+          <li key={e.id} className="mt-2 rounded-md border border-green-900/30 bg-white p-3">
+            <p className="font-bold">{tx(e.title, state.lang)}</p>
+            <p className="text-sm">{tx(e.place, state.lang)} · {t.going}: <bdi>{e.rsvpIds.length}</bdi></p>
+            {(me.role === 'citizen' || me.role === 'reporter') &&
+              <button className="btn" aria-pressed={e.rsvpIds.includes(me.userId)} onClick={() => dispatch({ type: 'TOGGLE_RSVP', id: e.id })}>{e.rsvpIds.includes(me.userId) ? '✓ ' : ''}{t.join}</button>}
+          </li>
+        ))}
       </ul>
     </main>
   )

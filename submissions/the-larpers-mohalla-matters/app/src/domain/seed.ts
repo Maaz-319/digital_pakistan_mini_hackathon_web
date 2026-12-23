@@ -28,10 +28,11 @@ export function seed(): State {
   const v = (m: string) => [`${m}-1`, `${m}-3`, `${m}-2`]
 
   const tickets: Ticket[] = [
-    make('MM-101', 'gbc', 'garbage', l('Garbage pile near the park', 'پارک کے قریب کچرے کا ڈھیر'), { dueAt: t0 + 40 * HOUR }),
+    make('MM-101', 'gbc', 'garbage', l('Garbage pile near the park', 'پارک کے قریب کچرے کا ڈھیر'), { dueAt: t0 + 40 * HOUR, supporterIds: ['gbc-3', 'gbc-4'] }),
     make('MM-102', 'shd', 'streetlight', l('Street light not working', 'گلی کی بتی خراب ہے'), { dueAt: t0 - 20 * HOUR, urgency: 'high' }),
     make('MM-103', 'tsb', 'water_power', l('Transformer fault', 'ٹرانسفارمر خراب ہے'), { status: 'ESCALATED_EXTERNAL', route: 'utility', urgency: 'critical', dueAt: t0 + 5 * D }),
-    make('MM-104', 'mtk', 'road', l('Broken road', 'ٹوٹی ہوئی سڑک'), { status: 'ESCROW_50_RELEASED', quote: 30000, dueAt: t0 + 3 * D }),
+    make('MM-104', 'mtk', 'road', l('Broken road', 'ٹوٹی ہوئی سڑک'), { status: 'ESCROW_50_RELEASED', quote: 30000, dueAt: t0 + 3 * D, supporterIds: ['mtk-3', 'mtk-4', 'mtk-5'],
+      pledges: [{ residentId: 'mtk-3', amount: 2000 }, { residentId: 'mtk-4', amount: 1500 }] }),
     make('MM-105', 'mtk', 'streetlight', l('Two street lights repaired, please check', 'دو بتیاں مرمت ہوئیں، تصدیق کریں'),
       { status: 'PENDING_VERIFICATION', quote: 6000, dueAt: t0 + 96 * HOUR, round: 1, verifierIds: v('mtk'), votes: yes(['mtk-1', 'mtk-3']) }),
     make('MM-106', 'gbc', 'garbage', l('Market garbage cleared', 'بازار کا کچرا صاف ہوا'),
