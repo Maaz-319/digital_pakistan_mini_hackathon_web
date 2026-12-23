@@ -9,6 +9,7 @@ import { IssuesPage } from './features/ticket/IssuesPage'
 import { TicketDetail } from './features/ticket/TicketDetail'
 import { LedgerPage } from './features/ledger/LedgerPage'
 import { EventsPage } from './features/events/EventsPage'
+import { AuditQueue } from './features/audit/AuditQueue'
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('map')
@@ -33,7 +34,12 @@ export default function App() {
           <>
             {tab === 'map' && <MapPage onOpen={openTicket} />}
             {tab === 'report' && <ReportPage onDone={openTicket} />}
-            {tab === 'issues' && <IssuesPage onOpen={openTicket} />}
+            {tab === 'issues' && (
+              <>
+                <AuditQueue onOpen={openTicket} />
+                <IssuesPage onOpen={openTicket} />
+              </>
+            )}
             {tab === 'budget' && <LedgerPage onOpen={openTicket} />}
             {tab === 'events' && <EventsPage />}
           </>

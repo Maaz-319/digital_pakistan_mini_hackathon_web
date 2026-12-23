@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { isConfirmed } from '../../domain/machine'
-import { timeLeft, tx } from '../../domain/format'
+import { tx } from '../../domain/format'
 import { useStore } from '../../store/store'
 import type { MohallaId, Urgency } from '../../domain/types'
+import { SlaPill } from '../actions/SlaPill'
 import { StatusBadge, bucket } from './StatusBadge'
 import { S } from './strings'
 
@@ -75,7 +76,6 @@ export function IssuesPage({ onOpen }: { onOpen: (id: string) => void }) {
         <ul className="space-y-2">
           {list.map(t => {
             const b = bucket(t.status)
-            const due = t.dueAt === undefined ? null : timeLeft(t.dueAt, now)
             return (
               <li key={t.id}>
                 <button
@@ -97,11 +97,7 @@ export function IssuesPage({ onOpen }: { onOpen: (id: string) => void }) {
                   <p className="text-sm font-medium text-slate-900" dir="auto">{tx(t.title, state.lang)}</p>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
                     <span>{mohallaName(t.leadMohallaId)}</span>
-                    {due && b !== 'resolved' && b !== 'disputed' && (
-                      <span className={due.overdue ? 'font-semibold text-red-700' : undefined}>
-                        {due.overdue ? `${s.overdue} · ` : ''}<bdi>{due.hours}h</bdi>
-                      </span>
-                    )}
+                    {b !== 'resolved' && b !== 'disputed' && <SlaPill dueAt={t.dueAt} />}
                     <span>
                       {s.supporters}: <bdi>{t.supporterIds.length}/3</bdi>
                       {isConfirmed(t) && <span className="ms-1 font-semibold text-green-800">✓ {s.confirmed}</span>}

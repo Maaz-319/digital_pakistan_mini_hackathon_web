@@ -1,5 +1,6 @@
 import type { L, LedgerEntry, Mohalla, MohallaId, Resident, State, Submission, Ticket, Point } from './types'
 import { HOUR, tranche } from './machine'
+import { samplePhotos } from '../features/report/samples'
 
 const l = (en: string, ur: string): L => ({ en, ur })
 const square = (x: number, y: number): Point[] => [[x, y], [x + 180, y], [x + 180, y + 180], [x, y + 180]]
@@ -34,9 +35,9 @@ export function seed(): State {
     make('MM-104', 'mtk', 'road', l('Broken road', 'ٹوٹی ہوئی سڑک'), { pin: [65, 65], status: 'ESCROW_50_RELEASED', quote: 30000, dueAt: t0 + 3 * D, supporterIds: ['mtk-3', 'mtk-4', 'mtk-5'],
       pledges: [{ residentId: 'mtk-3', amount: 2000 }, { residentId: 'mtk-4', amount: 1500 }] }),
     make('MM-105', 'mtk', 'streetlight', l('Two street lights repaired, please check', 'دو بتیاں مرمت ہوئیں، تصدیق کریں'),
-      { pin: [118, 122], status: 'PENDING_VERIFICATION', quote: 6000, dueAt: t0 + 96 * HOUR, round: 1, verifierIds: v('mtk'), votes: yes(['mtk-1', 'mtk-3']) }),
+      { pin: [118, 122], status: 'PENDING_VERIFICATION', quote: 6000, beforePhoto: samplePhotos.streetlight, dueAt: t0 + 96 * HOUR, round: 1, verifierIds: v('mtk'), votes: yes(['mtk-1', 'mtk-3']) }),
     make('MM-106', 'gbc', 'garbage', l('Market garbage cleared', 'بازار کا کچرا صاف ہوا'),
-      { pin: [125, 305], status: 'VERIFIED_100_RELEASED', quote: 9000, round: 1, verifierIds: v('gbc'), votes: yes(v('gbc')) }),
+      { pin: [125, 305], status: 'VERIFIED_100_RELEASED', quote: 9000, beforePhoto: samplePhotos.garbage, afterPhoto: samplePhotos.garbage, round: 1, verifierIds: v('gbc'), votes: yes(v('gbc')) }),
     make('MM-107', 'shd', 'water_power', l('Water pipe leaking', 'پانی کا پائپ لیک ہے'),
       { pin: [300, 305], status: 'DISPUTED', quote: 12000, round: 1, verifierIds: v('shd'),
         votes: [{ residentId: 'shd-3', ok: false, reason: 'Still leaking / اب بھی لیک ہے', at: t0 - HOUR, round: 1 }] }),

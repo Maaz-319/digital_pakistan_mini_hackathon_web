@@ -1,14 +1,16 @@
 import { isConfirmed } from '../../domain/machine'
-import { timeLeft, tx } from '../../domain/format'
+import { tx } from '../../domain/format'
 import { useStore } from '../../store/store'
+import { SlaPill } from '../actions/SlaPill'
 import { TicketActions } from '../actions/TicketActions'
 import { VerifyPanel } from '../verify/VerifyPanel'
 import { BudgetTrail } from './BudgetTrail'
+import { ClusterCard } from './ClusterCard'
 import { StatusBadge, bucket } from './StatusBadge'
 import { S } from './strings'
 
 export function TicketDetail({ id, onBack }: { id: string; onBack: () => void }) {
-  const { state, now } = useStore()
+  const { state } = useStore()
   const s = S[state.lang]
   const ticket = state.tickets.find(t => t.id === id)
 
@@ -22,7 +24,6 @@ export function TicketDetail({ id, onBack }: { id: string; onBack: () => void })
   }
 
   const b = bucket(ticket.status)
-  const due = ticket.dueAt === undefined ? null : timeLeft(ticket.dueAt, now)
   const mohallaName = (mid: string) => state.mohallas.find(m => m.id === mid)?.name[state.lang] ?? mid
   const statusPlain = s[`st_${ticket.status}` as keyof typeof s]
 
@@ -72,12 +73,10 @@ export function TicketDetail({ id, onBack }: { id: string; onBack: () => void })
               {isConfirmed(ticket) && <span className="ms-1 text-xs font-semibold text-green-800">✓ {s.confirmed}</span>}
             </dd>
           </div>
-          {due && b !== 'resolved' && b !== 'disputed' && (
+          {ticket.dueAt !== undefined && b !== 'resolved' && b !== 'disputed' && (
             <div>
               <dt className="text-xs text-slate-600">{s.timeLeft}</dt>
-              <dd className={`font-medium ${due.overdue ? 'text-red-700' : ''}`}>
-                {due.overdue ? `${s.overdue} · ` : ''}<bdi>{due.hours}h</bdi>
-              </dd>
+              <dd className="mt-0.5"><SlaPill dueAt={ticket.dueAt} /></dd>
             </div>
           )}
         </dl>
@@ -103,6 +102,7 @@ export function TicketDetail({ id, onBack }: { id: string; onBack: () => void })
         </div>
       </article>
 
+      {ticket.shares.length > 1 && <ClusterCard ticket={ticket} />}
       <BudgetTrail ticket={ticket} />
       <VerifyPanel id={ticket.id} />
       <TicketActions id={ticket.id} />

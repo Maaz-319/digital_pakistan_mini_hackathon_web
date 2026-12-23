@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { bucket } from '../../domain/machine'
-import { timeLeft, tx } from '../../domain/format'
+import { tx } from '../../domain/format'
 import { useStore } from '../../store/store'
 import type { MohallaId } from '../../domain/types'
+import { SlaPill } from '../actions/SlaPill'
 import { MohallaMap } from './MohallaMap'
 import { LeaderCard } from './LeaderCard'
 import { S } from './strings'
@@ -15,7 +16,7 @@ const badgeTone = {
 } as const
 
 export function MapPage({ onOpen }: { onOpen: (id: string) => void }) {
-  const { state, now } = useStore()
+  const { state } = useStore()
   const s = S[state.lang]
   const [selected, setSelected] = useState<MohallaId>(state.session.mohallaId)
 
@@ -48,7 +49,6 @@ export function MapPage({ onOpen }: { onOpen: (id: string) => void }) {
           <ul className="space-y-2">
             {list.map(t => {
               const b = bucket(t.status)
-              const due = t.dueAt === undefined ? null : timeLeft(t.dueAt, now)
               return (
                 <li key={t.id}>
                   <button
@@ -70,10 +70,8 @@ export function MapPage({ onOpen }: { onOpen: (id: string) => void }) {
                       </span>
                     </div>
                     <p className="text-sm text-slate-900" dir="auto">{tx(t.title, state.lang)}</p>
-                    {due && b !== 'resolved' && b !== 'disputed' && (
-                      <p className={`text-xs ${due.overdue ? 'font-semibold text-red-700' : 'text-slate-600'}`}>
-                        {due.overdue ? `${s.overdue} · ` : ''}<bdi>{due.hours}h</bdi>
-                      </p>
+                    {t.dueAt !== undefined && b !== 'resolved' && b !== 'disputed' && (
+                      <div><SlaPill dueAt={t.dueAt} /></div>
                     )}
                   </button>
                 </li>

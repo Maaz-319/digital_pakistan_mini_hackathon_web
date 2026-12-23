@@ -4,9 +4,10 @@ problem: 6
 principle: "Discipline, duty and public service"
 live_url: https://digital-pakistan-mini-hackathon-web.vercel.app
 features:
-  - Interactive schematic mohalla map with pins, cluster edge and leader summary
-  - Issue reporting with photo compression, EXIF stripping and duplicate check
-  - Issue list filtering, sorting and detailed status tracking
-  - Budget trail and per-mohalla ledger with two-step simulated release
-  - English and Urdu (right-to-left) interface with demo clock controls
-ai_tools: "Claude for planning and initial Phase 0/1 scaffold; Gemini (Antigravity) for repo review, Phase 0/1 cleanup and verification. No AI inside the app."
+  - English/Urdu issue reporting with sample mohalla map and compressed photos
+  - Duplicate warning and Open / In Progress / Resolved / Disputed tracking
+  - Public budget trail with simulated 50/50 milestone funding
+  - 3-person neighbour confirmation, deadlines and auditor dispute review
+  - Shared issue between two mohallas with split budget
+  - Event sign-ups and a per-capita campaign leaderboard
+ai_tools: "Claude for planning and initial Phase 0/1 scaffold; Gemini (Antigravity) for repo review and Phases 0-7 implementation and verification. No AI runs inside the app."

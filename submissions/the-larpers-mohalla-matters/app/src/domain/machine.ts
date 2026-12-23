@@ -77,10 +77,10 @@ export function reducer(s: State, a: Action): State {
     }
     case 'BENCHMARK': {
       const t = find(a.id)
-      if (!t || !leads(t) || t.status !== 'OPEN' || !Number.isInteger(a.quote) || a.quote <= 0) return s
+      if (!t || !leads(t) || (t.status !== 'OPEN' && t.status !== 'REVIEWED_BENCHMARKED') || !Number.isInteger(a.quote) || a.quote <= 0) return s
       const outOfRange = !inRange(t.category, a.quote)
       if (outOfRange && !a.justification?.trim()) return s
-      return put({ ...t, status: 'REVIEWED_BENCHMARKED', quote: a.quote, justification: a.justification, outOfRange, dueAt: undefined })
+      return put({ ...t, status: 'REVIEWED_BENCHMARKED', quote: a.quote, justification: outOfRange ? a.justification?.trim() : undefined, outOfRange, dueAt: undefined })
     }
     case 'ESCALATE': {
       const t = find(a.id)
