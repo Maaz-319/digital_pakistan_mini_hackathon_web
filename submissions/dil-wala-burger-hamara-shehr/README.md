@@ -77,4 +77,11 @@ More things to try are in [app/README.md](app/README.md#five-minute-walkthrough)
 
 Developed by team Dil Wala Burger for the Digital Pakistan Mini Hackathon 2026.
 
-Map data © OpenStreetMap contributors. Built with help from Claude Code.
+- **City photographs:** Wikimedia Commons, under open licences. They were made smaller and converted to WebP. Every photographer, licence and source is listed in [app/PHOTO-CREDITS.md](app/PHOTO-CREDITS.md).
+- **Map and addresses:** map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, address lookup by Nominatim, map display by Leaflet.
+- **Icons:** Lucide.
+- **Fonts:** Amaranth, Geist and Noto Nastaliq Urdu.
+- **Main libraries:** React, React Router, Vite, Tailwind CSS, Recharts, Express and Zod. The full list is in [app/package.json](app/package.json).
+- **Demo complaint pictures:** drawn for this project.
+- **AI tools:** Claude Code, for planning, writing and testing the code.
+- **Quotes:** none. We name the Quaid's principle in our own words and do not quote him.

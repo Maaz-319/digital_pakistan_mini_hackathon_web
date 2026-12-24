@@ -121,7 +121,26 @@ export default function Landing() {
         </Bento>
       </section>
 
-      {/* 4. Civic Grid preview */}
+      {/* 4. The Quaid's principle, and the rules it became */}
+      <section className={section} aria-labelledby="duty-h">
+        <Bento>
+          <Tile at="12 12 5" tone="pine" as="div" className="justify-between gap-8 sm:p-7!">
+            <h2 id="duty-h" className="headline">{t('Discipline is built into the rules')}</h2>
+            <div className="grid gap-3"><p>{t('We chose the Quaid’s principle of discipline, duty and public service. So we asked what a complaint system would look like if nobody could quietly skip their duty.')}</p><p className="text-sm text-muted">{t('Citizens have duties too: you cannot confirm your own report, and points come only after others verify it.')}</p></div>
+          </Tile>
+          <Tile at="12 12 7" pad={false} as="div" className="overflow-hidden">
+            <ul className="grid flex-1 gap-px bg-line">
+              {([
+                [UserX, 'Officers cannot close their own work', `A repair stays open until a citizen confirms it. After ${CONFIRMATION_WINDOW_DAYS} days of silence it is marked “Unconfirmed”, never simply “Resolved”.`],
+                [Timer, 'Every verified report has a deadline', 'Safety hazards get 24 hours. Others get 3, 7 or 30 days. Late work is shown to everyone.'],
+                [Link2, 'History cannot be erased', 'Each step is chained to the one before it. If anyone edits or removes an entry, the page shows that the record is broken.'],
+              ] as const).map(([I, title, text]) => <li key={title} className="flex items-center gap-4 bg-surface p-4 sm:p-5"><I size={22} className="shrink-0" aria-hidden /><div className="min-w-0"><h3 className="feature">{t(title)}</h3><p className="mt-1 text-sm text-muted">{t(text)}</p></div></li>)}
+            </ul>
+          </Tile>
+        </Bento>
+      </section>
+
+      {/* 5. Civic Grid preview */}
       <section className={section} aria-labelledby="grid-h">
         <Bento>
           <Tile at="12 12 4" as="div" className="justify-between gap-5">
@@ -147,7 +166,7 @@ export default function Landing() {
         </Bento>
       </section>
 
-      {/* 5. The cities compared, and the busiest areas of the chosen one */}
+      {/* 6. The cities compared, and the busiest areas of the chosen one */}
       <section className="container-page pt-2.5 sm:pt-3" aria-labelledby="density-h">
         <Bento>
           <Tile at="12 12 7" as="div" className="gap-4">
@@ -173,7 +192,7 @@ export default function Landing() {
         </Bento>
       </section>
 
-      {/* 6. Cities */}
+      {/* 7. Cities */}
       <section className={section} aria-labelledby="cities-h">
         <Bento>
           <Tile at="12 5 3" pad={false} className="overflow-hidden">
@@ -200,7 +219,7 @@ export default function Landing() {
         </Bento>
       </section>
 
-      {/* 7. Categories */}
+      {/* 8. Categories */}
       <section className={section} aria-labelledby="cat-h">
         <Intro id="cat-h" title={t('What can be reported')}>{t('Each category goes straight to the department that is responsible for it.')}</Intro>
         <ul className="grid gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
@@ -218,7 +237,7 @@ export default function Landing() {
         </ul>
       </section>
 
-      {/* 8 and 9. Verification and the score */}
+      {/* 9 and 10. Verification and the score */}
       <section className={section}>
         <Bento>
           <Tile at="12 12 4" tone="corn" className="justify-between gap-7">
@@ -240,20 +259,13 @@ export default function Landing() {
         </Bento>
       </section>
 
-      {/* 10. The transparent process */}
+      {/* 11. The transparent process */}
       <section className={section} aria-labelledby="path-h">
         <Intro id="path-h" title={t('Six stages, all of them public')}>{t('Select a stage to read what happens there.')}</Intro>
         <Tile as="div" className="sm:p-6!"><Journey at={stage} onPick={setStage} stages={stages.map((x) => ({ text: t(x) }))} /></Tile>
-        <div className="mt-2.5 grid gap-2.5 sm:mt-3 sm:gap-3 md:grid-cols-3">
-          {([
-            [UserX, 'Officers cannot close their own work', `A repair stays open until a citizen confirms it. After ${CONFIRMATION_WINDOW_DAYS} days of silence it is marked “Unconfirmed”, never simply “Resolved”.`],
-            [Timer, 'Every verified report has a deadline', 'Safety hazards get 24 hours. Others get 3, 7 or 30 days. Late work is shown to everyone.'],
-            [Link2, 'History cannot be erased', 'Each step is chained to the one before it. If anyone edits or removes an entry, the page shows that the record is broken.'],
-          ] as const).map(([I, title, text]) => <div key={title} className="flex gap-3.5 border-t border-line-strong px-1 pt-3.5 pb-1"><I size={18} className="mt-0.5 shrink-0 text-muted" aria-hidden /><div><h3 className="text-[0.9375rem]">{t(title)}</h3><p className="mt-1 text-[0.8125rem] text-muted">{t(text)}</p></div></div>)}
-        </div>
       </section>
 
-      {/* 11. Recently resolved */}
+      {/* 12. Recently resolved */}
       {fixed.data && fixed.data.items.length > 0 && (
         <section className={section} aria-labelledby="fixed-h">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2"><h2 id="fixed-h" className="headline">{t('Recently fixed')}</h2><Go to="/explore?city=all&group=resolved&view=list">{t('All resolved reports')}</Go></div>
@@ -261,7 +273,7 @@ export default function Landing() {
         </section>
       )}
 
-      {/* 12. Awareness */}
+      {/* 13. Awareness */}
       <section className={section} aria-labelledby="learn-h">
         <Bento>
           <Tile at="12 12 4" tone="deep" as="div" className="justify-between gap-8">
@@ -276,7 +288,7 @@ export default function Landing() {
         </Bento>
       </section>
 
-      {/* 13. Final call */}
+      {/* 14. Final call */}
       <section className={section} aria-labelledby="join-h">
         <Bento>
           <Tile at="12 6 7" pad={false} as="div" className="min-h-56 overflow-hidden sm:min-h-72"><CityPhoto id="islamabad-faisal" sizes="(min-width: 1024px) 55vw, 100vw" className="absolute! inset-0" /></Tile>
