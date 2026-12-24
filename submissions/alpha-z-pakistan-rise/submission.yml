@@ -1,0 +1,17 @@
+team_name: "Alpha-Z"
+project_name: "Pakistan Rise"
+tagline: "Building a Prosperous Pakistan Through Digital Innovation"
+description: "A digital platform connecting investors, entrepreneurs, local sellers, home-based cooks, and skilled freelancers to promote Pakistan's economic growth."
+problem_statement: "Local entrepreneurs, small businesses, home-based cooks, and skilled professionals often lack accessible digital platforms to reach customers, showcase opportunities, and grow their businesses."
+solution: "Pakistan Rise brings investment opportunities, a local marketplace, home kitchen services, and skill exchange together in one platform."
+features:
+  - "Investment Centre"
+  - "Pakistan Marketplace"
+  - "Live Kitchen"
+  - "Skill Exchange"
+tech_stack:
+  - "HTML"
+  - "CSS"
+  - "JavaScript"
+  - "LocalStorage"
+live_url: ""
