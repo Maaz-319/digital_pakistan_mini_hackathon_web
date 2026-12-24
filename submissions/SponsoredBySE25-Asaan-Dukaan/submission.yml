@@ -1,0 +1,19 @@
+# Do not write people's names, phone numbers or emails here.
+
+team_name: Sponsored By SE25        # for example Coders
+problem: 5                      # problem number, 1 to 8
+principle: Economy         # Quaid's principle, for example Discipline
+live_url:                       # your website link, if you have one. If not, leave it empty
+
+# Only list features that work. Aim for 4 to 7.
+features:
+  1. **Reseller:** log in, open **Shopify**, press **Use the practice store**, then **Connect**.
+2. **Find**: tick a product, press **Add to Shopify**, try the margin slider, press **Add to my store**.
+3. Press **View in store** and buy it as a customer.
+4. **Orders**: press **Check for new orders**, upload any PDF or image as the label, press **Simulate payment**.
+5. **Artisan** (phone-sized window): log in as the maker of that product, download the label, enter courier and tracking number.
+6. Refresh the practice store: the order shows the tracking number.
+7. **Add**: add photos, press **Speak** and describe it, watch the listing being written, set a price, save. Switch to Urdu and ask the assistant about stock.
+
+# Tools you used and what for, or "none"
+ai_tools: Claude
