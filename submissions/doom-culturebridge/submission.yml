@@ -1,16 +1,19 @@
 # Do not write people's names, phone numbers or emails here.
 
-team_name: WRITE HERE           # for example Coders
-problem: 0                      # problem number, 1 to 8
-principle: WRITE HERE           # Quaid's principle, for example Discipline
-live_url:                       # your website link, if you have one. If not, leave it empty
+team_name: Doom
+problem: 1
+principle: Unity
+live_url:
 
 # Only list features that work. Aim for 4 to 7.
 features:
-  - WRITE HERE
-  - WRITE HERE
-  - WRITE HERE
-  - WRITE HERE
+  - Students apply to semester exchange programs in other provinces, matched by semester and courses
+  - One-time application profile with CGPA, marks, documents and co-curricular activities
+  - Host focal person reviews applications, with sorting and activity filter
+  - Home focal person gives final approval, which closes the student's other applications
+  - NOC upload by the student and confirmation by the host university
+  - Host city guide with hostels, culture, food, festivals and map links
+  - English and Urdu interface
 
 # Tools you used and what for, or "none"
-ai_tools: WRITE HERE
+ai_tools: Antigravity with Gemini and Codex for coding; Claude for planning, proposal and slides

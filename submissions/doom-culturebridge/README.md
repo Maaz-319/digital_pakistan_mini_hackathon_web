@@ -1,19 +1,35 @@
-# Project name
+# CultureBridge
 
 ## Quaid's principle
-WRITE HERE: Which principle did you choose? What did you build differently because of it?
+Unity. Because of it, students can only apply to universities outside their home province, and the server enforces this. Friends can apply to the same host, and students share their own culture while learning about the host city.
 
 ## The problem
-WRITE HERE: Who has this problem? What happens to them today?
+University students who want to study in another province rarely have a clear, structured way to find an exchange, apply and follow its progress. Many know other regions only from a distance.
 
 ## Our solution
-WRITE HERE: What does your project do?
+CultureBridge matches students with semester exchange programs in other provinces. The host university accepts, the home university gives final approval, the student uploads an NOC and the host confirms it. It works in English and Urdu.
 
 ## Who benefits
-WRITE HERE
+Students, their home and host universities, and the communities they connect.
 
 ## How to test it
-WRITE HERE: How to run your project, step by step, and what the judge should try. If your app needs a login, give a demo account.
+Needs Node.js 24. From the app folder:
+
+    npm install
+    npm start
+
+Open http://localhost:3000 and sign in. Demo password: password123
+- Student: student@pu.edu.pk
+- Host focal person: focal@ned.edu.pk
+- Home focal person: focal@pu.edu.pk
+
+1. Student: apply to NED.
+2. NED focal person: accept.
+3. PU focal person: approve.
+4. Student: upload the DEMO sample NOC.
+5. NED focal person: confirm the NOC.
+
+To test sign-up, use an email such as judge1@pu.edu.pk. Use dummy documents only. Focal accounts are pre-seeded, so they cannot be self-registered.
 
 ## Credits
-WRITE HERE: Libraries, templates, icons, images, and where any quotes come from.
+Built with Node.js, Express and SQLite. Visual style inspired by the portfolio at herasymenkox.com. Demo data and placeholder images are samples. No quotes are used.
