@@ -1,0 +1,4554 @@
+{
+  "Hospital": [
+    [
+      "Govt. Haji Abdul Qayyum District Headquarter Hospital, Sahiwal City, Sahiwal",
+      "DHQ Hospital, Sahiwal Old Govt. Hajid Abdul Qayyum Hospital, Near Hight Street Joggi Chowk Sahiwal City, Sahiwal",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Jubilee Female Hospital, Bahawalpur City, Bahawalpur",
+      "Chah Fateh Khan Bazaar, Zanana Hospital Road, near Fareed Gate, Tehsil Bahawalpur City, District Bahawalpur",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Pakpattan",
+      "District Head Quarter Hospital, Pakpattan",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Chakwal",
+      "DHQ Chakwal",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Mandi Bahuddin",
+      "Marala Road, Mandi Bahuddin near district Complex",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Muzaffargarh",
+      "Ali Pur Road, Muzaffargarh",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Level Hospital , Lodhran",
+      "Old DHQ Hospital Bahawalpur Road Lodhran",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Govt. Maternity Hospital, New Karol, Lahore City, Lahore",
+      "Uc- 37 Near Rang Wala Karkhana Tibba New Karol Lahore",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Govt. General Hospital, Samanabad, Lahore City, Lahore",
+      "153-Main boulevard road, samnabad lahore",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Head Quarter Hospital, Kot Radha Kishan, Kasur",
+      "THQ Hospital kotradha kishan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Renala Khurd, Renala Khurd, Okara",
+      "Anwar Shaheed Colony",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Quaidabad, Khushab",
+      "THQ Hospital Quaidabad, Distt Khushab",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Shaheed Uzair Mehmood Tehsil Headquarter Hospital, Jand, Attock",
+      "THQ Hospital Jand",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Burewala, Vehari",
+      "Tehsil Headquarters Hospital,Near Girls College , Burewala",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Govt. Maternity Hospital, Chohan Road, Lahore City, Lahore",
+      "Chohan road islampura Lahore",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Zafarwal, Narowal",
+      "Tehsil Headquarter Hospital, Zafarwal",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Pasrur, Sialkot",
+      "THQ Hospital Pasrur, Near Model Town Pasrur, District Sialkot",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Pirmahal, T.T Singh",
+      "Tehsil Headquarter Hospital, Pir Mahal T.T Singh",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "60 Bedded Hospital, Khurrianwala, Jaranwala, Faisalabad",
+      "194/RB Lathyanwala, RHC Khurrainwala Tehsil Jaranwala Faisalabad",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Ahmedpur East, Bahawalpur",
+      "Dera Nawab Road, Rao Colony Tehsil Ahmedpur East District Bahawalpur",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Lahore General Hospital, Lahore Cantt, Lahore",
+      "Ferozpur Road, near Ismail Nagar, Lahore",
+      "Teaching",
+      "lgh.punjab.gov.pk"
+    ],
+    [
+      "Punjab Institute of Neurosciences, Lahore",
+      "Punjab Institute of Neurosciences, Lahore",
+      "Teaching",
+      "www.pins.org.pk"
+    ],
+    [
+      "Sahiwal Institute of Cardiology, Sahiwal",
+      "Sahiwal Institute of Cardiology, Sahiwal",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Nankana Sahib",
+      "Nankana Sahib",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Gujar Khan, Rawalpindi",
+      "THQ Hospital Gujar Khan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Kahuta, Rawalpindi",
+      "THQHOSPITAL Tehsil Kahuta DIST Rawalpindi.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Government Eye Cum General Hospital, Gojra, T.T Singh",
+      "Jhang Road, Gojra",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Sadiqabad, Rahim Yar Khan",
+      "Civil Hospital Road, near Main Bus Stop, Tehsil Sadiqabad, District Rahim Yar Khan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Children Hospital, Faisalabad City, Faisalabad",
+      "Jhang Road, adjacent to GC University Faisalabad (New Campus), Faisalabad",
+      "Teaching",
+      "chf.edu.pk"
+    ],
+    [
+      "Lady Aitchison Hospital, Lahore City, Lahore",
+      "Lady Aitchison Hospital, Lahore",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Lady Willingdon Hospital, Lahore City, Lahore",
+      "Lady Willingdon Hospital, Lahore",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Jinnah Burn and Reconstructive Surgery Center, Allama Iqbal Medical College, Lahore",
+      "Jinnah Burn and Reconstructive Surgery Center, Allama Iqbal Medical College, Lahore",
+      "Teaching",
+      "aimc.edu.pk"
+    ],
+    [
+      "Pak-Italian Burn Centre, Multan",
+      "Pak-Italian Burn Centre, Multan",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Nishtar Hospital, Multan City, Multan",
+      "Nishtar Rd, Multan, Punjab 66000",
+      "Teaching",
+      "nmu.edu.pk"
+    ],
+    [
+      "Ch. Pervaiz Elahi Institute Of Cardiology, Multan City, Multan",
+      "Ch. Pervaiz Elahi Institute Of Cardiology, Multan",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "DHQ Hospital, Narowal",
+      "DHQ Hospital, Narowal",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Benazir Bhutto Hospital, Rawalpindi",
+      "Benazir Bhutto Hospital, Rawalpindi",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Govt. Shahbaz Sharif District Headquarter Hospital, Multan City, Multan",
+      "Near Indus Plaza Ghanta Ghar Multan",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Jhang",
+      "Main Gojra Road Jhang Sadar",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Haveli Lakha, Depal Pur, Okara",
+      "PAKPATAN ROAD HAVELI LAKHA",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Chak 90/SB , Sargodha",
+      "THQ HOSPITAL 90SB SARGODHA",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Jahanian, Khanewal",
+      "Bypass Road Jahanian, District Khanewal",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Kabirwala, Khanewal",
+      "Multan road kabirwala,tehsil kabirwala,khanewal",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Shah Kot, Nankana Sahib",
+      "Main Lahore Faisalabad Express way",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Pattoki, Kasur",
+      "Tehsil Headquarter Hospital Pattoki, Kasur.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Kamalia, T.T Singh",
+      "Chichawatni and Jhang Highway Road Bagai Wala City Kamalia",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Shorkot, Jhang",
+      "THQ Hospital Shorkot, 1Km Multan Road, Shorkot 35050 (Dist Jhang)",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Chak Jhumra, Faisalabad",
+      "THQ Hospital Chak Jhumra Tehsil Chak Jhumra Faisalabad",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Jaranwala, Faisalabad",
+      "THQ Hospital Jaranwala Tehsil Jaranwala Faisalabad",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Samundri, Faisalabad",
+      "THQ Hospital Samundri Tehsil Samundri Faisalabad",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Jampur, Rajanpur",
+      "Dera Road Tehsil Jampur City",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Chaubara, Chaubara, Layyah",
+      "THQ HOSPITAL CHOUBARA",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Khairpur Tamewali, Bahawalpur",
+      "Yasrab Colony, THQ Khairpur Tamewali, Tehsil Khairpur Tamewali Distt Bahawalpur",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Fortabbas, Bahawalnagar",
+      "Haroonabad Road, Tehsil Fortabbas, District Bahawalnagar",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Jinnah Institute of Cardiology, Lahore",
+      "Jinnah Institute of Cardiology, Lahore",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Wah General Hospital, Taxila, Rawalpindi",
+      "Sadaat Colony, Wah Cantt",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Vehari",
+      "New Sharqi Colony, Hasilpur Rd، Vehari, Punjab, Pakistan",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Baba Bulleh Shah Hospital, Kasur",
+      "Steel Bag Chowk Kasur",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Bhera, Sargodha",
+      "THQ Bhera near police station Bhera",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Sahiwal, Sargodha",
+      "THQ Hospital Sahiwal District Sargodha",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Hassanabdal, Attock",
+      "Hazara Road Hassan Abdal",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Mailsi, Mailsi, Vehari",
+      "THQ Hospital,Railway Road Mails(Vehari).",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Mushtaq Lang, Jalalpur Pirwala, Multan",
+      "Multan Road Jalalpur Pirwala District Multan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Govt. Maternity Hospital, Pathi Ground, Lahore City, Lahore",
+      "Dil Muhammad road Pathi Ground Lahore",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Shakargarh, Narowal",
+      "Railway Road Shakargarh",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Sambrial, Sialkot",
+      "Tehsil Head Quarter Hospital Sambrial, Daska Road, Sambrial, District Sialkot",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Bahawalnagar",
+      "DC Office Road, DHQ Bahawalnagar, Tehsil & District Bahawalnagar",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital , Chichawatni, Sahiwal",
+      "THQ Hospital Chichawatni",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Kot Momin, Sargodha",
+      "Salam Road Near Islamabad Interchange Kotmomin.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Bhagtanwala, Sargodha",
+      "THQ Hospital Bhagtanwala, Tehsil Sargodha",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Choa Saidan Shah, Chakwal",
+      "Choa Saiden Shah",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Raiwind, Lahore",
+      "NEAR POLICE STATION RAIWIND CITY LAHORE.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Chunian, Kasur",
+      "THQ CHUNIAN",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Nowshera Virkan, Gujranwala",
+      "THQ Hospital, Main Chowk Nowshera Virkan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Thal (Mian Nawaz Sharif) Hospital, Layyah",
+      "Opposite Govt Model High School Layyah",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Liaqatpur, Rahim Yar Khan",
+      "Kacheri Road, Tehsil Liaquatpur, District Rahim Yar Khan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Head Quarter Hospital Yazman, Yazman, Bahawalpur",
+      "Bahawalpur Road, THQ Hospital Tehsil Yazman, District Bahawalpur near Total Petrol Pump",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Chishtian, Bahawalnagar",
+      "Main Highway Bhawalpur Road, Tehsil Chishtian, District Bahawalnagar",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Minchanabad, Bahawalnagar",
+      "Kachahri Road, Near EID GahTehsil Minchinabad District Bahawalnagar",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Sardar Fateh Muhammad Khan Buzdar Institute of Cardiology, Dera Ghazi Khan",
+      "Sardar Fateh Muhammad Khan Buzdar Institute of Cardiology, Dera Ghazi Khan",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Allama Iqbal Teaching Hospital, D.G. Khan",
+      "Allama Iqbal Teaching Hospital, D.G. Khan, Dera Ghazi Khan",
+      "Teaching",
+      "aithdgkhan.punjab.gov.pk"
+    ],
+    [
+      "Faisalabad Institute Of Cardiology, Faisalabad City, Faisalabad",
+      "Faisalabad Institute Of Cardiology",
+      "Teaching",
+      "www.fic.gop.pk"
+    ],
+    [
+      "Said Mitha Hospital, Lahore City, Lahore",
+      "Said Mitha Hospital, Lahore",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Allama Iqbal Memorial Hospital, Sialkot",
+      "Allama Iqbal Memorial Hospital, Sialkot",
+      "Teaching",
+      "sialkot.punjab.gov.pk"
+    ],
+    [
+      "Federal General Hospital",
+      "Park Road, Chak Shahzad, Islamabad",
+      "General / other",
+      "www.fgh.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Lodhran",
+      "Chak 100/M City Lodhran Tehsil & District Lodhran",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "HH Maj. Gen. Sheikh Al Mur Bin Maktoum Bin Juma Al Maltoum, Gynae Hospital Gulab Wala, 18-Hazari, Jhang",
+      "25-KM Nawan Kot Road, Ada Gulab Wala, Tehsil 18-Hazari, District Jhang",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Kahna Nau, Raiwind, Lahore",
+      "Kahna Nau, Lahore",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Mankera, Bhakkar",
+      "Tehsil Headquarter Hospital Mankera, Mankera",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Government City Hospital, Talagang, Chakwal",
+      "Talagang",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Pind Dadan Khan, Jhelum",
+      "THQ Hospital P.D.Khan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Sangla Hill, Nankana Sahib",
+      "Sangla hill",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Malikwal, Mandi Bahuddin",
+      "Mandi Bahauddin Road, Malakwal",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Kamoke, Gujranwala",
+      "THQ Hospital Kamoke, GT Road, Kamoke, Gujranwala",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Punjab Institute of Mental Health, Model Town, Lahore",
+      "Shadman-II, Jail Road, Lahore",
+      "Teaching",
+      "pimh.punjab.gov.pk"
+    ],
+    [
+      "Punjab Dental Hospital, Lahore City, Lahore",
+      "Fort Road, Lahore",
+      "Teaching",
+      "pdh.punjab.gov.pk"
+    ],
+    [
+      "300 Bedded Hospital Shahdara, Lahore City, Lahore",
+      "300 Bedded Hospital Shahdara, Lahore",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Nishtar Institute Of Dentistry, Dental Hospital, Multan Sadar, Multan",
+      "Nishtar Institute of Dentistry, Jail Rd, Jinnah Town, Multan",
+      "Teaching",
+      "nid.edu.pk"
+    ],
+    [
+      "Fatima Jinnah Institute of Dentistry, Lahore",
+      "Fatima Jinnah Institute of Dentistry, Lahore",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Abbas Institute of Medical Sciences (AIMS), Muzaffarabad",
+      "Abbas Institute of Medical Sciences (AIMS), Muzaffarabad, Muzaffarabad",
+      "Teaching",
+      "ajkmc.edu.pk"
+    ],
+    [
+      "Nusrat Fateh Ali Khan Hospital, Faisalabad City, Faisalabad",
+      "Hilal Road Haseeb Shaheed Colony 224/RB Faisalabad",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Government General Hospital Samanabad, Faisalabad City, Faisalabad",
+      "Samanabad Mandni Chowk Faisalabad",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Manawa, Wagha Town, Lahore",
+      "Bedian Road, Manawah Lahore.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Govt. General Hospital, Police Line, Qila Gujjar Singh, Lahore City, Lahore",
+      "Police Line Qila Gujjar Singh.,Lahore.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Govt. General Hospital, Shahdara, Lahore City, Lahore",
+      "Shahdara Town",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Depal Pur, Okara",
+      "THQ Hospital Main Kasur road Depalpur",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Malik Tayab Awan, Duniapur, Lodhran",
+      "Dunya Pur City District Lodhran",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Ferozewala, Sheikhupura",
+      "Lahore Gujranwala GT Road Ferozewala District Sheikhupura",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Govt. Rana Abdul Rahim General Hospital, Sodhiwal, Lahore City, Lahore",
+      "Govt. Rana Abdul Rahim General Hospital, Lahore",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Taunsa Sharif, Dera Ghazi Khan",
+      "Mouza Taunsa Tehsil Taunsa Dist D.G.Khan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Jinnah Hospital, Lahore City, Lahore",
+      "Allama Shabbir Ahmed Usmani Road, Lahore",
+      "Teaching",
+      "aimc.edu.pk"
+    ],
+    [
+      "Sahiwal Teaching Hospital, Sahiwal",
+      "Medical College Road, Sahiwal 57000",
+      "Teaching",
+      "www.slmc.edu.pk"
+    ],
+    [
+      "Govt. Sardar Begum Teaching Hospital, Sialkot",
+      "Govt. Sardar Begum Teaching Hospital, Sialkot",
+      "Teaching",
+      "sialkot.punjab.gov.pk"
+    ],
+    [
+      "Govt Mozang Hospital, Lahore City, Lahore",
+      "37-Temple road mozang lahore",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Safdar Abad, Sheikhupura",
+      "City Safdarabad District Sheikhupura",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, 18-Hazari, Jhang",
+      "THQ Hospital 18-Hazari Tehsil 18-Hazari District Jhang",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Level, Government City Hospital, Jhang City, Jhang",
+      "Jhang City Tehsil & District Jhang",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Level Hospital, Fatehpur, Karor Lal-E-Son, Layyah",
+      "HOSPITAL FATEH PUR",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Pervaiz Elahi Institute of Cardiology (PIC), Bahawalpur",
+      "Pervaiz Elahi Institute of Cardiology (PIC), Bahawalpur",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Syed Muhammad Hussain Samli Hospital & Nawaz Sharif Cardiology Center, Murree, Rawalpindi",
+      "Syed Muhammad Hussain Samli Hospital & Nawaz Sharif Cardiology Center, Murree, Rawalpindi",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Khanewal",
+      "Jahanian Bypass chowk kot alaa singh,tehsil Khanewal,District Khanewal",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Piplan, Mianwali",
+      "THQ Hospital Piplan, near AC office Piplan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Esa Khel, Mianwali",
+      "THQ Hospital Esa Khel",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Kotli Sattian, Rawalpindi",
+      "Near Bathal Bazar, Kotli Sattian District Rawalpindi",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Level Hospital Kotli Loharan, Sialkot",
+      "Marala Road Kotli Loharan Sialkot",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Jatoi, Muzaffargarh",
+      "THQ Jatoi, Tehsil jatoi",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "50 Bedded Tehsil Headquarter Level Hospital, Chowk Sarwar Shaheed, Kot Adu, Muzaffargarh",
+      "THQ Chowk Sarwar Shaheed.,tehsil kotadu",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Level Hospital, Chowk Azam, Layyah",
+      "MM Road Near Opposite Khursheed Bukhari Stadium Chok Azam",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Faisalabad Teaching Hospital, Faisalabad",
+      "Faisalabad Teaching Hospital, Faisalabad",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Sir Ganga Ram Hospital, Lahore City, Lahore",
+      "17 Queen's Road, Lahore",
+      "Teaching",
+      "www.fjmu.edu.pk"
+    ],
+    [
+      "Combined Military Hospital Muzaffarabad",
+      "Combined Military Hospital Muzaffarabad, Muzaffarabad",
+      "Teaching",
+      "ajkmc.edu.pk"
+    ],
+    [
+      "District Headquarter Hospital, Okara",
+      "DHQ Hospital Okara City Eid Gah Road Okara",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Sabzazar, Lahore City, Lahore",
+      "Near Liaqat Chock, Sabzazar Lahore.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Naushera , Naushera, Khushab",
+      "THQ Hospital Naushera, Takbeer Chowk Naushera",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Fateh Jang, Attock",
+      "Kohat road Fateh Jang",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Aziz Bibi Roshan Bheela, Kasur",
+      "5 Km from Depal Pur Road Roshan Bheela Kasur.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Mayo Hospital, Lahore City, Lahore",
+      "Hospital Rd, Anarkali Bazaar, Lahore 54000",
+      "Teaching",
+      "www.mayohospital.gop.pk"
+    ],
+    [
+      "Govt. Muhammad Nawaz Sharif Hospital, Yakki Gate, Lahore City, Lahore",
+      "Govt. Muhammad Nawaz Sharif Hospital, Yakki Gate, Lahore",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Mian Munshi DHQ-1 Teaching Hospital, Lahore City, Lahore",
+      "Mian Munshi DHQ-1 Teaching Hospital, Lahore",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Govt. Kot Khawaja Saeed Teaching Hospital, Lahore City, Lahore",
+      "Govt. Kot Khawaja Saeed Teaching Hospital, Lahore",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Pakistan Institute of Medical Sciences (PIMS)",
+      "Ibn-e-Sina Rd, G-8/3, Islamabad",
+      "General / other",
+      "pims.gov.pk"
+    ],
+    [
+      "SKBZ/CMH Rawalakot",
+      "SKBZ/CMH Rawalakot, Rawalakot",
+      "Teaching",
+      "pmcrajk.edu.pk"
+    ],
+    [
+      "District Headquarter Hospital, Multan Sadar, Multan",
+      "Near Bahawalpur bypass chowk Muzaffargarh Road Adjecnt MIKD Multan",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Bhakkar",
+      "Khansar Road, DHQ Hospital Bhakkar",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Jhelum",
+      "Old G.T. Road, Jada, Jhelum",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Rajanpur",
+      "Katchahry Road Rajanpur City.",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Layyah",
+      "DHQ HOSPITAL LAYYAH",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Muhammad Shahbaz Sharif Bedian Road, Lahore Cantt, Lahore",
+      "bedian Road Lahore",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Taxila, Rawalpindi",
+      "Khan Pur Road Taxila",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Pindi Gheb, Attock",
+      "Pindi Gheb",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Hazro, Attock",
+      "THQ Hospital Hazro",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Tandlianwala, Faisalabad",
+      "Canal Road Tandlianwala Faisaabad",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Khanpur, Rahim Yar Khan",
+      "Baldia Chowk, THQ Hospital Khanpur, Rahimyarkhan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Services Hospital, Lahore City, Lahore",
+      "Ghaus-ul-Azam (Jail) Road, Lahore 54000",
+      "Teaching",
+      "sims.edu.pk"
+    ],
+    [
+      "The Children Hospital and The Institute of Child Health, Multan City, Multan",
+      "Fawara Chowk, Ab'dali Road, Multan",
+      "Teaching",
+      "chm.punjab.gov.pk"
+    ],
+    [
+      "Dr. Faisal Masood Teaching Hospital, Sargodha",
+      "Dr. Faisal Masood Teaching Hospital, Sargodha",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Khushab",
+      "DHQ Hospital Khushab Jauharabad",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Isfandyar Bukhari District Hospital, Attock",
+      "Kamra Road Attock",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Trauma Center-Tehsil Headquarter Hospital , Kallar Kahar, Chakwal",
+      "Trauma Center THQ Hospital, Near Motorway M-2, Kallar Kahar Interchange, Kallar Kahar",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Murree, Rawalpindi",
+      "Near GPO Kuldana Road Murree",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Sharaqpur, Sharaqpur, Sheikhupura",
+      "Main Jaranwala Road,Sharaqpur Sharif, District Sheikhupura.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Govt. Eye & General Hospital, Swami Nagar, Shalimar, Lahore",
+      "Tezab Ahata sawaminager, Lahore",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Pindi Bhattian, Hafizabad",
+      "Lahore Road, Pindi Bhattian",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Chawinda, Pasrur, Sialkot",
+      "Sialkot Zafarwal Road Opp Govt. Degree College for Boys, Chawinda",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Daska, Sialkot",
+      "THQ Hospital Daska, G.T Road, Daska, District Sialkot",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Sarai Alamgir, Gujrat",
+      "THQ Hospital Sarai Alamgir, Mandi Bahauddin Road",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Level Hospital Dinga / Government Maternity Hospital, Dinga, Kharian, Gujrat",
+      "Tehsil Level Hospital Dinga Thana Road Dinga.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Ahmad Pur Sial, Ahmadpur Sial, Jhang",
+      "THQ Hospital Ahmad pur Sial, Tehsil Ahmad Pur Sial, District Jhang",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, AliPur, Muzaffargarh",
+      "THQ Alipur,tehsil alipur",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Level Hospital, Kot Sultan, Layyah",
+      "Layyah-Kot Addu Road, Kot Sultan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Mian Wali Qureshian, Rahim Yar Khan",
+      "KLP Road, THQ Mian Wali Qureshian, Tehsil & District Rahim Yar Khan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Haroonabad, Bahawalnagar",
+      "Bangla Road Tehsil Haroonabad, District Bahawalnagar",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Nawab Sir Sadiq Muhammad Khan Abbasi Hospital Bahawalpur",
+      "Nawab Sir Sadiq Muhammad Khan Abbasi Hospital Bahawalpur",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Allied Hospital, Faisalabad City, Faisalabad",
+      "Allied Hospital, Faisalabad",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Aziz Bhatti Shaheed Hospital, Gujrat, Gujrat",
+      "Aziz Bhatti Shaheed Hospital, Gujrat",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Sheikh Zayed Hospital, Rahim Yar Khan",
+      "Sheikh Zayed Medical College/Hospital, Rahim Yar Khan",
+      "Teaching",
+      "szmc.edu.pk"
+    ],
+    [
+      "Nawaz Sharif Institute of Cardiology, Sargodha",
+      "Nawaz Sharif Institute of Cardiology, Sargodha",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Federal Government Polyclinic (FGPC-PGMI), Islamabad",
+      "44 Luqman Hakeem Rd, G-6/2 Islamabad, Islamabad Capital Territory",
+      "General / other",
+      "www.fgpc.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Sheikhupura",
+      "DHQ Hospital Sheikhupura, Sargodha Road",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Wazirabad, Gujranwala",
+      "Circular Road, Wazirabad",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Sillanwali, Sargodha",
+      "Kachari Road Sillanwali",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Bhalwal, Sargodha",
+      "THQ Hospital Bhalwal",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital 46/SB, Sargodha",
+      "THQ Hospital Chak 46 SB, Tehsil & District, Sargodha.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital (THQ Level), Kala Bagh, Esa Khel, Mianwali",
+      "THQ Hospital Kalabagh",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Sohawa, Jhelum",
+      "GT Road Sohawa",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Olympian Arshad Nadeem THQ Hospital, Mian Channu, Khanewal",
+      "Olympian Arshad Nadeem THQ Hospital, Mian Channu",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Bhowana, Chiniot",
+      "THQ Hospital, Bhowana",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Punjab Institute Of Cardiology, Lahore City, Lahore",
+      "Punjab Institute Of Cardiology, Lahore",
+      "Teaching",
+      "pic.punjab.gov.pk"
+    ],
+    [
+      "Holy Family Hospital, Rawalpindi",
+      "Holy Family Rd, Block E/F, Satellite Town, Rawalpindi",
+      "Teaching",
+      "www.rmur.edu.pk"
+    ],
+    [
+      "Rawalpindi Institute Of Cardiology, Rawalpindi",
+      "Rawalpindi Institute Of Cardiology, Rawalpindi",
+      "Teaching",
+      "ric.gop.pk"
+    ],
+    [
+      "Govt. Moula Bakhsh Hospital attached with DHQ Sargodha",
+      "Govt. Moula Bakhsh Hospital attached with DHQ Sargodha",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Govt. TB Hospital, Sargodha",
+      "Govt. TB Hospital, Sargodha",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital South City Okara, Okara",
+      "DHQ Okara South City , Depalpur Road Okara",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "City Hospital (THQ Level) Mandi Bahauddin, Mandi Bahuddin",
+      "Jail road opposite Gourmet Bakers, Mandi Bahauddin",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Arifwala, Pakpattan",
+      "Tehsil Head Quarter Hospital, Arifwala, Pakpattan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Darya Khan, Bhakkar",
+      "Darya khan-Kalurkot Road",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Kallurkot, Bhakkar",
+      "Bhakkar Road Kalurkot",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Kallar Syedan, Rawalpindi",
+      "THQ Hospital Kallar Syedan, Tehsil Kallar Syedan, District Rawalpindi",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Govt. General Hospital, Ghaziabad, Lahore Cantt, Lahore",
+      "غازی آباد ہسپتال نزد بوائز کالج بس سٹاپ غازی آباد لاہور",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Kharian, Gujrat",
+      "GT Road Tehsil Head Quarter Hospital KHarian",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Lalian, Chiniot",
+      "THQ Hospital Lalian",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Kot Adu, Muzaffargarh",
+      "THQ KOT ADDU, DISTRICT KOT ADDU",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Hasilpur, Bahawalpur",
+      "Near Mandi Kachehri Road Tehsil Hasilpur District Bahawalplur",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "THQ Hajira",
+      "THQ Hajira, Hajira",
+      "THQ",
+      "pmcrajk.edu.pk"
+    ],
+    [
+      "Govt. Mian Meer Hospital, Lahore Cantt, Lahore",
+      "Mian Meer Darbar Road, Opposite to Hazrat Mian Meer Darbar, Lahore Cantt.",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "District Headquarter Hospital, Toba Tek Singh, T.T Singh",
+      "Rajana Road, Toba Tek Singh",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Level Hospital / Government Maternity Hospital, Lala Musa, Kharian, Gujrat",
+      "Tehsil Level Hospital Lalamusa Camping Ground Lalamusa. Tehsil Kharian, District Gujrat.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Shahpur, Sargodha",
+      "THQ Hospital , opposite jail , Jail road shahpur saddar.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Noorpur Thal, Khushab",
+      "THQ Noor Pur Thal",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Talagang, Chakwal",
+      "Tehsil Head Quarter Hospital Adalaka Road,.Tehsil:Talagang, District:Chakwal.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter / Maternity Hospital, Phalia, Mandi Bahuddin",
+      "THQ Hospital Phalia,Phalia,MBDin",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Major Shabbir Sharif Shaheed Hospital, Kunjah, Gujrat",
+      "Major Shabbir Sharif Shaheed THQ Hosptital Kunjah Tehsil & District Gujrat.",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Rojhan, Rajanpur",
+      "Rojhan City",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Karor Lal-E-Son, Layyah",
+      "Fathe-pur road karor lale-s-son",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Bahawal Victoria Hospital, Bahawalpur City, Bahawalpur",
+      "Bahawal Victoria Hospital, Bahawalpur",
+      "Teaching",
+      ""
+    ],
+    [
+      "Tertiary Care Hospital (Nishtar-II), Multan",
+      "Tertiary Care Hospital (Nishtar-II), Multan",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "DHQ Bagh AJK",
+      "DHQ Bagh AJK, Bagh",
+      "DHQ",
+      "pmcrajk.edu.pk"
+    ],
+    [
+      "District Headquarter Hospital, Chiniot",
+      "DHQ Hospital, Sargohda Road, Chiniot.",
+      "DHQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Kahror Pacca, Lodhran",
+      "Tehsil HeadQuarter Hospital Kahror Pacca Near BUkhari Chowk ,City Kehror Pakka District Lodhran, Punjab Pakistan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Shuja Abad, Multan",
+      "Tehsil Head Quarter Hospital, Tehsil Shujabad, District Multan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital, Muridkey, Sheikhupura",
+      "G.T. Road Muridke District Sheikhupura",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Hospital Bilal Gunj, Lahore City, Lahore",
+      "Infectious Diseases Hospital, Bilal Gunj lahore",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Tehsil Headquarter Level Hospital, Kot Chutta, Kot Chutta, Dera Ghazi Khan",
+      "Mouza Basti Malana Tehsil Kot Chutta Distt.D.G.khan",
+      "THQ",
+      "pshealthpunjab.gov.pk"
+    ],
+    [
+      "Allied Hospital-II, Faisalabad",
+      "Allied Hospital-II, Faisalabad",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Gujranwala Teaching Hospital, Gujranwala",
+      "Gujranwala Teaching Hospital, Gujranwala",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Chaudhary Pervaiz Elahi Institute of Cardiology, Wazirabad",
+      "Chaudhary Pervaiz Elahi Institute of Cardiology, Wazirabad",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "The Children Hospital & The Institute of Child Health, Lahore City, Lahore",
+      "The Children Hospital & The Institute of Child Health, Lahore",
+      "Teaching",
+      ""
+    ],
+    [
+      "Rawalpindi Teaching Hospital, Rawalpindi",
+      "Rawalpindi Teaching Hospital, Rawalpindi",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Teaching Hospital Kech Turbat",
+      "Teaching Hospital Kech Turbat",
+      "Teaching",
+      ""
+    ],
+    [
+      "50 Bedded Labour Hospital Usta Muhammad",
+      "50 Bedded Labour Hospital Usta Muhammad",
+      "General / other",
+      ""
+    ],
+    [
+      "Hayatabad Medical Complex (MTI)",
+      "Phase 4, Hayatabad, Peshawar",
+      "Teaching",
+      ""
+    ],
+    [
+      "DHQ Hospital Mardan",
+      "DHQ Hospital Mardan, Mardan",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Chitral",
+      "District Head Quarter Chitral",
+      "DHQ",
+      ""
+    ],
+    [
+      "Teaching Hospital Chaman",
+      "Teaching Hospital Chaman",
+      "Teaching",
+      ""
+    ],
+    [
+      "Mir Abdul Ghafoor Kalmati Teaching Hospital GWADAR",
+      "Mir Abdul Ghafoor Kalmati Teaching Hospital GWADAR",
+      "Teaching",
+      ""
+    ],
+    [
+      "DHQ Hospital Jaffarabad",
+      "DHQ Hospital Jaffarabad",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Dhadar Kachhi Bolan",
+      "DHQ Hospital Dhadar Kachhi Bolan",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Mastung",
+      "DHQ Hospital Mastung",
+      "DHQ",
+      ""
+    ],
+    [
+      "THQ Hospital Barshor",
+      "THQ Hospital Barshor",
+      "THQ",
+      ""
+    ],
+    [
+      "Fatima Jinnah Chest & General Hospital Quetta",
+      "Fatima Jinnah Chest & General Hospital Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "Mohtarma Shaheed Benazir Bhutto General Hospital Quetta",
+      "Mohtarma Shaheed Benazir Bhutto General Hospital Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "Helpers Eye Hospital Quetta",
+      "Helpers Eye Hospital Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "Sheikh Khalifa Bin Zayed Hospital Saryab, Quetta",
+      "Sheikh Khalifa Bin Zayed Hospital Saryab, Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "Lady Reading Hospital (LRH MTI)",
+      "GT Road, Behind Qila Bala Hisar Peshawar",
+      "Teaching",
+      ""
+    ],
+    [
+      "DHQ Hospital Dir Khas",
+      "DHQ Hospital Dir Khas, Dir",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Hangu",
+      "DHQ Hospital Hangu, Hangu",
+      "DHQ",
+      ""
+    ],
+    [
+      "Civil Hospital Mach, Kachhi Bolan",
+      "Civil Hospital Mach, Kachhi Bolan",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Uthal",
+      "DHQ Hospital Uthal",
+      "DHQ",
+      ""
+    ],
+    [
+      "Teaching Hospital Panjgur",
+      "Teaching Hospital Panjgur",
+      "Teaching",
+      ""
+    ],
+    [
+      "Bolan Medical Complex Hospital, Quetta",
+      "BMCH Complex, Brewery Road, Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "Mufthi Mehmood Memorial Hospital Kuchlak Quetta",
+      "Mufthi Mehmood Memorial Hospital Kuchlak Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Sherani",
+      "DHQ Hospital Sherani",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Charsadda",
+      "District Headquarter Hospital Charsadda.",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Prince Fahad Dalbindin Chagai",
+      "DHQ Hospital Prince Fahad Dalbindin Chagai, Dalbandin",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Dukki",
+      "DHQ Hospital Dukki",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Musakhail",
+      "DHQ Hospital Musakhail, Musakhel",
+      "DHQ",
+      ""
+    ],
+    [
+      "Psychiatry Institute of Behavior & Mental Sciences Quetta",
+      "Psychiatry Institute of Behavior & Mental Sciences Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "Sheikh Mohamed Bin Zayed Al Nahyan Institute of Cardiology, Quetta",
+      "Kach Road, near NUST, Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Timergara",
+      "DHQ Hospital Tamargara Dir Lower.",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Teaching Hospital, Mianwali",
+      "DHQ Teaching Hospital, Mianwali",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "DHQ Hospital Awaran",
+      "DHQ Hospital Awaran",
+      "DHQ",
+      ""
+    ],
+    [
+      "Teaching Hospital Khuzdar",
+      "Teaching Hospital Khuzdar",
+      "Teaching",
+      ""
+    ],
+    [
+      "Teaching Hospital DM Jamali Naseerabad",
+      "Teaching Hospital DM Jamali Naseerabad, Dera Murad Jamali",
+      "Teaching",
+      ""
+    ],
+    [
+      "Divisional Headquarters Teaching Hospital KDA Kohat",
+      "Divisional Headquarters Teaching Hospital KDA Kohat, Kohat",
+      "Teaching",
+      ""
+    ],
+    [
+      "DHQ Hospital Barkhan",
+      "DHQ Hospital Barkhan",
+      "DHQ",
+      ""
+    ],
+    [
+      "Pak Oman Pasni Hospital Gwadar (50 Beddeed)",
+      "Pak Oman Pasni Hospital Gwadar (50 Beddeed)",
+      "General / other",
+      ""
+    ],
+    [
+      "Civil Hospital Shaheed Nawabzada Sikandar Khan Zehri Khuzdar",
+      "Civil Hospital Shaheed Nawabzada Sikandar Khan Zehri Khuzdar",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Killa Abdullah",
+      "DHQ Hospital Killa Abdullah",
+      "DHQ",
+      ""
+    ],
+    [
+      "Women & Children Hospital Bannu (MTI Bannu)",
+      "Women & Children Hospital (W&C), Bannu City, KPK, Pakistan",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Lakki Marwat",
+      "DHQ Hospital Lakki Marwat, Lakki Marwat",
+      "DHQ",
+      ""
+    ],
+    [
+      "GDA Hospital Gwadar (50 Bedded)",
+      "GDA Hospital Gwadar (50 Bedded)",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Kohlu",
+      "DHQ Hospital Kohlu",
+      "DHQ",
+      ""
+    ],
+    [
+      "50 Bedded Hospital Khudabadan Panjgur",
+      "50 Bedded Hospital Khudabadan Panjgur",
+      "General / other",
+      ""
+    ],
+    [
+      "Teaching Hospital Pishin",
+      "Teaching Hospital Pishin",
+      "Teaching",
+      ""
+    ],
+    [
+      "Ayub Teaching Hospital (MTI, ATH)",
+      "Main Mansehra Road, Mandian, Abbottabad",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital D.I. Khan",
+      "DHQ Hospital D.I. Khan, Dera Ismail Khan",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Battagram",
+      "DHQ Hospital Battagram, Battagram",
+      "DHQ",
+      ""
+    ],
+    [
+      "Civil Hospital Nall Khuzdar",
+      "Civil Hospital Nall Khuzdar",
+      "General / other",
+      ""
+    ],
+    [
+      "Shaheed Nawab Ghous bakhsh Raisani Hospital Mastung (50 Bedded)",
+      "Shaheed Nawab Ghous bakhsh Raisani Hospital Mastung (50 Bedded)",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Sohbat Pur",
+      "DHQ Hospital Sohbat Pur, Sohbatpur",
+      "DHQ",
+      ""
+    ],
+    [
+      "Khyber Teaching Hospital (MTI-KTH)",
+      "University Road, Peshawar",
+      "General / other",
+      ""
+    ],
+    [
+      "Peshawar Institute of Cardiology",
+      "5-A, Sector B-3, Phase V, Hayatabad, Peshawar",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Bannu (MTI Bannu)",
+      "D.I Khan Read, DHQ Hospital Bannu City, KPK, Pakistan",
+      "DHQ",
+      ""
+    ],
+    [
+      "King Abdullah Teaching Hospital Mansehra",
+      "King Abdullah Teaching Hospital Mansehra, Mansehra",
+      "Teaching",
+      ""
+    ],
+    [
+      "DHQ Hospital Swabi",
+      "DHQ Swabi UC Lahor Gharbi.",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Mansehra",
+      "DHQ Hospital Mansehra, Mansehra",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Harnai",
+      "DHQ Hospital Harnai",
+      "DHQ",
+      ""
+    ],
+    [
+      "Teaching Hospital Loralai",
+      "Teaching Hospital Loralai",
+      "Teaching",
+      ""
+    ],
+    [
+      "Liaquat Memorial Hospital, Kohat",
+      "Liaquat Memorial Hospital, Kohat, Kohat",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Daggar",
+      "DHQ Hospital Daggar Distt: Buner",
+      "DHQ",
+      ""
+    ],
+    [
+      "PPL Hospital Sui Dera Bugti",
+      "PPL Hospital Sui Dera Bugti",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Gandawah Jhal Magsi",
+      "DHQ Hospital Gandawah Jhal Magsi",
+      "DHQ",
+      ""
+    ],
+    [
+      "Civil Hospital Bhag Kachhi Bolan",
+      "Civil Hospital Bhag Kachhi Bolan",
+      "General / other",
+      ""
+    ],
+    [
+      "Teaching Hospital Killa Saifullah",
+      "Teaching Hospital Killa Saifullah",
+      "Teaching",
+      ""
+    ],
+    [
+      "THQ Hospital Muslim Bagh",
+      "THQ Hospital Muslim Bagh",
+      "THQ",
+      ""
+    ],
+    [
+      "Police Line Trama Center Quetta",
+      "Police Line Trama Center Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "Teaching Hospital Ziarat",
+      "Teaching Hospital Ziarat",
+      "Teaching",
+      ""
+    ],
+    [
+      "Mardan Medical Complex (MTI)",
+      "Nowshera Road Sheikh Maltoon town Mardan",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Saidu Sharif",
+      "DHQ Hospital Saidu Sharif, Saidu Sharif",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Mishti Mela",
+      "DHQ Hospital Mishti Mela, Mishti Mela",
+      "DHQ",
+      ""
+    ],
+    [
+      "50 Bedded Prince Karim Hospital Kalat",
+      "50 Bedded Prince Karim Hospital Kalat",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Batkhela",
+      "Batkhela DHQ Hospital BAtkhela",
+      "DHQ",
+      ""
+    ],
+    [
+      "THQ Hospital Nokundi Chagai",
+      "THQ Hospital Nokundi Chagai, Nokkundi",
+      "THQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Dera Bugti",
+      "DHQ Hospital Dera Bugti",
+      "DHQ",
+      ""
+    ],
+    [
+      "THQ Wadh Khuzdar",
+      "THQ Wadh Khuzdar",
+      "THQ",
+      ""
+    ],
+    [
+      "THQ Hospital Sanjavi Ziarat",
+      "THQ Hospital Sanjavi Ziarat, Sanjawi",
+      "THQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Tank",
+      "DHQ Hospital Tank, Tank",
+      "DHQ",
+      ""
+    ],
+    [
+      "THQ Hospital Usta Muhammad",
+      "THQ Hospital Usta Muhammad",
+      "THQ",
+      ""
+    ],
+    [
+      "Saidu Teaching Hospital (Saidu Group of Teaching Hospitals)",
+      "Saidu Sharif, Swat",
+      "Teaching",
+      ""
+    ],
+    [
+      "KGN Hospital (Khalifa Gul Nawaz Teaching Hospital), MTI Bannu",
+      "Khalifa Gul Nawaz Teaching Hospital, Kohat Road, Bannu Township, Bannu",
+      "Teaching",
+      ""
+    ],
+    [
+      "DHQ Hospital Haripur",
+      "DHQ Hospital Haripur, Haripur",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Nowshera",
+      "DHQ Hospital Nowshera UC Nowshera kalan.",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Kohistan",
+      "DHQ Hospital Kohistan, Kohistan",
+      "DHQ",
+      ""
+    ],
+    [
+      "Mir Gul Khan Naseer Teaching Hospital Noshki",
+      "Mir Gul Khan Naseer Teaching Hospital Noshki",
+      "Teaching",
+      ""
+    ],
+    [
+      "THQ Hospital Khanozai Pishin",
+      "THQ Hospital Khanozai Pishin",
+      "THQ",
+      ""
+    ],
+    [
+      "Balochistan Institute of Nephrology (Kidney Hospital) Quetta",
+      "Balochistan Institute of Nephrology (Kidney Hospital) Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Washuk",
+      "DHQ Hospital Washuk",
+      "DHQ",
+      ""
+    ],
+    [
+      "Teaching Hospital Zhob",
+      "Teaching Hospital Zhob",
+      "Teaching",
+      ""
+    ],
+    [
+      "Institute of Kidney Diseases",
+      "Phase IV, Hayatabad, Peshawar",
+      "General / other",
+      ""
+    ],
+    [
+      "Nawaz Sharif Institute of Cancer Treatment & Research, Lahore",
+      "Nawaz Sharif Institute of Cancer Treatment & Research, Lahore",
+      "Teaching",
+      "health.punjab.gov.pk"
+    ],
+    [
+      "Civil Hospital Bela Lasbella",
+      "Civil Hospital Bela Lasbella",
+      "General / other",
+      ""
+    ],
+    [
+      "Shaheed Benazir Bhutto Trauma & Emergency Response Institute",
+      "Shaheed Benazir Bhutto Trauma & Emergency Response Institute, Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Surab",
+      "DHQ Hospital Surab",
+      "DHQ",
+      ""
+    ],
+    [
+      "THQ Hospital Basima Washuk",
+      "THQ Hospital Basima Washuk",
+      "THQ",
+      ""
+    ],
+    [
+      "Bacha Khan Medical Complex MTI-Swabi",
+      "Shah Mansoor Township, Swabi",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Karak",
+      "DHQr Hospital KDA Karak UC Karak South.",
+      "DHQ",
+      ""
+    ],
+    [
+      "Jam Ghulam Qadir Govt Teaching Hospital Hub",
+      "Jam Ghulam Qadir Govt Teaching Hospital Hub",
+      "Teaching",
+      ""
+    ],
+    [
+      "Teaching Hospital Kalat",
+      "Teaching Hospital Kalat",
+      "Teaching",
+      ""
+    ],
+    [
+      "Teaching Hospital Kharan",
+      "Teaching Hospital Kharan",
+      "Teaching",
+      ""
+    ],
+    [
+      "Sandeman Provincial Hospital Quetta",
+      "Sandeman Provincial Hospital Quetta",
+      "General / other",
+      ""
+    ],
+    [
+      "Teaching Hospital Sibi",
+      "Teaching Hospital Sibi",
+      "Teaching",
+      ""
+    ],
+    [
+      "Frontier Corps Teaching Hospital",
+      "Bara Road Adjacent to FC Complex District Khyber",
+      "Teaching",
+      ""
+    ],
+    [
+      "DHQ Hospital Abbottabad",
+      "DHQ Hospital Abbottabad, Abbottabad",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Alpuri",
+      "District Headquarter Hospital Alpuri Shangla U/C Alpuri",
+      "DHQ",
+      ""
+    ],
+    [
+      "Government 30 Bedded Hospital Bihar Colony",
+      "Government 30 Bedded Hospital Bihar Colony, City, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Ghotki",
+      "Taluka Hospital Ghotki, Ghotki",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Tando Adam",
+      "Taluka Hospital Tando Adam, Tando Adam",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Shikarpur",
+      "Taluka Hospital Shikarpur, Shikarpur",
+      "THQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Khar",
+      "DHQ Hospital KharBajaur District",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Landi Kotal",
+      "District HQ Hospital Landi Kotal On Main Peshawar Torkham road Tehsil Landi Kotal, Khyber District",
+      "DHQ",
+      ""
+    ],
+    [
+      "SGH Pediatric Hospital",
+      "SGH Pediatric Hospital, Tanga Stand Phulali, City, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Naushahro Feroze",
+      "DHQ Hospital Naushahro Feroze, Naushahro Feroze",
+      "DHQ",
+      ""
+    ],
+    [
+      "Shahdadpur Institute of Medical Sciences",
+      "Shahdadpur Institute of Medical Sciences, Shahdadpur",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Shikarpur",
+      "DHQ Hospital Shikarpur, Shikarpur",
+      "DHQ",
+      ""
+    ],
+    [
+      "Heera Nand Ganga Bai Women Hospital",
+      "Heera Nand Ganga Bai Women Hospital, Shikarpur",
+      "General / other",
+      ""
+    ],
+    [
+      "Capital Hospital (CDA Hospital), Islamabad",
+      "G-6/2, Near Melody Market, Islamabad",
+      "General / other",
+      ""
+    ],
+    [
+      "THQ Hospital Dargai",
+      "THQ Hospital Dargai, Dargai",
+      "THQ",
+      ""
+    ],
+    [
+      "Sindh Government Hospital Saudabad",
+      "Sindh Government Hospital Saudabad, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "CDF Hospital Hyderabad",
+      "CDF Hospital Hyderabad, City, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Ubauro",
+      "Taluka Hospital Ubauro, Ubauro",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Dokri",
+      "Taluka Hospital Dokri, Dokri",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Warah",
+      "Taluka Hospital Warah, Warah",
+      "THQ",
+      ""
+    ],
+    [
+      "Anwar Paracha Hospital",
+      "Anwar Paracha Hospital, Sukkur",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Umerkot",
+      "DHQ Hospital Umerkot, Umerkot",
+      "DHQ",
+      ""
+    ],
+    [
+      "THQ Hospital Ghanjay Takhtbai",
+      "THQ Hospital Ghanjay Takhtbai Mardan",
+      "THQ",
+      ""
+    ],
+    [
+      "Dow University Hospital (DUH)",
+      "Baba-e-Urdu Road, Karachi, Pakistan",
+      "General / other",
+      ""
+    ],
+    [
+      "Sindh Institute of Child Health and Neonatology (SICHN)",
+      "Sindh Institute of Child Health and Neonatology (SICHN), Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "Sir C.J Institute of Psychiatry",
+      "Giddu Chowk, Hussainabad, Latifabad Unit No. 3, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Government 30 Bedded SMBB Hospital",
+      "Government 30 Bedded SMBB Hospital, Tando Agha, City, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Shaikh Zaid Women Hospital",
+      "Shaikh Zaid Women Hospital, Larkana",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Sanghar",
+      "DHQ Hospital Sanghar, Sanghar",
+      "DHQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Sinjhoro",
+      "Taluka Hospital Sinjhoro, Sinjhoro",
+      "THQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Tando Allahyar",
+      "DHQ Hospital Tando Allahyar, Tando Allahyar",
+      "DHQ",
+      ""
+    ],
+    [
+      "NESCOM Hospital, Islamabad",
+      "Sector H-11, Islamabad",
+      "General / other",
+      ""
+    ],
+    [
+      "THQ Hospital Chakdara",
+      "THQ-Hospital, Chakdara, Tehsil Adenzai.",
+      "THQ",
+      ""
+    ],
+    [
+      "Peoples Medical College Hospital",
+      "Peoples Medical College Hospital, Nawabshah (Shaheed Benazirabad)",
+      "Teaching",
+      ""
+    ],
+    [
+      "Ghulam Muhammad Mahar Medical College Hospital",
+      "Ghulam Muhammad Mahar Medical College Hospital, Sukkur",
+      "Teaching",
+      ""
+    ],
+    [
+      "Services Hospital Karachi",
+      "Services Hospital Karachi, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "SGH Hazrat Khadija Hospital",
+      "SGH Hazrat Khadija Hospital, Latifabad No. 08, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Parachinar",
+      "Head Quarter Hospital Parachinar, College Road Parachinar District Kurram",
+      "DHQ",
+      ""
+    ],
+    [
+      "THQ Dassu",
+      "THQ Dassu Kohistan.",
+      "THQ",
+      ""
+    ],
+    [
+      "National Institute of Cardiovascular Diseases (NICVD)",
+      "Rafiqui (H.J.) Shaheed Road, Karachi-75510",
+      "Teaching",
+      ""
+    ],
+    [
+      "Khairpur Medical College Civil Hospital",
+      "KMC Civil Hospital, Khairpur",
+      "Teaching",
+      ""
+    ],
+    [
+      "General Hospital/Maternity Ward",
+      "General Hospital/Maternity Ward, Hali Road, Latifabad, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "SGH Qasimabad",
+      "SGH Qasimabad, Qasimabad, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Hala",
+      "Taluka Hospital Hala, Hala",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Ghotki",
+      "DHQ Hospital Ghotki, Ghotki",
+      "DHQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Thano Bula Khan",
+      "Taluka Hospital Thano Bula Khan, Thano Bula Khan",
+      "THQ",
+      ""
+    ],
+    [
+      "Pir Syed Abdul Qadir Shah Jeelani Institute of Medical Sciences Gambat",
+      "Pir Syed Abdul Qadir Shah Jeelani Institute of Medical Sciences Gambat, Gambat",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Tharparkar @ Mithi",
+      "DHQ Hospital Tharparkar @ Mithi, Mithi",
+      "DHQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Mirpur Sakro",
+      "Taluka Hospital Mirpur Sakro, Mirpur Sakro",
+      "THQ",
+      ""
+    ],
+    [
+      "KRL Hospital, Islamabad",
+      "Sector G-9/1, Islamabad",
+      "General / other",
+      ""
+    ],
+    [
+      "THQ Hospital Prova",
+      "THQ Hospital Prova Tehsil Prova District DIKhan",
+      "THQ",
+      ""
+    ],
+    [
+      "THQ Hospital Lahor",
+      "THQ Lahor UC Lahor Gharbi District Head Quart Swabi.",
+      "THQ",
+      ""
+    ],
+    [
+      "Tehsil Headquarter Hospital Kabal",
+      "Tehsil Headquarter Hospital Kabal District Swat U/C Koz Abakhel.",
+      "THQ",
+      ""
+    ],
+    [
+      "Chandka Medical College Hospital",
+      "Chandka Medical College Hospital, Larkana",
+      "Teaching",
+      ""
+    ],
+    [
+      "Services Hospital Hyderabad",
+      "Services Hospital Hyderabad, Qasimabad, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Matiari",
+      "DHQ Matiari, Matiari",
+      "General / other",
+      ""
+    ],
+    [
+      "Trauma Centre Hala",
+      "Trauma Centre Hala, Hala",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Sujawal",
+      "Taluka Hospital Sujawal, Sujawal",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Bulri Shah Karim",
+      "Taluka Hospital Bulri Shah Karim, Bulri Shah Karim",
+      "THQ",
+      ""
+    ],
+    [
+      "THQ Hospital Booni",
+      "THQ Hospital Booni, P.O Booni, TehMastuj, District Upper Chitral",
+      "THQ",
+      ""
+    ],
+    [
+      "Tehsil Headquarter Hospital Tangi",
+      "Tehsil Headquarter Hospital, Tangi, Charsadda.",
+      "THQ",
+      ""
+    ],
+    [
+      "THQ Hospital Shabqadar",
+      "THQ Hospital Shabqadar.",
+      "THQ",
+      ""
+    ],
+    [
+      "National Institute of Child Health",
+      "Rafiqui H.J. Shaheed Road, Karachi 75510",
+      "Teaching",
+      ""
+    ],
+    [
+      "SGH Kohisar Latifabad",
+      "SGH Kohisar Latifabad, Latifabad, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Institute of Ophthalmology & Visual Sciences",
+      "Journalist Society, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Matli",
+      "Taluka Hospital Matli, Matli",
+      "General / other",
+      ""
+    ],
+    [
+      "Syed Abdullah Shah Institute of Medical Sciences Sehwan Sharif",
+      "Syed Abdullah Shah Institute of Medical Sciences Sehwan Sharif, Sehwan",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Digri",
+      "Taluka Hospital Digri, Digri",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Mirpur Bathoro",
+      "Taluka Hospital Mirpur Bathoro, Mirpur Bathoro",
+      "THQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Thatta",
+      "DHQ Hospital Thatta, Thatta",
+      "DHQ",
+      ""
+    ],
+    [
+      "Jinnah Postgraduate Medical Centre",
+      "Rafiquee Shaheed Road, Karachi",
+      "Teaching",
+      ""
+    ],
+    [
+      "30 Bedded Hospital Nooriabad",
+      "30 Bedded Hospital Nooriabad, Nooriabad",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Kashmore",
+      "DHQ Hospital Kashmore, Kandhkot",
+      "DHQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Khame-jo-Par",
+      "Taluka Hospital Khame-jo-Par, Khamiso Jo Par",
+      "THQ",
+      ""
+    ],
+    [
+      "300 Bedded Mother & Child Health Institute Shaheed Benazirabad",
+      "300 Bedded Mother & Child Health Institute Shaheed Benazirabad, Nawabshah",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Pano Akil",
+      "Taluka Hospital Pano Akil, Pano Akil",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Kunri",
+      "Taluka Hospital Kunri, Kunri",
+      "THQ",
+      ""
+    ],
+    [
+      "Tehsil Headquarter Hospital Kulachi",
+      "Kulachi Tehsil Headquarter Hospital, Kulachi",
+      "THQ",
+      ""
+    ],
+    [
+      "SGH Shah Bhitai",
+      "SGH Shah Bhitai, Latifabad, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Police Hospital Hyderabad",
+      "Police Hospital Hyderabad, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Golarchi",
+      "Taluka Hospital Golarchi, Golarchi",
+      "General / other",
+      ""
+    ],
+    [
+      "Trauma Centre Bhit Shah",
+      "Trauma Centre Bhit Shah, Bhit Shah",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Daharki",
+      "Taluka Hospital Daharki, Daharki",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Kashmore",
+      "Taluka Hospital Kashmore, Kashmore",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Kot Diji",
+      "Taluka Hospital Kot Diji, Kot Diji",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Samaro",
+      "Taluka Hospital Samaro, Samaro",
+      "THQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Miranshah",
+      "DHQ Hospital Miranshah, Miranshah",
+      "DHQ",
+      ""
+    ],
+    [
+      "Liaquat University Hospital Hyderabad / Jamshoro",
+      "Liaquat University Hospital Hyderabad / Jamshoro, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Sindh Institute of Urology & Transplantation (SIUT)",
+      "Sardar Yaqoob Ali Khan Road, near Civil Hospital, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "THQ Hospital, K.N.Shah",
+      "THQ Hospital, K.N.SHAH City",
+      "General / other",
+      ""
+    ],
+    [
+      "THQ Mehar",
+      "THQ Mehar, Mehar City",
+      "General / other",
+      ""
+    ],
+    [
+      "Institute of Medical Sciences Jacobabad",
+      "Institute of Medical Sciences Jacobabad, Jacobabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Civil Hospital Karachi (Dr. Ruth K.M. Pfau Civil Hospital)",
+      "Mission Rd، near Civil Hospital Masjid, New Labour Colony Nanakwara, Karachi, Karachi City, Sindh",
+      "General / other",
+      ""
+    ],
+    [
+      "Abbasi Shaheed Hospital",
+      "Block 3, Nazimabad, Karachi",
+      "Teaching",
+      ""
+    ],
+    [
+      "Sindh Government Hospital Korangi",
+      "Sindh Government Hospital Korangi, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "SGH Paretabad",
+      "SGH Paretabad, City, Hyderabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Miro Khan",
+      "Taluka Hospital Miro Khan, Miro Khan",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Tando Ghulam Hyder",
+      "Taluka Hospital Tando Ghulam Hyder, Tando Ghulam Hyder",
+      "THQ",
+      ""
+    ],
+    [
+      "THQ Hospital Khanpur",
+      "THQ Hospital Khanpur",
+      "THQ",
+      ""
+    ],
+    [
+      "THQr Hospital B.D. Shah",
+      "THQr Hospital B.D.Shah Tehsil & B.D.Shah District Karak",
+      "THQ",
+      ""
+    ],
+    [
+      "Sindh Government Hospital Ibrahim Hyderi",
+      "Sindh Government Hospital Ibrahim Hyderi, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "Civil Hospital Badin (Indus)",
+      "Civil Hospital Badin (Indus), Badin",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Johi",
+      "Taluka Hospital Johi, Johi",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Kandiaro",
+      "Taluka Hospital Kandiaro, Kandiaro",
+      "THQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Kambar @ Shahdadkot",
+      "DHQ Hospital Kambar @ Shahdadkot, Kambar",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Tando Muhammad Khan",
+      "DHQ Hospital Tando Muhammad Khan, Tando Muhammad Khan",
+      "DHQ",
+      ""
+    ],
+    [
+      "10 Bedded Hospital Barchani",
+      "10 Bedded Hospital Barchani, Barchani",
+      "General / other",
+      ""
+    ],
+    [
+      "Sindh Government Hospital Liaquatabad",
+      "Sindh Government Hospital Liaquatabad, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "Sindh Government Hospital New Karachi",
+      "Sindh Government Hospital New Karachi, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "Shaheed Mohtarma Benazir Bhutto Institute of Trauma",
+      "Shaheed Mohtarma Benazir Bhutto Institute of Trauma, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Tando Bago",
+      "Taluka Hospital Tando Bago, Tando Bago",
+      "General / other",
+      ""
+    ],
+    [
+      "Civil Hospital, Dadu",
+      "Civil Hospital, Dadu, UC-I, City, Dadu",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Jacobabad",
+      "DHQ Hospital Jacobabad, Jacobabad",
+      "DHQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Ratodero",
+      "Taluka Hospital Ratodero, Ratodero",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Bakrani @ Areja",
+      "Taluka Hospital Bakrani @ Areja, Bakrani",
+      "THQ",
+      ""
+    ],
+    [
+      "Gibson (Civil Hospital) Mirpurkhas",
+      "Gibson (Civil Hospital) Mirpurkhas, Mirpurkhas",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Kot Ghulam Muhammad",
+      "Taluka Hospital Kot Ghulam Muhammad, Kot Ghulam Muhammad",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Nagarparkar",
+      "Taluka Hospital Nagarparkar, Nagarparkar",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Khipro",
+      "Taluka Hospital Khipro, Khipro",
+      "THQ",
+      ""
+    ],
+    [
+      "Government Hospital Bagarji",
+      "Government Hospital Bagarji, Bagarji",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Rohri",
+      "Taluka Hospital Rohri, Rohri",
+      "THQ",
+      ""
+    ],
+    [
+      "NORI Atomic Energy Cancer Hospital, Islamabad",
+      "Hanna Road, G-8/3, Islamabad",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Ghallanai",
+      "District Headquarter Hospital Ghallani",
+      "DHQ",
+      ""
+    ],
+    [
+      "THQ Hospital Munda",
+      "THQ-Hospital, Munda, Tehsil Munda",
+      "THQ",
+      ""
+    ],
+    [
+      "Tehsil Head Quarter Hospital Takhti Nasrati",
+      "Civil Hospital Takhti Nasrati, Tehsil Head Quarter Hospital Takhti Nasrati",
+      "THQ",
+      ""
+    ],
+    [
+      "Janat Gul 36 Bedded Hospital / Maternity Home Sohrab Goth",
+      "Janat Gul 36 Bedded Hospital / Maternity Home Sohrab Goth, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "DHQ Hospital Jamshoro @ Kotri",
+      "DHQ Hospital Jamshoro @ Kotri, Kotri",
+      "DHQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Mirpurkhas",
+      "DHQ Hospital Mirpurkhas, Mirpurkhas",
+      "DHQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Moro",
+      "Taluka Hospital Moro, Moro",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Sakrand",
+      "Taluka Hospital Sakrand, Sakrand",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Jati",
+      "Taluka Hospital Jati, Jati",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Pithoro",
+      "Taluka Hospital Pithoro, Pithoro",
+      "THQ",
+      ""
+    ],
+    [
+      "DHQ Hospital Wana",
+      "DHQ Hospital Wana, Wana",
+      "DHQ",
+      ""
+    ],
+    [
+      "Sindh Government Lyari General Hospital",
+      "Sindh Government Lyari General Hospital, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "Sindh Government Qatar Hospital",
+      "Sindh Government Qatar Hospital, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "Sindh Government Children Hospital",
+      "Sindh Government Children Hospital, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "36 Bedded Hospital Urban Health Center Malir City",
+      "36 Bedded Hospital Urban Health Center Malir City, Karachi",
+      "General / other",
+      ""
+    ],
+    [
+      "THQ Saeedabad",
+      "THQ Saeedabad, Old Saeedabad",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Manjhand",
+      "Taluka Hospital Manjhand, Manjhand",
+      "THQ",
+      ""
+    ],
+    [
+      "50 Bedded Hospital Garhi Khuda Bux Bhutto",
+      "50 Bedded Hospital Garhi Khuda Bux Bhutto, Garhi Khuda Bux",
+      "General / other",
+      ""
+    ],
+    [
+      "Taluka Hospital Chachro",
+      "Taluka Hospital Chachro, Chachro",
+      "THQ",
+      ""
+    ],
+    [
+      "Taluka Hospital Diplo",
+      "Taluka Hospital Diplo, Diplo",
+      "THQ",
+      ""
+    ]
+  ],
+  "University": [
+    [
+      "Abbottabad University of Science and Technology (AUST)",
+      "Captain Akaash Rabbani Shaheed Road, Tehsil Havelian, District Abbottabad, Khyber Pakhtunkhwa",
+      "Public",
+      "aust.edu.pk"
+    ],
+    [
+      "Balochistan University of Information Technology, Engineering & Management Sciences (BUITEMS)",
+      "Airport Road, Baleli, Quetta",
+      "Public",
+      "www.buitms.edu.pk"
+    ],
+    [
+      "Dadabhoy Institute of Higher Education",
+      "SNPA-17/B, Block 3, P.E.C.H.Society,Shaheed-e-Millat Road, Karachi.",
+      "Private",
+      "www.dadabhoy.edu.pk"
+    ],
+    [
+      "Aga Khan University",
+      "Stadium Road, Karachi 74800",
+      "Private",
+      "www.aku.edu"
+    ],
+    [
+      "Al-Ghazali University",
+      "Plot # AS V/6, Sector V, Shahrah-e-Mullah Jewan, Ahsanabad Cooperative Housing Society, Karachi",
+      "Private",
+      "www.alghazaliuniversity.edu.pk"
+    ],
+    [
+      "Al-Karam International Institute, Bhera",
+      "Bhera Distt Sargodha, Punjab Pakistan",
+      "Private",
+      "akii.edu.pk"
+    ],
+    [
+      "Allama Iqbal Open University",
+      "Allama Iqbal Open University Sector H-8 Islamabad",
+      "Public",
+      "www.aiou.edu.pk"
+    ],
+    [
+      "Ghazi National Institute of Engineering and Sciences, Dera Ghazi Khan",
+      "Taunsa By Pass Road, Near Pakistan Chowk, Dera Ghazi Khan Khan, Punjab-Pakistan.",
+      "Private",
+      "www.gnies.edu.pk"
+    ],
+    [
+      "Government College Women University, Faisalabad",
+      "Government College Women University, Faisalabad",
+      "Public",
+      "gcwuf.edu.pk"
+    ],
+    [
+      "Kalam Bibi International Women Institute, Bannu",
+      "Bannu Township-Bannu, Khyber Pakhunkhwa, Pakistan",
+      "Public",
+      "www.kiwi.edu.pk"
+    ],
+    [
+      "Karakurum International University",
+      "University Road Gilgit, Gilgit Baltistan.",
+      "Public",
+      "www.kiu.edu.pk"
+    ],
+    [
+      "Kohat University of Science and Technology",
+      "Bannu Rd, Kohat 26000, Khyber Pakhtunkhwa.",
+      "Public",
+      "www.kust.edu.pk"
+    ],
+    [
+      "Lahore Garrison University",
+      "Main CampusSector C, DHA Phase-VI, Lahore.",
+      "Private",
+      "lgu.edu.pk"
+    ],
+    [
+      "Baqai Medical University",
+      "51, Deh Tor, Toll Plaza, Super Highway, Gadap Road, Karachi",
+      "Private",
+      "www.baqai.edu.pk"
+    ],
+    [
+      "Beaconhouse National University",
+      "13 KM Raiwaind Road, Near Jati Umrah Road, Lahore 54400.",
+      "Private",
+      "www.bnu.edu.pk"
+    ],
+    [
+      "Capital University of Science & Technology",
+      "Islamabad Expressway, Kahuta Road, Zone-V, Islamabad.",
+      "Private",
+      "www.cust.edu.pk"
+    ],
+    [
+      "City University of Science and Information Technology",
+      "Dalazak Road, Peshawar.",
+      "Private",
+      "www.cityuniversity.edu.pk"
+    ],
+    [
+      "Faisalabad Medical University, Faisalabad",
+      "Sargodha Road, Faisalabad-Punjab Pakistan",
+      "Public",
+      "www.pmc.edu.pk"
+    ],
+    [
+      "Ghazi University, Dera Ghazi Khan",
+      "Ghazi University, Dera Ghazi Khan",
+      "Public",
+      "www.gudgk.edu.pk"
+    ],
+    [
+      "Hajvery University",
+      "43-52 Industrial Area Gulberg III, Lahore.",
+      "Private",
+      "www.hajvery.edu.pk"
+    ],
+    [
+      "Information Technology University of the Punjab",
+      "6th Floor, Arfa Software Technology Park, Ferozepur Road, Lahore.",
+      "Public",
+      "www.itu.edu.pk"
+    ],
+    [
+      "Institute of Management Sciences",
+      "23-E-III, Gulberg-III, Lahore.",
+      "Private",
+      "www.pakaims.edu.pk"
+    ],
+    [
+      "International Institute of Science, Arts and Technology, Gujranwala",
+      "Lahore Road near Sialkot Bypass, Gujranwala-Punjab",
+      "Private",
+      "www.iisat.edu.pk"
+    ],
+    [
+      "Iqra University",
+      "Defence View, Shaheed-e-Millat Road, (Ext), Karachi.",
+      "Private",
+      "www.iqra.edu.pk"
+    ],
+    [
+      "Lahore University of Management Sciences",
+      "D.H.A, Lahore Cantt. 54792, Lahore, Pakistan.",
+      "Private",
+      "www.lums.edu.pk"
+    ],
+    [
+      "Ali Bin Usman Institute, Multan",
+      "Main Road, Peer Khursheed Colony, Multan",
+      "Private",
+      "www.abui.edu.pk"
+    ],
+    [
+      "Benazir Bhutto Shaheed University of Technology & Skill Development, Khairpur Mirs",
+      "Station Road Near Mil Colony Khairpur MiRS Khairpur, Khairpur Mirs",
+      "Public",
+      "www.hec.gov.pk"
+    ],
+    [
+      "CECOS University of Information Technology & Emerging Sciences",
+      "CECOS University, Phase 6, Sector F-5, Hayatabad, Peshawar.",
+      "Private",
+      "www.cecos.edu.pk"
+    ],
+    [
+      "COMSATS University, Islamabad",
+      "Park Road, Tarlai Kalan, Islamabad 45550, Pakistan",
+      "Public",
+      "www.comsats.edu.pk"
+    ],
+    [
+      "Ghulam Ishaq Khan Institute of Engineering Sciences & Technology",
+      "Topi-23640, District Swabi",
+      "Private",
+      "www.giki.edu.pk"
+    ],
+    [
+      "Ibadat International University, Islamabad",
+      "6.7 Km, Japan Road, Sihala Islamabad-Pakistan",
+      "Private",
+      "iiui.edu.pk"
+    ],
+    [
+      "Institute of Management Science",
+      "I-A, Sector E-5, Phase-VII, Hayatabad, Peshawar.",
+      "Public",
+      "www.imsciences.edu.pk"
+    ],
+    [
+      "Lasbela University of Agriculture, Water & Marine Sciences",
+      "Lasbela University of Agriculture, Water and Marine Sciences, Uthal, District Lasbela",
+      "Public",
+      "www.luawms.edu.pk"
+    ],
+    [
+      "Al-Kawthar University, Karachi",
+      "Street # 9, Block 7, Main University Road, Opposite Safari Park, Gulshan-e-Iqbal, Karachi East., Pakistan",
+      "Private",
+      "www.alkawthar.pk"
+    ],
+    [
+      "Al-Khair University",
+      "University Road, Bhimber (AJK)",
+      "Private",
+      "alkhair.edu.pk"
+    ],
+    [
+      "Bahauddin Zakariya University",
+      "Bosan Road, Multan",
+      "Public",
+      "www.bzu.edu.pk"
+    ],
+    [
+      "Balochistan University of Engineering & Technology",
+      "Balochistan University of Engg & Technology (BUET), Khuzdar.",
+      "Public",
+      "www.buetk.edu.pk"
+    ],
+    [
+      "Commecs Institute of Business & Emerging Sciences",
+      "Plot No. 40-B, Block-6, PECHS, Karachi.",
+      "Private",
+      "www.commecsinstitute.edu.pk"
+    ],
+    [
+      "DOW University of Health Sciences",
+      "Baba-E-Urdu Road, Karachi 74200.",
+      "Public",
+      "www.duhs.edu.pk"
+    ],
+    [
+      "Fatima Jinnah Women University, Rawalpindi",
+      "The Mall, Old Presidency, Rawalpindi",
+      "Public",
+      "www.fjwu.edu.pk"
+    ],
+    [
+      "Hands-Institute of Development Studies, Karachi",
+      "Plot No. 158, Off M9 (Karachi-Hyderabad) Motorway, Gaddap Road, Near Baqai University, Karachi-Pakistan",
+      "Private",
+      "hands-ids.edu.pk"
+    ],
+    [
+      "Imperial College of Business Studies",
+      "Canal Bank Road Near Bahria Chowk, Lahore 53720.",
+      "Private",
+      "www.imperial.edu.pk"
+    ],
+    [
+      "Karachi Institute of Technology and Entrepreneurship (KITE), Karachi",
+      "Plot 3 & 3-A, Sector 47, Korangi Creek Road, Karachi-75190, Pakistan",
+      "Private",
+      "kite.edu.pk"
+    ],
+    [
+      "Liaquat University of Medical & Health Sciences",
+      "Indus Highway, Jamshoro.",
+      "Public",
+      "www.lumhs.edu.pk"
+    ],
+    [
+      "Abdul Wali Khan University",
+      "Garden Campus Toru Road, Mardan.",
+      "Public",
+      "www.awkum.edu.pk"
+    ],
+    [
+      "Benazir Bhutto Shaheed University Lyari",
+      "Fakir Muhammad Dura Khan Road, Near “Kashti Chowk” Lyari, Karachi, Postal Code: 75660.",
+      "Public",
+      "www.bbsul.edu.pk"
+    ],
+    [
+      "Emerson University, Multan",
+      "Bosan Road, Near Gol Bagh, Multan-Pakistan",
+      "Public",
+      "eum.edu.pk"
+    ],
+    [
+      "Gambat Institute of Medical Sciences",
+      "Gambat Institute of Medical Sciences, Gambat Station Road, Pakistan.",
+      "Public",
+      "www.hec.gov.pk"
+    ],
+    [
+      "HITEC University",
+      "Museum Road Taxila Cantt.",
+      "Private",
+      "www.hitecuni.edu.pk"
+    ],
+    [
+      "ILMA University",
+      "Main Ibrahim Hydri Road, Korangi Creek, Karachi.",
+      "Private",
+      "www.ibt.edu.pk"
+    ],
+    [
+      "Institute for Art and Culture",
+      "Mian Riwand Road, Lahore Pakistan",
+      "Private",
+      "www.iac.edu.pk"
+    ],
+    [
+      "Isra University",
+      "Halla Road, P.O. Box No.313, Hyderabad.",
+      "Private",
+      "www.isra.edu.pk"
+    ],
+    [
+      "Aror University of Art, Architecture, Design and Heritage, Sukkur",
+      "RCW Rohri Bypass, Sukkur, Sindh-Pakistan",
+      "Public",
+      "aroruniversitysindh.edu.pk"
+    ],
+    [
+      "Gomal University",
+      "Multan Road, D. I Khan",
+      "Public",
+      "www.gu.edu.pk"
+    ],
+    [
+      "Hazara University",
+      "Dhodial, Mansehra",
+      "Public",
+      "www.hu.edu.pk"
+    ],
+    [
+      "Khawaja Freed University of Engineering & Information Technology, Rahim Yar Khan",
+      "Abu Dhabi Road, Rahim Yar Khan.",
+      "Public",
+      "www.kfueit.edu.pk"
+    ],
+    [
+      "Bacha Khan University",
+      "Palosa, Charsadda.",
+      "Public",
+      "www.bkuc.edu.pk"
+    ],
+    [
+      "Begum Nustrat Bhutto Women University, Sukkur",
+      "National Highway, Rohri Bypass, Sukkur",
+      "Public",
+      "www.bnbwu.edu.pk"
+    ],
+    [
+      "Government Sadiq College Women University",
+      "Government Sadiq College Women University, Bahawalpur.",
+      "Public",
+      "www.gscwu.edu.pk"
+    ],
+    [
+      "Indus Valley School of Art & Architecture",
+      "Street 33, Block 2, Scheme-5, Clifton, Karachi.75600",
+      "Private",
+      "www.indusvalley.edu.pk"
+    ],
+    [
+      "Air University",
+      "Main Campus, Sector E-9, Islamabad.",
+      "Public",
+      "www.au.edu.pk"
+    ],
+    [
+      "Baba Guru Nanak University, Nankana Sahib",
+      "Adampura, Nankana Sahib, Punjab, Pakistan 39100",
+      "Public",
+      "bgnu.edu.pk"
+    ],
+    [
+      "Dar-ul-Madina International University, Islamabad",
+      "G 11 Markaz, Shabbir Sharif Road, Islamabad.",
+      "Private",
+      "www.dmiu.edu.pk"
+    ],
+    [
+      "Gandhara University",
+      "Canal Road University Town, Peshawar.",
+      "Private",
+      "www.gandhara.edu.pk"
+    ],
+    [
+      "Global Institute, Lahore",
+      "3-Aurangzeb Block, New Garden Town, Lahore.",
+      "Private",
+      "global.edu.pk"
+    ],
+    [
+      "Habib University",
+      "Habib University Foundation147, Block 7 & 8 Banglore Cooperative Housing SocietyTipu Sultan Road Karachi – 75350.",
+      "Private",
+      "www.habib.edu.pk"
+    ],
+    [
+      "Hamdard University",
+      "Madinat-al-Hikmah, Sharea Madinat al-Hikmah, Muhammad Bin Qasim Avenue, Karachi 74600.",
+      "Private",
+      "www.hamdard.edu.pk"
+    ],
+    [
+      "Health Services Academy (HSA), Islamabad",
+      "Opposite National Institute of Health (NIH), Islamabad",
+      "Public",
+      "www.hsa.edu.pk"
+    ],
+    [
+      "Hyderabad Institute for Technology & Management Sciences",
+      "Hyderabad Institute for Technology & Management Sciences",
+      "Public",
+      "www.hec.gov.pk"
+    ],
+    [
+      "Khushal Khan Khattak University",
+      "Opposite Tableghi markaz, Karak.",
+      "Public",
+      "www.kkkuk.edu.pk"
+    ],
+    [
+      "Lahore Leads University",
+      "5-Tipu Block, New Garden Town, Lahore.",
+      "Private",
+      "www.leads.edu.pk"
+    ],
+    [
+      "Brains Institute Peshawar",
+      "Phase III Chowk, Jamrud Road, Peshawar",
+      "Private",
+      "brains.edu.pk"
+    ],
+    [
+      "Denning Institute of Technology and Entrepreneurship, Karachi",
+      "Denning Institute of Technology and Entrepreneurship, Plot No, 432 Jinnah Ave, next to Grand Jama Mosque, Bahria Town Karachi",
+      "Private",
+      "denning.edu.pk"
+    ],
+    [
+      "Emaan Institute of Management & Sciences, Karachi",
+      "Plot No.A-2, Sector 28, Suparco Road, Gulzar E Hijri Scheme 33, Karachi-Pakistan",
+      "Private",
+      "www.emaan.edu.pk"
+    ],
+    [
+      "Foundation University",
+      "Defence Avenue, Phase-I, DHA,Islamabad",
+      "Private",
+      "www.fui.edu.pk"
+    ],
+    [
+      "GIFT University",
+      "Sialkot Bypass, Gujranwala, Pakistan.",
+      "Private",
+      "www.gift.edu.pk"
+    ],
+    [
+      "Government College for Women University, Sialkot",
+      "Kutchehry Road, Sialkot - 51310 Punjab, Pakistan.",
+      "Public",
+      "www.gcwus.edu.pk"
+    ],
+    [
+      "Institute of Business Management",
+      "Korangi Creek, Karachi-75190, Pakistan.",
+      "Private",
+      "www.iobm.edu.pk"
+    ],
+    [
+      "Iqra National University",
+      "Phase-II, Hayatabad Peshawar",
+      "Private",
+      "www.inu.edu.pk"
+    ],
+    [
+      "Karachi Metropolitan University, Karachi",
+      "Block M. North Nazimabad Town, Karachi, Sindh",
+      "Public",
+      "thekmu.edu.pk"
+    ],
+    [
+      "Abasyn University",
+      "Peshawar Campus, Ring Road (Charsadda Link), Peshawar.",
+      "Private",
+      "www.abasyn.edu.pk"
+    ],
+    [
+      "Government College University, Hyderabad",
+      "Opposite Pinyari Police Station, Kali Mori, Hyderabad Sindh, Pakistan",
+      "Public",
+      "www.gcuh.edu.pk"
+    ],
+    [
+      "Indus University",
+      "ST-2D, Block-17, Adjacent National Stadium Gulshan-e Iqbal, Opp: Mushriq Centre, Karachi.",
+      "Private",
+      ""
+    ],
+    [
+      "Ali Institute of Education",
+      "Shahrah-e-Roomi (Ferozpur Road), Lahore 54000.",
+      "Private",
+      ""
+    ],
+    [
+      "Bahria University",
+      "Shangrilla Road, Sector E-8 Islamabad",
+      "Public",
+      ""
+    ],
+    [
+      "Government College University, Faisalabad",
+      "Kotwali Rd, Faisalabad 38000, Pakistan.",
+      "Public",
+      ""
+    ],
+    [
+      "International Islamic University",
+      "New Campus, Sector H-10, Islamabad",
+      "Public",
+      ""
+    ],
+    [
+      "Karachi School of Business and Leadership",
+      "National Stadium Road Opp. Liaquat National Hospital, Karachi – 74800.",
+      "Private",
+      ""
+    ],
+    [
+      "Lahore College for Women University",
+      "Jail Road, Lahore.",
+      "Public",
+      ""
+    ],
+    [
+      "Malir University of Science & Technology, Karachi",
+      "Koohi Goth, Deh Landhi, Bin Qasim Town, National Highway, Karachi, Sindh-Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "Mehran University of Engineering & Technology",
+      "Indus Highway, Jamshoro 76062, Pakistan.",
+      "Public",
+      ""
+    ],
+    [
+      "Forman Christian College",
+      "Ferozpur Road, Lahore",
+      "Private",
+      ""
+    ],
+    [
+      "Institute of Space Technology",
+      "Institute of Space Technology, Islamabad",
+      "Public",
+      ""
+    ],
+    [
+      "Khyber Medical University",
+      "PDA building Block-4 Phase-5 Hayatabad Peshawar",
+      "Public",
+      ""
+    ],
+    [
+      "Lahore University of Biological and Applied Sciences, Lahore",
+      "Canal Road, North Tulsapur, Lahore.",
+      "Private",
+      ""
+    ],
+    [
+      "Al-Hamd Islamic University",
+      "Airport Road Quetta, Baleli Road, Quetta, Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "Fatima Jinnah Medical University, Lahore",
+      "Shara-I-Fatima Jinnah, Queens Road, Lahore",
+      "Public",
+      ""
+    ],
+    [
+      "Federal Urdu University of Arts, Sciences & Technology",
+      "Sector G-7/1, Near Zero Point,Islamabad.",
+      "Public",
+      ""
+    ],
+    [
+      "Institute of Business Administration",
+      "Main Campus University Road, Karachi.",
+      "Public",
+      ""
+    ],
+    [
+      "Jinnah University for Women",
+      "Jinnah University for Women, 5-C, Nazimabad, Karachi 74600.",
+      "Private",
+      ""
+    ],
+    [
+      "Karachi Institute of Economics & Technology",
+      "AS-II Sector-2, Ahsanabad Scheme 33, Karachi",
+      "Private",
+      ""
+    ],
+    [
+      "KASB Institute of Technology",
+      "84-B, SMCHS Karachi-74400.",
+      "Private",
+      ""
+    ],
+    [
+      "Kinnaird College for Women",
+      "93-Jail Road, Lahore.",
+      "Public",
+      ""
+    ],
+    [
+      "Government College University, Lahore",
+      "Near Nasir Bagh, Katchery Rd, Lahore 54000, Pakistan.",
+      "Public",
+      ""
+    ],
+    [
+      "Greenwich University",
+      "DK-10, 38th Street, Darkshan, DHA, Phase 6, Karachi 75500.",
+      "Private",
+      ""
+    ],
+    [
+      "Islamabad University of Health Sciences and Emerging Technologies (IUHT),Islamabad",
+      "Gulberg Pride-01, D Markaz, Block-D, Residencia, Islamabad-Pakistan.",
+      "Private",
+      ""
+    ],
+    [
+      "Islamia College Peshawar",
+      "Jamrod Road, University Campus,Peshawar.",
+      "Public",
+      ""
+    ],
+    [
+      "Adam Institute of Social & Management Science (AISMS), Karachi",
+      "ADAM INSTITUTE OF SOCIAL AND MANAGEMENT SCIENCES, Plot No. LC-2A/63, SITE, Industrial Area, Karachi-75700",
+      "Private",
+      ""
+    ],
+    [
+      "Cholistan University of Veterinary and Animal Sciences, Bahawalpur",
+      "Cholistan University of Veterinary & Animal Sciences, Near DHA, Bahawalpur, Punjab-Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "Dawood University of Engineering & Technology",
+      "M.A. Jinnah Road, Karachi 74800.",
+      "Public",
+      ""
+    ],
+    [
+      "DHA Suffa University",
+      "DG-78, Off Khayaban-e-Tufail, Ph-VII (Ext),DHA, Karachi-75500.",
+      "Private",
+      ""
+    ],
+    [
+      "Grand Asian University, Sialkot",
+      "7 KM, Pasrur Road, Sialkot, Punjab Pakistan.",
+      "Private",
+      ""
+    ],
+    [
+      "Ibn-e-Sina University, Mirpurkhas",
+      "Mirpurkhas, Sindh-Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "Islamia University",
+      "Abbasia Campus, Bahawalpur.",
+      "Public",
+      ""
+    ],
+    [
+      "Jinnah Sindh Medical University",
+      "Rafique H.J Shaheed Road, Karachi.",
+      "Public",
+      ""
+    ],
+    [
+      "King Edward Medical University",
+      "Nelagumbad near New Anarkali, Lahore.",
+      "Public",
+      ""
+    ],
+    [
+      "Kohsar University, Murree",
+      "Near Kashmir Point, Murree, Rawalpindi, Punjab Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "Lahore School of Economics",
+      "Intersection Main Boulevard Phase VI DHA, Burki 53200, Lahore.",
+      "Private",
+      ""
+    ],
+    [
+      "Muhammad Nawaz Sharif University of Engineering & Technology",
+      "GCT, Old Bahwalpur Road, Multan.",
+      "Public",
+      ""
+    ],
+    [
+      "Northern University",
+      "Wattar Wali, Ziarat Kaka Sahib Road, Nowhsera, Khyber Pakhunkhwa.",
+      "Private",
+      ""
+    ],
+    [
+      "The University of Agriculture, D. I. Khan",
+      "Near Baahoo Flour Mill, Bhakkar Road, Dera Ismail Khan, Khyber Pakhtunkhwa, Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "The University of Agriculture, Peshawar",
+      "The University of Agriculture, Peshawar",
+      "Public",
+      ""
+    ],
+    [
+      "University of Azad Jammu & Kashmir",
+      "Challa campus Muzafarabad.13100 (AJK)",
+      "Public",
+      ""
+    ],
+    [
+      "University of Loralai",
+      "College Road, Loralai at Loralai Zhob Division, Balochistan.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Makran, Panjgur",
+      "Panjgur District Panjgur, Balochistan-Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "Mir Chakar Khan Rind University of Technology, Dera Ghazi Khan",
+      "12-km, Sakhi Sarwar Road, Dera Ghazi Khan, Punjab- Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "Namal University, Mainwali",
+      "Namal University, 30-Km Talagang Road, Mianwali Punjab, Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "National Defense University",
+      "Sector E-9, Islamabad",
+      "Public",
+      ""
+    ],
+    [
+      "NED University of Engineering & Technology",
+      "University Road, Karachi.",
+      "Public",
+      ""
+    ],
+    [
+      "Pakistan Institute of Development Economics",
+      "Pakistan Institute of Development Economics (PIDE), Quaid-i-Azam University Campus, P.O. Box. 1091, Islamabad, 44000, Pakistan.",
+      "Public",
+      ""
+    ],
+    [
+      "Pakistan Institute of Engineering & Applied Sciences",
+      "Nilore, Islamabad, Pakistan.",
+      "Public",
+      ""
+    ],
+    [
+      "Pakistan Institute of Fashion & Design",
+      "51-J/3, Johar Town, Lahore.",
+      "Public",
+      ""
+    ],
+    [
+      "Pakistan Naval Academy",
+      "Pakistan Naval Academy, Karachi",
+      "Public",
+      ""
+    ],
+    [
+      "Quaid-e-Awam University of Engineering, Sciences & Technology",
+      "Quaid-e-Awam University of Engineering, Science & Technology (QUEST), Nawabshah.",
+      "Public",
+      ""
+    ],
+    [
+      "Shaheed Benazir Bhutto City University",
+      "Plot F-201 1st floor & 2nd Floor, Near Site Philips Chowrangi, Labour Square, Site Police Station, Binoria Restaurant, Karachi.",
+      "Private",
+      ""
+    ],
+    [
+      "Shaheed Benazir Bhutto Women University",
+      "Opposite Fort Balahisar near LRH, Peshawar.",
+      "Public",
+      ""
+    ],
+    [
+      "Sindh Madresatul Islam University",
+      "Aiwan-e-Tijarat Road, Karachi",
+      "Public",
+      ""
+    ],
+    [
+      "Sir Syed University of Engineering & Technology",
+      "University Road, Karachi-75300.",
+      "Private",
+      ""
+    ],
+    [
+      "The Sindh Institute of Physical Medicine and Rehabilitation, Karachi",
+      "The Sindh Institute of Physical Medicine and Rehabilitation, Karachi",
+      "Public",
+      ""
+    ],
+    [
+      "The Superior University",
+      "17 K.M Raiwind Road, Lahore.",
+      "Private",
+      ""
+    ],
+    [
+      "University of Home Economics, Lahore",
+      "University of Home Economics, Lahore",
+      "Public",
+      ""
+    ],
+    [
+      "University of Sialkot, Sialkot",
+      "University of Sialkot, 01-Km, Main Daska Road, Sailkot Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "Virtual University of Pakistan",
+      "M.A. Jinnah Campus, Defence Road, Off Raiwind Road, Lahore.",
+      "Public",
+      ""
+    ],
+    [
+      "Mir Chakar Khan Rind University, Sibi Balochistan",
+      "Mir Chakar Khan Rind University, Luni Road, Sibi Balochistan",
+      "Public",
+      ""
+    ],
+    [
+      "Mohi-ud-Din Islamic University",
+      "Mohi-ud-Din Islamic University, Nerian Sharif AJ&K.",
+      "Private",
+      ""
+    ],
+    [
+      "Nishtar Medical University, Multan",
+      "Nishtar Medical University (NMU), Nishtar Road, Gillani Colony, Multan Punjab, Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "Quaid e Azam Institute of Management Sciences Sargodha",
+      "Quaid-e-Azam Institute of Management Sciences (QIMS), Mall Road, Sargodha",
+      "Private",
+      ""
+    ],
+    [
+      "Salim Habib University (Former Barret Hodgson University), Karachi",
+      "The Salim Habib Campus, NC-24, Deh Dih, Korangi Creek, Karachi",
+      "Private",
+      ""
+    ],
+    [
+      "Sindh Agriculture University, Tandojam",
+      "Mirpurkhas-Hyderabad Dual Carriageway, TandoJam, Pakistan.",
+      "Public",
+      ""
+    ],
+    [
+      "Sindh Institute of Management & Technology",
+      "ST-25 , Block 14, Gulistan-e-Johar, Karachi.",
+      "Private",
+      ""
+    ],
+    [
+      "The University of Larkano",
+      "Airport Road Larkano, Sindh, Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "University of Art and Culture, Jamshoro",
+      "Jamshoro Sindh-Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "University of Balochistan",
+      "Sariab Road, Quetta.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Karachi",
+      "University Road, Karachi 75270.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Malakand",
+      "Chakdara, Dir, Lower, Malakand Khyber Pakhtunkhwa",
+      "Public",
+      ""
+    ],
+    [
+      "University of Poonch",
+      "B-65, Housing Scheme, Rawalakot (Azad Kashmir)",
+      "Public",
+      ""
+    ],
+    [
+      "University of Sargodha",
+      "Main Campus University Road, Sargodha.",
+      "Public",
+      ""
+    ],
+    [
+      "Zia-ud-Din University",
+      "4/B, Shahra-e-Ghalib, Block 6, Clifton, Karachi 75600.",
+      "Private",
+      ""
+    ],
+    [
+      "Millennium Institute of Technology and Entrepreneurship, Karachi",
+      "Plot # 10, Sector 47, Korangi Creek Road, Korangi Creek, Karachi-Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "Mukabbir University of Science & Technology, Gujrat",
+      "Bhimber Road, Gujrat, Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "National Textile University",
+      "Sheikhupura Road, Faisalabad.",
+      "Public",
+      ""
+    ],
+    [
+      "National University of Computer & Emerging Sciences",
+      "A.K Brohi Road, Sector H-11/4, Islamabad.",
+      "Private",
+      ""
+    ],
+    [
+      "Pak-Austria Fachhochschule Institute of Applied Sciences and Technology, Haripur",
+      "Mang, Haripur-Khyber Pakhtunkhwa, Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "Qurtaba University of Science & Information Technology",
+      "Sheikh Yousaf Road, D.I Khan.",
+      "Private",
+      ""
+    ],
+    [
+      "Shaheed Zulfiqar Ali Bhutto University of Law",
+      "Chaudry Khaliq-uz-Zaman Road, Near Lilly Bridge, Clifton, Karachi.",
+      "Public",
+      ""
+    ],
+    [
+      "The University of Faisalabad",
+      "4-KM Sargodha Road, Faisalabad.",
+      "Private",
+      ""
+    ],
+    [
+      "The University of Veterinary & Animal Sciences, Swat",
+      "The University of Veterinary & Animal Sciences, Swat Khyber Pakhtunkhwa.",
+      "Public",
+      ""
+    ],
+    [
+      "TIMES University, Multan",
+      "Main Campus, 4-KM Head Muhammad Wala Road, Northern Bypass, Multan-Punjab-Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "University of Buner",
+      "Sowari, Buner, Khyber Pakhtunkhwa",
+      "Public",
+      ""
+    ],
+    [
+      "University of Child Health Sciences, Lahore",
+      "Ferozpur Road, Lahore.",
+      "Public",
+      ""
+    ],
+    [
+      "University of the Punjab",
+      "Quaid-e-Azam Campus, Lahore.",
+      "Public",
+      ""
+    ],
+    [
+      "Mirpur University of Science & Technology",
+      "Mirpur University of Science and Technology (MUST), Admin Block, Allama Iqbal Road, Sector B-3, Mirpur.",
+      "Public",
+      ""
+    ],
+    [
+      "Pakistan Global Institute, Rawat",
+      "Moza Bagha Sheikhan, Rawat, Rawalpindi.",
+      "Private",
+      ""
+    ],
+    [
+      "Qarshi University",
+      "08-km Thokar Niaz baig, Canal Road,Lahore.",
+      "Private",
+      ""
+    ],
+    [
+      "Rawalpindi Medical University",
+      "Tipu Rd, Rawalpindi 46000",
+      "Public",
+      ""
+    ],
+    [
+      "Riphah International University",
+      "Hajj Complex Road, Sector I-14, Islamabad",
+      "Private",
+      ""
+    ],
+    [
+      "Shaheed Allah Buksh Soomro University of Arts, Design and Heritages, Jamshoro",
+      "Sonwillhar Hills, Near East Toll Plaza, Jamshoro, Sindh.",
+      "Public",
+      ""
+    ],
+    [
+      "The Shaikh Ayaz University, Shikarpur Sindh",
+      "Shikarpur, Sindh",
+      "Public",
+      ""
+    ],
+    [
+      "The Women University",
+      "Katchery campus. LMQ Road, Multan.",
+      "Public",
+      ""
+    ],
+    [
+      "UIT University, Karachi",
+      "Street # 13, Abul Hasan Isphahani Road, Block # 7, Gulshan-e-Iqbal, Karachi.",
+      "Private",
+      ""
+    ],
+    [
+      "University of Chenab, Gujrat",
+      "G.T. Road, adjacent Chenab Bridge, Gujrat, Punjab-Pakistan.",
+      "Private",
+      ""
+    ],
+    [
+      "Woman University Swabi",
+      "Guloo Dehri, Topi Road, Swabi",
+      "Public",
+      ""
+    ],
+    [
+      "Metropolitan University Karachi",
+      "Sector 34-A, KDA Schem 33, Main University Road, Malir Cantt, Karachi.",
+      "Private",
+      ""
+    ],
+    [
+      "Nippon Institute of Advanced Sciences, Sheikhupura",
+      "Hiran Minar Road, Sheikhupura-Punjab",
+      "Private",
+      ""
+    ],
+    [
+      "Nur International University",
+      "Chairperson Secretariat,Fatima Memorial Hospital, Shadman, Lahore.",
+      "Private",
+      ""
+    ],
+    [
+      "Preston University, Kohat",
+      "Sector 10 Street 3 KDA Kohat, Kohat, Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "University of Education",
+      "College Road, Township, Lahore.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Science & Technology",
+      "Main Campus Township, Bannu.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Sufism and Modern Sciences, Bhitshah Sindh",
+      "The University of Sufism and Modern Sciences, Bhit Shah, Sindh.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Veterinary & Animal Sciences",
+      "Shaykh Abdul Qadir Jilani Roadd, Lahore 54000.",
+      "Public",
+      ""
+    ],
+    [
+      "National Excellence Institute (NEI), Rawalpindi",
+      "Sea Square, Building No 13, sector B-17, Rawalpindi",
+      "Private",
+      ""
+    ],
+    [
+      "National Skills University, Islamabad",
+      "National Skills University, Faiz Ahmed Faiz Road, H-8/1, Islamabad",
+      "Public",
+      ""
+    ],
+    [
+      "University of Central Punjab",
+      "Khayaban-e-Jinnah Road, Johar Town, Lahore.",
+      "Private",
+      ""
+    ],
+    [
+      "University of Haripur",
+      "Hattar Road, Near Swat Chowk, Tehsil & District Haripur.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Okara",
+      "2 KM Multan Road Renala Khurd By Pass, Okara- Punjab Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "University of Peshawar",
+      "Old Jamrud Road, Peshawar.",
+      "Public",
+      ""
+    ],
+    [
+      "Women University of Azad Jammu & Kashmir",
+      "Women University of Azad Jammu & Kashmir, Bagh Campus",
+      "Public",
+      ""
+    ],
+    [
+      "National Institute of Technology, Lahore",
+      "Gate # 1, Shabbir Sagheer Road, Near DHA Phase 7, Bedian, Lahore-Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "PAF Air War College Institute, Karachi",
+      "PAF Air War College Institute, Karachi",
+      "Public",
+      ""
+    ],
+    [
+      "Pir Mehr Ali Shah Arid Agriculture University",
+      "Shamsabad, Murree Road, Rawalpindi.",
+      "Public",
+      ""
+    ],
+    [
+      "Sohail University, Karachi",
+      "Sohail University, 22-23 Shaheed-e-Millat Road, Karachi-Sindh, Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "The University of Agriculture, Swat",
+      "The University of Agriculture, Swat-Khyber Pakhunkhwa",
+      "Public",
+      ""
+    ],
+    [
+      "University of Engineering & Technology",
+      "Post Box No. 814, Peshawar.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Shangla",
+      "Main Lilownai Road, Alpuri, Shangla District, Khyber Pakhtunkhwa.",
+      "Public",
+      ""
+    ],
+    [
+      "University of South Asia",
+      "47-Tufail Road, Lahore Cantt.",
+      "Private",
+      ""
+    ],
+    [
+      "National University of Medical Sciences",
+      "The Mall Rawalpindi, Paksitan.",
+      "Public",
+      ""
+    ],
+    [
+      "Shaheed Benazir Bhutto University of Veterinary & Animal Sciences",
+      "Main Nawabshah road, Sakrand, District Shaheed Benazirabad.",
+      "Public",
+      ""
+    ],
+    [
+      "Shaheed Benazir Bhutto University, Shaheed Benazirabad",
+      "Civil Lines, Nawabshah.",
+      "Public",
+      ""
+    ],
+    [
+      "South Punjab Institute of Science and Technology, Dera Ghazi Khan",
+      "South Punjab Institute of Science and Technology, Pul Dat Jampur Road, Dera Ghazi Khan",
+      "Private",
+      ""
+    ],
+    [
+      "University of Chakwal, Chakwal",
+      "Chakwal Punjab-Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "University of Engineering and Applied Sciences, Swat",
+      "Street 20, Sector D, Kanju Township, District Swat, Khyber Pakhtunkhwa.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Health Sciences",
+      "Khayaban-e-Jamia Punjab,Lahore-54600",
+      "Public",
+      ""
+    ],
+    [
+      "University of Kamalia",
+      "Main Campus Former QAED Academy, Rajana Road, Kamalia, District Toba Tek Singh",
+      "Public",
+      ""
+    ],
+    [
+      "University of Science and Technology, Lahore",
+      "7-Madina Park, Bedian Road, Lahore Cantt, Punjab-Pakistan.",
+      "Private",
+      ""
+    ],
+    [
+      "University of Turbat",
+      "Overseas Colony, Airport Road, Turbat Balochistan.",
+      "Public",
+      ""
+    ],
+    [
+      "National University of Pakistan",
+      "FGEIs (Cantt/Garrison) Directorate Secretariat, Sir Syed Road, Rawalpindi Cantt.",
+      "Public",
+      ""
+    ],
+    [
+      "National University of Technology (NUTECH), Islamabad",
+      "National University of Technology (NUTECH), IJP Road, Sector I-12, Islamabad.",
+      "Public",
+      ""
+    ],
+    [
+      "Pakistan Military Academy",
+      "Kakul Road, Abbottabad Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "Preston University, Karachi",
+      "Main Campus:15, Banglore Town, Shahrah-e-Faisal,Karachi.",
+      "Private",
+      ""
+    ],
+    [
+      "Shah Abdul Latif University",
+      "Khairpur Mir's, Sindh.",
+      "Public",
+      ""
+    ],
+    [
+      "The Ganj Shakar University, Pakpattan",
+      "The Ganj Shakar University, Pakpattan",
+      "Private",
+      ""
+    ],
+    [
+      "University of Gujrat",
+      "Camp Office, Fawara Chowk, Gujrat.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Gwadar",
+      "Sarawan Avenue, New Town, Phase IV, Gwadar Balochistan.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Lakki Marwat",
+      "Mianwali Road, Lakki Marwat Khyber Pakhtunkhwa, Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "University of Management & Technology",
+      "PO Box 10033, CII, Johar Town, Lahore.",
+      "Private",
+      ""
+    ],
+    [
+      "University of Wah",
+      "Quaid Avenue, The Mall. Wah Cantt.",
+      "Private",
+      ""
+    ],
+    [
+      "Minhaj University",
+      "Near Hamdard Chowk, Township, Lahore.",
+      "Private",
+      ""
+    ],
+    [
+      "Rashid Latif Khan University, Lahore",
+      "Rashid Latif Khan University, Lahore",
+      "Private",
+      ""
+    ],
+    [
+      "Sardar Bahadur Khan Women University",
+      "Bawrery Road, Quetta.",
+      "Public",
+      ""
+    ],
+    [
+      "Sarhad University of Science & Information Technology",
+      "Campus Ring Road LANDI AKHUN AHMAD، Peshawar.",
+      "Private",
+      ""
+    ],
+    [
+      "Shuhada-e-Army Public School University of Technology, Nowshera",
+      "Ex-Adamjee Paper and Board Mills, Amangarh, Nowshera. 24100",
+      "Public",
+      ""
+    ],
+    [
+      "Sir Syed (CASE) Institute of Technology, Islamabad",
+      "Sir Syed (CASE) Institute of Technology, Block A, Multi Garden, Sector B-17, Islamabad, Pakistan.",
+      "Private",
+      ""
+    ],
+    [
+      "The Bolan University of Medical and Health Sciences, Quetta",
+      "The Bolan University of Medical & Health Sciences., Brewery Road (87300), Quetta Balochistan, Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "The Green International University, Lahore",
+      "Bhubtain chowk, Bhobtian Lahore, Punjab Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "The Nazeer Hussain University",
+      "ST-2 Block-4 Federal B Area Karachi.",
+      "Private",
+      ""
+    ],
+    [
+      "University of FATA",
+      "Govt Degree College Darra Adam Khel Akhurwal F.R Kohat, N-55, KPK-Pakistan.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Layyah",
+      "Katchehry Road, Layyah.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Modern Sciences, Tando Muhammad Khan",
+      "Tando Muhammad Khan, Sindh-Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "University of Swat",
+      "G.T Road, Odigram, Swat, Khyber Pakhtunkhwa.",
+      "Public",
+      ""
+    ],
+    [
+      "Multan University of Science & Technology, Multan",
+      "0.5 Km from Nag Shah Chowk, Main Muzaffargarah Road, Multan-Punjab",
+      "Private",
+      ""
+    ],
+    [
+      "National University of Sciences & Technology",
+      "National University of Sciences and Technology. NUST Campus, H-12, Islamabad, Pakistan.",
+      "Public",
+      ""
+    ],
+    [
+      "Newport Institute of Communications & Economics",
+      "40-L, PECHS Block-6, Karachi",
+      "Private",
+      ""
+    ],
+    [
+      "University of Baltistan, Skardu",
+      "Kargil Road, Skardu-Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "University of Engineering & Technology",
+      "GT Road, Lahore-Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "University of Engineering & Technology, Taxila",
+      "University of Engg. & Technology (UET) Taxila.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Kotli",
+      "Kotli, Azad Jammu & Kashmir, Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "University of Sindh",
+      "Campus Rd, Jamshoro, Sindh",
+      "Public",
+      ""
+    ],
+    [
+      "University of Southern Punjab",
+      "Main Campus: 9-KM, Bosan Road Multan, Pakistan.",
+      "Private",
+      ""
+    ],
+    [
+      "University of Swabi",
+      "Anbar Swabi, Ambar, KPK.",
+      "Public",
+      ""
+    ],
+    [
+      "Muhammad Nawaz Shareef University of Agriculture",
+      "Old Shujabad Road, Multan.",
+      "Public",
+      ""
+    ],
+    [
+      "MY University",
+      "MY University, Japan Road, Islamabad.",
+      "Private",
+      ""
+    ],
+    [
+      "National University of Modern Languages",
+      "H-9 Islamabad ,Pakistan.",
+      "Public",
+      ""
+    ],
+    [
+      "Quaid-i-Azam University",
+      "Quaid-i-Azam University Islamabad, 45320, Pakistan.",
+      "Public",
+      ""
+    ],
+    [
+      "Rawalpindi Women University, Rawalpindi",
+      "6th Road, Satellite Town, Rawalpindi, Punjab Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "Shaheed Zulfikar Ali Bhutto Institute of Science & Technology",
+      "90 & 100 Clifton, Karachi 75600.",
+      "Private",
+      ""
+    ],
+    [
+      "Shifa Tameer-e-Millat University",
+      "Pitras Bukhari Road, H-8/4, Islamabad 44000 Pakistan",
+      "Private",
+      ""
+    ],
+    [
+      "Sindh Institute of Medical Sciences",
+      "Civil Hospital Karachi 74200.",
+      "Private",
+      ""
+    ],
+    [
+      "Textile Institute of Pakistan",
+      "Main Campus: EZ/I/P-8, Eastern Zone, Bin Qasim, Karachi.",
+      "Private",
+      ""
+    ],
+    [
+      "The Azad Jammu & Kashmir University of Bhimber",
+      "University of Bhimber, Bhimber, Azad State of Jammu & Kashmir.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Engineering & Technology (UET), Mardan",
+      "University of Engineering & Technology (UET), Mardan",
+      "Public",
+      ""
+    ],
+    [
+      "University of Sahiwal",
+      "Farid Town Road, Sahiwal Punjab Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "Muhammad Ali Jinnah University",
+      "22-E, Block-6, PECHS, Karachi 75400",
+      "Private",
+      ""
+    ],
+    [
+      "Saifee Burhani University, Karachi",
+      "Plot No. ST-3, Allama Rasheed Turabi Road, Block-G, North Nazimabad, Karachi.",
+      "Private",
+      ""
+    ],
+    [
+      "Shaheed Benazir Bhutto Dewan University",
+      "Plot 30-A/1, Sector-23, Korangi Industrial Area, Karachi 74900",
+      "Private",
+      ""
+    ],
+    [
+      "Sukkur IBA University",
+      "Main Campus, Airport Road, Sukkur",
+      "Public",
+      ""
+    ],
+    [
+      "University of Lahore",
+      "1-K.M, Raiwind Road, Lahore.",
+      "Private",
+      ""
+    ],
+    [
+      "Women University Mardan",
+      "PO Box 1212, Canal Road Mardan, KP",
+      "Public",
+      ""
+    ],
+    [
+      "NFC Institute of Engineering & Technology",
+      "Opposite Pak Arab Fertilizers, Khanewal Road, Multan, Punjab-Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "Punjab Tianjin University of Technology, Lahore",
+      "Punjab Tianjin University of Technology (PTUT), Near Green Town Police station, Township, Lahore, Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "Shaheed Benazir Bhutto University",
+      "Sheringal, Upper Dir, Khyber Pakhtunkhwa.",
+      "Public",
+      ""
+    ],
+    [
+      "Shaheed Mohtarma Benazir Bhutto Medical University",
+      "Chandka Medical College, SMBBU, Larkana, Sindh.",
+      "Public",
+      ""
+    ],
+    [
+      "Shaheed Zulfiqar Ali Bhutto Medical University",
+      "Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU), PIMS, G-8/3, Islamabad, 44000",
+      "Public",
+      ""
+    ],
+    [
+      "Thal University, Bhakkar",
+      "University Road, Bhakkar-Punjab",
+      "Public",
+      ""
+    ],
+    [
+      "University of Chitral",
+      "Seen, Lasht Chitral, Khyber Pakhtunkhwa",
+      "Public",
+      ""
+    ],
+    [
+      "University of Mianwali",
+      "University of Mianwali, Punjab Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "University of Rasul-Mandi Bahauddin",
+      "13-km Mandi Bahauddin - Sarai Alamgir Road, Rasul, Mandi Bahauddin, Punjab 50370, Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "National College of Arts",
+      "4-Shahrah-e-Quaid-I-Azam, Lahore.",
+      "Public",
+      ""
+    ],
+    [
+      "National College of Business Administration & Economics",
+      "40-E/1, Gulberg III, Lahore.",
+      "Private",
+      ""
+    ],
+    [
+      "Peoples University of Medical & Health Sciences for Women",
+      "Peoples University of Medical & Health Sciences for Women, Nawabshah 67480 (SBA).",
+      "Public",
+      ""
+    ],
+    [
+      "Preston Institute of Management, Science & Technology",
+      "177/2, IEP Building, Karachi.",
+      "Private",
+      ""
+    ],
+    [
+      "The University of Mirpurkhas",
+      "The University of Mirpurkhas, near BISE MirpurKhas, (Sindh)",
+      "Public",
+      ""
+    ],
+    [
+      "University of Agriculture",
+      "University of Agriculture University Main Rd، Faisalabad, Pakistan.",
+      "Public",
+      ""
+    ],
+    [
+      "University of Jhang",
+      "12 Km Chiniot Road, Jhang Punjab, Pakistan",
+      "Public",
+      ""
+    ],
+    [
+      "University of Narowal",
+      "College Road, Narowal, Pakistan",
+      "Public",
+      ""
+    ]
+  ]
+}

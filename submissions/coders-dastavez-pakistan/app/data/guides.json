@@ -1,0 +1,3173 @@
+[
+  {
+    "id": 0,
+    "en": "B-Form / CRC",
+    "ur": "ب فارم",
+    "path": "/federal/b-form-crc",
+    "area": "federal",
+    "category": "Identity & family",
+    "host": "nadra.gov.pk",
+    "agency": "National Database & Registration Authority (NADRA)",
+    "fee": "Rs 50 – Rs 500",
+    "docs": [
+      "Parent ID",
+      "Birth certificate"
+    ],
+    "steps": [
+      "Check the child's birth entry",
+      "Confirm attendance and biometric requirements by age",
+      "Take original records to NADRA",
+      "Check names and keep the collection token"
+    ],
+    "who": ""
+  },
+  {
+    "id": 1,
+    "en": "Replacement CNIC",
+    "ur": "شناختی کارڈ کی نقل",
+    "path": "/federal/cnic-duplicate",
+    "area": "federal",
+    "category": "Identity & family",
+    "host": "www.nadra.gov.pk",
+    "agency": "National Database & Registration Authority (NADRA)",
+    "fee": "Rs 400 – Rs 2,500",
+    "docs": [
+      "Identity record",
+      "Old CNIC if damaged"
+    ],
+    "steps": [
+      "Select duplicate or reprint in PakID or at NADRA",
+      "Confirm personal details and biometrics",
+      "Pay using a listed channel and track delivery"
+    ],
+    "who": ""
+  },
+  {
+    "id": 2,
+    "en": "Correct a CNIC",
+    "ur": "شناختی کارڈ کی درستی",
+    "path": "/federal/cnic-modification",
+    "area": "federal",
+    "category": "Identity & family",
+    "host": "www.nadra.gov.pk",
+    "agency": "National Database & Registration Authority (NADRA)",
+    "fee": "Rs 400 – Rs 2,500",
+    "docs": [
+      "CNIC",
+      "Proof of change"
+    ],
+    "steps": [
+      "Choose the fields to correct",
+      "Present the document supporting each change",
+      "Review both spellings and sign the revised record"
+    ],
+    "who": ""
+  },
+  {
+    "id": 3,
+    "en": "First CNIC",
+    "ur": "پہلا شناختی کارڈ",
+    "path": "/federal/cnic-new",
+    "area": "federal",
+    "category": "Identity & family",
+    "host": "www.nadra.gov.pk",
+    "agency": "National Database & Registration Authority (NADRA)",
+    "fee": "Rs 0 – Rs 2,500",
+    "docs": [
+      "Verified computerised birth record or citizenship or naturalisation certificate",
+      "Parent or blood relative’s ID number, or NADRA-approved alternative",
+      "CRC or juvenile card if previously registered"
+    ],
+    "steps": [
+      "Pakistani citizens can apply for their first adult card from age 18",
+      "Arrange a parent or blood relative for biometric verification. Ask NADRA about alternatives if none is available",
+      "Present original evidence and complete the photo and biometric checks",
+      "Check the spelling and dates before confirming and keep the receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 4,
+    "en": "CNIC renewal",
+    "ur": "شناختی کارڈ کی تجدید",
+    "path": "/federal/cnic-renewal",
+    "area": "federal",
+    "category": "Identity & family",
+    "host": "www.nadra.gov.pk",
+    "agency": "National Database & Registration Authority (NADRA)",
+    "fee": "Rs 400 – Rs 2,500",
+    "docs": [
+      "CNIC",
+      "Family verification if needed"
+    ],
+    "steps": [
+      "Select renewal in PakID or at a counter",
+      "Choose card type and processing speed",
+      "Review the photograph and biometrics",
+      "Keep the receipt for tracking"
+    ],
+    "who": ""
+  },
+  {
+    "id": 5,
+    "en": "Family registration / FRC",
+    "ur": "خاندانی رجسٹریشن",
+    "path": "/federal/family-registration-certificate",
+    "area": "federal",
+    "category": "Identity & family",
+    "host": "id.nadra.gov.pk",
+    "agency": "National Database & Registration Authority (NADRA)",
+    "fee": "Rs 1,000 – Rs 2,000",
+    "docs": [
+      "CNIC",
+      "Family identity numbers"
+    ],
+    "steps": [
+      "Choose family by birth or marriage",
+      "Check linked relatives on the NADRA record",
+      "Resolve missing links before requesting the certificate"
+    ],
+    "who": ""
+  },
+  {
+    "id": 6,
+    "en": "Juvenile identity card",
+    "ur": "بچوں کا شناختی کارڈ",
+    "path": "/federal/juvenile-card",
+    "area": "federal",
+    "category": "Identity & family",
+    "host": "nadra.gov.pk",
+    "agency": "National Database & Registration Authority (NADRA)",
+    "fee": "",
+    "docs": [
+      "B-Form",
+      "Parent ID"
+    ],
+    "steps": [
+      "Check the child's NADRA details",
+      "Confirm which guardian should attend",
+      "Complete age-specific biometrics and collect the receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 7,
+    "en": "Islamabad domicile",
+    "ur": "اسلام آباد ڈومیسائل",
+    "path": "/ict/domicile",
+    "area": "ict",
+    "category": "Identity & family",
+    "host": "ictadministration.gov.pk",
+    "agency": "Islamabad Capital Territory Administration – Assistant Commissioner (Saddar)",
+    "fee": "Rs 200",
+    "docs": [
+      "Copy of CNIC or smart card issued at least a year ago",
+      "Islamabad residence proof at least a year old",
+      "Electricity or gas bill for the same address",
+      "Owner’s CNIC copy if using a lease",
+      "NOC from the relevant district if the ID shows two addresses"
+    ],
+    "steps": [
+      "If a prior domicile was cancelled in another district, check the ICT one-year waiting rule",
+      "Gather copies and take the originals with you",
+      "Attend the ICT facilitation centre in person and keep your receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 8,
+    "en": "Punjab birth entry",
+    "ur": "پیدائش کا اندراج",
+    "path": "/punjab/birth-certificate",
+    "area": "punjab",
+    "category": "Identity & family",
+    "host": "ekhidmat.punjab.gov.pk",
+    "agency": "e-Khidmat Markaz, Punjab (PITB) – issued by the relevant field office",
+    "fee": "Rs 200",
+    "docs": [
+      "Parent ID",
+      "Birth notification"
+    ],
+    "steps": [
+      "Find the council for the place of birth",
+      "Check whether late registration applies",
+      "Submit the birth evidence",
+      "Review the certificate before requesting a B-Form"
+    ],
+    "who": ""
+  },
+  {
+    "id": 9,
+    "en": "Death registration",
+    "ur": "وفات کا اندراج",
+    "path": "/punjab/death-certificate",
+    "area": "punjab",
+    "category": "Identity & family",
+    "host": "ekhidmat.punjab.gov.pk",
+    "agency": "e-Khidmat Markaz, Punjab (PITB) – issued by the relevant field office",
+    "fee": "Rs 200 – Rs 300",
+    "docs": [
+      "Deceased person's ID",
+      "Death evidence",
+      "Applicant ID"
+    ],
+    "steps": [
+      "Confirm the registering council",
+      "Check reporting time and witness rules",
+      "Present the evidence and review the issued entry"
+    ],
+    "who": ""
+  },
+  {
+    "id": 10,
+    "en": "Punjab domicile",
+    "ur": "پنجاب ڈومیسائل",
+    "path": "/punjab/domicile",
+    "area": "punjab",
+    "category": "Identity & family",
+    "host": "ekhidmat.punjab.gov.pk",
+    "agency": "e-Khidmat Markaz, Punjab (PITB) – issued by the relevant Assistant Commissioner",
+    "fee": "Rs 50 – Rs 300",
+    "docs": [
+      "CNIC",
+      "Residence evidence",
+      "Photographs"
+    ],
+    "steps": [
+      "Confirm district jurisdiction",
+      "Prepare residence and family records",
+      "Apply through a district counter or e-Khidmat",
+      "Keep the reference for collection"
+    ],
+    "who": ""
+  },
+  {
+    "id": 11,
+    "en": "Marriage record",
+    "ur": "شادی کا اندراج",
+    "path": "/punjab/marriage-certificate",
+    "area": "punjab",
+    "category": "Identity & family",
+    "host": "ekhidmat.punjab.gov.pk",
+    "agency": "e-Khidmat Markaz, Punjab (PITB) – issued by the relevant field office",
+    "fee": "",
+    "docs": [
+      "Nikahnama",
+      "Spouses’ IDs"
+    ],
+    "steps": [
+      "Confirm the registrar has forwarded the entry",
+      "Request the certificate from the relevant council",
+      "Review names and date before collection"
+    ],
+    "who": ""
+  },
+  {
+    "id": 12,
+    "en": "Electronic passport",
+    "ur": "الیکٹرانک پاسپورٹ",
+    "path": "/federal/e-passport",
+    "area": "federal",
+    "category": "Passport & travel",
+    "host": "dgip.gov.pk",
+    "agency": "Directorate General of Immigration & Passports (DGI&P), Ministry of Interior",
+    "fee": "Rs 9,000 – Rs 40,500",
+    "docs": [
+      "CNIC",
+      "Previous passport if issued",
+      "Fee receipt"
+    ],
+    "steps": [
+      "Check availability at your passport office",
+      "Choose pages, duration and speed",
+      "Pay through a listed channel",
+      "Attend for identity checks and retain the token"
+    ],
+    "who": ""
+  },
+  {
+    "id": 13,
+    "en": "Lost passport",
+    "ur": "گم شدہ پاسپورٹ",
+    "path": "/federal/passport-lost",
+    "area": "federal",
+    "category": "Passport & travel",
+    "host": "onlinemrp.dgip.gov.pk",
+    "agency": "Directorate General of Immigration & Passports (DGI&P), Ministry of Interior",
+    "fee": "Rs 9,000 – Rs 128,000",
+    "docs": [
+      "CNIC",
+      "Loss report",
+      "Old passport details"
+    ],
+    "steps": [
+      "Report the loss locally",
+      "Confirm the replacement fee and evidence with the office or mission",
+      "Complete the replacement interview and retain the token"
+    ],
+    "who": ""
+  },
+  {
+    "id": 14,
+    "en": "Child passport",
+    "ur": "بچے کا پاسپورٹ",
+    "path": "/federal/passport-minor",
+    "area": "federal",
+    "category": "Passport & travel",
+    "host": "onlinemrp.dgip.gov.pk",
+    "agency": "Directorate General of Immigration & Passports (DGI&P), Ministry of Interior",
+    "fee": "Rs 4,500 – Rs 32,000",
+    "docs": [
+      "Under 10: original CRC or FRC plus one copy. Ages 10–17: updated CRC with photo and fingerprints or juvenile card plus one copy",
+      "Valid original IDs or passports of both parents, or court-appointed guardian, with copies",
+      "Fee receipt",
+      "Previous passport if issued",
+      "Consent, custody or guardianship evidence if applicable"
+    ],
+    "steps": [
+      "Select the child’s ID according to age. Correct any missing details with NADRA first",
+      "In separation, divorce or guardianship cases, check the consent and court document rules with DGI&P",
+      "Choose the passport type and speed, then pay through the designated channel",
+      "The child attends with a parent or court-appointed guardian. Check the recorded details",
+      "Keep the receipt and follow the collection instructions"
+    ],
+    "who": ""
+  },
+  {
+    "id": 15,
+    "en": "Machine-readable passport",
+    "ur": "مشین ریڈ ایبل پاسپورٹ",
+    "path": "/federal/passport-new",
+    "area": "federal",
+    "category": "Passport & travel",
+    "host": "dgip.gov.pk",
+    "agency": "Directorate General of Immigration & Passports (DGI&P), Ministry of Interior",
+    "fee": "Rs 4,500 – Rs 32,000",
+    "docs": [
+      "CNIC",
+      "Fee receipt",
+      "Previous passport if issued"
+    ],
+    "steps": [
+      "Select validity, pages and processing speed",
+      "Pay through an approved channel",
+      "Attend for photograph, fingerprints and interview",
+      "Review the details and retain your tracking slip"
+    ],
+    "who": ""
+  },
+  {
+    "id": 16,
+    "en": "Passport renewal",
+    "ur": "پاسپورٹ کی تجدید",
+    "path": "/federal/passport-renewal",
+    "area": "federal",
+    "category": "Passport & travel",
+    "host": "onlinemrp.dgip.gov.pk",
+    "agency": "Directorate General of Immigration & Passports (DGI&P), Ministry of Interior",
+    "fee": "Rs 4,500 – Rs 40,500",
+    "docs": [
+      "CNIC",
+      "Previous passport",
+      "Fee receipt"
+    ],
+    "steps": [
+      "Check online renewal eligibility",
+      "Choose the booklet and service speed",
+      "Submit a photo and verification documents online or visit the office",
+      "Track the renewed booklet"
+    ],
+    "who": ""
+  },
+  {
+    "id": 17,
+    "en": "Passport progress",
+    "ur": "پاسپورٹ کی پیش رفت",
+    "path": "/federal/passport-tracking",
+    "area": "federal",
+    "category": "Passport & travel",
+    "host": "dgip.gov.pk",
+    "agency": "Directorate General of Immigration & Passports (DGI&P), Ministry of Interior",
+    "fee": "",
+    "docs": [
+      "Passport token"
+    ],
+    "steps": [
+      "Find the tracking number on your receipt",
+      "Check the tracking channel listed by DGI&P",
+      "Follow collection instructions from the issuing office"
+    ],
+    "who": ""
+  },
+  {
+    "id": 18,
+    "en": "Document authentication",
+    "ur": "دستاویزات کی تصدیق",
+    "path": "/federal/document-attestation",
+    "area": "federal",
+    "category": "Overseas",
+    "host": "apostille.mofa.gov.pk",
+    "agency": "Ministry of Foreign Affairs (MOFA), Consular Division",
+    "fee": "Rs 3,000 – Rs 12,000",
+    "docs": [
+      "Original document",
+      "CNIC",
+      "Prior verification if required"
+    ],
+    "steps": [
+      "Confirm the destination accepts the requested authentication",
+      "Complete prior verification with the issuer",
+      "Book the relevant MOFA channel and keep the receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 19,
+    "en": "NICOP application",
+    "ur": "بیرون ملک شناختی کارڈ",
+    "path": "/federal/nicop",
+    "area": "federal",
+    "category": "Overseas",
+    "host": "www.nadra.gov.pk",
+    "agency": "National Database & Registration Authority (NADRA)",
+    "fee": "",
+    "docs": [
+      "Passport",
+      "Family identity numbers",
+      "Residence evidence"
+    ],
+    "steps": [
+      "Check your overseas category",
+      "Choose NICOP in PakID",
+      "Complete document and biometric checks",
+      "Track delivery to the chosen address"
+    ],
+    "who": ""
+  },
+  {
+    "id": 20,
+    "en": "Pakistan Origin Card",
+    "ur": "پاکستان اوریجن کارڈ",
+    "path": "/federal/pakistan-origin-card",
+    "area": "federal",
+    "category": "Overseas",
+    "host": "id.nadra.gov.pk",
+    "agency": "National Database & Registration Authority (NADRA)",
+    "fee": "",
+    "docs": [
+      "Foreign passport",
+      "Proof of Pakistani connection"
+    ],
+    "steps": [
+      "Check the applicable relationship category",
+      "Prepare family or former citizenship evidence",
+      "Apply through PakID and respond to verification requests"
+    ],
+    "who": ""
+  },
+  {
+    "id": 21,
+    "en": "Pakistan visa",
+    "ur": "پاکستانی ویزا",
+    "path": "/federal/pakistan-visa-online",
+    "area": "federal",
+    "category": "Overseas",
+    "host": "visa.nadra.gov.pk",
+    "agency": "Ministry of Interior / Directorate General of Immigration & Passports (DGI&P), Ministry of Interior",
+    "fee": "",
+    "docs": [
+      "Passport",
+      "Photograph",
+      "Travel evidence"
+    ],
+    "steps": [
+      "Select nationality and visit purpose",
+      "Review mission requirements for that visa",
+      "Submit supporting evidence on the visa portal",
+      "Wait for a decision before relying on travel dates"
+    ],
+    "who": ""
+  },
+  {
+    "id": 22,
+    "en": "Employment protector",
+    "ur": "بیرون ملک ملازمت کا تحفظ",
+    "path": "/federal/protector-emigrant",
+    "area": "federal",
+    "category": "Overseas",
+    "host": "beoe.gov.pk",
+    "agency": "Bureau of Emigration & Overseas Employment (BE&OE), Ministry of Overseas Pakistanis & HRD",
+    "fee": "",
+    "docs": [
+      "Passport",
+      "CNIC",
+      "Work visa",
+      "Employment contract"
+    ],
+    "steps": [
+      "Verify the recruiter and contract",
+      "Choose direct employment or promoter processing",
+      "Check insurance and payment requirements",
+      "Complete protector registration before departure"
+    ],
+    "who": ""
+  },
+  {
+    "id": 23,
+    "en": "Roshan Digital Account",
+    "ur": "روشن ڈیجیٹل اکاؤنٹ",
+    "path": "/federal/roshan-digital-account",
+    "area": "federal",
+    "category": "Overseas",
+    "host": "sbp.org.pk",
+    "agency": "State Bank of Pakistan (SBP), with participating commercial banks",
+    "fee": "",
+    "docs": [
+      "Identity record",
+      "Passport",
+      "Income evidence"
+    ],
+    "steps": [
+      "Choose a participating bank from SBP",
+      "Confirm non-resident and currency options",
+      "Complete verification directly with the bank"
+    ],
+    "who": ""
+  },
+  {
+    "id": 24,
+    "en": "Active filer lookup",
+    "ur": "فائلر حیثیت",
+    "path": "/federal/active-taxpayer-list",
+    "area": "federal",
+    "category": "Tax",
+    "host": "e.fbr.gov.pk",
+    "agency": "Federal Board of Revenue (FBR)",
+    "fee": "Rs 1,000 – Rs 20,000",
+    "docs": [
+      "Taxpayer number"
+    ],
+    "steps": [
+      "Open the current active taxpayers list",
+      "Select individual or organisation",
+      "Compare the returned record and relevant year"
+    ],
+    "who": ""
+  },
+  {
+    "id": 25,
+    "en": "Income tax return",
+    "ur": "انکم ٹیکس گوشوارہ",
+    "path": "/federal/income-tax-return",
+    "area": "federal",
+    "category": "Tax",
+    "host": "iris.fbr.gov.pk",
+    "agency": "Federal Board of Revenue (FBR)",
+    "fee": "",
+    "docs": [
+      "Taxpayer number",
+      "Income evidence",
+      "Asset records"
+    ],
+    "steps": [
+      "Select the right year in Iris",
+      "Enter income and applicable tax credits",
+      "Reconcile required wealth information",
+      "Submit and check the completed tasks list"
+    ],
+    "who": ""
+  },
+  {
+    "id": 26,
+    "en": "NTN registration",
+    "ur": "ٹیکس رجسٹریشن",
+    "path": "/federal/ntn-registration",
+    "area": "federal",
+    "category": "Tax",
+    "host": "iris.fbr.gov.pk",
+    "agency": "Federal Board of Revenue (FBR)",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Own contact details",
+      "Business evidence if relevant"
+    ],
+    "steps": [
+      "Select registration in Iris",
+      "Verify contact details directly with FBR",
+      "Complete the registration profile and retain the certificate"
+    ],
+    "who": ""
+  },
+  {
+    "id": 27,
+    "en": "Federal sales tax",
+    "ur": "سیلز ٹیکس",
+    "path": "/federal/sales-tax-registration",
+    "area": "federal",
+    "category": "Tax",
+    "host": "iris.fbr.gov.pk",
+    "agency": "Federal Board of Revenue (FBR)",
+    "fee": "",
+    "docs": [
+      "Taxpayer number",
+      "Bank evidence",
+      "Business address"
+    ],
+    "steps": [
+      "Check the applicable registration category",
+      "Prepare business and premises details",
+      "Complete Iris registration and any required verification"
+    ],
+    "who": ""
+  },
+  {
+    "id": 28,
+    "en": "Federal tax PSID",
+    "ur": "ٹیکس ادائیگی پرچی",
+    "path": "/federal/tax-payment-psid",
+    "area": "federal",
+    "category": "Tax",
+    "host": "iris.fbr.gov.pk",
+    "agency": "Federal Board of Revenue (FBR)",
+    "fee": "",
+    "docs": [
+      "Taxpayer number",
+      "Tax year",
+      "Amount"
+    ],
+    "steps": [
+      "Select tax type and period",
+      "Generate a payment slip and compare the amount",
+      "Pay through an approved provider and retain the receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 29,
+    "en": "KP services tax",
+    "ur": "خیبر پختونخوا سروسز ٹیکس",
+    "path": "/kp/kpra-registration",
+    "area": "kp",
+    "category": "Tax",
+    "host": "kpra.kp.gov.pk",
+    "agency": "Khyber Pakhtunkhwa Revenue Authority (KPRA)",
+    "fee": "",
+    "docs": [
+      "Taxpayer number",
+      "Business evidence"
+    ],
+    "steps": [
+      "Check the KP service classification",
+      "Register the business with KPRA",
+      "Review return periods and keep payment receipts"
+    ],
+    "who": ""
+  },
+  {
+    "id": 30,
+    "en": "Punjab services tax",
+    "ur": "پنجاب سروسز ٹیکس",
+    "path": "/punjab/pra-registration",
+    "area": "punjab",
+    "category": "Tax",
+    "host": "e.pra.punjab.gov.pk",
+    "agency": "Punjab Revenue Authority (PRA)",
+    "fee": "",
+    "docs": [
+      "Taxpayer number",
+      "Business evidence"
+    ],
+    "steps": [
+      "Check the service category with PRA",
+      "Complete provincial registration where applicable",
+      "File for the relevant period and retain acknowledgement"
+    ],
+    "who": ""
+  },
+  {
+    "id": 31,
+    "en": "Professional tax",
+    "ur": "پروفیشنل ٹیکس",
+    "path": "/punjab/professional-tax",
+    "area": "punjab",
+    "category": "Tax",
+    "host": "epay.punjab.gov.pk",
+    "agency": "Excise, Taxation & Narcotics Control Department, Punjab",
+    "fee": "Rs 200 – Rs 100,000",
+    "docs": [
+      "Business evidence",
+      "Assessment notice"
+    ],
+    "steps": [
+      "Identify the district excise office",
+      "Verify profession category and assessment",
+      "Pay the listed demand and keep the receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 32,
+    "en": "Sindh services tax",
+    "ur": "سندھ سروسز ٹیکس",
+    "path": "/sindh/srb-registration",
+    "area": "sindh",
+    "category": "Tax",
+    "host": "e.srb.gos.pk",
+    "agency": "Sindh Revenue Board (SRB)",
+    "fee": "",
+    "docs": [
+      "Taxpayer number",
+      "Business evidence"
+    ],
+    "steps": [
+      "Check classification with SRB",
+      "Register the service provider when required",
+      "Submit periodic returns and verify payments"
+    ],
+    "who": ""
+  },
+  {
+    "id": 33,
+    "en": "Company incorporation",
+    "ur": "کمپنی کی رجسٹریشن",
+    "path": "/federal/company-registration",
+    "area": "federal",
+    "category": "Business",
+    "host": "secp.gov.pk",
+    "agency": "Securities and Exchange Commission of Pakistan (SECP)",
+    "fee": "",
+    "docs": [
+      "Directors’ IDs",
+      "Proposed name",
+      "Registered address"
+    ],
+    "steps": [
+      "Choose the company form",
+      "Check and reserve a name with SECP",
+      "Prepare incorporation papers and declarations",
+      "Submit fees and check the certificate"
+    ],
+    "who": ""
+  },
+  {
+    "id": 34,
+    "en": "Youth business and farm finance",
+    "ur": "نوجوانوں کے لیے قرض",
+    "path": "/federal/pm-youth-loan",
+    "area": "federal",
+    "category": "Business",
+    "host": "pmyp.gov.pk",
+    "agency": "Prime Minister’s Youth Programme",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Business plan",
+      "Cost estimates"
+    ],
+    "steps": [
+      "Review current age, sector and financing rules",
+      "Select the relevant bank and financing tier",
+      "Prepare cost and repayment estimates",
+      "Submit the application and retain the reference"
+    ],
+    "who": ""
+  },
+  {
+    "id": 35,
+    "en": "Sole proprietorship",
+    "ur": "انفرادی کاروبار",
+    "path": "/federal/sole-proprietor-registration",
+    "area": "federal",
+    "category": "Business",
+    "host": "iris.fbr.gov.pk",
+    "agency": "Federal Board of Revenue (FBR)",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Business address",
+      "Bank evidence"
+    ],
+    "steps": [
+      "Identify the proprietor and activity",
+      "Register business particulars in Iris",
+      "Check sector licences and provincial registrations"
+    ],
+    "who": ""
+  },
+  {
+    "id": 36,
+    "en": "Ehsaas Naujawan",
+    "ur": "احساس نوجوان",
+    "path": "/kp/ehsaas-naujawan-loan",
+    "area": "kp",
+    "category": "Business",
+    "host": "ehsaasnaujawan.bok.com.pk",
+    "agency": "Bank of Khyber",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "KP residence evidence",
+      "Business plan"
+    ],
+    "steps": [
+      "Check the current KP financing route",
+      "Review group and guarantor requirements",
+      "Submit the business proposal to the designated partner"
+    ],
+    "who": ""
+  },
+  {
+    "id": 37,
+    "en": "Asaan Karobar Card",
+    "ur": "آسان کاروبار کارڈ",
+    "path": "/punjab/asaan-karobar-card",
+    "area": "punjab",
+    "category": "Business",
+    "host": "akc.punjab.gov.pk",
+    "agency": "Punjab Small Industries Corporation",
+    "fee": "Rs 500 – Rs 25,000",
+    "docs": [
+      "CNIC",
+      "Own contact details",
+      "Business address"
+    ],
+    "steps": [
+      "Review current Punjab scheme rules",
+      "Prepare business and verification details",
+      "Submit through the published portal and track review"
+    ],
+    "who": ""
+  },
+  {
+    "id": 38,
+    "en": "Asaan Karobar Finance",
+    "ur": "آسان کاروبار فنانس",
+    "path": "/punjab/asaan-karobar-finance",
+    "area": "punjab",
+    "category": "Business",
+    "host": "akf.punjab.gov.pk",
+    "agency": "Punjab Small Industries Corporation",
+    "fee": "Rs 5,000 – Rs 10,000",
+    "docs": [
+      "CNIC",
+      "Business plan",
+      "Tax record"
+    ],
+    "steps": [
+      "Check business size and financing tier",
+      "Prepare financial evidence and applicable security details",
+      "Submit through Punjab's financing portal"
+    ],
+    "who": ""
+  },
+  {
+    "id": 39,
+    "en": "Motorway traffic ticket",
+    "ur": "موٹروے چالان",
+    "path": "/federal/motorway-challan",
+    "area": "federal",
+    "category": "Vehicles & driving",
+    "host": "nhmp.gov.pk",
+    "agency": "National Highways & Motorway Police (NHMP)",
+    "fee": "Rs 500 – Rs 10,000",
+    "docs": [
+      "Ticket number",
+      "Vehicle registration"
+    ],
+    "steps": [
+      "Identify the issuing motorway unit",
+      "Verify the amount using the instructions on the ticket",
+      "Use its approved payment route and retain the receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 40,
+    "en": "Islamabad driving licence",
+    "ur": "اسلام آباد ڈرائیونگ لائسنس",
+    "path": "/ict/driving-licence",
+    "area": "ict",
+    "category": "Vehicles & driving",
+    "host": "dlims.islamabadpolice.gov.pk",
+    "agency": "Islamabad Traffic Police (ITP), ICT Police",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Learner permit",
+      "Medical evidence if required"
+    ],
+    "steps": [
+      "Check the ICT test and appointment rules",
+      "Prepare the required licence class documents",
+      "Complete the applicable signs and road tests"
+    ],
+    "who": ""
+  },
+  {
+    "id": 41,
+    "en": "Islamabad traffic notice",
+    "ur": "اسلام آباد چالان",
+    "path": "/ict/e-challan",
+    "area": "ict",
+    "category": "Vehicles & driving",
+    "host": "traffic.islamabadpolice.gov.pk",
+    "agency": "Islamabad Traffic Police (ITP), Islamabad Capital Territory Police",
+    "fee": "",
+    "docs": [
+      "Vehicle registration",
+      "Ticket number"
+    ],
+    "steps": [
+      "Check the ICT traffic portal",
+      "Compare the image, date and registration",
+      "Pay or contact the traffic office about an error"
+    ],
+    "who": ""
+  },
+  {
+    "id": 42,
+    "en": "Islamabad vehicle tax",
+    "ur": "اسلام آباد ٹوکن ٹیکس",
+    "path": "/ict/vehicle-token-tax",
+    "area": "ict",
+    "category": "Vehicles & driving",
+    "host": "islamabadexcise.gov.pk",
+    "agency": "Excise & Taxation Department, Islamabad Capital Territory",
+    "fee": "Rs 500 – Rs 20,000",
+    "docs": [
+      "Vehicle registration",
+      "CNIC"
+    ],
+    "steps": [
+      "Look up the registered vehicle",
+      "Check outstanding years and surcharges",
+      "Pay using the official demand and verify clearance"
+    ],
+    "who": ""
+  },
+  {
+    "id": 43,
+    "en": "Islamabad car records",
+    "ur": "اسلام آباد گاڑی کی تصدیق",
+    "path": "/ict/vehicle-verification",
+    "area": "ict",
+    "category": "Vehicles & driving",
+    "host": "islamabadexcise.gov.pk",
+    "agency": "Excise & Taxation Department, Islamabad Capital Territory",
+    "fee": "",
+    "docs": [
+      "Vehicle registration"
+    ],
+    "steps": [
+      "Open ICT Excise verification",
+      "Enter the registration on the official page",
+      "Compare the chassis and vehicle details before proceeding"
+    ],
+    "who": ""
+  },
+  {
+    "id": 44,
+    "en": "KP driving licence",
+    "ur": "خیبر پختونخوا لائسنس",
+    "path": "/kp/driving-licence",
+    "area": "kp",
+    "category": "Vehicles & driving",
+    "host": "kppolice.gov.pk",
+    "agency": "Khyber Pakhtunkhwa Police (Traffic) / Transport Department, Khyber Pakhtunkhwa",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Learner permit",
+      "Medical evidence if required"
+    ],
+    "steps": [
+      "Check the local traffic licensing branch",
+      "Select vehicle class and check learner requirements",
+      "Attend the required tests and keep the receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 45,
+    "en": "Punjab driving test",
+    "ur": "پنجاب ڈرائیونگ ٹیسٹ",
+    "path": "/punjab/driving-licence-new",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "dlims.punjab.gov.pk",
+    "agency": "Punjab Police (Traffic) – Driving License Information Management System (DLIMS)",
+    "fee": "Rs 50 – Rs 1,850",
+    "docs": [
+      "CNIC",
+      "Learner permit"
+    ],
+    "steps": [
+      "Check learner validity and the waiting period",
+      "Choose a test centre and licence category",
+      "Complete theory and driving tests",
+      "Retain the result and payment record"
+    ],
+    "who": ""
+  },
+  {
+    "id": 46,
+    "en": "Punjab licence renewal",
+    "ur": "پنجاب لائسنس کی تجدید",
+    "path": "/punjab/driving-licence-renewal",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "dlims.punjab.gov.pk",
+    "agency": "Punjab Police (Traffic) – Driving License Information Management System (DLIMS)",
+    "fee": "Rs 200 – Rs 4,625",
+    "docs": [
+      "CNIC",
+      "Previous licence",
+      "Photograph"
+    ],
+    "steps": [
+      "Choose renewal in DLIMS",
+      "Upload supporting records and required medical evidence",
+      "Generate the fee demand and track approval"
+    ],
+    "who": ""
+  },
+  {
+    "id": 47,
+    "en": "Punjab student bikes",
+    "ur": "طلبہ بائیک اسکیم",
+    "path": "/punjab/e-bike-scheme-students",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "bikes.punjab.gov.pk",
+    "agency": "Punjab Transport Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Enrolment evidence",
+      "Driving permit"
+    ],
+    "steps": [
+      "Review the current student intake",
+      "Confirm institution and driving eligibility",
+      "Submit the financing form and check the allocation result"
+    ],
+    "who": ""
+  },
+  {
+    "id": 48,
+    "en": "Punjab camera challan",
+    "ur": "پنجاب ای چالان",
+    "path": "/punjab/e-challan",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "echallan.psca.gop.pk",
+    "agency": "Punjab Safe Cities Authority (PSCA)",
+    "fee": "",
+    "docs": [
+      "Vehicle registration",
+      "Registered owner details"
+    ],
+    "steps": [
+      "Search on the PSCA portal",
+      "Check the violation image and date",
+      "Follow the payment or dispute instructions on the notice"
+    ],
+    "who": ""
+  },
+  {
+    "id": 49,
+    "en": "International driving permit",
+    "ur": "بین الاقوامی ڈرائیونگ پرمٹ",
+    "path": "/punjab/international-driving-permit",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "dlims.punjab.gov.pk",
+    "agency": "Punjab Police (Traffic) – Driving License Information Management System (DLIMS)",
+    "fee": "Rs 400 – Rs 5,550",
+    "docs": [
+      "CNIC",
+      "Passport",
+      "Valid driving licence",
+      "Travel evidence"
+    ],
+    "steps": [
+      "Check the destination's acceptance rules",
+      "Confirm licence validity and local issuing office",
+      "Submit the travel documents and verify the permit dates"
+    ],
+    "who": ""
+  },
+  {
+    "id": 50,
+    "en": "Learner permit",
+    "ur": "لرنر پرمٹ",
+    "path": "/punjab/learner-permit",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "dlims.punjab.gov.pk",
+    "agency": "Punjab Police (Traffic) – Driving License Information Management System (DLIMS)",
+    "fee": "Rs 500",
+    "docs": [
+      "CNIC scans, front and back",
+      "Photograph",
+      "Over 50: medical certificate from a government doctor"
+    ],
+    "steps": [
+      "Check age and vehicle class rules",
+      "Choose learner registration on DLIMS",
+      "Pay through the generated slip",
+      "Save the permit and check the earliest test date"
+    ],
+    "who": ""
+  },
+  {
+    "id": 51,
+    "en": "Licence validity",
+    "ur": "لائسنس کی تصدیق",
+    "path": "/punjab/licence-verification",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "dlims.punjab.gov.pk",
+    "agency": "Punjab Police (Traffic) – Driving License Information Management System (DLIMS)",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Licence number"
+    ],
+    "steps": [
+      "Open the issuing authority's verification page",
+      "Search using the licence details",
+      "Compare status, class and expiry date"
+    ],
+    "who": ""
+  },
+  {
+    "id": 52,
+    "en": "Punjab traffic penalties",
+    "ur": "ٹریفک جرمانہ",
+    "path": "/punjab/traffic-fines",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "echallan.psca.gop.pk",
+    "agency": "Traffic Police Punjab",
+    "fee": "Rs 2,000 – Rs 20,000",
+    "docs": [
+      "Ticket number",
+      "Vehicle registration"
+    ],
+    "steps": [
+      "Identify the ticket issuer",
+      "Check payment reference and deadline",
+      "Use the listed channel and verify payment"
+    ],
+    "who": ""
+  },
+  {
+    "id": 53,
+    "en": "Punjab vehicle registration",
+    "ur": "گاڑی کی رجسٹریشن",
+    "path": "/punjab/vehicle-registration",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "epay.punjab.gov.pk",
+    "agency": "Excise, Taxation & Narcotics Control Department, Punjab",
+    "fee": "Rs 120 – Rs 20,000",
+    "docs": [
+      "CNIC",
+      "Purchase invoice",
+      "Sale certificate"
+    ],
+    "steps": [
+      "Check local or imported vehicle requirements",
+      "Prepare ownership evidence and the fee assessment",
+      "Complete Excise checks and keep the registration reference"
+    ],
+    "who": ""
+  },
+  {
+    "id": 54,
+    "en": "Punjab token tax",
+    "ur": "پنجاب ٹوکن ٹیکس",
+    "path": "/punjab/vehicle-token-tax",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "epay.punjab.gov.pk",
+    "agency": "Excise, Taxation & Narcotics Control Department, Punjab",
+    "fee": "Rs 700 – Rs 20,000",
+    "docs": [
+      "Vehicle registration"
+    ],
+    "steps": [
+      "Look up the vehicle in the tax payment service",
+      "Confirm outstanding years and amount",
+      "Generate the payment slip and verify clearance"
+    ],
+    "who": ""
+  },
+  {
+    "id": 55,
+    "en": "Car ownership transfer",
+    "ur": "گاڑی کی ملکیت کی منتقلی",
+    "path": "/punjab/vehicle-transfer",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "epay.punjab.gov.pk",
+    "agency": "Excise, Taxation & Narcotics Control Department, Punjab",
+    "fee": "Rs 120 – Rs 18,150",
+    "docs": [
+      "CNIC",
+      "Vehicle registration",
+      "Sale agreement"
+    ],
+    "steps": [
+      "Match the physical vehicle to the registered record",
+      "Check unpaid tax and ownership restrictions",
+      "Start the transfer through the official channel",
+      "Complete buyer and seller verification and check the updated record"
+    ],
+    "who": ""
+  },
+  {
+    "id": 56,
+    "en": "Punjab car lookup",
+    "ur": "پنجاب گاڑی کی تصدیق",
+    "path": "/punjab/vehicle-verification",
+    "area": "punjab",
+    "category": "Vehicles & driving",
+    "host": "mtmis.excise.punjab.gov.pk",
+    "agency": "Excise, Taxation & Narcotics Control Department Punjab; Punjab Police / e-Khidmat Markaz; Punjab Safe Cities Authority",
+    "fee": "Rs 500 – Rs 2,000",
+    "docs": [
+      "Vehicle registration"
+    ],
+    "steps": [
+      "Open MTMIS Punjab",
+      "Search by registration",
+      "Compare vehicle identifiers and ask Excise about mismatches"
+    ],
+    "who": ""
+  },
+  {
+    "id": 57,
+    "en": "Sindh traffic ticket",
+    "ur": "سندھ چالان",
+    "path": "/sindh/e-challan",
+    "area": "sindh",
+    "category": "Vehicles & driving",
+    "host": "tracs.sindhpolice.gov.pk",
+    "agency": "Sindh Police — Traffic (TRACS: Traffic Regulation and Citation System)",
+    "fee": "Rs 2,000 – Rs 100,000",
+    "docs": [
+      "Vehicle registration",
+      "Ticket number"
+    ],
+    "steps": [
+      "Open the Sindh traffic notice service",
+      "Match the alleged event to the vehicle",
+      "Follow the payment or review route on the notice"
+    ],
+    "who": ""
+  },
+  {
+    "id": 58,
+    "en": "Sindh vehicle registration",
+    "ur": "سندھ گاڑی کی رجسٹریشن",
+    "path": "/sindh/vehicle-registration",
+    "area": "sindh",
+    "category": "Vehicles & driving",
+    "host": "taxportal.excise.gos.pk",
+    "agency": "Excise, Taxation & Narcotics Control Department, Sindh",
+    "fee": "Rs 2,000",
+    "docs": [
+      "CNIC",
+      "Purchase invoice",
+      "Sale certificate"
+    ],
+    "steps": [
+      "Check the applicable vehicle category",
+      "Present purchase and import papers where applicable",
+      "Confirm fee assessment and complete registration"
+    ],
+    "who": ""
+  },
+  {
+    "id": 59,
+    "en": "Sindh car lookup",
+    "ur": "سندھ گاڑی کی تصدیق",
+    "path": "/sindh/vehicle-verification",
+    "area": "sindh",
+    "category": "Vehicles & driving",
+    "host": "www.excise.gos.pk",
+    "agency": "Excise, Taxation & Narcotics Control Department, Government of Sindh",
+    "fee": "",
+    "docs": [
+      "Vehicle registration"
+    ],
+    "steps": [
+      "Select vehicle type on Sindh Excise",
+      "Enter the registration number",
+      "Compare the ownership and vehicle identifiers"
+    ],
+    "who": ""
+  },
+  {
+    "id": 60,
+    "en": "KP land extract",
+    "ur": "خیبر پختونخوا فرد",
+    "path": "/kp/land-record",
+    "area": "kp",
+    "category": "Land & property",
+    "host": "efard.kplr.gkp.pk",
+    "agency": "Revenue & Estate Department / Board of Revenue, Khyber Pakhtunkhwa",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Land identifiers"
+    ],
+    "steps": [
+      "Check whether the village has digitised records",
+      "Find the relevant service centre or e-Fard route",
+      "Confirm the parcel and obtain the extract"
+    ],
+    "who": ""
+  },
+  {
+    "id": 61,
+    "en": "Apni Chhat Apna Ghar",
+    "ur": "اپنی چھت اپنا گھر",
+    "path": "/punjab/apni-chhat-apna-ghar",
+    "area": "punjab",
+    "category": "Land & property",
+    "host": "acag.punjab.gov.pk",
+    "agency": "Punjab Housing and Town Planning Agency",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Ownership proof",
+      "Household details"
+    ],
+    "steps": [
+      "Review current land size and residence criteria",
+      "Register with the housing programme",
+      "Submit plot and household evidence and track review"
+    ],
+    "who": ""
+  },
+  {
+    "id": 62,
+    "en": "Apni Zameen Apna Ghar",
+    "ur": "اپنی زمین اپنا گھر",
+    "path": "/punjab/apni-zameen-apna-ghar",
+    "area": "punjab",
+    "category": "Land & property",
+    "host": "azag.punjab.gov.pk",
+    "agency": "Punjab Housing and Town Planning Agency",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Residence evidence",
+      "Property declaration"
+    ],
+    "steps": [
+      "Check participating districts and current intake",
+      "Review household ownership restrictions",
+      "Submit the declaration and follow the allocation result"
+    ],
+    "who": ""
+  },
+  {
+    "id": 63,
+    "en": "Punjab Fard",
+    "ur": "پنجاب فرد",
+    "path": "/punjab/fard-land-record",
+    "area": "punjab",
+    "category": "Land & property",
+    "host": "onlinefard.punjab-zameen.gov.pk",
+    "agency": "Punjab Land Records Authority (PLRA)",
+    "fee": "Rs 900 – Rs 4,000",
+    "docs": [
+      "CNIC",
+      "Land identifiers"
+    ],
+    "steps": [
+      "Choose online Fard or a land record centre",
+      "Locate the owner and parcel",
+      "Check the requested share and purpose before obtaining the extract"
+    ],
+    "who": ""
+  },
+  {
+    "id": 64,
+    "en": "Ownership mutation",
+    "ur": "انتقال ملکیت",
+    "path": "/punjab/mutation-intiqal",
+    "area": "punjab",
+    "category": "Land & property",
+    "host": "punjab-zameen.gov.pk",
+    "agency": "Punjab Land Records Authority",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Transfer instrument",
+      "Land identifiers"
+    ],
+    "steps": [
+      "Confirm the transaction type and relevant land office",
+      "Present the registered instrument and verification evidence",
+      "Complete required appearances and check the updated entry"
+    ],
+    "who": ""
+  },
+  {
+    "id": 65,
+    "en": "Punjab property tax",
+    "ur": "پراپرٹی ٹیکس",
+    "path": "/punjab/property-tax",
+    "area": "punjab",
+    "category": "Land & property",
+    "host": "epay.punjab.gov.pk",
+    "agency": "Excise, Taxation & Narcotics Control Department, Punjab",
+    "fee": "",
+    "docs": [
+      "Property reference",
+      "Assessment notice"
+    ],
+    "steps": [
+      "Check property classification and assessment",
+      "Request correction if details differ",
+      "Generate the official payment slip and save the receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 66,
+    "en": "Sindh land search",
+    "ur": "سندھ زمین کا ریکارڈ",
+    "path": "/sindh/land-record",
+    "area": "sindh",
+    "category": "Land & property",
+    "host": "sindhzameen.gos.pk",
+    "agency": "Board of Revenue, Sindh",
+    "fee": "",
+    "docs": [
+      "Land identifiers",
+      "Owner details"
+    ],
+    "steps": [
+      "Select district, taluka and deh",
+      "Search available entries by owner or parcel",
+      "Request a certified record before relying on the result"
+    ],
+    "who": ""
+  },
+  {
+    "id": 67,
+    "en": "Flood housing grant",
+    "ur": "سیلاب متاثرین کی رہائش",
+    "path": "/sindh/sphf-flood-housing-status",
+    "area": "sindh",
+    "category": "Land & property",
+    "host": "www.sphf.gos.pk",
+    "agency": "Sindh People’s Housing for Flood Affectees",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Damage survey reference"
+    ],
+    "steps": [
+      "Check the programme area and survey status",
+      "Verify household details with the designated partner",
+      "Follow inspection and instalment instructions"
+    ],
+    "who": ""
+  },
+  {
+    "id": 68,
+    "en": "Cybercrime report",
+    "ur": "سائبر جرم کی رپورٹ",
+    "path": "/federal/cybercrime-complaint",
+    "area": "federal",
+    "category": "Police",
+    "host": "nccia.gov.pk",
+    "agency": "National Cyber Crime Investigation Agency (NCCIA)",
+    "fee": "",
+    "docs": [
+      "Incident timeline",
+      "Evidence copies"
+    ],
+    "steps": [
+      "Preserve original messages and links safely",
+      "Use the NCCIA complaint channel",
+      "Provide the required incident details privately",
+      "Keep the reference for follow-up"
+    ],
+    "who": ""
+  },
+  {
+    "id": 69,
+    "en": "ICT police certificate",
+    "ur": "اسلام آباد پولیس سرٹیفکیٹ",
+    "path": "/ict/character-certificate",
+    "area": "ict",
+    "category": "Police",
+    "host": "islamabadpolice.gov.pk",
+    "agency": "Islamabad Capital Territory Police",
+    "fee": "Rs 1,000",
+    "docs": [
+      "Original CNIC or B-Form",
+      "Islamabad residence proof",
+      "Original passport",
+      "Affidavit if the ID does not show an Islamabad address"
+    ],
+    "steps": [
+      "Check ICT residence history requirements",
+      "Choose a police facilitation counter",
+      "Submit verification records and retain the collection receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 70,
+    "en": "ICT FIR copy",
+    "ur": "اسلام آباد ایف آئی آر نقل",
+    "path": "/ict/fir-copy",
+    "area": "ict",
+    "category": "Police",
+    "host": "islamabadpolice.gov.pk",
+    "agency": "Islamabad Capital Territory Police",
+    "fee": "Rs 200",
+    "docs": [
+      "CNIC",
+      "FIR details"
+    ],
+    "steps": [
+      "Identify the police station, FIR number and year",
+      "Confirm entitlement to the copy",
+      "Request the record and check the case details"
+    ],
+    "who": ""
+  },
+  {
+    "id": 71,
+    "en": "KP police clearance",
+    "ur": "خیبر پختونخوا پولیس کلیئرنس",
+    "path": "/kp/character-certificate",
+    "area": "kp",
+    "category": "Police",
+    "host": "kppolice.gov.pk",
+    "agency": "Khyber Pakhtunkhwa Police",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Residence evidence",
+      "Photograph"
+    ],
+    "steps": [
+      "Confirm the district verification route",
+      "Provide the required address history",
+      "Track the certificate through the relevant police office"
+    ],
+    "who": ""
+  },
+  {
+    "id": 72,
+    "en": "KP online FIR request",
+    "ur": "آن لائن ایف آئی آر",
+    "path": "/kp/online-fir",
+    "area": "kp",
+    "category": "Police",
+    "host": "complaints.kppolice.gov.pk",
+    "agency": "Khyber Pakhtunkhwa Police",
+    "fee": "",
+    "docs": [
+      "Incident timeline",
+      "Supporting evidence"
+    ],
+    "steps": [
+      "Use emergency services for immediate danger",
+      "Provide the incident location and report on the KP Police channel",
+      "Keep the request reference and confirm formal registration separately"
+    ],
+    "who": ""
+  },
+  {
+    "id": 73,
+    "en": "Punjab character certificate",
+    "ur": "پنجاب کریکٹر سرٹیفکیٹ",
+    "path": "/punjab/character-certificate",
+    "area": "punjab",
+    "category": "Police",
+    "host": "pkm.punjab.gov.pk",
+    "agency": "Punjab Police – Police Khidmat Markaz (PKM)",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Passport if required",
+      "Residence evidence"
+    ],
+    "steps": [
+      "Check Police Khidmat Markaz requirements",
+      "Provide address history and the purpose of the certificate",
+      "Keep the application slip and confirm delivery"
+    ],
+    "who": ""
+  },
+  {
+    "id": 74,
+    "en": "Punjab police complaint",
+    "ur": "پنجاب پولیس شکایت",
+    "path": "/punjab/police-complaint",
+    "area": "punjab",
+    "category": "Police",
+    "host": "punjabpolice.gov.pk",
+    "agency": "Punjab Police – IGP Complaint Center 1787 & Police Khidmat Markaz",
+    "fee": "",
+    "docs": [
+      "Incident timeline",
+      "Prior reference"
+    ],
+    "steps": [
+      "Identify the station or district concerned",
+      "Use the Punjab police complaints channel",
+      "Save the ticket and follow the response"
+    ],
+    "who": ""
+  },
+  {
+    "id": 75,
+    "en": "Sindh character verification",
+    "ur": "سندھ پولیس تصدیق",
+    "path": "/sindh/character-certificate",
+    "area": "sindh",
+    "category": "Police",
+    "host": "prvs.sindhpolice.gov.pk",
+    "agency": "Sindh Police – Police Record Verification System (PRVS)",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Residence evidence",
+      "Photograph"
+    ],
+    "steps": [
+      "Select the Sindh police verification service",
+      "Complete address and purpose details",
+      "Track the result and attend if called"
+    ],
+    "who": ""
+  },
+  {
+    "id": 76,
+    "en": "BISP eligibility",
+    "ur": "بینظیر اہلیت",
+    "path": "/federal/bisp-eligibility",
+    "area": "federal",
+    "category": "Social protection",
+    "host": "8171.bisp.gov.pk",
+    "agency": "Benazir Income Support Programme (BISP)",
+    "fee": "",
+    "docs": [
+      "CNIC"
+    ],
+    "steps": [
+      "Open the official 8171 service",
+      "Check household status directly with BISP",
+      "Visit the designated tehsil desk if a survey is requested"
+    ],
+    "who": ""
+  },
+  {
+    "id": 77,
+    "en": "Kafaalat collection",
+    "ur": "کفالت ادائیگی",
+    "path": "/federal/bisp-kafaalat-payment",
+    "area": "federal",
+    "category": "Social protection",
+    "host": "8171.bisp.gov.pk",
+    "agency": "BISP",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Payment notice"
+    ],
+    "steps": [
+      "Verify the payment notice through BISP",
+      "Attend the designated payment location for verification",
+      "Count the amount and request a receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 78,
+    "en": "Nashonuma support",
+    "ur": "نشوونما پروگرام",
+    "path": "/federal/bisp-nashonuma",
+    "area": "federal",
+    "category": "Social protection",
+    "host": "bisp.gov.pk",
+    "agency": "BISP",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "B-Form if applicable",
+      "Health records"
+    ],
+    "steps": [
+      "Confirm household enrolment and maternal or child criteria",
+      "Visit a participating facilitation centre",
+      "Keep the scheduled check-up record"
+    ],
+    "who": ""
+  },
+  {
+    "id": 79,
+    "en": "NSER survey",
+    "ur": "گھرانے کا سروے",
+    "path": "/federal/bisp-registration",
+    "area": "federal",
+    "category": "Social protection",
+    "host": "8171.bisp.gov.pk",
+    "agency": "Benazir Income Support Programme (BISP)",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Family identity numbers",
+      "Household details"
+    ],
+    "steps": [
+      "Find a BISP registration centre",
+      "Bring current household records for the survey",
+      "Retain the acknowledgement and check status later"
+    ],
+    "who": ""
+  },
+  {
+    "id": 80,
+    "en": "PBM disability support",
+    "ur": "معذوری کی امداد",
+    "path": "/federal/pbm-disability-assistance",
+    "area": "federal",
+    "category": "Social protection",
+    "host": "www.pbm.gov.pk",
+    "agency": "Pakistan Bait-ul-Mal",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Disability certificate",
+      "Income evidence"
+    ],
+    "steps": [
+      "Check the applicable assistance type",
+      "Complete the PBM form with certification",
+      "Submit through a district office and retain the reference"
+    ],
+    "who": ""
+  },
+  {
+    "id": 81,
+    "en": "Sweet Home care",
+    "ur": "سویٹ ہوم",
+    "path": "/federal/pbm-sweet-home",
+    "area": "federal",
+    "category": "Social protection",
+    "host": "www.pbm.gov.pk",
+    "agency": "Pakistan Bait-ul-Mal",
+    "fee": "",
+    "docs": [
+      "B-Form",
+      "Guardian ID",
+      "Family records"
+    ],
+    "steps": [
+      "Contact the nearest participating home",
+      "Check admission age and care requirements",
+      "Present guardianship records for assessment"
+    ],
+    "who": ""
+  },
+  {
+    "id": 82,
+    "en": "Ehsaas Umeed",
+    "ur": "احساس امید کارڈ",
+    "path": "/kp/ehsaas-umeed-card-pwd",
+    "area": "kp",
+    "category": "Social protection",
+    "host": "zmis.swkpk.gov.pk",
+    "agency": "KP Social Welfare Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Disability certificate",
+      "KP residence evidence"
+    ],
+    "steps": [
+      "Check the KP social welfare intake",
+      "Confirm disability registration",
+      "Apply through the current district channel"
+    ],
+    "who": ""
+  },
+  {
+    "id": 83,
+    "en": "Roshan Mustaqbil",
+    "ur": "روشن مستقبل کارڈ",
+    "path": "/kp/roshan-mustaqbil-card-orphans",
+    "area": "kp",
+    "category": "Social protection",
+    "host": "zmis.swkpk.gov.pk",
+    "agency": "KP Social Welfare Department",
+    "fee": "",
+    "docs": [
+      "B-Form",
+      "Guardian ID",
+      "Death certificate"
+    ],
+    "steps": [
+      "Check eligibility for orphan support",
+      "Present household records to the welfare desk",
+      "Track verification through the district office"
+    ],
+    "who": ""
+  },
+  {
+    "id": 84,
+    "en": "Sahara support",
+    "ur": "سہارا کارڈ",
+    "path": "/kp/sahara-card-widows",
+    "area": "kp",
+    "category": "Social protection",
+    "host": "zmis.swkpk.gov.pk",
+    "agency": "KP Social Welfare Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Death certificate",
+      "KP residence evidence"
+    ],
+    "steps": [
+      "Review current widow support criteria",
+      "Verify household records with the district office",
+      "Submit the required declarations and retain acknowledgement"
+    ],
+    "who": ""
+  },
+  {
+    "id": 85,
+    "en": "KP marriage assistance",
+    "ur": "شادی کی امداد",
+    "path": "/kp/zakat-marriage-assistance",
+    "area": "kp",
+    "category": "Social protection",
+    "host": "swkpk.gov.pk",
+    "agency": "KP Zakat Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Income evidence",
+      "Marriage details"
+    ],
+    "steps": [
+      "Check local Zakat committee rules",
+      "Obtain the application and confirm evidence requirements",
+      "Submit for assessment before the relevant deadline"
+    ],
+    "who": ""
+  },
+  {
+    "id": 86,
+    "en": "Aaghosh",
+    "ur": "آغوش پروگرام",
+    "path": "/punjab/aaghosh-program",
+    "area": "punjab",
+    "category": "Social protection",
+    "host": "pspa.punjab.gov.pk",
+    "agency": "Punjab Social Protection Authority",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Health records"
+    ],
+    "steps": [
+      "Check district coverage",
+      "Enrol through the participating health facility",
+      "Keep appointment and registration records for follow-up"
+    ],
+    "who": ""
+  },
+  {
+    "id": 87,
+    "en": "Green Tractor",
+    "ur": "گرین ٹریکٹر",
+    "path": "/punjab/green-tractor-scheme",
+    "area": "punjab",
+    "category": "Social protection",
+    "host": "gts.punjab.gov.pk",
+    "agency": "Punjab Agriculture Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Land identifiers"
+    ],
+    "steps": [
+      "Check the open round and acreage criteria",
+      "Verify the land entry and equipment category",
+      "Submit through the Punjab scheme portal and follow the draw"
+    ],
+    "who": ""
+  },
+  {
+    "id": 88,
+    "en": "Himmat Card",
+    "ur": "ہمت کارڈ",
+    "path": "/punjab/himmat-card",
+    "area": "punjab",
+    "category": "Social protection",
+    "host": "dpmis.punjab.gov.pk",
+    "agency": "Punjab Social Welfare Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Disability certificate"
+    ],
+    "steps": [
+      "Check Punjab disability registration",
+      "Update personal and assessment records with social welfare",
+      "Check selection and card collection instructions"
+    ],
+    "who": ""
+  },
+  {
+    "id": 89,
+    "en": "Kissan Card",
+    "ur": "کسان کارڈ",
+    "path": "/punjab/kissan-card",
+    "area": "punjab",
+    "category": "Social protection",
+    "host": "agripunjab.gov.pk",
+    "agency": "Punjab Agriculture Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Land identifiers",
+      "Own contact details"
+    ],
+    "steps": [
+      "Review current land and SIM rules",
+      "Verify the registered landholding",
+      "Apply through the designated Agriculture Department route"
+    ],
+    "who": ""
+  },
+  {
+    "id": 90,
+    "en": "Livestock Card",
+    "ur": "لائیو اسٹاک کارڈ",
+    "path": "/punjab/livestock-card",
+    "area": "punjab",
+    "category": "Social protection",
+    "host": "plc.punjab.gov.pk",
+    "agency": "Punjab Livestock Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Livestock details"
+    ],
+    "steps": [
+      "Check animal ownership and herd criteria",
+      "Complete the livestock registration checks",
+      "Submit the financing request and verify repayment terms"
+    ],
+    "who": ""
+  },
+  {
+    "id": 91,
+    "en": "Hari Card",
+    "ur": "ہاری کارڈ",
+    "path": "/sindh/benazir-hari-card",
+    "area": "sindh",
+    "category": "Social protection",
+    "host": "cms.benazirharicard.gos.pk",
+    "agency": "Sindh Agriculture Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Land identifiers",
+      "Farming evidence"
+    ],
+    "steps": [
+      "Check Sindh farmer registration requirements",
+      "Supply cultivation and land records",
+      "Follow local verification and card distribution instructions"
+    ],
+    "who": ""
+  },
+  {
+    "id": 92,
+    "en": "Medicine registration",
+    "ur": "دوا کی رجسٹریشن",
+    "path": "/federal/drap-medicine-check",
+    "area": "federal",
+    "category": "Health",
+    "host": "eapp.dra.gov.pk",
+    "agency": "Drug Regulatory Authority of Pakistan (DRAP)",
+    "fee": "",
+    "docs": [
+      "Product name",
+      "Manufacturer"
+    ],
+    "steps": [
+      "Use the DRAP registered product search",
+      "Compare strength, formulation and manufacturer",
+      "Ask DRAP or a pharmacist about unclear results"
+    ],
+    "who": ""
+  },
+  {
+    "id": 93,
+    "en": "Child immunisation",
+    "ur": "بچوں کے حفاظتی ٹیکے",
+    "path": "/federal/epi-child-vaccination",
+    "area": "federal",
+    "category": "Health",
+    "host": "www.epi.gov.pk",
+    "agency": "Federal Directorate of Immunization (FDI), Expanded Programme on Immunization (EPI), Ministry of National Health Services, Regulations & Coordination",
+    "fee": "",
+    "docs": [
+      "Vaccination card if available"
+    ],
+    "steps": [
+      "Identify a participating EPI centre",
+      "Have the vaccinator check the child's record",
+      "Keep the updated card and next appointment"
+    ],
+    "who": ""
+  },
+  {
+    "id": 94,
+    "en": "PBM treatment assistance",
+    "ur": "علاج کی امداد",
+    "path": "/federal/pbm-medical-assistance",
+    "area": "federal",
+    "category": "Health",
+    "host": "www.pbm.gov.pk",
+    "agency": "Pakistan Bait-ul-Mal",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Medical assessment",
+      "Treatment estimate"
+    ],
+    "steps": [
+      "Ask the hospital welfare desk for the PBM process",
+      "Obtain the signed treatment estimate",
+      "Submit the funding request and await confirmation"
+    ],
+    "who": ""
+  },
+  {
+    "id": 95,
+    "en": "Doctor registration",
+    "ur": "ڈاکٹر کی تصدیق",
+    "path": "/federal/pmdc-doctor-verification",
+    "area": "federal",
+    "category": "Health",
+    "host": "pmdc.pk",
+    "agency": "Pakistan Medical & Dental Council (PM&DC)",
+    "fee": "",
+    "docs": [
+      "Doctor name or registration number"
+    ],
+    "steps": [
+      "Use the PMDC practitioner register",
+      "Match the name and registration identifier",
+      "Review licence status and recorded qualifications"
+    ],
+    "who": ""
+  },
+  {
+    "id": 96,
+    "en": "Sehat Sahulat",
+    "ur": "صحت سہولت",
+    "path": "/federal/sehat-sahulat",
+    "area": "federal",
+    "category": "Health",
+    "host": "www.nadra.gov.pk",
+    "agency": "Sehat Sahulat Program, Ministry of National Health Services, Regulations & Coordination (with NADRA)",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Family identity numbers"
+    ],
+    "steps": [
+      "Check programme coverage in your region",
+      "Confirm the hospital and procedure with the programme",
+      "Ask the hospital desk about approval and exclusions before admission"
+    ],
+    "who": ""
+  },
+  {
+    "id": 97,
+    "en": "KP medical grant",
+    "ur": "علاج کے لیے زکوٰۃ",
+    "path": "/kp/zakat-health-care-grant",
+    "area": "kp",
+    "category": "Health",
+    "host": "swkpk.gov.pk",
+    "agency": "KP Zakat Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Medical assessment",
+      "Income evidence"
+    ],
+    "steps": [
+      "Contact the hospital Zakat desk",
+      "Confirm local certification requirements",
+      "Submit the estimate for review"
+    ],
+    "who": ""
+  },
+  {
+    "id": 98,
+    "en": "Public hospital support",
+    "ur": "سرکاری ہسپتال میں مدد",
+    "path": "/punjab/government-hospital-free-treatment",
+    "area": "punjab",
+    "category": "Health",
+    "host": "pshealthpunjab.gov.pk",
+    "agency": "Health and Population Department and Specialized Healthcare & Medical Education Department, Government of the Punjab",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Medical records if available"
+    ],
+    "steps": [
+      "Identify a hospital offering the required service",
+      "Ask the admissions or welfare desk about support",
+      "Confirm the covered items and referral procedure"
+    ],
+    "who": ""
+  },
+  {
+    "id": 99,
+    "en": "Punjab health cover",
+    "ur": "پنجاب صحت کارڈ",
+    "path": "/punjab/health-insurance-card",
+    "area": "punjab",
+    "category": "Health",
+    "host": "pshealthpunjab.gov.pk",
+    "agency": "Punjab Health Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Medical records"
+    ],
+    "steps": [
+      "Check whether the programme covers your district",
+      "Confirm the facility and procedure with its help desk",
+      "Obtain a coverage decision before relying on reimbursement"
+    ],
+    "who": ""
+  },
+  {
+    "id": 100,
+    "en": "Punjab health advice",
+    "ur": "پنجاب ہیلتھ لائن",
+    "path": "/punjab/healthline-1033",
+    "area": "punjab",
+    "category": "Health",
+    "host": "pshealthpunjab.gov.pk",
+    "agency": "Health and Population Department, Government of the Punjab",
+    "fee": "",
+    "docs": [
+      "Location",
+      "Service question"
+    ],
+    "steps": [
+      "Use emergency services for urgent danger",
+      "For routine help call the provincial information line",
+      "Write down the recommended facility and contact details"
+    ],
+    "who": ""
+  },
+  {
+    "id": 101,
+    "en": "Rescue service",
+    "ur": "ریسکیو ۱۱۲۲",
+    "path": "/punjab/rescue-1122-ambulance",
+    "area": "punjab",
+    "category": "Health",
+    "host": "rescue.gov.pk",
+    "agency": "Emergency Services Department (Rescue 1122), Government of the Punjab",
+    "fee": "",
+    "docs": [
+      "Location",
+      "Nearest landmark"
+    ],
+    "steps": [
+      "For immediate danger in a covered area call 1122",
+      "Give the exact location and type of emergency",
+      "Stay on the line and follow dispatcher guidance"
+    ],
+    "who": ""
+  },
+  {
+    "id": 102,
+    "en": "Mamta programme",
+    "ur": "ممتا پروگرام",
+    "path": "/sindh/mamta-mother-child-support",
+    "area": "sindh",
+    "category": "Health",
+    "host": "sspa.gos.pk",
+    "agency": "Sindh Social Protection Authority",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Health records",
+      "B-Form if applicable"
+    ],
+    "steps": [
+      "Check participating Sindh districts",
+      "Ask the designated facility about maternal registration",
+      "Attend scheduled visits and retain your record"
+    ],
+    "who": ""
+  },
+  {
+    "id": 103,
+    "en": "Allama Iqbal Open University",
+    "ur": "علامہ اقبال اوپن یونیورسٹی",
+    "path": "/federal/aiou-admissions",
+    "area": "federal",
+    "category": "Education & exams",
+    "host": "fmbp.aiou.edu.pk",
+    "agency": "Allama Iqbal Open University (AIOU)",
+    "fee": "Rs 4,100 – Rs 60,350",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Photograph"
+    ],
+    "steps": [
+      "Check the current semester prospectus",
+      "Choose a programme and regional centre",
+      "Upload required documents and verify fee acceptance"
+    ],
+    "who": ""
+  },
+  {
+    "id": 104,
+    "en": "Taleemi Wazaif",
+    "ur": "تعلیمی وظائف",
+    "path": "/federal/bisp-taleemi-wazaif",
+    "area": "federal",
+    "category": "Education & exams",
+    "host": "bisp.gov.pk",
+    "agency": "BISP",
+    "fee": "",
+    "docs": [
+      "Parent ID",
+      "B-Form",
+      "School verification"
+    ],
+    "steps": [
+      "Check the household’s Kafaalat status",
+      "Confirm the child's enrolment with school",
+      "Present registration records and check attendance conditions"
+    ],
+    "who": ""
+  },
+  {
+    "id": 105,
+    "en": "HEC degree attestation",
+    "ur": "ڈگری کی تصدیق",
+    "path": "/federal/hec-degree-attestation",
+    "area": "federal",
+    "category": "Education & exams",
+    "host": "eservices.hec.gov.pk",
+    "agency": "Higher Education Commission (HEC)",
+    "fee": "Rs 3,000",
+    "docs": [
+      "Clear scans of both sides of the CNIC",
+      "Scans of the academic documents selected for attestation",
+      "Transcript and any other evidence the portal requests"
+    ],
+    "steps": [
+      "Match names and personal details across your identification and academic records",
+      "Open Degree Attestation in HEC e-Services and enter academic history, campus and registration details",
+      "Select only the documents needed, upload scans, review the undertaking and complete portal payment",
+      "Monitor HEC scrutiny and university verification, then retrieve your electronic attestation certificate"
+    ],
+    "who": ""
+  },
+  {
+    "id": 106,
+    "en": "HEC need-based aid",
+    "ur": "ضرورت پر تعلیمی امداد",
+    "path": "/federal/hec-scholarships",
+    "area": "federal",
+    "category": "Education & exams",
+    "host": "hec.gov.pk",
+    "agency": "Higher Education Commission (HEC)",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Admission record",
+      "Income evidence"
+    ],
+    "steps": [
+      "Check whether the university participates",
+      "Obtain the financial aid form from campus",
+      "Submit household evidence before the local deadline"
+    ],
+    "who": ""
+  },
+  {
+    "id": 107,
+    "en": "IBCC equivalence",
+    "ur": "اسناد کی مساوات",
+    "path": "/federal/ibcc-equivalence",
+    "area": "federal",
+    "category": "Education & exams",
+    "host": "equivalence.ibcc.edu.pk",
+    "agency": "Inter Boards Coordination Commission (IBCC)",
+    "fee": "Rs 1,500 – Rs 12,000",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Verification evidence"
+    ],
+    "steps": [
+      "Identify the qualification and required equivalence level",
+      "Check board verification and subject rules",
+      "Submit the application and follow any document requests"
+    ],
+    "who": ""
+  },
+  {
+    "id": 108,
+    "en": "PBM study aid",
+    "ur": "تعلیمی امداد",
+    "path": "/federal/pbm-education-stipend",
+    "area": "federal",
+    "category": "Education & exams",
+    "host": "www.pbm.gov.pk",
+    "agency": "Pakistan Bait-ul-Mal",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Enrolment evidence",
+      "Fee statement"
+    ],
+    "steps": [
+      "Check the current PBM student rules",
+      "Ask the institution to certify the fee form",
+      "Submit to the relevant PBM office and keep the receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 109,
+    "en": "Youth laptop scheme",
+    "ur": "لیپ ٹاپ اسکیم",
+    "path": "/federal/pm-laptop-scheme",
+    "area": "federal",
+    "category": "Education & exams",
+    "host": "laptop.pmyp.gov.pk",
+    "agency": "HEC",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Enrolment evidence",
+      "Academic records"
+    ],
+    "steps": [
+      "Confirm an active application window",
+      "Check campus and programme eligibility",
+      "Submit the student record and follow focal person verification"
+    ],
+    "who": ""
+  },
+  {
+    "id": 110,
+    "en": "Bahria University",
+    "ur": "بحریہ یونیورسٹی",
+    "path": "/ict/bahria-admissions",
+    "area": "ict",
+    "category": "Education & exams",
+    "host": "cms.bahria.edu.pk",
+    "agency": "Bahria University",
+    "fee": "Rs 8,888 – Rs 185,071",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Photograph"
+    ],
+    "steps": [
+      "Select campus and intake",
+      "Check the programme's entry test rules",
+      "Submit the application and review the merit offer"
+    ],
+    "who": ""
+  },
+  {
+    "id": 111,
+    "en": "COMSATS admissions",
+    "ur": "کامسیٹس داخلہ",
+    "path": "/ict/comsats-admissions",
+    "area": "ict",
+    "category": "Education & exams",
+    "host": "admissions.comsats.edu.pk",
+    "agency": "COMSATS University Islamabad",
+    "fee": "Rs 7,000 – Rs 176,500",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Test result"
+    ],
+    "steps": [
+      "Select campus and degree",
+      "Review accepted test scores and registration dates",
+      "Upload records and monitor the merit list"
+    ],
+    "who": ""
+  },
+  {
+    "id": 112,
+    "en": "FAST admissions",
+    "ur": "فاسٹ داخلہ",
+    "path": "/ict/fast-nuces-admissions",
+    "area": "ict",
+    "category": "Education & exams",
+    "host": "admissions.nu.edu.pk",
+    "agency": "National University of Computer & Emerging Sciences (FAST-NUCES)",
+    "fee": "Rs 2,500 – Rs 30,000",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Photograph"
+    ],
+    "steps": [
+      "Choose campus and programme preferences",
+      "Select the eligible test route",
+      "Confirm the application fee and check the admission decision"
+    ],
+    "who": ""
+  },
+  {
+    "id": 113,
+    "en": "IIUI admissions",
+    "ur": "اسلامی یونیورسٹی داخلہ",
+    "path": "/ict/iiui-admissions",
+    "area": "ict",
+    "category": "Education & exams",
+    "host": "admission.iiu.edu.pk",
+    "agency": "International Islamic University, Islamabad (IIUI)",
+    "fee": "Rs 2,000",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Photograph"
+    ],
+    "steps": [
+      "Review the faculty admission notice",
+      "Select the correct programme and session",
+      "Complete fee verification and check test or interview dates"
+    ],
+    "who": ""
+  },
+  {
+    "id": 114,
+    "en": "QAU undergraduate",
+    "ur": "قائد اعظم یونیورسٹی",
+    "path": "/ict/qau-admissions",
+    "area": "ict",
+    "category": "Education & exams",
+    "host": "ugadmissions.qau.edu.pk",
+    "agency": "Quaid-i-Azam University",
+    "fee": "Rs 2,860",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Domicile if required"
+    ],
+    "steps": [
+      "Check subject and quota criteria",
+      "Choose department preferences",
+      "Submit the records and follow selection deadlines"
+    ],
+    "who": ""
+  },
+  {
+    "id": 115,
+    "en": "KPEF scholarship",
+    "ur": "تعلیمی وظیفہ خیبر پختونخوا",
+    "path": "/kp/kpef-merit-cum-inaffordability-scholarship",
+    "area": "kp",
+    "category": "Education & exams",
+    "host": "ef.kp.gov.pk",
+    "agency": "Khyber Pakhtunkhwa Education Foundation",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "KP domicile",
+      "Academic records",
+      "Income evidence"
+    ],
+    "steps": [
+      "Check merit and financial need rules",
+      "Confirm institutional participation",
+      "Submit evidence by the published closing date"
+    ],
+    "who": ""
+  },
+  {
+    "id": 116,
+    "en": "UET Peshawar",
+    "ur": "یو ای ٹی پشاور",
+    "path": "/kp/uet-peshawar-admissions",
+    "area": "kp",
+    "category": "Education & exams",
+    "host": "admission.uetpeshawar.edu.pk",
+    "agency": "University of Engineering & Technology, Peshawar",
+    "fee": "Rs 2,500",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Test result"
+    ],
+    "steps": [
+      "Check the recognised entry test",
+      "Review admission categories and campus options",
+      "Enter preferences and follow seat allocation"
+    ],
+    "who": ""
+  },
+  {
+    "id": 117,
+    "en": "University of Peshawar",
+    "ur": "جامعہ پشاور",
+    "path": "/kp/uop-admissions",
+    "area": "kp",
+    "category": "Education & exams",
+    "host": "portal.uop.edu.pk",
+    "agency": "University of Peshawar",
+    "fee": "Rs 2,600 – Rs 5,000",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Photograph"
+    ],
+    "steps": [
+      "Open the current intake notice",
+      "Review department requirements",
+      "Submit through the university portal and check merit lists"
+    ],
+    "who": ""
+  },
+  {
+    "id": 118,
+    "en": "GCU Lahore",
+    "ur": "جی سی یونیورسٹی لاہور",
+    "path": "/punjab/gcu-lahore-admissions",
+    "area": "punjab",
+    "category": "Education & exams",
+    "host": "www.gcuonline.pk",
+    "agency": "Government College University, Lahore",
+    "fee": "Rs 500 – Rs 500,000",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Photograph"
+    ],
+    "steps": [
+      "Check degree and subject criteria",
+      "Register for the applicable admission assessment",
+      "Confirm the fee and monitor selection"
+    ],
+    "who": ""
+  },
+  {
+    "id": 119,
+    "en": "Honhaar scholarship",
+    "ur": "ہونہار اسکالرشپ",
+    "path": "/punjab/honhaar-scholarship",
+    "area": "punjab",
+    "category": "Education & exams",
+    "host": "honhaarscholarship.punjabhec.gov.pk",
+    "agency": "Punjab Higher Education Commission",
+    "fee": "",
+    "docs": [
+      "CNIC or B-Form",
+      "Domicile",
+      "Income evidence",
+      "Academic records"
+    ],
+    "steps": [
+      "Check the current scholarship round",
+      "Confirm institution, degree and semester coverage",
+      "Submit academic and household evidence for review"
+    ],
+    "who": ""
+  },
+  {
+    "id": 120,
+    "en": "LUMS admission",
+    "ur": "لمز داخلہ",
+    "path": "/punjab/lums-admissions",
+    "area": "punjab",
+    "category": "Education & exams",
+    "host": "admissions.lums.edu.pk",
+    "agency": "Lahore University of Management Sciences",
+    "fee": "Rs 6,500 – Rs 11,500",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Test result"
+    ],
+    "steps": [
+      "Check the school's testing requirements",
+      "Prepare supporting material and recommendations",
+      "Submit admission and any aid requests by their separate deadlines"
+    ],
+    "who": ""
+  },
+  {
+    "id": 121,
+    "en": "Punjab medical admission",
+    "ur": "پنجاب میڈیکل داخلہ",
+    "path": "/punjab/mbbs-bds-admissions",
+    "area": "punjab",
+    "category": "Education & exams",
+    "host": "public-mbbs.uhs.edu.pk",
+    "agency": "University of Health Sciences (UHS), Lahore",
+    "fee": "Rs 2,000 – Rs 55,000",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Test result",
+      "Domicile"
+    ],
+    "steps": [
+      "Read the current UHS admission notice",
+      "Verify the entrance score and applicable seat category",
+      "Rank college preferences and follow allocation deadlines"
+    ],
+    "who": ""
+  },
+  {
+    "id": 122,
+    "en": "Punjab University and FCIT",
+    "ur": "پنجاب یونیورسٹی داخلہ",
+    "path": "/punjab/pu-admissions",
+    "area": "punjab",
+    "category": "Education & exams",
+    "host": "admissions.pu.edu.pk",
+    "agency": "University of the Punjab",
+    "fee": "Rs 550 – Rs 2,500",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Test result"
+    ],
+    "steps": [
+      "Check the relevant admission test and programme rules",
+      "Apply for the selected departments and shifts",
+      "Confirm payment and monitor each merit list"
+    ],
+    "who": ""
+  },
+  {
+    "id": 123,
+    "en": "UET Lahore and ECAT",
+    "ur": "یو ای ٹی لاہور اور ای کیٹ",
+    "path": "/punjab/uet-lahore-admissions",
+    "area": "punjab",
+    "category": "Education & exams",
+    "host": "admission.uet.edu.pk",
+    "agency": "University of Engineering & Technology, Lahore",
+    "fee": "Rs 1,500 – Rs 74,040",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Photograph"
+    ],
+    "steps": [
+      "Review ECAT subject options and dates",
+      "Register and download the test slip",
+      "Complete the separate degree application and preferences"
+    ],
+    "who": ""
+  },
+  {
+    "id": 124,
+    "en": "University of Karachi",
+    "ur": "جامعہ کراچی",
+    "path": "/sindh/ku-admissions",
+    "area": "sindh",
+    "category": "Education & exams",
+    "host": "uokadmission.edu.pk",
+    "agency": "University of Karachi",
+    "fee": "Rs 3,000 – Rs 5,000",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Photograph"
+    ],
+    "steps": [
+      "Check the departmental admission category",
+      "Complete any required test registration",
+      "Submit the university form and follow selection notices"
+    ],
+    "who": ""
+  },
+  {
+    "id": 125,
+    "en": "NED admissions",
+    "ur": "این ای ڈی داخلہ",
+    "path": "/sindh/ned-admissions",
+    "area": "sindh",
+    "category": "Education & exams",
+    "host": "ugadmissions.neduet.edu.pk",
+    "agency": "NED University of Engineering & Technology",
+    "fee": "Rs 890,000 – Rs 1,100,000",
+    "docs": [
+      "CNIC or B-Form",
+      "Academic records",
+      "Domicile"
+    ],
+    "steps": [
+      "Check admission category and test schedule",
+      "Register and confirm the test slip",
+      "Enter programme choices and check call lists"
+    ],
+    "who": ""
+  },
+  {
+    "id": 126,
+    "en": "BPSC recruitment",
+    "ur": "بلوچستان سرکاری ملازمتیں",
+    "path": "/balochistan/bpsc-jobs",
+    "area": "balochistan",
+    "category": "Public jobs",
+    "host": "bpsc.gob.pk",
+    "agency": "Balochistan Public Service Commission (BPSC)",
+    "fee": "Rs 300 – Rs 2,500",
+    "docs": [
+      "CNIC",
+      "Domicile",
+      "Academic records"
+    ],
+    "steps": [
+      "Find the BPSC advertisement number",
+      "Check local quota and qualification cut-off",
+      "Apply and monitor the examination schedule"
+    ],
+    "who": ""
+  },
+  {
+    "id": 127,
+    "en": "BISP Hunarmand",
+    "ur": "بینظیر ہنرمند",
+    "path": "/federal/bisp-hunarmand",
+    "area": "federal",
+    "category": "Public jobs",
+    "host": "hunarmand.bisp.gov.pk",
+    "agency": "BISP",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Family registration details"
+    ],
+    "steps": [
+      "Confirm household and trainee eligibility",
+      "Choose a participating training centre and trade",
+      "Complete registration and follow selection instructions"
+    ],
+    "who": ""
+  },
+  {
+    "id": 128,
+    "en": "CSS examination",
+    "ur": "سی ایس ایس امتحان",
+    "path": "/federal/css-exam",
+    "area": "federal",
+    "category": "Public jobs",
+    "host": "www.fpsc.gov.pk",
+    "agency": "Federal Public Service Commission (FPSC)",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Domicile",
+      "Degree"
+    ],
+    "steps": [
+      "Check the annual FPSC rules and attempt limits",
+      "Register for the preliminary screening stage",
+      "After qualifying, complete the written examination application"
+    ],
+    "who": ""
+  },
+  {
+    "id": 129,
+    "en": "FPSC vacancies",
+    "ur": "وفاقی ملازمتیں",
+    "path": "/federal/fpsc-jobs",
+    "area": "federal",
+    "category": "Public jobs",
+    "host": "cp.fpsc.gov.pk",
+    "agency": "Federal Public Service Commission (FPSC)",
+    "fee": "Rs 600 – Rs 3,000",
+    "docs": [
+      "CNIC",
+      "Domicile",
+      "Academic records"
+    ],
+    "steps": [
+      "Find the post and case number",
+      "Check age, qualification and experience at closing",
+      "Complete the fee and form and monitor test notices"
+    ],
+    "who": ""
+  },
+  {
+    "id": 130,
+    "en": "Youth skills training",
+    "ur": "نوجوانوں کی تربیت",
+    "path": "/federal/pm-youth-skills-training",
+    "area": "federal",
+    "category": "Public jobs",
+    "host": "nsis.navttc.gov.pk",
+    "agency": "NAVTTC",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Academic records"
+    ],
+    "steps": [
+      "Check the active NAVTTC batch",
+      "Choose a listed institute and trade",
+      "Complete enrolment and verify the selection date"
+    ],
+    "who": ""
+  },
+  {
+    "id": 131,
+    "en": "KPPSC recruitment",
+    "ur": "خیبر پختونخوا ملازمتیں",
+    "path": "/kp/kppsc-jobs",
+    "area": "kp",
+    "category": "Public jobs",
+    "host": "apply.kppsc.gov.pk",
+    "agency": "Khyber Pakhtunkhwa Public Service Commission (KPPSC)",
+    "fee": "Rs 500 – Rs 1,500",
+    "docs": [
+      "CNIC",
+      "Domicile",
+      "Academic records"
+    ],
+    "steps": [
+      "Match the advertised post and zone",
+      "Review qualifications and payment instructions",
+      "Submit the online form and check test dates"
+    ],
+    "who": ""
+  },
+  {
+    "id": 132,
+    "en": "PPSC recruitment",
+    "ur": "پنجاب سرکاری ملازمتیں",
+    "path": "/punjab/ppsc-jobs",
+    "area": "punjab",
+    "category": "Public jobs",
+    "host": "www.ppsc.gop.pk",
+    "agency": "Punjab Public Service Commission (PPSC)",
+    "fee": "Rs 600 – Rs 1,000",
+    "docs": [
+      "CNIC",
+      "Domicile",
+      "Academic records"
+    ],
+    "steps": [
+      "Open the advertised PPSC case",
+      "Check eligibility and generate the payment reference",
+      "Complete the form and retain the application number"
+    ],
+    "who": ""
+  },
+  {
+    "id": 133,
+    "en": "SPSC recruitment",
+    "ur": "سندھ سرکاری ملازمتیں",
+    "path": "/sindh/spsc-jobs",
+    "area": "sindh",
+    "category": "Public jobs",
+    "host": "spsc.gov.pk",
+    "agency": "Sindh Public Service Commission (SPSC)",
+    "fee": "Rs 500",
+    "docs": [
+      "CNIC",
+      "Domicile",
+      "Academic records"
+    ],
+    "steps": [
+      "Check the post and rural or urban allocation",
+      "Update the candidate profile and pay the listed fee",
+      "Submit and check the admission letter"
+    ],
+    "who": ""
+  },
+  {
+    "id": 134,
+    "en": "Electricity bill copy",
+    "ur": "بجلی کا بل",
+    "path": "/federal/electricity-duplicate-bill",
+    "area": "federal",
+    "category": "Utilities & telecom",
+    "host": "bill.pitc.com.pk",
+    "agency": "Power Information Technology Company (PITC) and electricity distribution companies (DISCOs)",
+    "fee": "",
+    "docs": [
+      "Electricity reference number"
+    ],
+    "steps": [
+      "Identify the distribution company on a previous bill",
+      "Open its duplicate bill service and enter the reference",
+      "Compare billing month and consumer details before saving"
+    ],
+    "who": ""
+  },
+  {
+    "id": 135,
+    "en": "Gas bill copy",
+    "ur": "گیس کا بل",
+    "path": "/federal/gas-duplicate-bill",
+    "area": "federal",
+    "category": "Utilities & telecom",
+    "host": "www.sngpl.com.pk",
+    "agency": "Sui Northern Gas Pipelines Limited (SNGPL) and Sui Southern Gas Company (SSGC)",
+    "fee": "",
+    "docs": [
+      "Gas consumer number"
+    ],
+    "steps": [
+      "Identify SNGPL or SSGC from the bill",
+      "Use that distributor's duplicate bill service",
+      "Confirm the billing period and save a copy"
+    ],
+    "who": ""
+  },
+  {
+    "id": 136,
+    "en": "Mobile device registration",
+    "ur": "موبائل کی رجسٹریشن",
+    "path": "/federal/pta-device-registration",
+    "area": "federal",
+    "category": "Utilities & telecom",
+    "host": "dirbs.pta.gov.pk",
+    "agency": "Pakistan Telecommunication Authority (PTA)",
+    "fee": "",
+    "docs": [
+      "Device IMEI",
+      "CNIC or passport"
+    ],
+    "steps": [
+      "Check each IMEI through PTA",
+      "Choose the applicable local or traveller category if registration is needed",
+      "Follow the assessment and verify the final device status"
+    ],
+    "who": ""
+  },
+  {
+    "id": 137,
+    "en": "SIM count",
+    "ur": "سموں کی تعداد",
+    "path": "/federal/pta-sim-check",
+    "area": "federal",
+    "category": "Utilities & telecom",
+    "host": "cnic.sims.pk",
+    "agency": "Pakistan Telecommunication Authority (PTA)",
+    "fee": "Rs 2",
+    "docs": [
+      "CNIC"
+    ],
+    "steps": [
+      "Use the PTA SIM information service",
+      "Review the number of connections by network",
+      "Contact the relevant operator about unknown connections"
+    ],
+    "who": ""
+  },
+  {
+    "id": 138,
+    "en": "Punjab solar panels",
+    "ur": "پنجاب سولر اسکیم",
+    "path": "/punjab/free-solar-panel-scheme",
+    "area": "punjab",
+    "category": "Utilities & telecom",
+    "host": "cmsolarscheme.punjab.gov.pk",
+    "agency": "Punjab Energy Department",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Electricity reference number"
+    ],
+    "steps": [
+      "Check current consumption criteria and intake",
+      "Match the applicant to the electricity connection",
+      "Submit through the official round and follow verification"
+    ],
+    "who": ""
+  },
+  {
+    "id": 139,
+    "en": "Citizen Portal complaint",
+    "ur": "شہری شکایت",
+    "path": "/federal/citizen-portal-complaint",
+    "area": "federal",
+    "category": "Civic & elections",
+    "host": "web.citizenportal.gov.pk",
+    "agency": "Prime Minister's Performance Delivery Unit (PMDU)",
+    "fee": "",
+    "docs": [
+      "Incident timeline",
+      "Supporting evidence"
+    ],
+    "steps": [
+      "Select the relevant department and location",
+      "Describe the issue and requested outcome",
+      "Submit supporting evidence directly and save the complaint number"
+    ],
+    "who": ""
+  },
+  {
+    "id": 140,
+    "en": "Voter and polling lookup",
+    "ur": "ووٹ کی تصدیق",
+    "path": "/federal/ecp-vote-check",
+    "area": "federal",
+    "category": "Civic & elections",
+    "host": "ecp.gov.pk",
+    "agency": "Election Commission of Pakistan (ECP)",
+    "fee": "",
+    "docs": [
+      "CNIC"
+    ],
+    "steps": [
+      "Check ECP's current voter information channel",
+      "Use the official lookup to review electoral area",
+      "Contact the district election office about corrections"
+    ],
+    "who": ""
+  },
+  {
+    "id": 141,
+    "en": "Price complaints",
+    "ur": "قیمتوں کی شکایت",
+    "path": "/federal/overpricing-complaint",
+    "area": "federal",
+    "category": "Civic & elections",
+    "host": "web.citizenportal.gov.pk",
+    "agency": "Prime Minister's Performance Delivery Unit (Pakistan Citizen's Portal); provincial and district administrations",
+    "fee": "",
+    "docs": [
+      "Receipt",
+      "Shop location",
+      "Price evidence"
+    ],
+    "steps": [
+      "Identify the relevant district administration",
+      "Compare the charged amount with the applicable listed price",
+      "Report the difference through the local complaint channel"
+    ],
+    "who": ""
+  },
+  {
+    "id": 142,
+    "en": "Succession documents",
+    "ur": "وراثتی دستاویزات",
+    "path": "/federal/succession-certificate",
+    "area": "federal",
+    "category": "Civic & elections",
+    "host": "nadra.gov.pk",
+    "agency": "National Database & Registration Authority (NADRA)",
+    "fee": "",
+    "docs": [
+      "Death certificate",
+      "Heirs’ IDs",
+      "Asset details"
+    ],
+    "steps": [
+      "Check the authority and document type for the assets",
+      "Prepare heir and property records",
+      "Complete required verification and notice steps",
+      "Seek legal guidance if any claim is disputed"
+    ],
+    "who": ""
+  },
+  {
+    "id": 143,
+    "en": "Dastak doorstep services",
+    "ur": "دستک گھر پر خدمات",
+    "path": "/punjab/maryam-ki-dastak",
+    "area": "punjab",
+    "category": "Civic & elections",
+    "host": "dastak.punjab.gov.pk",
+    "agency": "Punjab Information Technology Board",
+    "fee": "",
+    "docs": [
+      "CNIC",
+      "Service-specific records"
+    ],
+    "steps": [
+      "Check published coverage and available services",
+      "Confirm fees and book the appointment directly",
+      "Verify the facilitator and retain the official receipt"
+    ],
+    "who": ""
+  },
+  {
+    "id": 144,
+    "en": "Punjab price report",
+    "ur": "پنجاب میں گراں فروشی",
+    "path": "/punjab/price-control-complaint",
+    "area": "punjab",
+    "category": "Civic & elections",
+    "host": "punjab.gov.pk",
+    "agency": "Chief Minister's Complaint Center Punjab / District Administration",
+    "fee": "",
+    "docs": [
+      "Receipt",
+      "Shop location",
+      "Price evidence"
+    ],
+    "steps": [
+      "Check the district rate list for the product",
+      "Record the shop, date and amount",
+      "Submit through the Punjab price reporting channel"
+    ],
+    "who": ""
+  },
+  {
+    "id": 145,
+    "en": "Karachi price report",
+    "ur": "کراچی میں گراں فروشی",
+    "path": "/sindh/price-control-complaint",
+    "area": "sindh",
+    "category": "Civic & elections",
+    "host": "commissionerkarachi.gos.pk",
+    "agency": "Commissioner Karachi (Karachi Division administration)",
+    "fee": "",
+    "docs": [
+      "Receipt",
+      "Shop location",
+      "Price evidence"
+    ],
+    "steps": [
+      "Check the Commissioner's current price list",
+      "Compare the product grade and unit",
+      "Send the documented discrepancy to the district complaint desk"
+    ],
+    "who": ""
+  }
+]

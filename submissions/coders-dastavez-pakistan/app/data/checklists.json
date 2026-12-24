@@ -1,0 +1,2948 @@
+{
+  "version": "2026-12-23.2",
+  "currency": "PKR",
+  "checkedOn": "2026-12-23",
+  "ruleFields": [
+    "id",
+    "when",
+    "en",
+    "ur",
+    "paperCopies",
+    "source"
+  ],
+  "sources": {
+    "dgip": "https://dgip.gov.pk/passport/ordinary-passport.php",
+    "process": "https://dgip.gov.pk/passport/process.php",
+    "faq": "https://dgip.gov.pk/faq/faq.php",
+    "crc": "https://www.nadra.gov.pk/identityDocument/juvenile",
+    "charter": "https://www.nadra.gov.pk/assests/downloadsPdf/nadra-services-charter-en.pdf#page=15",
+    "nationalId": "https://www.nadra.gov.pk/identityDocument/cnic",
+    "nadraFees": "https://www.nadra.gov.pk/feeStructure",
+    "birthOffice": "https://lgcd.punjab.gov.pk/system/files/Birth%20and%20Death%20Rules%202025%20Gazettee%20Notification.pdf#page=3",
+    "duplicate": "https://lgcd.punjab.gov.pk/system/files/Notified%20Birth%20Death%20Rules%2C%202025.pdf#page=12",
+    "amendment": "https://lgcd.punjab.gov.pk/Rules",
+    "marriage": "https://lgcd.punjab.gov.pk/faq",
+    "district": "https://sheikhupura.punjab.gov.pk/faqs",
+    "ict": "https://ictadministration.gov.pk/domicile-certificate/",
+    "pkm": "https://lahorepolice.punjab.gov.pk/police-character-certificate",
+    "time": "https://www.punjabpolice.gov.pk/pkm-timeframe",
+    "dlims": "https://dlims.punjab.gov.pk/",
+    "dastak": "https://dastak.punjab.gov.pk/",
+    "excise": "https://excise.punjab.gov.pk/vehicle_registration",
+    "transfer": "https://excise.punjab.gov.pk/system/files/TRANSFER%20OF%20OWNERSHIP%20%28TO%29%20THROUGH%20EPAY_0.pdf#page=2",
+    "pitb": "https://pitb.gov.pk/node/7984",
+    "nad2": "https://www.nadra.gov.pk/identityDocument/cnic?action=renew",
+    "nadra1": "https://www.nadra.gov.pk/identityDocument/cnic?action=reprint",
+    "frc1": "https://www.nadra.gov.pk/identityDocument/certificates/frc",
+    "nicop": "https://www.nadra.gov.pk/identityDocument/nicop?action=new",
+    "pass": "https://dgip.gov.pk/updates/sms-passport-tracking-system.php",
+    "res1": "https://www.dgip.gov.pk/eServices/online-passport.php",
+    "cert1": "https://lahorepolice.punjab.gov.pk/copy-of-fir",
+    "cert2": "https://lahorepolice.punjab.gov.pk/loss-report",
+    "lp": "https://lahorepolice.punjab.gov.pk/tenants-registration",
+    "lp1": "https://lahorepolice.punjab.gov.pk/general-police-verification",
+    "pr2": "https://punjabpolice.gov.pk/index.php/igp_complaint_center_8787",
+    "kt2": "https://www.kppolice.gov.pk/detail.php?pid=45",
+    "vehicle": "https://excise.punjab.gov.pk/node/2847",
+    "dl2": "https://dlims.punjab.gov.pk/index.php/verify",
+    "epay": "https://pitb.gov.pk/node/8459",
+    "sindh1": "https://excise.gos.pk/index.php/online-services",
+    "kt": "https://www.kpexcise.gov.pk/mvregbooks/",
+    "fbr": "https://iris.fbr.gov.pk/",
+    "iris": "https://fbr.gov.pk/categ/register-income-tax/51147/30846/71149",
+    "filer": "https://www.fbr.gov.pk/categ/file-income-tax-return/51147/80860/71160",
+    "tax": "https://www.fbr.gov.pk/categ/income-tax/51147/40850/81157",
+    "hec": "https://www.hec.gov.pk/english/services/students/das/Pages/Degree-Attestation.aspx",
+    "ibcc2": "https://ibcc.edu.pk/attestation/requirements-for-attestation/",
+    "ibcc": "https://ibcc.edu.pk/equivalence-intro/requirements-for-equivalence/",
+    "education": "https://www.hec.gov.pk/english/universities/Pages/DAIs/HEC-recognized-Campuses.aspx",
+    "fund": "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/National%20Scholarships/HEC%20Need%20Based%20Scholarships/HowToApply.aspx",
+    "mofa": "https://attestation.mofa.gov.pk/apostille-checklist",
+    "vote": "https://ecp.gov.pk/storage/files/2/ERp/Instructions%20for%20Voters%20Updated.pdf#page=1",
+    "bill": "https://bill.pitc.com.pk/index",
+    "land2": "https://www.punjab-zameen.gov.pk/fardInfo",
+    "land1": "https://onlinefard.punjab-zameen.gov.pk/verifydocument",
+    "dr": "https://www.pmdc.pk/Home/",
+    "job": "https://www.njp.gov.pk/index.php/faqs",
+    "contact": "https://complaint.pta.gov.pk/Usermanual/User_Manual_CMS_Web.pdf#page=3",
+    "util": "https://complaint.pta.gov.pk/Usermanual/User_Manual_CMS_Web.pdf#page=12"
+  },
+  "services": [
+    {
+      "id": "passport",
+      "en": "First passport",
+      "ur": "پہلا پاسپورٹ",
+      "aliases": [
+        "passport",
+        "pasport",
+        "bachay ka passport",
+        "پاسپورٹ"
+      ],
+      "region": "PK",
+      "office": [
+        "Passport office",
+        "پاسپورٹ آفس"
+      ],
+      "scope": "First application in Pakistan, 36 pages, 5 years, normal priority. Standard family or adult.",
+      "sources": [
+        "dgip",
+        "process",
+        "faq",
+        "crc"
+      ],
+      "fee": [
+        9000,
+        "dgip"
+      ],
+      "time": [
+        14,
+        "working_days_excluding_delivery",
+        "dgip"
+      ],
+      "rules": [
+        [
+          "id10",
+          "age_10_17",
+          "Updated CRC with photograph and fingerprints OR Juvenile Card. Bring the original.",
+          "تصویر اور فنگر پرنٹس والا اصل ب فارم یا اصل جووینائل کارڈ ساتھ لائیں۔",
+          1,
+          "dgip"
+        ],
+        [
+          "id9",
+          "under_10",
+          "Original CRC or Family Registration Certificate",
+          "اصل ب فارم یا فیملی رجسٹریشن سرٹیفکیٹ",
+          1,
+          "dgip"
+        ],
+        [
+          "parents",
+          "minor_standard",
+          "Both parents’ valid original CNICs or passports, with copies",
+          "والدین دونوں کے اصل کارآمد شناختی کارڈ یا پاسپورٹ اور ان کی نقول",
+          null,
+          "dgip"
+        ],
+        [
+          "attend",
+          "minor_standard",
+          "Child attends with a parent",
+          "بچہ والد یا والدہ کے ساتھ آئے۔",
+          0,
+          "dgip"
+        ],
+        [
+          "adult",
+          "adult",
+          "Original valid CNIC or NICOP",
+          "اصل کارآمد شناختی کارڈ یا نائیکوپ",
+          1,
+          "dgip"
+        ],
+        [
+          "noc",
+          "adult_public_employee",
+          "Department NOC for government, semi-government or autonomous body employees",
+          "سرکاری، نیم سرکاری یا خود مختار ادارے کے ملازم کے لیے محکمے کا این او سی",
+          null,
+          "dgip"
+        ],
+        [
+          "dual",
+          "dual_national",
+          "Original foreign passport",
+          "اصل غیر ملکی پاسپورٹ",
+          1,
+          "dgip"
+        ]
+      ],
+      "refer": [
+        "guardianship",
+        "separation_or_divorce",
+        "deceased_parent",
+        "lost_or_previous_passport",
+        "overseas"
+      ],
+      "constraints": [
+        "under_15_only_5_years",
+        "check_e_passport_name_requirements",
+        "check_nadra_photo_rules_for_crc"
+      ],
+      "branches": {
+        "accepted_id": [
+          "passport"
+        ],
+        "choose_crc_has_birth": [
+          "crc",
+          "passport"
+        ],
+        "choose_crc_registered_missing_birth": [
+          "birth",
+          "crc",
+          "passport"
+        ],
+        "birth_unregistered_or_unsure": "refer_to_registrar",
+        "other_id_path": "refer_to_issuer"
+      },
+      "g": 1,
+      "type": "plan"
+    },
+    {
+      "id": "crc",
+      "en": "B-Form / CRC",
+      "ur": "ب فارم",
+      "aliases": [
+        "b form",
+        "bay form",
+        "child registration",
+        "crc",
+        "بے فارم"
+      ],
+      "region": "PK",
+      "office": [
+        "NADRA Registration Centre",
+        "نادرا رجسٹریشن سینٹر"
+      ],
+      "scope": "New registration, child born in Pakistan, standard parent case.",
+      "sources": [
+        "crc",
+        "charter",
+        "nadraFees"
+      ],
+      "fee": [
+        50,
+        "nadraFees"
+      ],
+      "time": [
+        7,
+        "days",
+        "nadraFees"
+      ],
+      "rules": [
+        [
+          "birth_record",
+          "always",
+          "Computerised birth certificate from relevant council, municipality or cantonment",
+          "متعلقہ یونین کونسل، بلدیہ یا چھاؤنی کا کمپیوٹرائزڈ پیدائش سرٹیفکیٹ",
+          null,
+          "crc"
+        ],
+        [
+          "nikah",
+          "always",
+          "Registered Nikah Nama of the parents",
+          "والدین کا رجسٹرڈ نکاح نامہ",
+          null,
+          "charter"
+        ],
+        [
+          "parent_id",
+          "always",
+          "One parent’s valid original CNIC or NICOP",
+          "والد یا والدہ کا اصل کارآمد شناختی کارڈ یا نائیکوپ",
+          null,
+          "charter"
+        ],
+        [
+          "present",
+          "over_3_or_passport",
+          "Bring the child for the applicable photo or biometrics",
+          "تصویر یا بایومیٹرک تصدیق کے لیے بچے کو ساتھ لائیں۔",
+          0,
+          "crc"
+        ]
+      ],
+      "refer": [
+        "born_abroad",
+        "non_parent",
+        "modification_or_reprint"
+      ],
+      "g": 0,
+      "type": "plan"
+    },
+    {
+      "id": "birth",
+      "en": "Birth certificate copy",
+      "ur": "پیدائش کے سرٹیفکیٹ کی نقل",
+      "aliases": [
+        "birth certificate",
+        "paidaish",
+        "janam parchi",
+        "پیدائش"
+      ],
+      "region": "PK-PB",
+      "office": [
+        "Union Council holding the birth record",
+        "متعلقہ یونین کونسل"
+      ],
+      "scope": "Punjab Union Council record, already registered. Confirm duplicate procedure at the issuing office.",
+      "sources": [
+        "birthOffice",
+        "duplicate",
+        "amendment"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "record",
+          "already_registered",
+          "Ask the council that registered the birth for a duplicate.",
+          "جس یونین کونسل میں پیدائش درج ہے وہاں سے نقل کا طریقہ معلوم کریں۔",
+          0,
+          "duplicate"
+        ]
+      ],
+      "refer": [
+        "never_registered",
+        "unsure",
+        "cantonment",
+        "correction"
+      ],
+      "completion": "office_confirmation",
+      "g": 0,
+      "type": "plan"
+    },
+    {
+      "id": "cnic",
+      "en": "First CNIC",
+      "ur": "پہلا شناختی کارڈ",
+      "aliases": [
+        "id card",
+        "shanakhti card",
+        "cnic",
+        "شناختی کارڈ"
+      ],
+      "region": "PK",
+      "office": [
+        "NADRA Registration Centre",
+        "نادرا رجسٹریشن سینٹر"
+      ],
+      "scope": "Age 18+, first standard CNIC, normal priority, with family record.",
+      "sources": [
+        "nationalId",
+        "nadraFees"
+      ],
+      "fee": [
+        0,
+        "nadraFees"
+      ],
+      "time": [
+        15,
+        "days",
+        "nadraFees"
+      ],
+      "rules": [
+        [
+          "kin",
+          "always",
+          "Parent or blood relative’s ID number for NADRA",
+          "نادرا کے لیے والدین یا خونی رشتہ دار کا شناختی کارڈ نمبر",
+          null,
+          "nationalId"
+        ],
+        [
+          "proof",
+          "always",
+          "Verified computerised birth certificate or citizenship or naturalisation certificate",
+          "تصدیق شدہ کمپیوٹرائزڈ پیدائش سرٹیفکیٹ یا شہریت کا سرٹیفکیٹ",
+          null,
+          "nationalId"
+        ],
+        [
+          "verification",
+          "always",
+          "Parent or blood relative’s biometric verification or permitted form attestation",
+          "والدین یا خونی رشتہ دار کی بایومیٹرک تصدیق یا ضابطے کے مطابق فارم کی تصدیق",
+          0,
+          "nationalId"
+        ]
+      ],
+      "refer": [
+        "no_blood_relative",
+        "smart_card",
+        "renewal",
+        "under_18"
+      ],
+      "g": 0,
+      "type": "plan"
+    },
+    {
+      "id": "marriage",
+      "en": "Marriage certificate",
+      "ur": "شادی کا سرٹیفکیٹ",
+      "aliases": [
+        "nikah",
+        "nikkah nama",
+        "shadi",
+        "نکاح نامہ"
+      ],
+      "region": "PK-PB",
+      "office": [
+        "Relevant Union Council or Municipal Committee",
+        "متعلقہ یونین کونسل یا میونسپل کمیٹی"
+      ],
+      "scope": "Registered Nikah, computerised certificate from the local council.",
+      "sources": [
+        "marriage",
+        "district"
+      ],
+      "fee": [
+        300,
+        "marriage"
+      ],
+      "time": [
+        3,
+        "approx_working_days",
+        "marriage"
+      ],
+      "rules": [
+        [
+          "nikah",
+          "always",
+          "Copy of the registered Nikah Nama",
+          "رجسٹرڈ نکاح نامے کی نقل",
+          1,
+          "marriage"
+        ],
+        [
+          "spouses",
+          "always",
+          "Identity cards of both spouses",
+          "میاں بیوی کے شناختی کارڈ",
+          null,
+          "marriage"
+        ],
+        [
+          "parents",
+          "always",
+          "Copies of the parents’ CNICs for both spouses",
+          "دونوں کے والدین کے شناختی کارڈ کی نقول",
+          null,
+          "marriage"
+        ]
+      ],
+      "refer": [
+        "unregistered_marriage"
+      ],
+      "g": 0,
+      "type": "plan"
+    },
+    {
+      "id": "domicile",
+      "en": "Islamabad domicile",
+      "ur": "اسلام آباد ڈومیسائل",
+      "aliases": [
+        "domicile",
+        "domisile",
+        "ڈومیسائل"
+      ],
+      "region": "PK-IS",
+      "office": [
+        "Citizen Facilitation Center, Islamabad",
+        "شہری سہولت مرکز، اسلام آباد"
+      ],
+      "scope": "New ICT domicile, in person. Bring originals.",
+      "sources": [
+        "ict"
+      ],
+      "fee": [
+        200,
+        "ict"
+      ],
+      "time": [
+        7,
+        "days",
+        "ict"
+      ],
+      "rules": [
+        [
+          "cnic",
+          "always",
+          "Copy of applicant’s CNIC or smart card, at least one year old",
+          "درخواست گزار کے کم از کم ایک سال پرانے شناختی کارڈ کی نقل",
+          1,
+          "ict"
+        ],
+        [
+          "residence",
+          "always",
+          "Copy of Islamabad residence proof at least one year old",
+          "اسلام آباد میں رہائش کے کم از کم ایک سال پرانے ثبوت کی نقل",
+          1,
+          "ict"
+        ],
+        [
+          "bill",
+          "always",
+          "One electricity or gas bill for that address",
+          "اسی پتے کا بجلی یا گیس کا ایک بل",
+          null,
+          "ict"
+        ],
+        [
+          "noc",
+          "dual_address",
+          "NOC from the other district",
+          "دوسرے ضلع کا این او سی",
+          null,
+          "ict"
+        ],
+        [
+          "owner",
+          "lease",
+          "Include the owner’s CNIC copy with the lease",
+          "کرایہ نامے کے ساتھ مالک کے شناختی کارڈ کی نقل لگائیں۔",
+          1,
+          "ict"
+        ],
+        [
+          "appear",
+          "always",
+          "Attend in person with originals",
+          "اصل دستاویزات کے ساتھ خود حاضر ہوں۔",
+          0,
+          "ict"
+        ]
+      ],
+      "refer": [
+        "previous_domicile_in_other_district",
+        "residence_under_one_year"
+      ],
+      "g": 5,
+      "type": "plan"
+    },
+    {
+      "id": "police",
+      "en": "Police character certificate",
+      "ur": "پولیس کریکٹر سرٹیفکیٹ",
+      "aliases": [
+        "character certificate",
+        "police",
+        "کردار",
+        "پولیس"
+      ],
+      "region": "PK-PB",
+      "office": [
+        "Police Khidmat Markaz",
+        "پولیس خدمت مرکز"
+      ],
+      "scope": "Applicant in Pakistan applying in person for their own certificate.",
+      "sources": [
+        "pkm",
+        "time"
+      ],
+      "fee": null,
+      "time": [
+        3,
+        "working_days_after_application",
+        "time"
+      ],
+      "rules": [
+        [
+          "identity",
+          "always",
+          "Original CNIC or B-Form, with a copy",
+          "اصل شناختی کارڈ یا ب فارم اور ایک نقل",
+          1,
+          "pkm"
+        ],
+        [
+          "passport",
+          "always",
+          "Original passport and a copy",
+          "اصل پاسپورٹ اور ایک نقل",
+          1,
+          "pkm"
+        ],
+        [
+          "affidavit",
+          "always",
+          "Affidavit",
+          "بیانِ حلفی",
+          null,
+          "pkm"
+        ]
+      ],
+      "refer": [
+        "abroad",
+        "relative_applying"
+      ],
+      "g": 3,
+      "type": "plan"
+    },
+    {
+      "id": "learner",
+      "en": "Learner’s permit",
+      "ur": "لرنر ڈرائیونگ پرمٹ",
+      "aliases": [
+        "learner",
+        "driving",
+        "license",
+        "licence",
+        "لائسنس"
+      ],
+      "region": "PK-PB",
+      "office": [
+        "DLIMS online via Dastak",
+        "دستک پر آن لائن ڈرائیونگ لائسنس سروس"
+      ],
+      "scope": "Punjab online learner application. Pay only on the official platform.",
+      "sources": [
+        "dlims",
+        "dastak"
+      ],
+      "fee": [
+        500,
+        "dlims"
+      ],
+      "feeUnit": "per_category",
+      "time": null,
+      "rules": [
+        [
+          "photo",
+          "always",
+          "Clear digital face photograph",
+          "چہرے کی واضح تصویر",
+          0,
+          "dlims"
+        ],
+        [
+          "cnic",
+          "always",
+          "Digital images of both sides of the original CNIC",
+          "اصل شناختی کارڈ کے دونوں رخ کی تصاویر",
+          0,
+          "dlims"
+        ],
+        [
+          "medical",
+          "age_over_50",
+          "Medical certificate signed by a government doctor",
+          "سرکاری ڈاکٹر کا دستخط شدہ میڈیکل سرٹیفکیٹ",
+          0,
+          "dlims"
+        ]
+      ],
+      "refer": [
+        "in_person",
+        "commercial_category"
+      ],
+      "g": 2,
+      "type": "plan"
+    },
+    {
+      "id": "vehicle",
+      "en": "Vehicle transfer",
+      "ur": "گاڑی کی ملکیت کی منتقلی",
+      "aliases": [
+        "gari",
+        "gaari",
+        "car transfer",
+        "گاڑی",
+        "ٹرانسفر"
+      ],
+      "region": "PK-PB",
+      "office": [
+        "Punjab Excise and ePay Punjab",
+        "پنجاب ایکسائز اور ای پے پنجاب"
+      ],
+      "scope": "Punjab private vehicle, ordinary sale. Amount depends on vehicle and dues.",
+      "sources": [
+        "excise",
+        "transfer",
+        "pitb"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "to",
+          "always",
+          "Prescribed transfer order form",
+          "ملکیت کی منتقلی کا مقررہ فارم",
+          null,
+          "excise"
+        ],
+        [
+          "seller",
+          "always",
+          "Seller’s CNIC copy",
+          "فروخت کنندہ کے شناختی کارڈ کی نقل",
+          1,
+          "excise"
+        ],
+        [
+          "buyer",
+          "always",
+          "Buyer’s CNIC copy",
+          "خریدار کے شناختی کارڈ کی نقل",
+          1,
+          "excise"
+        ],
+        [
+          "witnesses",
+          "always",
+          "Copies of witnesses’ identity documents",
+          "گواہوں کی شناختی دستاویزات کی نقول",
+          null,
+          "excise"
+        ],
+        [
+          "registration",
+          "always",
+          "Original registration certificate with current token tax record",
+          "ٹوکن ٹیکس کی تازہ ادائیگی کے ساتھ اصل رجسٹریشن سرٹیفکیٹ",
+          null,
+          "excise"
+        ],
+        [
+          "file",
+          "file_return_scheme",
+          "Original vehicle registration file",
+          "گاڑی کی اصل رجسٹریشن فائل",
+          null,
+          "excise"
+        ],
+        [
+          "biometrics",
+          "always",
+          "Buyer and seller biometric verification",
+          "خریدار اور فروخت کنندہ دونوں کی بایومیٹرک تصدیق",
+          0,
+          "transfer"
+        ]
+      ],
+      "refer": [
+        "financed",
+        "inheritance",
+        "other_province"
+      ],
+      "g": 2,
+      "type": "plan"
+    },
+    {
+      "id": "renewid",
+      "g": 0,
+      "region": "PK",
+      "en": "Renew CNIC",
+      "ur": "شناختی کارڈ کی تجدید",
+      "type": "guide",
+      "sources": [
+        "nad2"
+      ],
+      "aliases": [
+        "cnic",
+        "renewal",
+        "expiry",
+        "cnic renewal expiry"
+      ],
+      "office": [
+        "NADRA · PakID",
+        "نادرا · پاک آئی ڈی"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Have your current CNIC number ready for NADRA",
+          "موجودہ شناختی کارڈ نمبر نادرا کے لیے تیار رکھیں",
+          null,
+          "nad2"
+        ],
+        [
+          "step2",
+          "always",
+          "Choose renewal in PakID and follow the identity checks",
+          "پاک آئی ڈی میں تجدید منتخب کر کے شناخت کی تصدیق کریں",
+          null,
+          "nad2"
+        ],
+        [
+          "step3",
+          "always",
+          "Review the requested documents and fee before submitting",
+          "درکار دستاویزات اور فیس دیکھ کر درخواست جمع کریں",
+          null,
+          "nad2"
+        ]
+      ]
+    },
+    {
+      "id": "reprint",
+      "g": 0,
+      "region": "PK",
+      "en": "Replace a lost CNIC",
+      "ur": "گم شدہ شناختی کارڈ",
+      "type": "guide",
+      "sources": [
+        "nadra1"
+      ],
+      "aliases": [
+        "duplicate",
+        "gum",
+        "shanakhti",
+        "card",
+        "reprint",
+        "stolen",
+        "duplicate gum shanakhti card reprint stolen"
+      ],
+      "office": [
+        "NADRA · PakID",
+        "نادرا · پاک آئی ڈی"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Choose reprint for a lost, stolen or damaged card",
+          "گم شدہ، چوری یا خراب کارڈ کے لیے دوبارہ اجرا منتخب کریں",
+          null,
+          "nadra1"
+        ],
+        [
+          "step2",
+          "always",
+          "Use your existing CNIC number only with NADRA",
+          "موجودہ شناختی کارڈ نمبر صرف نادرا کو دیں",
+          null,
+          "nadra1"
+        ],
+        [
+          "step3",
+          "always",
+          "Review delivery and processing options before paying",
+          "ادائیگی سے پہلے ترسیل اور مدت دیکھیں",
+          null,
+          "nadra1"
+        ]
+      ]
+    },
+    {
+      "id": "frc",
+      "g": 0,
+      "region": "PK",
+      "en": "Family Registration Certificate",
+      "ur": "فیملی رجسٹریشن سرٹیفکیٹ",
+      "type": "guide",
+      "sources": [
+        "frc1"
+      ],
+      "aliases": [
+        "frc",
+        "khandan",
+        "family",
+        "tree",
+        "frc khandan family tree"
+      ],
+      "office": [
+        "NADRA",
+        "نادرا"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Choose the family record by birth, marriage or adoption",
+          "پیدائش، شادی یا گود لینے کے مطابق ریکارڈ منتخب کریں",
+          null,
+          "frc1"
+        ],
+        [
+          "step2",
+          "always",
+          "Check that family members have NADRA identification numbers",
+          "گھر والوں کے نادرا شناختی نمبر چیک کریں",
+          null,
+          "frc1"
+        ],
+        [
+          "step3",
+          "always",
+          "Review the family members listed before applying",
+          "درخواست سے پہلے درج افراد کا جائزہ لیں",
+          null,
+          "frc1"
+        ]
+      ]
+    },
+    {
+      "id": "juvenile",
+      "g": 0,
+      "region": "PK",
+      "en": "Juvenile Card",
+      "ur": "جووینائل کارڈ",
+      "type": "guide",
+      "sources": [
+        "crc"
+      ],
+      "aliases": [
+        "child",
+        "smart",
+        "card",
+        "bacha",
+        "child smart card bacha"
+      ],
+      "office": [
+        "NADRA",
+        "نادرا"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Confirm the child is under 18",
+          "بچے کی عمر ۱۸ سال سے کم ہو",
+          null,
+          "crc"
+        ],
+        [
+          "step2",
+          "always",
+          "For a local birth, prepare the computerised birth certificate",
+          "ملک میں پیدائش پر کمپیوٹرائزڈ پیدائش سرٹیفکیٹ تیار رکھیں",
+          null,
+          "crc"
+        ],
+        [
+          "step3",
+          "always",
+          "Take the child to NADRA for the applicable biometrics",
+          "بچے کو بایومیٹرک تصدیق کے لیے نادرا لے جائیں",
+          null,
+          "crc"
+        ]
+      ]
+    },
+    {
+      "id": "nicop",
+      "g": 0,
+      "region": "PK",
+      "en": "New NICOP from abroad",
+      "ur": "بیرون ملک نیا نائیکوپ",
+      "type": "guide",
+      "sources": [
+        "nicop"
+      ],
+      "aliases": [
+        "expat",
+        "overseas",
+        "pakistan",
+        "expat overseas pakistan"
+      ],
+      "office": [
+        "NADRA · PakID",
+        "نادرا · پاک آئی ڈی"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Select the new overseas identity card application",
+          "نئے نائیکوپ کی درخواست منتخب کریں",
+          null,
+          "nicop"
+        ],
+        [
+          "step2",
+          "always",
+          "Prepare birth or citizenship evidence accepted for your case",
+          "متعلقہ پیدائش یا شہریت کا ثبوت تیار کریں",
+          null,
+          "nicop"
+        ],
+        [
+          "step3",
+          "always",
+          "Prepare passport or accepted residence evidence and family verification",
+          "پاسپورٹ یا رہائش کا قابل قبول ثبوت اور خاندانی تصدیق تیار کریں",
+          null,
+          "nicop"
+        ]
+      ]
+    },
+    {
+      "id": "renewpass",
+      "g": 1,
+      "region": "PK",
+      "en": "Renew passport online",
+      "ur": "آن لائن پاسپورٹ کی تجدید",
+      "type": "guide",
+      "sources": [
+        "res1",
+        "faq"
+      ],
+      "aliases": [
+        "passport",
+        "expiry",
+        "renewal",
+        "passport expiry renewal"
+      ],
+      "office": [
+        "DGI&P · e-Services",
+        "DGI&P · e-Services"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Check your previous passport is available and expired or within a year of expiry",
+          "پرانا پاسپورٹ موجود ہو اور اس کی میعاد ختم ہو یا ایک سال تک باقی ہو",
+          null,
+          "faq"
+        ],
+        [
+          "step2",
+          "always",
+          "Check your details match the passport and NADRA record",
+          "کوائف پاسپورٹ اور نادرا ریکارڈ سے ملائیں",
+          null,
+          "faq"
+        ],
+        [
+          "step3",
+          "always",
+          "Prepare digital supporting documents, biometrics and payment card",
+          "ڈیجیٹل دستاویزات، بایومیٹرک اور ادائیگی کا کارڈ تیار رکھیں",
+          null,
+          "res1"
+        ]
+      ]
+    },
+    {
+      "id": "lostpass",
+      "g": 1,
+      "region": "PK",
+      "en": "Replace a lost passport",
+      "ur": "گم شدہ پاسپورٹ کا دوبارہ اجرا",
+      "type": "guide",
+      "sources": [
+        "dgip"
+      ],
+      "aliases": [
+        "passport",
+        "lost",
+        "gum",
+        "police",
+        "report",
+        "passport lost gum police report"
+      ],
+      "office": [
+        "DGI&P",
+        "DGI&P"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Find your old passport number or ask the regional passport office",
+          "پرانا پاسپورٹ نمبر معلوم کریں یا علاقائی دفتر سے پوچھیں",
+          null,
+          "dgip"
+        ],
+        [
+          "step2",
+          "always",
+          "Obtain a police report that includes that number",
+          "اس نمبر سمیت پولیس رپورٹ حاصل کریں",
+          null,
+          "dgip"
+        ],
+        [
+          "step3",
+          "always",
+          "Bring the identity documents for your age group and check replacement fees",
+          "عمر کے مطابق شناختی دستاویزات لائیں اور فیس دیکھیں",
+          null,
+          "dgip"
+        ]
+      ]
+    },
+    {
+      "id": "sms",
+      "g": 1,
+      "region": "PK",
+      "en": "Passport status by SMS",
+      "ur": "پاسپورٹ کی اطلاع بذریعہ ایس ایم ایس",
+      "type": "check",
+      "sources": [
+        "pass"
+      ],
+      "aliases": [
+        "passport",
+        "track",
+        "tracking",
+        "sms",
+        "passport track tracking sms"
+      ],
+      "office": [
+        "DGI&P · 9988",
+        "DGI&P · 9988"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Provide the correct mobile number at passport data entry",
+          "پاسپورٹ کے اندراج کے وقت درست موبائل نمبر دیں",
+          null,
+          "pass"
+        ],
+        [
+          "step2",
+          "always",
+          "Check incoming status notifications from 9988",
+          "۹۹۸۸ سے آنے والی اطلاع دیکھیں",
+          null,
+          "pass"
+        ]
+      ]
+    },
+    {
+      "id": "apostille",
+      "g": 1,
+      "region": "PK",
+      "en": "Education document apostille",
+      "ur": "تعلیمی اسناد کی اپوسٹیل",
+      "type": "guide",
+      "sources": [
+        "mofa",
+        "hec",
+        "ibcc2"
+      ],
+      "aliases": [
+        "mofa",
+        "attestation",
+        "ministry",
+        "abroad",
+        "mofa attestation ministry abroad"
+      ],
+      "office": [
+        "MOFA",
+        "MOFA"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Check the destination country’s document requirements",
+          "منزل کے ملک کی دستاویزی شرائط دیکھیں",
+          null,
+          "mofa"
+        ],
+        [
+          "step2",
+          "always",
+          "Obtain HEC authentication for a degree or IBCC authentication for a board certificate",
+          "ڈگری کی ایچ ای سی یا بورڈ سند کی آئی بی سی سی سے تصدیق کروائیں",
+          null,
+          "mofa"
+        ],
+        [
+          "step3",
+          "always",
+          "Complete your profile and upload documents on the ministry portal",
+          "وزارت کے پورٹل پر پروفائل اور دستاویزات مکمل کریں",
+          null,
+          "mofa"
+        ],
+        [
+          "step4",
+          "always",
+          "Bring the original and a copy to the booked appointment",
+          "مقررہ وقت پر اصل اور ایک نقل لائیں",
+          1,
+          "mofa"
+        ]
+      ]
+    },
+    {
+      "id": "fir",
+      "g": 3,
+      "region": "PK-PB",
+      "en": "Get an FIR copy",
+      "ur": "ایف آئی آر کی نقل",
+      "type": "guide",
+      "sources": [
+        "cert1"
+      ],
+      "aliases": [
+        "police",
+        "report",
+        "nakal",
+        "police report nakal"
+      ],
+      "office": [
+        "Police Khidmat Markaz",
+        "پولیس خدمت مرکز"
+      ],
+      "fee": [
+        0,
+        "cert1"
+      ],
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Take your original CNIC and two copies",
+          "اصل شناختی کارڈ اور دو نقول لائیں",
+          2,
+          "cert1"
+        ],
+        [
+          "step2",
+          "always",
+          "Note the FIR number, station and reason for requesting the copy",
+          "ایف آئی آر نمبر، تھانہ اور نقل لینے کی وجہ نوٹ کریں",
+          null,
+          "cert1"
+        ],
+        [
+          "step3",
+          "always",
+          "Take copies of supporting documents",
+          "متعلقہ دستاویزات کی نقول لائیں",
+          null,
+          "cert1"
+        ]
+      ]
+    },
+    {
+      "id": "loss",
+      "g": 3,
+      "region": "PK-PB",
+      "en": "Report a lost document",
+      "ur": "گم شدہ دستاویز کی رپورٹ",
+      "type": "guide",
+      "sources": [
+        "cert2"
+      ],
+      "aliases": [
+        "loss",
+        "report",
+        "police",
+        "gum",
+        "loss report police gum"
+      ],
+      "office": [
+        "Police Khidmat Markaz",
+        "پولیس خدمت مرکز"
+      ],
+      "fee": [
+        0,
+        "cert2"
+      ],
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Bring your original CNIC and a copy",
+          "اصل شناختی کارڈ اور ایک نقل لائیں",
+          1,
+          "cert2"
+        ],
+        [
+          "step2",
+          "always",
+          "Prepare a written account of the loss",
+          "گمشدگی کی تحریری درخواست تیار کریں",
+          null,
+          "cert2"
+        ],
+        [
+          "step3",
+          "always",
+          "Include copies of missing papers or other evidence if available",
+          "دستیاب ہوں تو گم شدہ کاغذات یا دیگر ثبوت کی نقول لگائیں",
+          null,
+          "cert2"
+        ]
+      ]
+    },
+    {
+      "id": "tenants",
+      "g": 3,
+      "region": "PK-PB",
+      "en": "Register a tenant",
+      "ur": "کرایہ دار کا اندراج",
+      "type": "guide",
+      "sources": [
+        "lp"
+      ],
+      "aliases": [
+        "kiraya",
+        "tenant",
+        "police",
+        "rent",
+        "kiraya tenant police rent"
+      ],
+      "office": [
+        "Police Khidmat Markaz",
+        "پولیس خدمت مرکز"
+      ],
+      "fee": [
+        0,
+        "lp"
+      ],
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Bring the owner’s original CNIC and one copy",
+          "مالک کا اصل شناختی کارڈ اور ایک نقل لائیں",
+          1,
+          "lp"
+        ],
+        [
+          "step2",
+          "always",
+          "Bring the tenant’s original CNIC and one copy",
+          "کرایہ دار کا اصل شناختی کارڈ اور ایک نقل لائیں",
+          1,
+          "lp"
+        ],
+        [
+          "step3",
+          "always",
+          "Bring the original rental agreement and a copy",
+          "اصل کرایہ نامہ اور ایک نقل لائیں",
+          1,
+          "lp"
+        ],
+        [
+          "step4",
+          "always",
+          "Prepare an affidavit and a tenant photograph",
+          "بیان حلفی اور کرایہ دار کی تصویر تیار رکھیں",
+          null,
+          "lp"
+        ]
+      ]
+    },
+    {
+      "id": "jobpolice",
+      "g": 3,
+      "region": "PK-PB",
+      "en": "General police verification",
+      "ur": "عام پولیس تصدیق",
+      "type": "guide",
+      "sources": [
+        "lp1"
+      ],
+      "aliases": [
+        "job",
+        "employee",
+        "verification",
+        "job employee verification"
+      ],
+      "office": [
+        "Police Khidmat Markaz",
+        "پولیس خدمت مرکز"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Prepare your original CNIC or B-Form and a copy",
+          "اصل شناختی کارڈ یا ب فارم اور ایک نقل لائیں",
+          1,
+          "lp1"
+        ],
+        [
+          "step2",
+          "always",
+          "Prepare an affidavit for the service centre",
+          "خدمت مرکز کے لیے بیان حلفی تیار کریں",
+          null,
+          "lp1"
+        ]
+      ]
+    },
+    {
+      "id": "complaint",
+      "g": 3,
+      "region": "PK-PB",
+      "en": "Police complaint on 1787",
+      "ur": "پولیس شکایت ۱۷۸۷",
+      "type": "guide",
+      "sources": [
+        "pr2"
+      ],
+      "aliases": [
+        "igp",
+        "complain",
+        "shikayat",
+        "igp complain shikayat"
+      ],
+      "office": [
+        "Punjab Police · 1787",
+        "Punjab Police · 1787"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Check the complaint category with the IGP centre",
+          "آئی جی شکایت مرکز میں شکایت کی قسم دیکھیں",
+          null,
+          "pr2"
+        ],
+        [
+          "step2",
+          "always",
+          "Summarise the incident, date and police station",
+          "واقعہ، تاریخ اور تھانے کی تفصیل لکھیں",
+          null,
+          "pr2"
+        ],
+        [
+          "step3",
+          "always",
+          "Contact 1787 by call or SMS and keep the reference",
+          "۱۷۸۷ پر کال یا پیغام کریں اور حوالہ محفوظ رکھیں",
+          null,
+          "pr2"
+        ]
+      ]
+    },
+    {
+      "id": "kpfir",
+      "g": 3,
+      "region": "PK-KP",
+      "en": "Online FIR request",
+      "ur": "آن لائن ایف آئی آر درخواست",
+      "type": "guide",
+      "sources": [
+        "kt2"
+      ],
+      "aliases": [
+        "complaint",
+        "report",
+        "fir",
+        "kp",
+        "complaint report fir kp"
+      ],
+      "office": [
+        "KP Police",
+        "خیبر پختونخوا پولیس"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Choose Online FIR under KP Police public services",
+          "خیبر پختونخوا پولیس کی آن لائن ایف آئی آر سروس منتخب کریں",
+          null,
+          "kt2"
+        ],
+        [
+          "step2",
+          "always",
+          "Complete the official request with the incident details",
+          "سرکاری فارم میں واقعے کی تفصیل درج کریں",
+          null,
+          "kt2"
+        ],
+        [
+          "step3",
+          "always",
+          "Keep the tracking ID and check the police response separately",
+          "ٹریکنگ نمبر محفوظ کریں اور پولیس کا جواب الگ دیکھیں",
+          null,
+          "kt2"
+        ]
+      ]
+    },
+    {
+      "id": "regcar",
+      "g": 2,
+      "region": "PK-PB",
+      "en": "Register a new vehicle",
+      "ur": "نئی گاڑی کی رجسٹریشن",
+      "type": "guide",
+      "sources": [
+        "excise"
+      ],
+      "aliases": [
+        "new",
+        "car",
+        "bike",
+        "gari",
+        "local",
+        "new car bike gari local"
+      ],
+      "office": [
+        "Punjab Excise",
+        "پنجاب ایکسائز"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "For a locally made vehicle, complete Form F",
+          "مقامی گاڑی کے لیے فارم ایف مکمل کریں",
+          null,
+          "excise"
+        ],
+        [
+          "step2",
+          "always",
+          "Prepare the individual owner’s CNIC copy",
+          "مالک کے شناختی کارڈ کی نقل تیار رکھیں",
+          1,
+          "excise"
+        ],
+        [
+          "step3",
+          "always",
+          "Bring the original sales certificate and invoice",
+          "اصل سیل سرٹیفکیٹ اور انوائس لائیں",
+          null,
+          "excise"
+        ],
+        [
+          "step4",
+          "always",
+          "Check registration, plates and applicable taxes",
+          "رجسٹریشن، نمبر پلیٹ اور متعلقہ ٹیکس دیکھیں",
+          null,
+          "excise"
+        ]
+      ]
+    },
+    {
+      "id": "mtmis",
+      "g": 2,
+      "region": "PK-PB",
+      "en": "Check a Punjab vehicle",
+      "ur": "پنجاب کی گاڑی کی تصدیق",
+      "type": "check",
+      "sources": [
+        "vehicle"
+      ],
+      "aliases": [
+        "verify",
+        "car",
+        "gari",
+        "bike",
+        "ownership",
+        "verify car gari bike ownership"
+      ],
+      "office": [
+        "Punjab Excise · MTMIS",
+        "Punjab Excise · MTMIS"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Find the registration number on the vehicle papers",
+          "کاغذات میں رجسٹریشن نمبر دیکھیں",
+          null,
+          "vehicle"
+        ],
+        [
+          "step2",
+          "always",
+          "Open MTMIS through Punjab Excise",
+          "پنجاب ایکسائز سے ایم ٹی ایم آئی ایس کھولیں",
+          null,
+          "vehicle"
+        ],
+        [
+          "step3",
+          "always",
+          "Compare the record with the original documents",
+          "ریکارڈ کو اصل کاغذات سے ملائیں",
+          null,
+          "vehicle"
+        ]
+      ]
+    },
+    {
+      "id": "sindhcar",
+      "g": 2,
+      "region": "PK-SD",
+      "en": "Check a Sindh vehicle",
+      "ur": "سندھ کی گاڑی کی تصدیق",
+      "type": "check",
+      "sources": [
+        "sindh1"
+      ],
+      "aliases": [
+        "verify",
+        "gari",
+        "bike",
+        "car",
+        "online",
+        "verify gari bike car online"
+      ],
+      "office": [
+        "Sindh Excise",
+        "سندھ ایکسائز"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Select Online Vehicle Verification, then two or four wheels",
+          "آن لائن تصدیق میں دو یا چار پہیے منتخب کریں",
+          null,
+          "sindh1"
+        ],
+        [
+          "step2",
+          "always",
+          "Use the registration as shown on the plate and complete the security check",
+          "پلیٹ کا نمبر درج کر کے حفاظتی مرحلہ مکمل کریں",
+          null,
+          "sindh1"
+        ],
+        [
+          "step3",
+          "always",
+          "Match the record with the papers",
+          "ریکارڈ اصل کاغذات سے ملائیں",
+          null,
+          "sindh1"
+        ]
+      ]
+    },
+    {
+      "id": "kpcar",
+      "g": 2,
+      "region": "PK-KP",
+      "en": "Check a KP vehicle",
+      "ur": "خیبر پختونخوا کی گاڑی کی تصدیق",
+      "type": "check",
+      "sources": [
+        "kt"
+      ],
+      "aliases": [
+        "verify",
+        "car",
+        "gari",
+        "motor",
+        "verify car gari motor"
+      ],
+      "office": [
+        "KP Excise",
+        "خیبر پختونخوا ایکسائز"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Open the registration book search",
+          "رجسٹریشن بک کی تلاش کھولیں",
+          null,
+          "kt"
+        ],
+        [
+          "step2",
+          "always",
+          "Select the applicable registration fields and enter the plate number",
+          "متعلقہ تفصیل اور رجسٹریشن نمبر درج کریں",
+          null,
+          "kt"
+        ],
+        [
+          "step3",
+          "always",
+          "Confirm discrepancies with Excise before purchase",
+          "خریدنے سے پہلے فرق کی ایکسائز سے تصدیق کریں",
+          null,
+          "kt"
+        ]
+      ]
+    },
+    {
+      "id": "plate",
+      "g": 2,
+      "region": "PK-SD",
+      "en": "Check number plate status",
+      "ur": "نمبر پلیٹ کی صورت حال",
+      "type": "check",
+      "sources": [
+        "sindh1"
+      ],
+      "aliases": [
+        "number",
+        "plate",
+        "gari",
+        "sindh",
+        "number plate gari sindh"
+      ],
+      "office": [
+        "Sindh Excise",
+        "سندھ ایکسائز"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Open Check Your Number Plate under Online Services",
+          "آن لائن سروسز میں نمبر پلیٹ کی جانچ کھولیں",
+          null,
+          "sindh1"
+        ],
+        [
+          "step2",
+          "always",
+          "Use the registration details on the official form",
+          "سرکاری فارم میں رجسٹریشن کی تفصیل درج کریں",
+          null,
+          "sindh1"
+        ],
+        [
+          "step3",
+          "always",
+          "Follow the collection instructions shown by Excise",
+          "ایکسائز کی وصولی کی ہدایات دیکھیں",
+          null,
+          "sindh1"
+        ]
+      ]
+    },
+    {
+      "id": "token",
+      "g": 2,
+      "region": "PK-PB",
+      "en": "Vehicle token tax",
+      "ur": "گاڑی کا ٹوکن ٹیکس",
+      "type": "guide",
+      "sources": [
+        "epay"
+      ],
+      "aliases": [
+        "gari",
+        "car",
+        "motorcycle",
+        "token",
+        "dues",
+        "gari car motorcycle token dues"
+      ],
+      "office": [
+        "ePay Punjab",
+        "ای پے پنجاب"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Open Token Tax in ePay Punjab with the registration details",
+          "ای پے پنجاب میں رجسٹریشن کے ساتھ ٹوکن ٹیکس کھولیں",
+          null,
+          "epay"
+        ],
+        [
+          "step2",
+          "always",
+          "Check the vehicle and amount before creating the payment slip",
+          "چالان سے پہلے گاڑی اور رقم دیکھیں",
+          null,
+          "epay"
+        ],
+        [
+          "step3",
+          "always",
+          "Use an approved payment channel and keep the receipt",
+          "منظور شدہ ذریعے سے ادائیگی کر کے رسید رکھیں",
+          null,
+          "epay"
+        ]
+      ]
+    },
+    {
+      "id": "challan",
+      "g": 2,
+      "region": "PK-PB",
+      "en": "Pay a traffic e-challan",
+      "ur": "ٹریفک ای چالان کی ادائیگی",
+      "type": "guide",
+      "sources": [
+        "epay"
+      ],
+      "aliases": [
+        "echallan",
+        "fine",
+        "challan",
+        "gari",
+        "echallan fine challan gari"
+      ],
+      "office": [
+        "ePay Punjab",
+        "ای پے پنجاب"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Locate the challan and its payment reference",
+          "چالان اور ادائیگی کا حوالہ تلاش کریں",
+          null,
+          "epay"
+        ],
+        [
+          "step2",
+          "always",
+          "Match the reference and amount in ePay Punjab",
+          "ای پے پنجاب میں حوالہ اور رقم ملائیں",
+          null,
+          "epay"
+        ],
+        [
+          "step3",
+          "always",
+          "Keep the payment receipt and confirm the status",
+          "ادائیگی کی رسید رکھیں اور حالت چیک کریں",
+          null,
+          "epay"
+        ]
+      ]
+    },
+    {
+      "id": "license",
+      "g": 2,
+      "region": "PK-PB",
+      "en": "Verify driving licence",
+      "ur": "ڈرائیونگ لائسنس کی تصدیق",
+      "type": "check",
+      "sources": [
+        "dl2"
+      ],
+      "aliases": [
+        "driving",
+        "license",
+        "verify",
+        "driving license verify"
+      ],
+      "office": [
+        "DLIMS · Dastak",
+        "DLIMS · Dastak"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Have your driving licence and identity details ready",
+          "لائسنس اور شناخت کی تفصیل تیار رکھیں",
+          null,
+          "dl2"
+        ],
+        [
+          "step2",
+          "always",
+          "Choose licence verification through DLIMS or Dastak",
+          "ڈی ایل آئی ایم ایس یا دستک پر تصدیق منتخب کریں",
+          null,
+          "dl2"
+        ],
+        [
+          "step3",
+          "always",
+          "Compare the returned record with the card",
+          "ریکارڈ کارڈ سے ملائیں",
+          null,
+          "dl2"
+        ]
+      ]
+    },
+    {
+      "id": "atl",
+      "g": 4,
+      "region": "PK",
+      "en": "Check filer status",
+      "ur": "فائلر کی حیثیت",
+      "type": "check",
+      "sources": [
+        "fbr"
+      ],
+      "aliases": [
+        "atl",
+        "tax",
+        "income",
+        "active",
+        "taxpayer",
+        "atl tax income active taxpayer"
+      ],
+      "office": [
+        "FBR · IRIS",
+        "FBR · IRIS"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "In Online Verifications, select the income tax active taxpayer list",
+          "آن لائن تصدیق میں انکم ٹیکس کی فعال فہرست کھولیں",
+          null,
+          "fbr"
+        ],
+        [
+          "step2",
+          "always",
+          "Choose the identity type and date in IRIS",
+          "آئرس پر شناخت کی قسم اور تاریخ منتخب کریں",
+          null,
+          "fbr"
+        ],
+        [
+          "step3",
+          "always",
+          "Run the check and retain the dated result",
+          "تصدیق کر کے تاریخ کے ساتھ نتیجہ محفوظ کریں",
+          null,
+          "fbr"
+        ]
+      ]
+    },
+    {
+      "id": "ntn",
+      "g": 4,
+      "region": "PK",
+      "en": "Income tax registration",
+      "ur": "انکم ٹیکس رجسٹریشن",
+      "type": "guide",
+      "sources": [
+        "iris"
+      ],
+      "aliases": [
+        "register",
+        "ntn",
+        "individual",
+        "register ntn individual"
+      ],
+      "office": [
+        "FBR · IRIS",
+        "FBR · IRIS"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Prepare CNIC, NICOP or passport details, an active phone and email",
+          "شناختی کارڈ، نائیکوپ یا پاسپورٹ، موبائل اور ای میل تیار رکھیں",
+          null,
+          "iris"
+        ],
+        [
+          "step2",
+          "always",
+          "Gather your address, nationality and accounting period",
+          "پتا، شہریت اور حسابی مدت معلوم کریں",
+          null,
+          "iris"
+        ],
+        [
+          "step3",
+          "always",
+          "Add the relevant employer, property or business details for your income type",
+          "آمدن کے مطابق آجر، جائیداد یا کاروبار کی تفصیل لیں",
+          null,
+          "iris"
+        ]
+      ]
+    },
+    {
+      "id": "returntax",
+      "g": 4,
+      "region": "PK",
+      "en": "File an income tax return",
+      "ur": "انکم ٹیکس گوشوارہ",
+      "type": "guide",
+      "sources": [
+        "filer"
+      ],
+      "aliases": [
+        "filer",
+        "return",
+        "wealth",
+        "statement",
+        "filer return wealth statement"
+      ],
+      "office": [
+        "FBR · IRIS",
+        "FBR · IRIS"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Sign in to IRIS and choose the correct tax year",
+          "آئرس میں درست ٹیکس سال منتخب کریں",
+          null,
+          "filer"
+        ],
+        [
+          "step2",
+          "always",
+          "Prepare the return and applicable wealth statement",
+          "گوشوارہ اور متعلقہ اثاثوں کی تفصیل تیار کریں",
+          null,
+          "filer"
+        ],
+        [
+          "step3",
+          "always",
+          "Check the submitted forms appear in Completed Task",
+          "جمع شدہ فارم مکمل کاموں میں دیکھیں",
+          null,
+          "filer"
+        ]
+      ]
+    },
+    {
+      "id": "psid",
+      "g": 4,
+      "region": "PK",
+      "en": "Generate a tax payment slip",
+      "ur": "ٹیکس کی ادائیگی کی پرچی",
+      "type": "guide",
+      "sources": [
+        "tax"
+      ],
+      "aliases": [
+        "PSID",
+        "payment",
+        "income",
+        "PSID payment income"
+      ],
+      "office": [
+        "FBR · e-Payments",
+        "FBR · e-Payments"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Select Create Payment for an annual income tax return",
+          "سالانہ انکم ٹیکس کے لیے ادائیگی کی پرچی بنائیں",
+          null,
+          "tax"
+        ],
+        [
+          "step2",
+          "always",
+          "Review the tax period and amount before generating the PSID",
+          "پی ایس آئی ڈی سے پہلے مدت اور رقم چیک کریں",
+          null,
+          "tax"
+        ],
+        [
+          "step3",
+          "always",
+          "Download the slip and keep the receipt after payment",
+          "پرچی ڈاؤن لوڈ کریں اور ادائیگی کے بعد رسید رکھیں",
+          null,
+          "tax"
+        ]
+      ]
+    },
+    {
+      "id": "receipt",
+      "g": 4,
+      "region": "PK",
+      "en": "Verify a tax receipt",
+      "ur": "ٹیکس رسید کی تصدیق",
+      "type": "check",
+      "sources": [
+        "fbr"
+      ],
+      "aliases": [
+        "CPR",
+        "PSID",
+        "verify",
+        "CPR PSID verify"
+      ],
+      "office": [
+        "FBR · IRIS",
+        "FBR · IRIS"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Find the PSID or computerised payment receipt number",
+          "پی ایس آئی ڈی یا کمپیوٹرائزڈ رسید نمبر دیکھیں",
+          null,
+          "fbr"
+        ],
+        [
+          "step2",
+          "always",
+          "Open PSID or CPR verification in IRIS",
+          "آئرس میں پی ایس آئی ڈی یا سی پی آر کی تصدیق کھولیں",
+          null,
+          "fbr"
+        ],
+        [
+          "step3",
+          "always",
+          "Compare the result with your payment record",
+          "نتیجہ اپنے ادائیگی ریکارڈ سے ملائیں",
+          null,
+          "fbr"
+        ]
+      ]
+    },
+    {
+      "id": "property",
+      "g": 5,
+      "region": "PK-PB",
+      "en": "Pay property tax",
+      "ur": "پراپرٹی ٹیکس ادا کریں",
+      "type": "guide",
+      "sources": [
+        "epay"
+      ],
+      "aliases": [
+        "house",
+        "tax",
+        "ghar",
+        "house tax ghar"
+      ],
+      "office": [
+        "ePay Punjab",
+        "ای پے پنجاب"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Locate the property reference on your notice",
+          "نوٹس میں جائیداد کا حوالہ دیکھیں",
+          null,
+          "epay"
+        ],
+        [
+          "step2",
+          "always",
+          "Choose Property Tax and check the property and dues",
+          "پراپرٹی ٹیکس منتخب کر کے جائیداد اور واجبات دیکھیں",
+          null,
+          "epay"
+        ],
+        [
+          "step3",
+          "always",
+          "Pay through an approved channel and keep proof",
+          "منظور شدہ ذریعے سے ادائیگی کر کے ثبوت رکھیں",
+          null,
+          "epay"
+        ]
+      ]
+    },
+    {
+      "id": "fard",
+      "g": 5,
+      "region": "PK-PB",
+      "en": "Get a land record (Fard)",
+      "ur": "زمین کی فرد حاصل کریں",
+      "type": "guide",
+      "sources": [
+        "land2"
+      ],
+      "aliases": [
+        "fard",
+        "zameen",
+        "land",
+        "record",
+        "fard zameen land record"
+      ],
+      "office": [
+        "PLRA · Arazi Record Centre",
+        "PLRA · Arazi Record Centre"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Prepare your identification and land details",
+          "شناخت اور زمین کی تفصیل تیار رکھیں",
+          null,
+          "land2"
+        ],
+        [
+          "step2",
+          "always",
+          "Select online ownership verification or visit an Arazi Record Centre",
+          "آن لائن ملکیت کی تصدیق کریں یا اراضی ریکارڈ مرکز جائیں",
+          null,
+          "land2"
+        ],
+        [
+          "step3",
+          "always",
+          "Complete verification and obtain your Fard",
+          "تصدیق مکمل کر کے فرد حاصل کریں",
+          null,
+          "land2"
+        ]
+      ]
+    },
+    {
+      "id": "verifyfard",
+      "g": 5,
+      "region": "PK-PB",
+      "en": "Verify Fard or mutation",
+      "ur": "فرد یا انتقال کی تصدیق",
+      "type": "check",
+      "sources": [
+        "land1"
+      ],
+      "aliases": [
+        "intiqal",
+        "inteqal",
+        "zameen",
+        "fard",
+        "intiqal inteqal zameen fard"
+      ],
+      "office": [
+        "PLRA",
+        "PLRA"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Choose Fard or mutation verification on the PLRA form",
+          "فارم میں فرد یا انتقال منتخب کریں",
+          null,
+          "land1"
+        ],
+        [
+          "step2",
+          "always",
+          "Locate the document ID and verification code on your report",
+          "رپورٹ پر دستاویز کا نمبر اور تصدیقی کوڈ دیکھیں",
+          null,
+          "land1"
+        ],
+        [
+          "step3",
+          "always",
+          "Match the returned details with your document",
+          "نتیجہ اپنی دستاویز سے ملائیں",
+          null,
+          "land1"
+        ]
+      ]
+    },
+    {
+      "id": "degree",
+      "g": 6,
+      "region": "PK",
+      "en": "Degree attestation",
+      "ur": "ڈگری کی تصدیق",
+      "type": "guide",
+      "sources": [
+        "hec"
+      ],
+      "aliases": [
+        "university",
+        "degree",
+        "tasdeeq",
+        "hec",
+        "university degree tasdeeq hec"
+      ],
+      "office": [
+        "HEC · e-Services",
+        "HEC · e-Services"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Match personal details on your CNIC and academic records",
+          "شناختی کارڈ اور اسناد کے کوائف ملائیں",
+          null,
+          "hec"
+        ],
+        [
+          "step2",
+          "always",
+          "Choose Degree Attestation in HEC e-Services",
+          "ایچ ای سی ای سروسز میں ڈگری کی تصدیق منتخب کریں",
+          null,
+          "hec"
+        ],
+        [
+          "step3",
+          "always",
+          "Enter your academic history and provide the requested documents",
+          "تعلیمی تفصیل اور مطلوبہ دستاویزات فراہم کریں",
+          null,
+          "hec"
+        ],
+        [
+          "step4",
+          "always",
+          "Follow the case in the HEC portal and retrieve the certificate",
+          "پورٹل پر درخواست دیکھیں اور تصدیق نامہ حاصل کریں",
+          null,
+          "hec"
+        ]
+      ]
+    },
+    {
+      "id": "board",
+      "g": 6,
+      "region": "PK",
+      "en": "Board certificate attestation",
+      "ur": "بورڈ سند کی تصدیق",
+      "type": "guide",
+      "sources": [
+        "ibcc2"
+      ],
+      "aliases": [
+        "matric",
+        "fsc",
+        "inter",
+        "verification",
+        "ibcc",
+        "matric fsc inter verification ibcc"
+      ],
+      "office": [
+        "IBCC",
+        "IBCC"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Check the issuing board’s verification requirements",
+          "متعلقہ بورڈ کی تصدیق کی شرائط دیکھیں",
+          null,
+          "ibcc2"
+        ],
+        [
+          "step2",
+          "always",
+          "Print the application from the IBCC portal",
+          "آئی بی سی سی درخواست پرنٹ کریں",
+          null,
+          "ibcc2"
+        ],
+        [
+          "step3",
+          "always",
+          "Prepare the original certificate, requested copies and ID evidence",
+          "اصل سند، مطلوبہ نقول اور شناخت کا ثبوت تیار رکھیں",
+          null,
+          "ibcc2"
+        ],
+        [
+          "step4",
+          "always",
+          "Follow the appointment or courier instructions",
+          "ملاقات یا کوریئر کی ہدایات پر عمل کریں",
+          null,
+          "ibcc2"
+        ]
+      ]
+    },
+    {
+      "id": "equiv",
+      "g": 6,
+      "region": "PK",
+      "en": "School equivalence certificate",
+      "ur": "تعلیمی مساوات کا سرٹیفکیٹ",
+      "type": "guide",
+      "sources": [
+        "ibcc"
+      ],
+      "aliases": [
+        "o",
+        "level",
+        "a",
+        "level",
+        "equivalence",
+        "foreign",
+        "diploma",
+        "o level a level equivalence foreign diploma"
+      ],
+      "office": [
+        "IBCC",
+        "IBCC"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Fill the equivalence form and check the qualification category",
+          "مساوات فارم بھریں اور قابلیت کی قسم دیکھیں",
+          null,
+          "ibcc"
+        ],
+        [
+          "step2",
+          "always",
+          "Prepare original results, certificates and recognition evidence",
+          "اصل نتائج، اسناد اور ادارے کی منظوری کا ثبوت تیار کریں",
+          null,
+          "ibcc"
+        ],
+        [
+          "step3",
+          "always",
+          "Check CNIC or B-Form and foreign study passport requirements",
+          "شناختی کارڈ یا ب فارم اور بیرون ملک تعلیم پر پاسپورٹ کی شرائط دیکھیں",
+          null,
+          "ibcc"
+        ],
+        [
+          "step4",
+          "always",
+          "For other languages, check embassy or NUML translation requirements",
+          "دوسری زبانوں کے لیے سفارت خانے یا نمل سے ترجمے کی شرائط دیکھیں",
+          null,
+          "ibcc"
+        ]
+      ]
+    },
+    {
+      "id": "campus",
+      "g": 6,
+      "region": "PK",
+      "en": "Check university recognition",
+      "ur": "یونیورسٹی کی منظوری چیک کریں",
+      "type": "check",
+      "sources": [
+        "education"
+      ],
+      "aliases": [
+        "HEC",
+        "approved",
+        "campus",
+        "university",
+        "HEC approved campus university"
+      ],
+      "office": [
+        "HEC",
+        "HEC"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Find the university on HEC’s recognised campus list",
+          "ایچ ای سی کی فہرست میں یونیورسٹی تلاش کریں",
+          null,
+          "education"
+        ],
+        [
+          "step2",
+          "always",
+          "Match the exact campus and city, including any intake restrictions",
+          "کیمپس، شہر اور داخلے کی پابندیاں دیکھیں",
+          null,
+          "education"
+        ]
+      ]
+    },
+    {
+      "id": "aid",
+      "g": 6,
+      "region": "PK",
+      "en": "HEC need-based scholarship",
+      "ur": "ضرورت پر مبنی وظیفہ",
+      "type": "guide",
+      "sources": [
+        "fund"
+      ],
+      "aliases": [
+        "scholarship",
+        "student",
+        "wazeefa",
+        "scholarship student wazeefa"
+      ],
+      "office": [
+        "University Financial Aid Office",
+        "جامعہ کا مالی معاونت کا دفتر"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Confirm admission in an eligible course at a participating institution",
+          "متعلقہ ادارے میں اہل پروگرام کے داخلے کی تصدیق کریں",
+          null,
+          "fund"
+        ],
+        [
+          "step2",
+          "always",
+          "Collect the application and document list from its financial aid office",
+          "مالی معاونت کے دفتر سے فارم اور فہرست لیں",
+          null,
+          "fund"
+        ],
+        [
+          "step3",
+          "always",
+          "Submit the completed file to that office by its deadline",
+          "مکمل فائل اسی دفتر میں مقررہ وقت تک جمع کریں",
+          null,
+          "fund"
+        ]
+      ]
+    },
+    {
+      "id": "jobs",
+      "g": 6,
+      "region": "PK",
+      "en": "Apply for federal jobs",
+      "ur": "وفاقی ملازمتوں کی درخواست",
+      "type": "guide",
+      "sources": [
+        "job"
+      ],
+      "aliases": [
+        "NJP",
+        "naukri",
+        "job",
+        "govt",
+        "CV",
+        "NJP naukri job govt CV"
+      ],
+      "office": [
+        "National Jobs Portal",
+        "National Jobs Portal"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Create your NJP account with your identity and email on the official portal",
+          "سرکاری پورٹل پر شناخت اور ای میل سے اکاؤنٹ بنائیں",
+          null,
+          "job"
+        ],
+        [
+          "step2",
+          "always",
+          "Build your profile in CV Manager",
+          "سی وی مینیجر میں تفصیل مکمل کریں",
+          null,
+          "job"
+        ],
+        [
+          "step3",
+          "always",
+          "Check the job criteria and closing date before applying",
+          "درخواست سے پہلے اہلیت اور آخری تاریخ دیکھیں",
+          null,
+          "job"
+        ]
+      ]
+    },
+    {
+      "id": "electric",
+      "g": 7,
+      "region": "PK",
+      "en": "Duplicate electricity bill",
+      "ur": "بجلی کے بل کی نقل",
+      "type": "check",
+      "sources": [
+        "bill"
+      ],
+      "aliases": [
+        "bijli",
+        "ka",
+        "bill",
+        "wapda",
+        "lesco",
+        "mepco",
+        "fesco",
+        "iesco",
+        "bijli ka bill wapda lesco mepco fesco iesco"
+      ],
+      "office": [
+        "PITC Web Bill",
+        "PITC Web Bill"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Select your electricity supplier from the PITC list",
+          "فہرست سے بجلی کمپنی منتخب کریں",
+          null,
+          "bill"
+        ],
+        [
+          "step2",
+          "always",
+          "Find the reference or consumer number on a previous bill",
+          "پرانے بل سے حوالہ یا صارف نمبر دیکھیں",
+          null,
+          "bill"
+        ],
+        [
+          "step3",
+          "always",
+          "Verify the billing month, then save or print the bill",
+          "مہینہ چیک کر کے بل محفوظ یا پرنٹ کریں",
+          null,
+          "bill"
+        ]
+      ]
+    },
+    {
+      "id": "telecom",
+      "g": 7,
+      "region": "PK",
+      "en": "Telecom service complaint",
+      "ur": "ٹیلی کام سروس کی شکایت",
+      "type": "guide",
+      "sources": [
+        "contact"
+      ],
+      "aliases": [
+        "mobile",
+        "internet",
+        "complaint",
+        "network",
+        "pta",
+        "mobile internet complaint network pta"
+      ],
+      "office": [
+        "PTA · CMS",
+        "PTA · CMS"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Keep the operator, issue details and any earlier complaint reference handy",
+          "کمپنی، مسئلے اور پرانی شکایت کا حوالہ تیار رکھیں",
+          null,
+          "contact"
+        ],
+        [
+          "step2",
+          "always",
+          "Sign in to the PTA complaint system, then submit the correct category",
+          "پی ٹی اے شکایت نظام میں درست قسم منتخب کر کے شکایت دیں",
+          null,
+          "contact"
+        ],
+        [
+          "step3",
+          "always",
+          "Keep the reference and follow the response in CMS",
+          "حوالہ رکھیں اور پورٹل پر جواب دیکھیں",
+          null,
+          "contact"
+        ]
+      ]
+    },
+    {
+      "id": "phone",
+      "g": 7,
+      "region": "PK",
+      "en": "Block a stolen mobile",
+      "ur": "چوری شدہ فون بلاک کریں",
+      "type": "guide",
+      "sources": [
+        "util"
+      ],
+      "aliases": [
+        "mobile",
+        "chori",
+        "lost",
+        "IMEI",
+        "block",
+        "phone",
+        "mobile chori lost IMEI block phone"
+      ],
+      "office": [
+        "PTA · CMS",
+        "PTA · CMS"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Find the IMEI and last number used for each SIM slot",
+          "ہر سم کا آخری نمبر اور آئی ایم ای آئی دیکھیں",
+          null,
+          "util"
+        ],
+        [
+          "step2",
+          "always",
+          "Choose stolen handset and Blocking on the official PTA portal",
+          "پی ٹی اے پورٹل پر چوری شدہ فون اور بلاک کرنے کا انتخاب کریں",
+          null,
+          "util"
+        ],
+        [
+          "step3",
+          "always",
+          "Keep the complaint number for follow-up",
+          "شکایت نمبر محفوظ رکھیں",
+          null,
+          "util"
+        ]
+      ]
+    },
+    {
+      "id": "voter",
+      "g": 8,
+      "region": "PK",
+      "en": "Check voter registration",
+      "ur": "ووٹ کا اندراج چیک کریں",
+      "type": "check",
+      "sources": [
+        "vote"
+      ],
+      "aliases": [
+        "vote",
+        "voter",
+        "polling",
+        "8300",
+        "vote voter polling 8300"
+      ],
+      "office": [
+        "ECP · 8300",
+        "ECP · 8300"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Use your own phone to write your CNIC digits without dashes",
+          "اپنے فون پر شناختی نمبر بغیر ڈیش لکھیں",
+          null,
+          "vote"
+        ],
+        [
+          "step2",
+          "always",
+          "Send to 8300 and review the voting details returned by ECP",
+          "۸۳۰۰ پر بھیج کر انتخابی تفصیل دیکھیں",
+          null,
+          "vote"
+        ]
+      ]
+    },
+    {
+      "id": "newvote",
+      "g": 8,
+      "region": "PK",
+      "en": "Register to vote",
+      "ur": "ووٹ رجسٹر کریں",
+      "type": "guide",
+      "sources": [
+        "vote"
+      ],
+      "aliases": [
+        "vote",
+        "register",
+        "form",
+        "21",
+        "election",
+        "vote register form 21 election"
+      ],
+      "office": [
+        "District Election Commissioner",
+        "ضلعی الیکشن کمشنر"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Confirm your voting eligibility and CNIC address",
+          "ووٹ کی اہلیت اور شناختی کارڈ کا پتا دیکھیں",
+          null,
+          "vote"
+        ],
+        [
+          "step2",
+          "always",
+          "Choose the relevant permanent or temporary address",
+          "متعلقہ مستقل یا عارضی پتا منتخب کریں",
+          null,
+          "vote"
+        ],
+        [
+          "step3",
+          "always",
+          "Use Form 21 at the relevant district election office",
+          "متعلقہ ضلعی الیکشن دفتر میں فارم ۲۱ دیں",
+          null,
+          "vote"
+        ]
+      ]
+    },
+    {
+      "id": "doctor",
+      "g": 8,
+      "region": "PK",
+      "en": "Verify a doctor or dentist",
+      "ur": "ڈاکٹر کی رجسٹریشن چیک کریں",
+      "type": "check",
+      "sources": [
+        "dr"
+      ],
+      "aliases": [
+        "doctor",
+        "dentist",
+        "license",
+        "check",
+        "pmdc",
+        "doctor dentist license check pmdc"
+      ],
+      "office": [
+        "PM&DC",
+        "PM&DC"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Search the practitioner register by registration number or full name",
+          "رجسٹریشن نمبر یا پورے نام سے ڈاکٹر تلاش کریں",
+          null,
+          "dr"
+        ],
+        [
+          "step2",
+          "always",
+          "Match their identity, licence validity and registered qualifications",
+          "نام، لائسنس کی مدت اور درج اسناد ملائیں",
+          null,
+          "dr"
+        ]
+      ]
+    },
+    {
+      "id": "student",
+      "g": 8,
+      "region": "PK",
+      "en": "Verify medical student registration",
+      "ur": "میڈیکل طالب علم کا اندراج",
+      "type": "check",
+      "sources": [
+        "dr"
+      ],
+      "aliases": [
+        "medical",
+        "dental",
+        "student",
+        "pmdc",
+        "medical dental student pmdc"
+      ],
+      "office": [
+        "PM&DC",
+        "PM&DC"
+      ],
+      "fee": null,
+      "time": null,
+      "rules": [
+        [
+          "step1",
+          "always",
+          "Choose Student Registration Search on the council website",
+          "کونسل کی ویب سائٹ پر طلبہ کا اندراج تلاش کریں",
+          null,
+          "dr"
+        ],
+        [
+          "step2",
+          "always",
+          "Search by registration number or full name and compare the record",
+          "رجسٹریشن نمبر یا پورے نام سے ریکارڈ ملائیں",
+          null,
+          "dr"
+        ]
+      ]
+    }
+  ]
+}

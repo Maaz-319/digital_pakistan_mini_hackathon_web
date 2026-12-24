@@ -1,0 +1,586 @@
+{
+  "0": {
+    "who": "Parent or guardian registering a child under 18",
+    "time": "7 days standard · 1 day executive"
+  },
+  "1": {
+    "who": "Cardholder replacing a lost or damaged card",
+    "time": "Normal processing · simple card 15 days, smart card 31 days"
+  },
+  "2": {
+    "who": "Holder of an existing card with evidence of a change",
+    "time": "Normal processing · simple card 15 days, smart card 31 days"
+  },
+  "3": {
+    "who": "Pakistani citizen aged 18 or older applying for the first time",
+    "time": "Normal processing · simple card 15 days, smart card 31 days"
+  },
+  "4": {
+    "who": "Holder of a card nearing or past expiry",
+    "time": "Normal processing · simple card 15 days, smart card 31 days"
+  },
+  "5": {
+    "who": "Applicant checking a family relationship on NADRA records",
+    "time": "Executive · 1 day"
+  },
+  "6": {
+    "who": "Parent or guardian of a Pakistani minor",
+    "time": "Standard 31 days · urgent 23 days · executive 9 days"
+  },
+  "7": {
+    "who": "Resident seeking Islamabad domicile",
+    "time": "7 days"
+  },
+  "8": {
+    "who": "Parent or guardian recording a birth in Punjab",
+    "time": "7 working days for the original"
+  },
+  "9": {
+    "who": "Relative or authorised informant registering a death",
+    "time": "7 working days for the original"
+  },
+  "10": {
+    "who": "Applicant claiming residence in a Punjab district",
+    "time": "New issue · within 16 working days"
+  },
+  "11": {
+    "who": "Spouse or representative registering a marriage",
+    "time": "7 working days for the original"
+  },
+  "12": {
+    "who": "Applicant seeking an electronic passport booklet",
+    "time": ""
+  },
+  "13": {
+    "who": "Holder whose passport went missing",
+    "time": ""
+  },
+  "14": {
+    "who": "Parent or guardian of a traveller under 18",
+    "time": "Fast track · 2 working days where offered"
+  },
+  "15": {
+    "who": "Citizen requesting a machine-readable passport",
+    "time": "Fast track · 2 working days where offered"
+  },
+  "16": {
+    "who": "Holder renewing an existing passport",
+    "time": "MRP fast track · 2 working days where offered"
+  },
+  "17": {
+    "who": "Applicant with a passport tracking token",
+    "time": ""
+  },
+  "18": {
+    "who": "Document holder preparing records for use abroad",
+    "time": ""
+  },
+  "19": {
+    "who": "Eligible Pakistani living or travelling abroad",
+    "time": "Smart card · 31 days standard"
+  },
+  "20": {
+    "who": "Foreign national with a qualifying connection to Pakistan",
+    "time": ""
+  },
+  "21": {
+    "who": "Traveller who needs permission to enter Pakistan",
+    "time": "Family visits · 7–10 working days"
+  },
+  "22": {
+    "who": "Worker leaving Pakistan for a job abroad",
+    "time": ""
+  },
+  "23": {
+    "who": "Non-resident checking bank onboarding rules",
+    "time": ""
+  },
+  "24": {
+    "who": "Taxpayer or person checking a filer record",
+    "time": ""
+  },
+  "25": {
+    "who": "Individual preparing an income declaration",
+    "time": ""
+  },
+  "26": {
+    "who": "Person or business registering with FBR",
+    "time": ""
+  },
+  "27": {
+    "who": "Business checking federal sales tax obligations",
+    "time": ""
+  },
+  "28": {
+    "who": "Taxpayer creating a payment reference",
+    "time": ""
+  },
+  "29": {
+    "who": "Service provider in Khyber Pakhtunkhwa",
+    "time": ""
+  },
+  "30": {
+    "who": "Provider supplying taxable services in Punjab",
+    "time": ""
+  },
+  "31": {
+    "who": "Professional checking a provincial tax obligation",
+    "time": ""
+  },
+  "32": {
+    "who": "Service provider operating in Sindh",
+    "time": ""
+  },
+  "33": {
+    "who": "Founders registering a company",
+    "time": ""
+  },
+  "34": {
+    "who": "Young entrepreneur or farmer seeking finance",
+    "time": ""
+  },
+  "35": {
+    "who": "Individual trading as a sole proprietor",
+    "time": ""
+  },
+  "36": {
+    "who": "Young resident checking KP business support",
+    "time": ""
+  },
+  "37": {
+    "who": "Small entrepreneur in Punjab",
+    "time": ""
+  },
+  "38": {
+    "who": "Business owner seeking Punjab financing",
+    "time": ""
+  },
+  "39": {
+    "who": "Driver holding a motorway ticket",
+    "time": ""
+  },
+  "40": {
+    "who": "Driver applying for a licence in Islamabad",
+    "time": ""
+  },
+  "41": {
+    "who": "Motorist checking an Islamabad traffic ticket",
+    "time": ""
+  },
+  "42": {
+    "who": "Owner of a vehicle registered in Islamabad",
+    "time": ""
+  },
+  "43": {
+    "who": "Buyer or owner checking an Islamabad vehicle",
+    "time": ""
+  },
+  "44": {
+    "who": "KP resident applying for driving permission",
+    "time": ""
+  },
+  "45": {
+    "who": "Learner ready for the Punjab driving test",
+    "time": ""
+  },
+  "46": {
+    "who": "Punjab licence holder approaching expiry",
+    "time": "15 working days via e-Khidmat"
+  },
+  "47": {
+    "who": "Student checking current enrolment and licence requirements",
+    "time": ""
+  },
+  "48": {
+    "who": "Motorist checking a camera violation in Punjab",
+    "time": ""
+  },
+  "49": {
+    "who": "Licensed driver planning to travel abroad",
+    "time": "15 working days via e-Khidmat"
+  },
+  "50": {
+    "who": "New driver checking age and vehicle class rules",
+    "time": ""
+  },
+  "51": {
+    "who": "Person confirming a driving licence record",
+    "time": ""
+  },
+  "52": {
+    "who": "Motorist holding a Punjab traffic notice",
+    "time": ""
+  },
+  "53": {
+    "who": "Owner registering a vehicle in Punjab",
+    "time": ""
+  },
+  "54": {
+    "who": "Punjab vehicle owner checking yearly tax",
+    "time": ""
+  },
+  "55": {
+    "who": "Buyer or seller of a Punjab vehicle",
+    "time": "Up to 7 working days via e-Khidmat"
+  },
+  "56": {
+    "who": "Prospective buyer checking a Punjab registration",
+    "time": "About 40 minutes at e-Khidmat"
+  },
+  "57": {
+    "who": "Driver with a Sindh traffic notice",
+    "time": ""
+  },
+  "58": {
+    "who": "Owner registering a vehicle in Sindh",
+    "time": ""
+  },
+  "59": {
+    "who": "Buyer checking a Sindh registration",
+    "time": ""
+  },
+  "60": {
+    "who": "Person seeking a KP land record",
+    "time": ""
+  },
+  "61": {
+    "who": "Punjab household with land for a home",
+    "time": ""
+  },
+  "62": {
+    "who": "Household checking a Punjab plot allocation round",
+    "time": ""
+  },
+  "63": {
+    "who": "Person seeking a Punjab ownership extract",
+    "time": "Computerised record · about 10–15 minutes"
+  },
+  "64": {
+    "who": "Party to a land transfer",
+    "time": ""
+  },
+  "65": {
+    "who": "Owner of urban property in Punjab",
+    "time": ""
+  },
+  "66": {
+    "who": "Person checking a Sindh land entry",
+    "time": ""
+  },
+  "67": {
+    "who": "Household affected by flooding in Sindh",
+    "time": ""
+  },
+  "68": {
+    "who": "Person reporting online harm",
+    "time": ""
+  },
+  "69": {
+    "who": "Resident needing police clearance in Islamabad",
+    "time": "3 working days"
+  },
+  "70": {
+    "who": "The original complainant seeking an FIR copy in Islamabad",
+    "time": "1 working day"
+  },
+  "71": {
+    "who": "Applicant requiring police clearance from KP",
+    "time": ""
+  },
+  "72": {
+    "who": "Person reporting an incident in KP",
+    "time": ""
+  },
+  "73": {
+    "who": "Applicant needing a Punjab police record",
+    "time": "3 working days"
+  },
+  "74": {
+    "who": "Person raising a concern about policing in Punjab",
+    "time": ""
+  },
+  "75": {
+    "who": "Applicant seeking police verification in Sindh",
+    "time": ""
+  },
+  "76": {
+    "who": "Household checking social assistance registry status",
+    "time": ""
+  },
+  "77": {
+    "who": "Registered recipient checking a payment",
+    "time": ""
+  },
+  "78": {
+    "who": "Enrolled household with a pregnancy or infant",
+    "time": ""
+  },
+  "79": {
+    "who": "Household needing a registry assessment",
+    "time": ""
+  },
+  "80": {
+    "who": "Person with a documented disability seeking support",
+    "time": ""
+  },
+  "81": {
+    "who": "Guardian seeking care support for an orphan",
+    "time": ""
+  },
+  "82": {
+    "who": "KP household checking welfare programme rules",
+    "time": ""
+  },
+  "83": {
+    "who": "Guardian seeking support for a child in KP",
+    "time": ""
+  },
+  "84": {
+    "who": "Widow seeking provincial assistance",
+    "time": ""
+  },
+  "85": {
+    "who": "Applicant checking marriage support in KP",
+    "time": ""
+  },
+  "86": {
+    "who": "Pregnant or nursing parent in a participating district",
+    "time": ""
+  },
+  "87": {
+    "who": "Punjab farmer checking machinery support",
+    "time": ""
+  },
+  "88": {
+    "who": "Punjab resident with disability documentation",
+    "time": ""
+  },
+  "89": {
+    "who": "Farmer checking Punjab land and registration requirements",
+    "time": ""
+  },
+  "90": {
+    "who": "Livestock keeper in Punjab",
+    "time": ""
+  },
+  "91": {
+    "who": "Grower registered in Sindh",
+    "time": ""
+  },
+  "92": {
+    "who": "Person checking a medicine listing",
+    "time": ""
+  },
+  "93": {
+    "who": "Carer seeking routine childhood vaccination",
+    "time": ""
+  },
+  "94": {
+    "who": "Patient seeking treatment funding",
+    "time": ""
+  },
+  "95": {
+    "who": "Person checking a practitioner’s registration",
+    "time": ""
+  },
+  "96": {
+    "who": "Household checking healthcare coverage",
+    "time": ""
+  },
+  "97": {
+    "who": "Patient seeking KP assistance",
+    "time": ""
+  },
+  "98": {
+    "who": "Patient looking for a public facility in Punjab",
+    "time": ""
+  },
+  "99": {
+    "who": "Punjab household checking treatment coverage",
+    "time": ""
+  },
+  "100": {
+    "who": "Punjab resident seeking a health information line",
+    "time": ""
+  },
+  "101": {
+    "who": "Person needing urgent help in an area covered by Rescue",
+    "time": ""
+  },
+  "102": {
+    "who": "Parent seeking maternal support in Sindh",
+    "time": ""
+  },
+  "103": {
+    "who": "Distance learner applying to AIOU",
+    "time": ""
+  },
+  "104": {
+    "who": "Schoolchild in an enrolled household",
+    "time": ""
+  },
+  "105": {
+    "who": "Graduate with a recognised qualification",
+    "time": ""
+  },
+  "106": {
+    "who": "University student applying through a financial aid office",
+    "time": ""
+  },
+  "107": {
+    "who": "Student seeking recognition of a school qualification",
+    "time": "15–20 working days"
+  },
+  "108": {
+    "who": "Student seeking public study assistance",
+    "time": ""
+  },
+  "109": {
+    "who": "Student checking a device distribution round",
+    "time": ""
+  },
+  "110": {
+    "who": "Bahria University applicant",
+    "time": ""
+  },
+  "111": {
+    "who": "COMSATS applicant",
+    "time": ""
+  },
+  "112": {
+    "who": "FAST applicant",
+    "time": ""
+  },
+  "113": {
+    "who": "IIUI applicant",
+    "time": ""
+  },
+  "114": {
+    "who": "QAU applicant",
+    "time": ""
+  },
+  "115": {
+    "who": "Student in KP seeking financial aid",
+    "time": ""
+  },
+  "116": {
+    "who": "UET Peshawar applicant",
+    "time": ""
+  },
+  "117": {
+    "who": "University of Peshawar applicant",
+    "time": ""
+  },
+  "118": {
+    "who": "GCU Lahore applicant",
+    "time": ""
+  },
+  "119": {
+    "who": "Student checking Punjab merit and income criteria",
+    "time": ""
+  },
+  "120": {
+    "who": "LUMS applicant",
+    "time": ""
+  },
+  "121": {
+    "who": "Medical applicant in Punjab",
+    "time": ""
+  },
+  "122": {
+    "who": "University of the Punjab applicant",
+    "time": ""
+  },
+  "123": {
+    "who": "Engineering applicant in Punjab",
+    "time": ""
+  },
+  "124": {
+    "who": "University of Karachi applicant",
+    "time": ""
+  },
+  "125": {
+    "who": "NED applicant",
+    "time": ""
+  },
+  "126": {
+    "who": "Candidate seeking public employment in Balochistan",
+    "time": ""
+  },
+  "127": {
+    "who": "Member of a registered household seeking training",
+    "time": ""
+  },
+  "128": {
+    "who": "Graduate checking CSS age and attempt limits",
+    "time": ""
+  },
+  "129": {
+    "who": "Federal job applicant",
+    "time": ""
+  },
+  "130": {
+    "who": "Young person seeking skills training",
+    "time": ""
+  },
+  "131": {
+    "who": "Candidate seeking a public sector job in KP",
+    "time": ""
+  },
+  "132": {
+    "who": "Candidate seeking a public sector job in Punjab",
+    "time": ""
+  },
+  "133": {
+    "who": "Candidate seeking a public sector job in Sindh",
+    "time": ""
+  },
+  "134": {
+    "who": "Electricity customer with a bill reference",
+    "time": ""
+  },
+  "135": {
+    "who": "Gas consumer with an account reference",
+    "time": ""
+  },
+  "136": {
+    "who": "Device owner checking local network approval",
+    "time": ""
+  },
+  "137": {
+    "who": "ID holder checking linked SIM cards",
+    "time": ""
+  },
+  "138": {
+    "who": "Punjab household checking electricity usage requirements",
+    "time": ""
+  },
+  "139": {
+    "who": "Citizen raising a public service issue",
+    "time": ""
+  },
+  "140": {
+    "who": "Voter checking registration",
+    "time": ""
+  },
+  "141": {
+    "who": "Customer disputing a listed price",
+    "time": ""
+  },
+  "142": {
+    "who": "Heir seeking a succession record",
+    "time": ""
+  },
+  "143": {
+    "who": "Punjab resident checking home delivery coverage",
+    "time": ""
+  },
+  "144": {
+    "who": "Punjab consumer reporting a price issue",
+    "time": ""
+  },
+  "145": {
+    "who": "Karachi consumer reporting a price issue",
+    "time": ""
+  }
+}

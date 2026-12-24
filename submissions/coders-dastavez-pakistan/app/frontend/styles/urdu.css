@@ -1,0 +1,28 @@
+
+#atlas[lang=ur]{font-family:"Noto Naskh Arabic","Urdu Typesetting","Segoe UI",Tahoma,sans-serif;line-height:1.92}
+#atlas[lang=ur] :is(h1,h2,h3,small,strong,button,.heading,.tile,.navitem,.brand,.slide,.actions,.hero,.stats,.service,.card,.row,.paper,.filters,select,input,textarea,footer,.splash){letter-spacing:normal;line-height:1.75;text-transform:none}
+#atlas[lang=ur] small{font-size:.88em}
+#atlas[lang=ur] .brand{line-height:1.1}
+#atlas[lang=ur] .brand small{font-size:.62em}
+#atlas[lang=ur] .hero h1{font-size:clamp(1.8em,3.6cqw,2.3em)}
+#atlas[lang=ur] .slides{direction:ltr}
+#atlas[lang=ur] .hero .sceneCrop{inset:4% auto -15% 0}
+#atlas[lang=ur] .navitem{font-size:1em}
+#atlas .link[href^="https"]{unicode-bidi:isolate}
+#atlas .paper a{overflow-wrap:anywhere}
+#atlas :where(bdi){unicode-bidi:isolate}
+#atlas[lang=ur] .row strong,#atlas[lang=ur] .row p{unicode-bidi:plaintext;text-align:right}
+#atlas .stats>div{min-width:0}
+#atlas .filters select{max-width:100%}
+#atlas .service .tile{height:calc(100% - 50px)}
+#atlas .shade[hidden],#atlas [hidden]{display:none!important}
+@container(max-width:660px){
+ #atlas[lang=ur] .hero .sceneCrop{inset:41% auto -14% -10%}
+ #atlas[lang=ur] .hero>div:first-child{max-width:74%}
+ #atlas .slides{gap:4px}
+ #atlas[lang=ur] .mast .brand{font-size:1em}
+ #atlas .mast>div{flex-wrap:wrap}
+ #atlas .filters>select{width:100%}
+ #atlas :where(.row,.filters,.actions)>*{min-width:0;max-width:100%}
+}
+@media print{#atlas[lang=ur]{line-height:1.7}#atlas .slides,.splash{display:none!important}}
