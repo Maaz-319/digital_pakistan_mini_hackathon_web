@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CivicFix Pakistan</title><link rel="stylesheet" href="style.css"></head><body>
+<nav><b>Civic<em>Fix</em> 🇵🇰</b><div><a href="index.html" data-t="home"></a><a href="report.html" data-t="nReport" class=here></a><a href="issues.html" data-t="nIssues"></a><a href="scorecard.html" data-t="nScore"></a><a href="about.html" data-t="nAbout"></a></div><button id="lang"></button></nav><section class="hero"><div class="wrap"><h1 class="" data-t="report"></h1></div></section><main class="wrap"><form id="form" class="panel"><select name="category" required></select>
+<div class="row"><input name="ward" type="number" min="1" max="500" required data-p="ward"><input name="block" maxlength="60" required data-p="block"></div>
+<textarea name="description" rows="4" minlength="5" maxlength="500" required data-p="desc"></textarea>
+<label><span data-t="photo"></span><input name="photo" type="file" accept="image/*" required></label>
+<button data-t="submit"></button></form></main>
+<footer>CivicFix-Pakistan · Team Runtime Terrors</footer>
+<dialog id="dlg"><form method="dialog" id="dform"></form></dialog><div id="msg" hidden role="status"></div>
+<script src="config.js"></script><script src="app.js"></script></body></html>
