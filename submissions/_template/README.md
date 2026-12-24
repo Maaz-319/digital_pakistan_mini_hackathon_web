@@ -1,13 +1,13 @@
 # Project name
 
 ## Quaid's principle
-WRITE HERE: Which principle did you choose? What did you build differently because of it?
+WRITE HERE: 6
 
 ## The problem
-WRITE HERE: Who has this problem? What happens to them today?
+WRITE HERE: Enhance Civic Sense
 
 ## Our solution
-WRITE HERE: What does your project do?
+WRITE HERE: Enhance CIVIC Sense within prople
 
 ## Who benefits
 WRITE HERE
