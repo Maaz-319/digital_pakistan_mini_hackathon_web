@@ -99,6 +99,9 @@ CREATE TRIGGER IF NOT EXISTS log_no_delete BEFORE DELETE ON admin_log BEGIN SELE
 CREATE TRIGGER IF NOT EXISTS complaints_no_delete BEFORE DELETE ON complaints BEGIN SELECT RAISE(ABORT, 'Complaints cannot be deleted'); END;
 `);
 
+// Columns added after the first release. Existing databases get them on the next start and keep their data.
+if (!db.prepare('PRAGMA table_info(users)').all().some((c) => c.name === 'tutorial_at')) db.exec('ALTER TABLE users ADD COLUMN tutorial_at INTEGER');
+
 export type Row = Record<string, any>;
 type P = SQLInputValue[];
 const cache = new Map<string, ReturnType<typeof db.prepare>>();

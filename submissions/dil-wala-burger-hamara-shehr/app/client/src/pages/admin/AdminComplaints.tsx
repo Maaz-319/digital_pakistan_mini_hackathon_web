@@ -1,32 +1,25 @@
-import { ClipboardList } from 'lucide-react';
-import { useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { GROUP_LABEL, PRIORITIES, PRIORITY_LABEL, type StatusGroup } from '../../../../shared/rules.ts';
-import { Pick, SearchBox } from '../../components/ListFilters.tsx';
-import { ReportRow } from '../../components/ReportRow.tsx';
-import { Async, Empty, PageHead, Pager } from '../../components/ui.tsx';
-import { qs, useApi, type Complaint, type Paged } from '../../lib/api.ts';
+import { ComplaintTable } from '../../components/ComplaintTable.tsx';
+import { MoreFilters, PeriodPick, Pick, PlacePick, ResetFilters, SearchBox, StatusPicks, useFilters } from '../../components/ListFilters.tsx';
+import { PageHead } from '../../components/ui.tsx';
 import { useSession } from '../../lib/session.tsx';
+
+const KEYS = ['q', 'category', 'group', 'priority', 'departmentId', 'city', 'areaId', 'period', 'from', 'to'];
 
 export default function AdminComplaints() {
   const { meta } = useSession();
-  const [p, setP] = useSearchParams();
-  const get = (k: string) => p.get(k) ?? '';
-  const set = useCallback((k: string, v: string) => setP((o) => { const n = new URLSearchParams(o); if (v) n.set(k, v); else n.delete(k); if (k !== 'page') n.delete('page'); return n; }, { replace: true }), [setP]);
-  const search = useCallback((v: string) => set('q', v), [set]);
-  const q = useApi<Paged<Complaint>>(`/admin/complaints${qs({ q: get('q'), group: get('group'), category: get('category'), priority: get('priority'), areaId: get('areaId'), page: get('page') || 1, pageSize: 15 })}`);
+  const { get, patch } = useFilters();
   return (
     <>
-      <PageHead title="Complaints">All reports from every department.</PageHead>
+      <PageHead title="Complaints">All reports from every department. Sorting covers every matching report, not only this page.</PageHead>
       <section className="panel overflow-hidden">
-        <div className="flex flex-wrap gap-3 border-b border-line p-3">
-          <SearchBox value={get('q')} onChange={search} label="Search by place, words or ID" />
-          <Pick label="Status" all="Any status" value={get('group')} onChange={(v) => set('group', v)} options={(Object.keys(GROUP_LABEL) as StatusGroup[]).map((g) => [g, GROUP_LABEL[g]])} />
-          <Pick label="Category" all="Any category" value={get('category')} onChange={(v) => set('category', v)} options={(meta?.categories ?? []).map((c) => [c.key, c.label])} />
-          <Pick label="Priority" all="Any priority" value={get('priority')} onChange={(v) => set('priority', v)} options={PRIORITIES.map((x) => [x, PRIORITY_LABEL[x]])} />
-          <Pick label="Area" all="Any area" value={get('areaId')} onChange={(v) => set('areaId', v)} options={(meta?.areas ?? []).map((a) => [String(a.id), a.name])} />
+        <div className="flex flex-wrap items-center gap-2 px-4 py-3">
+          <SearchBox value={get('q')} onChange={(v) => patch({ q: v })} label="Search by place, words or ID" />
+          <MoreFilters on={['category', 'group', 'priority', 'departmentId', 'city', 'areaId', 'period'].filter((k) => get(k)).length}><StatusPicks get={get} patch={patch} />
+          <Pick label="Department" all="Any department" value={get('departmentId')} onChange={(v) => patch({ departmentId: v })} options={(meta?.departments ?? []).map((d) => [String(d.id), d.name])} />
+          <PlacePick get={get} patch={patch} /><PeriodPick get={get} patch={patch} /></MoreFilters>
+          <ResetFilters on={KEYS.some((k) => get(k))} onClick={() => patch(Object.fromEntries(KEYS.map((k) => [k, ''])))} />
         </div>
-        <Async q={q}>{(d) => d.items.length ? <><ul>{d.items.map((c) => <ReportRow key={c.ref} c={c} showDue />)}</ul><Pager {...d} onPage={(n) => set('page', String(n))} /></> : <Empty icon={ClipboardList} title="No complaints match">Try fewer filters.</Empty>}</Async>
+        <ComplaintTable path="/admin/complaints" get={get} patch={patch} />
       </section>
     </>
   );

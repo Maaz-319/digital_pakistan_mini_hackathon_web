@@ -23,14 +23,17 @@ export function endSession(res: Response) {
   res.clearCookie(COOKIE, cookieOptions);
 }
 
-/** Loads the account on every request, so role changes and suspensions apply immediately. */
+/**
+ * Loads the account on every request, so role changes and suspensions apply immediately.
+ * Demo accounts share a published password, so they stop working as soon as DEMO_MODE is off.
+ */
 export function loadUser(req: Request, _res: Response, next: NextFunction) {
   const token = req.cookies?.[COOKIE];
   if (token) {
     try {
       const p = jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] }) as jwt.JwtPayload;
-      const u = get('SELECT id, name, email, role, department_id, area_id, active, is_demo, token_version, created_at, last_active_at FROM users WHERE id = ?', Number(p.sub));
-      if (u?.active && u.token_version === p.v) {
+      const u = get('SELECT id, name, email, role, department_id, area_id, active, is_demo, token_version, created_at, last_active_at, tutorial_at FROM users WHERE id = ?', Number(p.sub));
+      if (u?.active && u.token_version === p.v && !(u.is_demo && !config.demoMode)) {
         req.user = u as Request['user'];
         if (Date.now() - u.last_active_at > 3_600_000) run('UPDATE users SET last_active_at = ? WHERE id = ?', Date.now(), u.id);
       }

@@ -47,7 +47,8 @@ export function useFormat() {
       n: (v: number) => v.toLocaleString('en-US'),
       date: (t: number) => new Date(t).toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric', ...tz }),
       dateTime: (t: number) => new Date(t).toLocaleString(loc, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true, ...tz }),
-      month: (m: string) => new Date(`${m}-15T00:00:00Z`).toLocaleDateString(loc, { month: 'short', timeZone: 'UTC' }),
+      month: (t: number) => new Date(t).toLocaleDateString(loc, { month: 'short', ...tz }),
+      day: (t: number) => new Date(t).toLocaleDateString(loc, { day: 'numeric', month: 'short', ...tz }),
       ago: (t: number) => {
         const s = (t - Date.now()) / 1000;
         const a = Math.abs(s);

@@ -1,64 +1,180 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/schibsted-grotesk/wght.css';
+@import '@fontsource-variable/geist/wght.css';
 @import '@fontsource/noto-nastaliq-urdu/arabic-400.css';
 @import '@fontsource/noto-nastaliq-urdu/arabic-700.css';
 
+/*
+ * Three brand colours carry the site: Ink Black, Pine Teal and Cornsilk. They are fixed.
+ * The roles below them (canvas, surface, fg, muted, line, fill …) say what a colour is for, and change with the
+ * surface they sit on: see .on-pine and .on-corn.
+ * The values in @theme are the light theme. The dark theme replaces the same roles further down.
+ * The six condition colours belong to statuses, priorities, scores and errors. They are never decoration.
+ */
 @theme {
-  --font-sans: 'Schibsted Grotesk Variable', 'Noto Nastaliq Urdu', ui-sans-serif, system-ui, sans-serif;
-  --color-emerald: #176b4a;
-  --color-emerald-deep: #0f5138;
-  --color-gold: #c5a059;
-  --color-gold-ink: #7d5e22;
-  --color-canvas: #f3f5f2;
+  --font-sans: 'Geist Variable', 'Helvetica Neue', 'Noto Nastaliq Urdu', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Amaranth', 'Noto Nastaliq Urdu', sans-serif;
+
+  --color-inkblack: #0c1618;
+  --color-pine: #004643;
+  --color-cornsilk: #faf4d3;
+
+  --color-canvas: #fbf9ee;
   --color-surface: #ffffff;
-  --color-ink: #171c19;
-  --color-muted: #5f6862;
-  --color-line: #e4e9e4;
-  --color-line-strong: #cfd7d0;
-  --color-mint: #e8f0eb;
-  --color-cream: #f5f0e5;
-  --color-danger: #a93a2c;
-  --color-danger-soft: #f8ebe8;
-  --color-warn: #8f5a10;
-  --color-warn-soft: #faf0df;
-  --color-info: #2f618c;
-  --color-info-soft: #e9f0f6;
-  --radius-control: 10px;
-  --radius-panel: 16px;
-  --shadow-panel: 0 1px 2px rgb(23 28 25 / 0.04), 0 4px 16px -8px rgb(23 28 25 / 0.08);
-  --shadow-float: 0 1px 2px rgb(23 28 25 / 0.06), 0 12px 32px -12px rgb(23 28 25 / 0.22);
+  --color-raised: #f3efdc;
+  --color-deep: #e6efe6;
+  --color-fg: #0c1618;
+  --color-inv: #fffdf3;
+  --color-muted: #4b5a56;
+  --color-line: rgb(12 22 24 / 0.14);
+  --color-line-strong: rgb(12 22 24 / 0.5);
+  --color-accent: #004643;
+  --color-fill: #004643;
+  --color-fill-hover: #006560;
+  --color-on-fill: #faf4d3;
+  /* What is selected or needs to stand out, and what is under the pointer. */
+  --color-mark: #004643;
+  --color-mark-hover: #006560;
+  --color-on-mark: #faf4d3;
+  --color-hover: #dfebe3;
+  --color-tint: #eaf2ea;
+  /* Two chart series that need their own step in each theme: all reports, and the amber line. */
+  --color-series: #0c1618;
+  --color-series-wait: #b86e00;
+
+  --color-good: #22c55e;
+  --color-active: #60a5fa;
+  --color-wait: #fbbf24;
+  --color-high: #fb923c;
+  --color-crit: #ef4444;
+  --color-idle: #94a3b8;
+  /* The same six as text. A light or teal surface needs a darker or paler step to stay readable. */
+  --color-good-ink: #146c35;
+  --color-active-ink: #1d4fbf;
+  --color-wait-ink: #855400;
+  --color-high-ink: #a8430a;
+  --color-crit-ink: #b32020;
+  --color-idle-ink: #475569;
+
+  --radius-control: 3px;
+  --radius-panel: 5px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 5px;
+  --radius-2xl: 5px;
+  --shadow-float: 0 14px 34px -14px rgb(12 22 24 / 0.32);
   --ease-calm: cubic-bezier(0.22, 0.8, 0.3, 1);
   --breakpoint-xs: 26rem;
 }
 
+/* The brand typeface, as published by Google Fonts. */
+.amaranth-regular { font-family: "Amaranth", sans-serif; font-weight: 400; font-style: normal; }
+.amaranth-bold { font-family: "Amaranth", sans-serif; font-weight: 700; font-style: normal; }
+.amaranth-regular-italic { font-family: "Amaranth", sans-serif; font-weight: 400; font-style: italic; }
+.amaranth-bold-italic { font-family: "Amaranth", sans-serif; font-weight: 700; font-style: italic; }
+/* Amaranth has no Urdu letters, and Nastaliq has no italic. */
+html[lang='ur'] :is(.amaranth-regular, .amaranth-bold, .amaranth-regular-italic, .amaranth-bold-italic) { font-family: var(--font-display); font-style: normal; }
+
 @layer base {
-  html { background: var(--color-canvas); color: var(--color-ink); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
-  body { font-size: 0.9375rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -0.018em; line-height: 1.2; font-weight: 650; }
+  html { background: var(--color-canvas); color: var(--color-fg); color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+  body { font-size: 0.9375rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { text-wrap: balance; overflow-wrap: anywhere; letter-spacing: -0.008em; line-height: 1.25; font-weight: 600; }
+  h1 { font-family: var(--font-display); font-weight: 700; }
   html[lang='ur'] :is(h1, h2, h3, h4) { line-height: 1.95; }
+  p, dd, li { overflow-wrap: break-word; }
   p { text-wrap: pretty; }
   button, [role='button'], summary, label:has(input) { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
-  :focus-visible { outline: 2px solid var(--color-emerald); outline-offset: 2px; }
-  ::selection { background: #cfe3d8; }
+  :focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  ::selection { background: var(--color-mark); color: var(--color-on-mark); }
   :lang(ur) { line-height: 2.1; letter-spacing: 0; }
 }
 
 @layer components {
+  /* The dark theme: Ink Black carries the page and Cornsilk the text. */
+  html[data-theme='dark'] {
+    --color-canvas: #0c1618; --color-surface: #122023; --color-raised: #1b2b2d; --color-deep: #06302f; --color-fg: #faf4d3; --color-inv: #0c1618; --color-muted: #b0bcb4; --color-line: rgb(250 244 211 / 0.13); --color-line-strong: rgb(250 244 211 / 0.38); --color-accent: #faf4d3;
+    --color-fill-hover: #005f5a; --color-mark: #faf4d3; --color-mark-hover: #ffffff; --color-on-mark: #0c1618; --color-hover: #004643; --color-tint: rgb(0 70 67 / 0.45); --color-series: #faf4d3; --color-series-wait: #fbbf24;
+    --color-good-ink: #4ade80; --color-active-ink: #7db6fb; --color-wait-ink: #fbbf24; --color-high-ink: #fb923c; --color-crit-ink: #f98080; --color-idle-ink: #a9b6c8;
+    --shadow-float: 0 14px 34px -16px rgb(0 0 0 / 0.7);
+    color-scheme: dark;
+  }
+  /* The role colours on a Pine Teal surface, the same in both themes: the main button turns Cornsilk so it still stands out. */
+  .on-pine {
+    --color-canvas: #0c1618; --color-surface: rgb(12 22 24 / 0.28); --color-raised: rgb(250 244 211 / 0.1); --color-deep: #06302f; --color-fg: #faf4d3; --color-inv: #0c1618; --color-muted: #bfd0c5; --color-line: rgb(250 244 211 / 0.18); --color-line-strong: rgb(250 244 211 / 0.45); --color-accent: #faf4d3;
+    --color-fill: #faf4d3; --color-fill-hover: #ffffff; --color-on-fill: #0c1618; --color-mark: #faf4d3; --color-mark-hover: #ffffff; --color-on-mark: #0c1618; --color-hover: rgb(250 244 211 / 0.12); --color-tint: rgb(250 244 211 / 0.08); --color-series: #faf4d3; --color-series-wait: #fbbf24;
+    --color-good-ink: #6ee79b; --color-active-ink: #a5cdfd; --color-wait-ink: #fbbf24; --color-high-ink: #fdb27a; --color-crit-ink: #fcb1b1; --color-idle-ink: #c3cddb;
+    color: #faf4d3; color-scheme: dark;
+  }
+  /* The role colours on Cornsilk, a light surface in both themes. */
+  .on-corn {
+    --color-canvas: #faf4d3; --color-surface: #fffbe8; --color-raised: rgb(12 22 24 / 0.07); --color-deep: #e6efe6; --color-fg: #0c1618; --color-inv: #faf4d3; --color-muted: #47544f; --color-line: rgb(12 22 24 / 0.17); --color-line-strong: rgb(12 22 24 / 0.5); --color-accent: #004643;
+    --color-fill: #004643; --color-fill-hover: #006560; --color-on-fill: #faf4d3; --color-mark: #004643; --color-mark-hover: #006560; --color-on-mark: #faf4d3; --color-hover: rgb(0 70 67 / 0.12); --color-tint: rgb(0 70 67 / 0.07); --color-series: #0c1618; --color-series-wait: #b86e00;
+    --color-good-ink: #146c35; --color-active-ink: #1d4fbf; --color-wait-ink: #855400; --color-high-ink: #a8430a; --color-crit-ink: #b32020; --color-idle-ink: #475569;
+    color: #0c1618; color-scheme: light;
+  }
+
+  /*
+   * The bento grid: twelve columns whose tiles choose a width for narrow, medium and wide containers.
+   * Container queries are used because the sidebar changes the space without changing the screen.
+   */
+  .bento-box { container-type: inline-size; }
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.625rem; }
+  .bento > * { grid-column: span var(--s, 12); min-width: 0; }
+  @container (min-width: 40rem) { .bento { gap: 0.75rem; } .bento > * { grid-column: span var(--m, 6); } }
+  @container (min-width: 60rem) { .bento > * { grid-column: span var(--l, var(--m, 4)); grid-row: span var(--r, 1); } }
+  .tile { position: relative; display: flex; min-width: 0; flex-direction: column; border-radius: var(--radius-panel); background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-fg); }
+  .tile-link { transition: background-color 180ms, border-color 180ms; }
+  .tile-link:hover { border-color: var(--color-line-strong); }
+  /* The signature corner: three square corners and one round, the outline of a map pin. One per page. */
+  .pin-corner { border-end-end-radius: clamp(1.75rem, 4vw, 3.25rem); }
+  .rule { border-top: 1px solid var(--color-line-strong); }
+
+  /* Type. Amaranth for headings, Geist for everything else; sizes stay in the middle of the scale. */
+  .display { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.125rem, 1.65rem + 2vw, 3rem); letter-spacing: -0.012em; line-height: 1.06; }
+  .headline { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5625rem); letter-spacing: -0.006em; line-height: 1.18; }
+  h1.headline { font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.0625rem); line-height: 1.12; }
+  .feature { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; letter-spacing: 0; line-height: 1.25; }
+  html[lang='ur'] .display { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem); letter-spacing: 0; line-height: 1.8; }
+  html[lang='ur'] .headline { font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem); letter-spacing: 0; line-height: 1.9; }
+  html[lang='ur'] h1.headline { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem); }
+  html[lang='ur'] .feature { font-size: 1.0625rem; letter-spacing: 0; line-height: 1.95; }
+  /* Numbers: regular tiles, and the one that leads a page. */
+  .figure { font-size: 1.75rem; font-weight: 550; letter-spacing: -0.03em; line-height: 1.05; }
+  .figure-lg { font-size: 2.25rem; font-weight: 550; letter-spacing: -0.035em; line-height: 1; }
+  .figure-sm { font-size: 1.25rem; font-weight: 550; letter-spacing: -0.02em; line-height: 1.1; }
+
   .panel { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-panel); }
-  .container-page { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
-  .field { width: 100%; min-height: 2.75rem; background: var(--color-surface); border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); padding: 0.55rem 0.8rem; transition: border-color 160ms, box-shadow 160ms; }
-  .field::placeholder { color: #8b948e; }
-  .field:hover { border-color: #b4bfb6; }
-  .field:focus { outline: none; border-color: var(--color-emerald); box-shadow: 0 0 0 3px rgb(23 107 74 / 0.14); }
-  .field[aria-invalid='true'] { border-color: var(--color-danger); }
-  select.field { appearance: none; padding-inline-end: 2.2rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235f6862' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.7rem center; }
-  [dir='rtl'] select.field { background-position: left 0.7rem center; }
-  /* Fixed-width digits only where columns must line up; this typeface's tabular dots are too wide for prose. */
-  td.tnum { font-variant-numeric: tabular-nums; }
+  .container-page { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1rem, 2.6vw, 2rem); }
+  .field { width: 100%; min-height: 2.625rem; background: var(--color-surface); border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); padding: 0.45rem 0.75rem; font-size: 0.9375rem; transition: border-color 160ms, box-shadow 160ms; }
+  .field::placeholder { color: var(--color-muted); opacity: 0.85; }
+  .field:hover { border-color: var(--color-fg); }
+  .field:focus { outline: none; border-color: var(--color-fg); box-shadow: inset 0 0 0 1px var(--color-fg); }
+  .field[aria-invalid='true'] { border-color: var(--color-crit); }
+  select.field { appearance: none; padding-inline-end: 2.1rem; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230c1618' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.65rem center; }
+  :is(html[data-theme='dark'], .on-pine) select.field, select.field.on-pine { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23faf4d3' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); }
+  .on-corn select.field { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230c1618' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); }
+  [dir='rtl'] select.field { background-position: left 0.65rem center; }
+  select option { color: #0c1618; background: #ffffff; }
+  html[data-theme='dark'] select option { color: #faf4d3; background: #122023; }
+  /* The tall Urdu line height is set on every element, and must not reach numbers inside a figure. */
+  .tnum { line-height: inherit; }
+  td.tnum, .tabular { font-variant-numeric: tabular-nums; }
   [dir='auto'] { text-align: -webkit-match-parent; text-align: match-parent; }
-  .link { color: var(--color-emerald); font-weight: 600; text-underline-offset: 3px; }
-  .link:hover { text-decoration: underline; }
+  .link { color: var(--color-accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); transition: text-decoration-color 160ms; }
+  .link:hover { text-decoration-color: currentColor; }
+  /* Late work is hatched as well as red, so it never depends on colour alone. */
+  .hatch { background-image: repeating-linear-gradient(135deg, rgb(12 22 24 / 0.42) 0 2px, transparent 2px 6px); }
+
+  /* Data tables: a teal head, ruled rows and nothing decorative. */
+  .grid-table { width: 100%; font-size: 0.8125rem; line-height: 1.45; }
+  .grid-table thead { background: var(--color-pine); color: var(--color-cornsilk); }
+  .grid-table thead th { text-align: start; font-weight: 600; padding: 0.2rem 0.7rem; white-space: nowrap; height: 2.375rem; }
+  .grid-table tbody tr { border-top: 1px solid var(--color-line); transition: background-color 140ms; }
+  .grid-table tbody tr:first-child { border-top: 0; }
+  .grid-table tbody tr:hover { background: var(--color-tint); }
+  .grid-table tbody td { padding: 0.7rem 0.7rem; vertical-align: middle; }
+  .grid-table :is(th, td):first-child { padding-inline-start: 1.25rem; }
+  .grid-table :is(th, td):last-child { padding-inline-end: 1.25rem; }
 }
 
 /* Nastaliq letters stack diagonally, so every Urdu line needs more height than Latin text. */
@@ -68,7 +184,6 @@ html[lang='ur'] {
   --text-2xl--line-height: 1.9; --text-3xl--line-height: 1.85; --text-4xl--line-height: 1.8; --leading-tight: 1.75; --leading-snug: 1.95;
 }
 html[lang='ur'] :is(h1, h2, h3, h4) { letter-spacing: 0; }
-html[lang='ur'] .panel :is(dt) { line-height: 1.8; }
 
 /* ---------- Motion ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
@@ -77,31 +192,60 @@ html[lang='ur'] .panel :is(dt) { line-height: 1.8; }
 @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @keyframes pulse-ring { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.1); opacity: 0; } }
-.anim-page { animation: rise 260ms var(--ease-calm); }
+@keyframes sheet { from { transform: translateX(var(--from, 100%)); } }
+@keyframes arc { from { stroke-dashoffset: 1; } }
+@keyframes unveil { from { clip-path: inset(0 0 100% 0); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+.anim-page { animation: rise 280ms var(--ease-calm); }
+.anim-sheet { --from: 100%; animation: sheet 260ms var(--ease-calm); }
+[dir='rtl'] .anim-sheet { --from: -100%; }
+.anim-grow { transform-origin: left; animation: grow-x 520ms var(--ease-calm); }
+[dir='rtl'] .anim-grow { transform-origin: right; }
+/* Copies left behind for a moment so that dialogs and drawers can close as smoothly as they open. */
+.ghost { pointer-events: none; animation: fade 170ms ease-in reverse forwards; }
+.ghost .anim-sheet { animation: sheet 200ms ease-in reverse forwards; }
+.arc-fill { animation: arc 1100ms cubic-bezier(0.5, 0, 0.1, 1); }
+.anim-unveil { animation: unveil 900ms cubic-bezier(0.7, 0, 0.15, 1) backwards; }
+.settle { transition: opacity 180ms; }
+.settle[data-busy='true'] { opacity: 0.55; }
 .anim-drop { animation: drop 420ms var(--ease-calm); }
 .anim-pop { animation: pop 180ms var(--ease-calm); }
 .anim-fade { animation: fade 200ms ease-out; }
-.skeleton { background: linear-gradient(90deg, #e9eeea 25%, #f3f6f3 45%, #e9eeea 65%) 0 0 / 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: 8px; }
+.skeleton { background: linear-gradient(90deg, var(--color-raised) 25%, color-mix(in oklab, var(--color-raised), var(--color-fg) 9%) 45%, var(--color-raised) 65%) 0 0 / 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: 2px; }
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-calm), transform 600ms var(--ease-calm); }
 .reveal.in { opacity: 1; transform: none; }
 
 dialog { margin: auto; border: 0; padding: 0; color: inherit; }
 dialog[open] { animation: pop 200ms var(--ease-calm); }
-dialog::backdrop { background: rgb(23 28 25 / 0.38); animation: fade 200ms ease-out; }
+dialog::backdrop { background: rgb(4 9 10 / 0.66); animation: fade 200ms ease-out; }
 
 /* ---------- Map ---------- */
 /* Doubled selector: Leaflet's own stylesheet loads later and would otherwise win. */
-.leaflet-container.leaflet-container { font: inherit; background: #e8ece8; z-index: 0; }
-.leaflet-tile-pane { filter: saturate(0.5) brightness(1.03) contrast(0.96); }
+.leaflet-container.leaflet-container { font: inherit; background: #e8e8e4; z-index: 0; }
+/* The standard street map, with its own colours held back so that report density is the strongest colour on it. */
+.leaflet-tile-pane { filter: saturate(0.22); }
+/* Heat is multiplied into the map like printed ink: streets and place names stay readable through it. */
+.leaflet-heat-pane { mix-blend-mode: multiply; pointer-events: none; }
+.heat { transition: opacity 180ms; }
 .leaflet-control-attribution { font-size: 10px; }
-.leaflet-bar { border: 1px solid var(--color-line-strong) !important; border-radius: 10px !important; overflow: hidden; box-shadow: var(--shadow-panel); }
-.leaflet-bar a { color: var(--color-ink) !important; }
-.pin { transition: transform 160ms var(--ease-calm); transform-origin: 50% 100%; filter: drop-shadow(0 2px 3px rgb(23 28 25 / 0.28)); }
+.leaflet-bar { border: 0 !important; border-radius: 4px !important; overflow: hidden; box-shadow: var(--shadow-float); }
+.leaflet-bar a { width: 36px !important; height: 36px !important; line-height: 36px !important; background: var(--color-canvas) !important; color: var(--color-fg) !important; border-color: var(--color-line) !important; }
+.leaflet-bar a:hover { background: var(--color-hover) !important; }
+.leaflet-bar a.leaflet-disabled { color: var(--color-muted) !important; }
+.pin { transition: transform 160ms var(--ease-calm); transform-origin: 50% 100%; filter: drop-shadow(0 2px 2px rgb(12 22 24 / 0.35)); }
 .leaflet-marker-icon:hover .pin, .leaflet-marker-icon:focus-visible .pin { transform: scale(1.12); }
-.pin.is-selected { transform: scale(1.28); }
-.cluster { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: #fff; border: 2px solid var(--color-emerald); box-shadow: 0 0 0 4px rgb(23 107 74 / 0.14), var(--shadow-panel); font-weight: 700; font-size: 13px; color: var(--color-ink); }
-.here { position: relative; width: 18px; height: 18px; border-radius: 50%; background: var(--color-info); border: 3px solid #fff; box-shadow: 0 1px 4px rgb(23 28 25 / 0.4); }
-.here::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; background: var(--color-info); animation: pulse-ring 2.2s ease-out infinite; z-index: -1; }
+.pin.is-selected { transform: scale(1.3); }
+/* Groups are squares, so they are never mistaken for one report. */
+.cluster { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 4px; background: var(--color-inkblack); outline: 2px solid var(--color-cornsilk); font-weight: 600; font-size: 14px; color: var(--color-cornsilk); transition: background-color 140ms; }
+.leaflet-marker-icon:hover .cluster { background: var(--color-pine); }
+.cluster.is-large { background: var(--color-pine); }
+.here { position: relative; width: 18px; height: 18px; border-radius: 50%; background: var(--color-pine); border: 3px solid #fff; box-shadow: 0 1px 4px rgb(12 22 24 / 0.4); }
+.here::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; background: var(--color-pine); animation: pulse-ring 2.2s ease-out infinite; z-index: -1; }
+.dot { display: grid; place-items: center; width: 28px; height: 28px; }
+.dot::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--fill); border: 2px solid var(--ring); box-shadow: 0 0 0 1px rgb(12 22 24 / 0.35); transition: transform 160ms var(--ease-calm); }
+.leaflet-marker-icon:hover .dot::before, .leaflet-marker-icon:focus-visible .dot::before { transform: scale(1.4); }
+.dot.is-selected::before { transform: scale(1.8); outline: 3px solid rgb(12 22 24 / 0.6); outline-offset: 1px; }
+.area-name { width: max-content; transform: translate(-50%, -50%); padding: 1px 6px; background: rgb(12 22 24 / 0.88); color: var(--color-cornsilk); font-size: 11px; font-weight: 600; line-height: 1.5; border-radius: 2px; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

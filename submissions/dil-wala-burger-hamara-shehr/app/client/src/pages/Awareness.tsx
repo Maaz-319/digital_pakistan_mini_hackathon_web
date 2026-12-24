@@ -1,7 +1,7 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { CategoryIcon } from '../components/CategoryIcon.tsx';
-import { LinkButton, cx } from '../components/ui.tsx';
+import { Bento, LinkButton, PageHead, Tile, cx, type Tone } from '../components/ui.tsx';
 import { ARTICLES } from '../content/awareness.ts';
 import { useI18n, type Lang } from '../lib/i18n.tsx';
 import { useSession } from '../lib/session.tsx';
@@ -12,13 +12,15 @@ function LangSwitch() {
   const { lang, setLang, forced } = useI18n();
   if (forced) return null;
   return (
-    <div role="group" aria-label="Language / زبان" className="inline-flex rounded-xl border border-line-strong bg-surface p-1">
+    <div role="group" aria-label="Language / زبان" className="inline-flex overflow-hidden rounded-[4px] border border-line-strong">
       {([['en', 'English'], ['ur', 'اردو']] as [Lang, string][]).map(([k, l]) => (
-        <button key={k} type="button" lang={k} aria-pressed={lang === k} onClick={() => setLang(k)} className={cx('min-h-9 min-w-20 rounded-lg px-3 text-sm leading-none font-semibold', lang === k ? 'bg-emerald text-white' : 'text-muted hover:text-ink')}>{l}</button>
+        <button key={k} type="button" lang={k} aria-pressed={lang === k} onClick={() => setLang(k)} className={cx('min-h-9 min-w-20 px-3 text-[0.8125rem] leading-none font-semibold transition-colors', lang === k ? 'bg-mark text-on-mark' : 'hover:bg-fg/8')}>{l}</button>
       ))}
     </div>
   );
 }
+
+const SHAPE: [string, Tone][] = [['12 12 6', 'pine'], ['12 6 3', 'plain'], ['12 6 3', 'plain'], ['12 6 3', 'plain'], ['12 6 3', 'corn'], ['12 6 6', 'deep'], ['12 6 6', 'plain'], ['12', 'plain']];
 
 export default function Awareness() {
   const { slug } = useParams();
@@ -26,52 +28,54 @@ export default function Awareness() {
   const { user } = useSession();
   if (!slug)
     return (
-      <div className="container-page">
-        <header className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <h1 className="text-3xl sm:text-4xl">{t('Awareness Centre')}</h1>
-            <p className="mt-3 text-lg text-muted">{t('Short, practical guides for a cleaner and safer neighbourhood, in English and Urdu.')}</p>
-          </div>
-          <LangSwitch />
-        </header>
-        <ul className="mt-10 border-t border-line-strong">
-          {ARTICLES.map((a) => (
-            <li key={a.slug} className="border-b border-line-strong">
-              <Link to={`/awareness/${a.slug}`} className="group flex items-center gap-5 py-6">
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-mint text-emerald"><CategoryIcon k={a.icon} size={22} /></span>
-                <span className="flex-1"><span className="block text-lg font-semibold group-hover:text-emerald">{a[lang].title}</span><span className="text-muted">{a[lang].summary}</span></span>
-                <ArrowRight size={20} className="shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-emerald rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <div className={user ? '' : 'container-page'}>
+        <PageHead title={t('Awareness Centre')} action={<LangSwitch />}>{t('Short, practical guides for a cleaner and safer neighbourhood, in English and Urdu.')}</PageHead>
+        <Bento>
+          {ARTICLES.map((a, i) => {
+            const [at, tone] = SHAPE[i % SHAPE.length];
+            const big = i === 0;
+            return (
+              <Tile key={a.slug} at={at} tone={tone} to={`/awareness/${a.slug}`} rows={big ? 2 : undefined} className={cx('group justify-between gap-6', big ? 'pin-corner min-h-56 sm:p-6!' : 'min-h-36')}>
+                <span className="flex items-start justify-between"><CategoryIcon k={a.icon} size={big ? 34 : 24} /><ArrowUpRight size={17} className={cx('transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100', 'shrink-0')} aria-hidden /></span>
+                <span><span className={cx('block', big ? 'headline' : 'feature')}>{a[lang].title}</span><span className={cx('mt-1.5 block max-w-md text-[0.8125rem] text-muted', big && 'text-sm!')}>{a[lang].summary}</span></span>
+              </Tile>
+            );
+          })}
+        </Bento>
       </div>
     );
 
   const i = ARTICLES.findIndex((a) => a.slug === slug);
   if (i < 0) return <NotFound />;
   const a = ARTICLES[i][lang];
-  const next = ARTICLES[(i + 1) % ARTICLES.length];
   return (
-    <article className="container-page max-w-3xl!">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <Link to="/awareness" className="link inline-flex items-center gap-2"><ArrowLeft size={17} className="rtl:rotate-180" aria-hidden />{t('All guides')}</Link>
+    <article className={user ? '' : 'container-page'}>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+        <Link to="/awareness" className="link inline-flex items-center gap-2 text-sm"><ArrowLeft size={16} className="rtl:rotate-180" aria-hidden />{t('All guides')}</Link>
         <LangSwitch />
       </div>
-      <h1 className="text-3xl sm:text-[2.6rem]">{a.title}</h1>
-      <p className="mt-4 text-xl text-muted">{a.summary}</p>
-      <div className="mt-10 grid gap-9 text-[1.0625rem]">
-        {a.sections.map((s) => (
-          <section key={s.h}>
-            <h2 className="mb-2.5 text-xl">{s.h}</h2>
-            {s.p && <p className="text-ink/85">{s.p}</p>}
-            {s.list && <ul className="grid gap-2.5">{s.list.map((x) => <li key={x} className="flex gap-3 text-ink/85"><span className="mt-[0.68em] size-1.5 shrink-0 rounded-full bg-gold" aria-hidden />{x}</li>)}</ul>}
-          </section>
-        ))}
+      <div className="tile on-pine pin-corner bg-pine! gap-5 p-5 sm:p-7">
+        <CategoryIcon k={ARTICLES[i].icon} size={32} />
+        <div><h1 className="headline max-w-3xl">{a.title}</h1><p className="mt-2 max-w-2xl text-base text-muted">{a.summary}</p></div>
       </div>
-      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line-strong pt-6">
-        <Link to={`/awareness/${next.slug}`} className="link">{t('Next guide')}: {next[lang].title}</Link>
-        {user?.role !== 'OFFICER' && user?.role !== 'ADMIN' && <LinkButton to="/report">{t('Report an Issue')}</LinkButton>}
+      <div className="mt-3 grid grid-cols-1 items-start gap-3 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="tile divide-y divide-line px-4 sm:px-7">
+          {a.sections.map((s, n) => (
+            <section key={s.h} className="grid gap-x-4 gap-y-3 py-6 sm:grid-cols-[2.5rem_1fr]">
+              <span className="tabular grid size-8 place-items-center rounded-[4px] bg-pine text-sm font-bold text-cornsilk max-sm:hidden" aria-hidden>{n + 1}</span>
+              <div className="max-w-[62ch]"><h2 className="feature mb-4">{s.h}</h2>
+              {s.p && <p className="text-fg/90">{s.p}</p>}
+              {s.list && <ul className="border-b border-line">{s.list.map((x) => <li key={x} className="border-t border-line py-2 text-fg/90">{x}</li>)}</ul>}</div>
+            </section>
+          ))}
+        </div>
+        <aside className="grid gap-3 lg:sticky lg:top-20">
+          {user?.role !== 'OFFICER' && user?.role !== 'ADMIN' && <div className="tile gap-4 p-4 sm:p-5"><p className="feature">{t('Seen a problem?')}</p><LinkButton to="/report">{t('Report an Issue')}</LinkButton></div>}
+          <nav aria-label={t('More guides')} className="tile overflow-hidden">
+            <h2 className="px-4 py-3 text-[0.9375rem] sm:px-5">{t('More guides')}</h2>
+            {[1, 2, 3].map((n) => ARTICLES[(i + n) % ARTICLES.length]).map((x) => <Link key={x.slug} to={`/awareness/${x.slug}`} className="flex items-center gap-3 border-t border-line px-4 py-3 text-sm leading-snug font-medium transition-colors hover:bg-hover sm:px-5"><CategoryIcon k={x.icon} size={18} className="shrink-0" />{x[lang].title}</Link>)}
+          </nav>
+        </aside>
       </div>
     </article>
   );

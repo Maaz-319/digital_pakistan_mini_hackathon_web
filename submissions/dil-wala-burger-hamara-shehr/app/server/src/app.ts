@@ -26,8 +26,9 @@ export function createApp() {
         directives: {
           defaultSrc: ["'self'"],
           imgSrc: ["'self'", 'data:', 'blob:', 'https://tile.openstreetmap.org'],
-          styleSrc: ["'self'", "'unsafe-inline'"],
-          fontSrc: ["'self'", 'data:'],
+          // The heading typeface, Amaranth, comes from Google Fonts. Nothing else is loaded from there.
+          styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+          fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
           connectSrc: ["'self'"],
           upgradeInsecureRequests: config.secureCookie ? [] : null,
         },

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Role } from '../../../shared/rules.ts';
-import { api, post, type Meta, type User } from './api.ts';
+import { api, forgetResponses, post, type Meta, type User } from './api.ts';
 
 interface Ctx {
   user: User | null;
@@ -17,7 +17,9 @@ export const useSession = () => useContext(C);
 export const homeFor = (r: Role) => (r === 'ADMIN' ? '/admin' : r === 'OFFICER' ? '/officer' : '/dashboard');
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUserState] = useState<User | null>(null);
+  // Answers such as “you can confirm this” belong to one account.
+  const setUser = useCallback((u: User | null) => { forgetResponses(); setUserState(u); }, []);
   const [ready, setReady] = useState(false);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [unread, setUnread] = useState(0);
@@ -27,7 +29,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     reloadMeta();
-    api<{ user: User | null }>('/auth/me').then((r) => setUser(r.user)).catch(() => {}).finally(() => setReady(true));
+    api<{ user: User | null }>('/auth/me').then((r) => setUserState(r.user)).catch(() => {}).finally(() => setReady(true));
   }, [reloadMeta]);
 
   const id = user?.id;
@@ -46,7 +48,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(async () => {
     await post('/auth/logout').catch(() => {});
     setUser(null);
-  }, []);
-  const value = useMemo(() => ({ user, ready, meta, unread, setUser, logout, refreshUnread, reloadMeta }), [user, ready, meta, unread, logout, refreshUnread, reloadMeta]);
+  }, [setUser]);
+  const value = useMemo(() => ({ user, ready, meta, unread, setUser, logout, refreshUnread, reloadMeta }), [user, ready, meta, unread, setUser, logout, refreshUnread, reloadMeta]);
   return <C.Provider value={value}>{children}</C.Provider>;
 }

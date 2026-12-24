@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { CONFIRMATION_WINDOW_DAYS, DAY } from '../../../shared/rules.ts';
 import { ApiError, api, post, useApi, type Detail } from '../lib/api.ts';
 import { toForm } from '../lib/outbox.ts';
-import { Button, Field, Modal, Notice, PhotoPicker, useToast } from './ui.tsx';
+import { Button, Field, Modal, Notice, PhotoPicker, Tile, useToast } from './ui.tsx';
 
 type Action = 'accept' | 'reject' | 'assign' | 'progress' | 'deadline' | 'resolve';
 const COPY: Record<Action, { title: string; button: string; done: string }> = {
@@ -57,18 +57,18 @@ export function OfficerActions({ c, update }: { c: Detail; update: (d: Detail) =
   };
   const e = err?.fields ?? {};
   return (
-    <section className="rounded-2xl border border-emerald/25 bg-mint p-5">
-      <h2 className="text-lg">Department actions</h2>
+    <Tile at="12 12 4" tone="pine" className="max-lg:order-first">
+      <h2 className="feature">Department actions</h2>
       {next ? (
         <>
-          <p className="mt-1 text-ink/75">{next.text}</p>
+          <p className="mt-1.5 text-sm text-muted">{next.text}</p>
           <div className="mt-4 grid gap-2">
-            <Button icon={ICON[next.main]} onClick={() => open(next.main)}>{LABEL[next.main]}</Button>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(8.2rem,1fr))] gap-2">{next.others.map((a) => <Button key={a} variant="secondary" size="sm" icon={ICON[a]} onClick={() => open(a)}>{LABEL[a]}</Button>)}</div>
+            <Button size="lg"  icon={ICON[next.main]} onClick={() => open(next.main)}>{LABEL[next.main]}</Button>
+            <div className="flex flex-wrap gap-2 [&>*]:grow">{next.others.map((a) => <Button key={a} variant="secondary" size="sm" icon={ICON[a]} onClick={() => open(a)}>{LABEL[a]}</Button>)}</div>
           </div>
         </>
       ) : (
-        <p className="mt-1 text-ink/75">{c.status === 'AWAITING_CONFIRMATION' ? `Waiting for citizens to check the repair. You cannot close it yourself. It becomes “Unconfirmed” after ${CONFIRMATION_WINDOW_DAYS} days without an answer.` : c.status === 'DISPUTED' ? 'A citizen says it is not fixed. An admin is reviewing it.' : 'This complaint is closed. Its record stays public.'}</p>
+        <p className="mt-1.5 text-sm text-muted">{c.status === 'AWAITING_CONFIRMATION' ? `Waiting for citizens to check the repair. You cannot close it yourself. It becomes “Unconfirmed” after ${CONFIRMATION_WINDOW_DAYS} days without an answer.` : c.status === 'DISPUTED' ? 'A citizen says it is not fixed. An admin is reviewing it.' : 'This complaint is closed. Its record stays public.'}</p>
       )}
       {act && (
         <Modal title={COPY[act].title} onClose={() => setAct(null)} footer={<><Button variant="ghost" onClick={() => setAct(null)}>Cancel</Button><Button variant={act === 'reject' ? 'danger' : 'primary'} busy={busy} onClick={send}>{COPY[act].button}</Button></>}>
@@ -87,6 +87,6 @@ export function OfficerActions({ c, update }: { c: Detail; update: (d: Detail) =
           </div>
         </Modal>
       )}
-    </section>
+    </Tile>
   );
 }

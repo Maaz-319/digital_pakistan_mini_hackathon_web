@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { HAZARDS, PRIORITIES, STATUS_GROUPS, inPakistan, type StatusGroup } from '../../../shared/rules.ts';
+import { cityByKey } from '../../../shared/cities.ts';
+import { HAZARDS, PRIORITIES, STATUSES, STATUS_GROUPS, inPakistan, type StatusGroup } from '../../../shared/rules.ts';
 import { all } from '../db.ts';
 import { requireAuth, requireRole } from '../lib/auth.ts';
 import { bad } from '../lib/errors.ts';
@@ -12,17 +13,46 @@ import { fillAddress } from '../services/geocode.ts';
 export const complaints = Router();
 complaints.use(writeLimit);
 
+/** Calendar days in Pakistan Standard Time, as YYYY-MM-DD. */
+export const day = z.iso.date('Use a date like 2026-12-01.');
+export const dayStart = (d: string) => Date.parse(`${d}T00:00:00+05:00`);
+export const dayEnd = (d: string) => Date.parse(`${d}T23:59:59.999+05:00`);
+
 const filters = z.object({
   q: z.string().trim().max(80).default(''),
   category: z.string().max(200).default(''),
   group: z.enum(Object.keys(STATUS_GROUPS) as [StatusGroup, ...StatusGroup[]]).optional(),
   priority: z.enum(PRIORITIES).optional(),
   areaId: z.coerce.number().int().optional(),
-  sort: z.enum(['newest', 'priority', 'due']).default('newest'),
+  departmentId: z.coerce.number().int().optional(),
+  city: z.string().refine((k) => cityByKey(k), 'Unknown city.').optional(),
+  verified: z.enum(['yes', 'no']).optional(),
+  from: day.optional(),
+  to: day.optional(),
+  sort: z.enum(['newest', 'priority', 'due', 'id', 'title', 'category', 'location', 'date', 'status', 'department', 'confirmations', 'closed']).default('newest'),
+  dir: z.enum(['asc', 'desc']).optional(),
 });
 export type Filters = z.infer<typeof filters>;
 
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, '\\$&');
+
+type Item = ReturnType<typeof summary>;
+const words = (pick: (r: Item) => string) => (a: Item, b: Item) => pick(a).localeCompare(pick(b));
+/** Each comparison, and the direction it already runs in. */
+const SORTS: Record<z.infer<typeof filters>['sort'], [(a: Item, b: Item) => number, 'asc' | 'desc']> = {
+  newest: [(a, b) => b.createdAt - a.createdAt, 'desc'],
+  date: [(a, b) => b.createdAt - a.createdAt, 'desc'],
+  priority: [(a, b) => Number(b.priority.override) - Number(a.priority.override) || b.priority.score - a.priority.score, 'desc'],
+  due: [(a, b) => (a.dueAt ?? Infinity) - (b.dueAt ?? Infinity) || 0, 'asc'],
+  id: [(a, b) => a.id - b.id, 'asc'],
+  title: [words((r) => r.title), 'asc'],
+  category: [words((r) => r.category.label), 'asc'],
+  location: [words((r) => r.area?.name ?? (r.address || '~')), 'asc'],
+  status: [(a, b) => STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status), 'asc'],
+  department: [words((r) => r.department.name), 'asc'],
+  confirmations: [(a, b) => b.confirmations - a.confirmations, 'desc'],
+  closed: [(a, b) => (b.closedAt ?? 0) - (a.closedAt ?? 0), 'desc'],
+};
 
 /** Priority includes age, so it is calculated on read and filtered here rather than in SQL. */
 export function search(f: Filters, where: string[] = [], params: (string | number)[] = []) {
@@ -46,11 +76,26 @@ export function search(f: Filters, where: string[] = [], params: (string | numbe
     w.push('c.area_id = ?');
     p.push(f.areaId);
   }
+  if (f.departmentId) {
+    w.push('c.department_id = ?');
+    p.push(f.departmentId);
+  }
+  if (f.verified) w.push(`c.community_verified_at IS ${f.verified === 'yes' ? 'NOT ' : ''}NULL`);
+  if (f.from) {
+    w.push('c.created_at >= ?');
+    p.push(dayStart(f.from));
+  }
+  if (f.to) {
+    w.push('c.created_at <= ?');
+    p.push(dayEnd(f.to));
+  }
   const now = Date.now();
   let rows = all(`${LIST_SQL} ${w.length ? `WHERE ${w.join(' AND ')}` : ''} ORDER BY c.created_at DESC, c.id DESC`, ...p).map((c) => summary(c, now));
   if (f.priority) rows = rows.filter((r) => r.priority.level === f.priority);
-  if (f.sort === 'priority') rows.sort((a, b) => Number(b.priority.override) - Number(a.priority.override) || b.priority.score - a.priority.score);
-  if (f.sort === 'due') rows.sort((a, b) => (a.dueAt ?? Infinity) - (b.dueAt ?? Infinity));
+  if (f.city) rows = rows.filter((r) => r.city === f.city);
+  // Rows arrive newest first and sorting is stable, so ties stay in that order.
+  const [compare, usual] = SORTS[f.sort];
+  if (f.sort !== 'newest' || f.dir === 'asc') rows.sort((a, b) => (f.dir && f.dir !== usual ? -compare(a, b) : compare(a, b)));
   return rows;
 }
 export const page = <T>(rows: T[], q: unknown) => {
@@ -63,9 +108,11 @@ complaints.get('/', (req, res) => {
   res.json(page(search(parseFilters(req.query)), req.query));
 });
 
-/** Everything the map needs in one small response, without descriptions. */
+/** Everything the map needs in one response. Descriptions are shortened to a line for the marker card. */
 complaints.get('/map', (req, res) => {
-  const rows = search(parseFilters(req.query)).slice(0, 2000).map(({ description, department, worker, updatedAt, dueAt, ...r }) => r);
+  const rows = search(parseFilters(req.query)).slice(0, 2000).map(({ description, department, worker, updatedAt, dueAt, after, closedAt, ...r }) => ({
+    ...r, excerpt: description.length > 110 ? `${description.slice(0, 109).trimEnd()}…` : description,
+  }));
   res.json({ items: rows });
 });
 

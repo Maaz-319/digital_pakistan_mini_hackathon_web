@@ -8,6 +8,7 @@ import { randomBytes } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { DAY, HOUR } from '../../shared/rules.ts';
 import { get, insert, run, tx } from './db.ts';
+import { CITY_AREAS, CITY_CASES } from './seed-cities.ts';
 import * as svc from './services/complaints.ts';
 import type { Actor } from './services/complaints.ts';
 
@@ -49,23 +50,26 @@ export function seedReference() {
     for (const [key, label, label_ur, dept] of CATEGORIES)
       insert('categories', { key, label, label_ur, department_id: get('SELECT id FROM departments WHERE key = ?', dept)!.id });
     for (const [name, name_ur, lat, lng, radius_m] of AREAS) insert('areas', { name, name_ur, lat, lng, radius_m });
-    const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
-    if (ADMIN_EMAIL && ADMIN_PASSWORD) {
-      const now = Date.now();
-      insert('users', { name: 'Administrator', email: ADMIN_EMAIL, password_hash: bcrypt.hashSync(ADMIN_PASSWORD, 10), role: 'ADMIN', created_at: now, last_active_at: now });
-    }
   });
 }
 
-type Step =
+/** Outside demo mode the site needs one real administrator, also when an existing demo database is switched over. */
+export function ensureAdmin() {
+  const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+  if (!ADMIN_EMAIL || !ADMIN_PASSWORD || get("SELECT 1 FROM users WHERE role = 'ADMIN' AND is_demo = 0") || get('SELECT 1 FROM users WHERE email = ?', ADMIN_EMAIL)) return;
+  const now = Date.now();
+  insert('users', { name: 'Administrator', email: ADMIN_EMAIL, password_hash: bcrypt.hashSync(ADMIN_PASSWORD, 10), role: 'ADMIN', created_at: now, last_active_at: now });
+}
+
+export type Step =
   | ['confirm', number, ...number[]] // days after report, demo resident indexes within the area
   | ['accept' | 'start' | 'note' | 'resolve' | 'yes' | 'reject', number, string?]
   | ['assign', number, number?]
   | ['no', number, string];
 
-interface Case {
+export interface Case {
   title: string; text: string; cat: string; area: string; at: [number, number]; street: string; age: number;
-  sev: number; imp: number; hazard?: string; by?: 'ayesha' | 'bilal' | 'sana' | 'hamza'; steps?: Step[];
+  sev: number; imp: number; hazard?: string; by?: 'ayesha' | 'bilal' | 'sana' | 'hamza'; steps?: Step[]; city?: string;
 }
 
 /** Fictional reports placed around real Lahore neighbourhoods. `at` is an offset from the area centre in metres (east, north). */
@@ -119,19 +123,86 @@ export const DEMO_PASSWORD = 'HamaraDemo2026';
 /** Area name, then how many active demo residents it has. Two areas stay below the minimum on purpose. */
 const RESIDENTS: Record<string, number> = { 'Johar Town': 11, Gulberg: 11, 'Model Town': 11, 'Allama Iqbal Town': 11, 'Walled City': 11, Township: 4, 'Garden Town': 11, Shahdara: 4 };
 
+const areaId = (n: string) => get('SELECT id FROM areas WHERE name = ?', n)!.id as number;
+const deptId = (k: string) => get('SELECT id FROM departments WHERE key = ?', k)!.id as number;
+const actor = (id: number) => get('SELECT id, role, department_id FROM users WHERE id = ?', id) as unknown as Actor;
+const lockedHash = () => bcrypt.hashSync(randomBytes(24).toString('base64url'), 10);
+// One equal round number everywhere, so nobody mistakes it for a census figure.
+const PLACEHOLDER = { population: 50000, population_source: 'Equal demo placeholder for every area, not a census figure' };
+
+/** Extra residents give areas enough activity for a score. Nobody can sign in to these accounts. */
+function addResidents(counts: [string, number][], password_hash: string, now: number) {
+  return Object.fromEntries(counts.map(([area, n]) => [area, Array.from({ length: n }, (_, i) =>
+    insert('users', {
+      name: `Resident ${String.fromCharCode(65 + i)}`, email: `resident.${area.toLowerCase().replace(/ /g, '-')}.${i + 1}@demo.example`, role: 'CITIZEN', password_hash,
+      is_demo: 1, area_id: areaId(area), created_at: now - 170 * DAY, last_active_at: now - (i + 1) * 3 * DAY,
+    }))])) as Record<string, number[]>;
+}
+function addCityAreas(password_hash: string, now: number) {
+  for (const [name, name_ur, lat, lng, radius_m] of CITY_AREAS)
+    if (!get('SELECT 1 FROM areas WHERE name = ?', name)) insert('areas', { name, name_ur, lat, lng, radius_m, ...PLACEHOLDER });
+  return addResidents(CITY_AREAS.map((a) => [a[0], a[5]]), password_hash, now);
+}
+
+/** Replays reports in date order, so tracking IDs and ledgers read naturally. */
+function replay(cases: Case[], residents: Record<string, number[]>, officers: Record<string, number>, now: number, citizens: Partial<Record<NonNullable<Case['by']>, number>> = {}) {
+  const jobs: { at: number; run: () => void }[] = [];
+  for (const c of cases.toSorted((a, b) => b.age - a.age)) {
+    const created = now - c.age * DAY;
+    const { lat: aLat, lng: aLng } = get('SELECT lat, lng FROM areas WHERE id = ?', areaId(c.area)) as { lat: number; lng: number };
+    const lat = aLat + c.at[1] / 111_320;
+    const lng = aLng + c.at[0] / (111_320 * Math.cos((aLat * Math.PI) / 180));
+    const pool = residents[c.area];
+    const reporter = c.by ? citizens[c.by]! : pool.at(-1)!;
+    const dept = CATEGORIES.find((k) => k[0] === c.cat)![3];
+    const art = c.cat === 'other' ? 'property' : c.cat;
+    let id = 0;
+    jobs.push({
+      at: created,
+      run: () => {
+        id = svc.createComplaint(actor(reporter), {
+          title: c.title, description: c.text, categoryId: get('SELECT id FROM categories WHERE key = ?', c.cat)!.id, lat, lng, accuracy: null,
+          locationSource: 'DEMO', address: `${c.street}, ${c.city ?? 'Lahore'}`, severity: c.sev, impact: c.imp, hazard: c.hazard ?? null, photos: [`/demo/${art}-before.svg`], isDemo: true,
+        }, created).id;
+      },
+    });
+    for (const [kind, day, ...rest] of c.steps ?? []) {
+      const at = created + day * DAY;
+      const off = () => actor(officers[dept]);
+      const msg = String(rest[0] ?? '');
+      if (kind === 'confirm') (rest as number[]).forEach((r, i) => jobs.push({ at: at + i * 3 * HOUR, run: () => svc.verify(actor(pool[r % (pool.length - 1)]), id, '', [], at + i * 3 * HOUR) }));
+      else
+        jobs.push({
+          at,
+          run: () => {
+            if (kind === 'accept') svc.accept(off(), id, msg, at);
+            if (kind === 'reject') svc.reject(off(), id, msg, at);
+            if (kind === 'assign') svc.assign(off(), id, get('SELECT id FROM workers WHERE department_id = ? ORDER BY id LIMIT 1', deptId(dept))!.id, at);
+            if (kind === 'start' || kind === 'note') svc.progress(off(), id, msg, [], at);
+            if (kind === 'resolve') {
+              if (get('SELECT status FROM complaints WHERE id = ?', id)!.status === 'ASSIGNED') svc.progress(off(), id, 'Work started on site.', [], at - 5 * HOUR);
+              svc.submitResolution(off(), id, msg, [`/demo/${art}-after.svg`], at);
+            }
+            if (kind === 'yes') svc.voteResolution(actor(reporter), id, 'CONFIRM', msg, [], at);
+            if (kind === 'no') svc.voteResolution(actor(reporter), id, 'REJECT', msg, [], at);
+          },
+        });
+    }
+  }
+  jobs.sort((a, b) => a.at - b.at);
+  for (const j of jobs) j.run();
+  svc.sweepUnconfirmed(now);
+}
+
 export function seed(now = Date.now()) {
   seedReference();
-  const areaId = (n: string) => get('SELECT id FROM areas WHERE name = ?', n)!.id as number;
-  const deptId = (k: string) => get('SELECT id FROM departments WHERE key = ?', k)!.id as number;
-  const actor = (id: number) => get('SELECT id, role, department_id FROM users WHERE id = ?', id) as unknown as Actor;
 
   tx(() => {
-    // One equal round number everywhere, so nobody mistakes it for a census figure.
-    run('UPDATE areas SET population = 50000, population_source = ?', 'Equal demo placeholder for every area, not a census figure');
+    run('UPDATE areas SET population = ?, population_source = ?', PLACEHOLDER.population, PLACEHOLDER.population_source);
     // Public tracking IDs start at HS-1001.
     run("INSERT INTO sqlite_sequence (name, seq) VALUES ('complaints', 1000)");
     const hash = bcrypt.hashSync(DEMO_PASSWORD, 10);
-    const locked = bcrypt.hashSync(randomBytes(24).toString('base64url'), 10);
+    const locked = lockedHash();
     const user = (name: string, email: string, role: string, extra: Record<string, number | string> = {}) =>
       insert('users', { name, email, role, password_hash: hash, is_demo: 1, created_at: now - 170 * DAY, last_active_at: now, ...extra });
 
@@ -146,63 +217,35 @@ export function seed(now = Date.now()) {
       officers[key] = user(`${name} Officer`, key === 'sanitation' ? 'officer@demo.example' : `officer.${key}@demo.example`, 'OFFICER', { department_id: deptId(key) });
     user('Platform Admin', 'admin@demo.example', 'ADMIN');
 
-    // Extra residents give areas enough activity for a score. Nobody can sign in to these accounts.
-    const residents: Record<string, number[]> = {};
-    for (const [area, n] of Object.entries(RESIDENTS))
-      residents[area] = Array.from({ length: n }, (_, i) =>
-        user(`Resident ${String.fromCharCode(65 + i)}`, `resident.${area.toLowerCase().replace(/ /g, '-')}.${i + 1}@demo.example`, 'CITIZEN', { area_id: areaId(area), password_hash: locked, last_active_at: now - (i + 1) * 3 * DAY }));
-
-    // Replay everything in date order, so tracking IDs and ledgers read naturally.
-    const jobs: { at: number; run: () => void }[] = [];
-    for (const c of [...CASES].sort((a, b) => b.age - a.age)) {
-      const created = now - c.age * DAY;
-      const [, , aLat, aLng] = AREAS.find((a) => a[0] === c.area)!;
-      const lat = aLat + c.at[1] / 111_320;
-      const lng = aLng + c.at[0] / (111_320 * Math.cos((aLat * Math.PI) / 180));
-      const pool = residents[c.area];
-      const reporter = c.by ? citizens[c.by] : pool.at(-1)!;
-      const dept = CATEGORIES.find((k) => k[0] === c.cat)![3];
-      const art = c.cat === 'other' ? 'property' : c.cat;
-      let id = 0;
-      jobs.push({
-        at: created,
-        run: () => {
-          id = svc.createComplaint(actor(reporter), {
-            title: c.title, description: c.text, categoryId: get('SELECT id FROM categories WHERE key = ?', c.cat)!.id, lat, lng, accuracy: null,
-            locationSource: 'DEMO', address: `${c.street}, Lahore`, severity: c.sev, impact: c.imp, hazard: c.hazard ?? null, photos: [`/demo/${art}-before.svg`], isDemo: true,
-          }, created).id;
-        },
-      });
-      for (const [kind, day, ...rest] of c.steps ?? []) {
-        const at = created + day * DAY;
-        const off = () => actor(officers[dept]);
-        const msg = String(rest[0] ?? '');
-        if (kind === 'confirm') (rest as number[]).forEach((r, i) => jobs.push({ at: at + i * 3 * HOUR, run: () => svc.verify(actor(pool[r % (pool.length - 1)]), id, '', [], at + i * 3 * HOUR) }));
-        else
-          jobs.push({
-            at,
-            run: () => {
-              if (kind === 'accept') svc.accept(off(), id, msg, at);
-              if (kind === 'reject') svc.reject(off(), id, msg, at);
-              if (kind === 'assign') svc.assign(off(), id, get('SELECT id FROM workers WHERE department_id = ? ORDER BY id LIMIT 1', deptId(dept))!.id, at);
-              if (kind === 'start' || kind === 'note') svc.progress(off(), id, msg, [], at);
-              if (kind === 'resolve') {
-                if (get('SELECT status FROM complaints WHERE id = ?', id)!.status === 'ASSIGNED') svc.progress(off(), id, 'Work started on site.', [], at - 5 * HOUR);
-                svc.submitResolution(off(), id, msg, [`/demo/${art}-after.svg`], at);
-              }
-              if (kind === 'yes') svc.voteResolution(actor(reporter), id, 'CONFIRM', msg, [], at);
-              if (kind === 'no') svc.voteResolution(actor(reporter), id, 'REJECT', msg, [], at);
-            },
-          });
-      }
-    }
-    jobs.sort((a, b) => a.at - b.at);
-    for (const j of jobs) j.run();
-    svc.sweepUnconfirmed(now);
+    const residents = addResidents(Object.entries(RESIDENTS), locked, now);
+    Object.assign(residents, addCityAreas(locked, now));
+    replay([...CASES, ...CITY_CASES], residents, officers, now, citizens);
 
     // One flag for the admin to review.
     const target = get("SELECT id FROM complaints WHERE title = 'Illegal dumping behind the college'")!.id;
     svc.flag(actor(residents.Township[1]), target, 'I passed here this morning and the plot was already clear.', now - 1.5 * DAY);
     run('UPDATE notifications SET read_at = created_at WHERE created_at < ?', now - 4 * DAY);
   });
+}
+
+/**
+ * Adds the demonstration cities to a demo database made before they existed. Existing records are
+ * left alone. Returns how many reports were added: zero when they are already there.
+ */
+export function topUpCities(now = Date.now()): number {
+  if (!get("SELECT 1 FROM users WHERE email = 'citizen@demo.example' AND is_demo = 1") || get("SELECT 1 FROM users WHERE email = 'resident.clifton.1@demo.example'")) return 0;
+  const officers: Record<string, number> = {};
+  for (const [key] of DEPARTMENTS) {
+    const o = get("SELECT u.id FROM users u JOIN departments d ON d.id = u.department_id WHERE u.role = 'OFFICER' AND u.active = 1 AND d.key = ? ORDER BY u.is_demo DESC, u.id", key);
+    if (!o || !get('SELECT 1 FROM workers w JOIN departments d ON d.id = w.department_id WHERE d.key = ? AND w.active = 1', key)) return 0;
+    officers[key] = o.id;
+  }
+  if (CATEGORIES.some(([key]) => !get('SELECT 1 FROM categories WHERE key = ? AND active = 1', key))) return 0;
+  tx(() => {
+    const last = get<{ n: number }>('SELECT COALESCE(MAX(id), 0) n FROM notifications')!.n;
+    replay(CITY_CASES, addCityAreas(lockedHash(), now), officers, now);
+    // The replayed history should not arrive as a pile of new notifications.
+    run('UPDATE notifications SET read_at = created_at WHERE id > ? AND created_at < ?', last, now - 4 * DAY);
+  });
+  return CITY_CASES.length;
 }

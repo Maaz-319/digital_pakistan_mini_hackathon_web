@@ -38,8 +38,6 @@ export const STATUS_LABEL: Record<Status, string> = {
 /** Closed statuses do not count as unresolved in any statistic. */
 export const CLOSED: Status[] = ['RESOLVED', 'RESOLVED_UNCONFIRMED', 'REJECTED'];
 export const RESOLVED: Status[] = ['RESOLVED', 'RESOLVED_UNCONFIRMED'];
-/** An officer has taken the complaint on and work is under way. */
-export const WORKING: Status[] = ['ACCEPTED', 'ASSIGNED', 'IN_PROGRESS', 'REOPENED'];
 
 /** The filter tabs citizens use. Every status belongs to exactly one group. */
 export const STATUS_GROUPS = {

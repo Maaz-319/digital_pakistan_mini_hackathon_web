@@ -1,13 +1,15 @@
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import { z } from 'zod';
 import { inPakistan } from '../../../shared/rules.ts';
+import { UPLOAD_DIR, config } from '../config.ts';
 import { all, get, insert, run, tx } from '../db.ts';
 import { requireRole } from '../lib/auth.ts';
 import { bad, conflict, notFound } from '../lib/errors.ts';
 import { id, optionalText, paging, parse, text, writeLimit } from '../lib/http.ts';
 import { areaFor, decideFlag, parseRef, ref, ruleOnDispute } from '../services/complaints.ts';
-import { analytics } from '../services/stats.ts';
+import { analytics, healthScores } from '../services/stats.ts';
 import { email, password } from './auth.ts';
 import { page, parseFilters, search } from './complaints.ts';
 
@@ -21,13 +23,28 @@ const like = (q: string) => `%${q.replace(/[\\%_]/g, '\\$&')}%`;
 admin.get('/overview', (_req, res) => {
   const a = analytics();
   res.json({
-    totals: a.totals, groups: a.groups, departments: a.departments, demoRecords: a.demoRecords,
+    totals: a.totals, groups: a.groups, departments: a.departments, demoRecords: a.demoRecords, trend: a.trend, priorities: a.priorities, cities: a.cities,
     users: count("SELECT COUNT(*) n FROM users WHERE role = 'CITIZEN'"),
     officers: count("SELECT COUNT(*) n FROM users WHERE role = 'OFFICER'"),
     disputes: count("SELECT COUNT(*) n FROM complaints WHERE status = 'DISPUTED'"),
     flags: count("SELECT COUNT(*) n FROM flags WHERE status = 'OPEN'"),
     duplicates: count("SELECT COUNT(*) n FROM duplicates WHERE status = 'OPEN'"),
     recent: audit('', '', 8, 0).items,
+  });
+});
+
+/** What this installation is running with. Read-only: these values come from the environment and shared/rules.ts. */
+admin.get('/system', (_req, res) => {
+  const host = (u: string) => { try { return new URL(u).host; } catch { return null; } };
+  res.json({
+    demoMode: config.demoMode, geocoder: host(config.geocoderUrl), secureCookies: config.secureCookie, node: process.version, uptimeS: Math.round(process.uptime()),
+    // Recent changes wait in the -wal file until SQLite folds them in.
+    databaseBytes: [config.dbFile, `${config.dbFile}-wal`].reduce((n, f) => n + (existsSync(f) ? statSync(f).size : 0), 0), uploads: readdirSync(UPLOAD_DIR).length,
+    records: {
+      complaints: count('SELECT COUNT(*) n FROM complaints'), demoComplaints: count('SELECT COUNT(*) n FROM complaints WHERE is_demo = 1'),
+      ledgerEntries: count('SELECT COUNT(*) n FROM events'), users: count('SELECT COUNT(*) n FROM users'), demoUsers: count('SELECT COUNT(*) n FROM users WHERE is_demo = 1'),
+      areas: count('SELECT COUNT(*) n FROM areas'),
+    },
   });
 });
 
@@ -67,13 +84,14 @@ admin.get('/complaints', (req, res) => {
 /* ---------- Users ---------- */
 
 admin.get('/users', (req, res) => {
-  const f = parse(paging.extend({ q: z.string().trim().max(80).default(''), role: z.enum(['CITIZEN', 'OFFICER', 'ADMIN']).optional() }), req.query);
+  const f = parse(paging.extend({ q: z.string().trim().max(80).default(''), role: z.enum(['CITIZEN', 'OFFICER', 'ADMIN']).optional(), sort: z.enum(['name', 'role', 'place', 'active', 'reports', 'confirmations', 'status']).default('role'), dir: z.enum(['asc', 'desc']).default('asc') }), req.query);
+  const by = { name: 'u.name', role: 'u.role', place: 'COALESCE(d.name, a.name)', active: 'u.last_active_at', reports: 'reports', confirmations: 'confirmations', status: 'u.active' }[f.sort];
   const where = `WHERE (u.name LIKE ? ESCAPE '\\' OR u.email LIKE ? ESCAPE '\\') ${f.role ? 'AND u.role = ?' : ''}`;
   const p = [like(f.q), like(f.q), ...(f.role ? [f.role] : [])];
   res.json({
     items: all(`SELECT u.id, u.name, u.email, u.role, u.active, u.is_demo isDemo, u.department_id departmentId, d.name department, a.name area, u.created_at createdAt, u.last_active_at lastActiveAt,
       (SELECT COUNT(*) FROM complaints c WHERE c.reporter_id = u.id) reports, (SELECT COUNT(*) FROM verifications v WHERE v.user_id = u.id) confirmations
-      FROM users u LEFT JOIN departments d ON d.id = u.department_id LEFT JOIN areas a ON a.id = u.area_id ${where} ORDER BY u.role, u.name LIMIT ? OFFSET ?`, ...p, f.pageSize, (f.page - 1) * f.pageSize),
+      FROM users u LEFT JOIN departments d ON d.id = u.department_id LEFT JOIN areas a ON a.id = u.area_id ${where} ORDER BY ${by} ${f.dir}, u.name LIMIT ? OFFSET ?`, ...p, f.pageSize, (f.page - 1) * f.pageSize),
     total: get<{ n: number }>(`SELECT COUNT(*) n FROM users u ${where}`, ...p)!.n, page: f.page, pageSize: f.pageSize,
   });
 });
@@ -122,7 +140,8 @@ admin.get('/departments', (_req, res) => {
     categories: all('SELECT k.id, k.key, k.label, k.label_ur labelUr, k.department_id departmentId, k.active, (SELECT COUNT(*) FROM complaints c WHERE c.category_id = k.id) reports FROM categories k ORDER BY k.id'),
   });
 });
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
+/** A name written only in Urdu leaves no Latin letters for a key, so it gets a unique one. */
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `item-${Date.now().toString(36)}`;
 const unique = (e: unknown, m: string): never => {
   throw String(e).includes('UNIQUE') ? conflict(m) : e;
 };
@@ -176,7 +195,7 @@ admin.patch('/categories/:id', (req, res) => {
 /* ---------- Areas ---------- */
 
 admin.get('/areas', (_req, res) => {
-  res.json({ items: analytics().areas });
+  res.json({ items: healthScores() });
 });
 const area = z.object({
   name: text(2, 60, 'Name'), nameUr: optionalText(60),

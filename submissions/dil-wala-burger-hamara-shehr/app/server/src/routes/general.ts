@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
+import { cityByKey, cityFor } from '../../../shared/cities.ts';
 import { CLOSED, DAY, RESOLVED, type Status } from '../../../shared/rules.ts';
 import { config } from '../config.ts';
 import { all, get, run } from '../db.ts';
@@ -7,8 +8,8 @@ import { requireAuth, requireRole } from '../lib/auth.ts';
 import { geoLimit, parse } from '../lib/http.ts';
 import { areaFor, ref } from '../services/complaints.ts';
 import { reverseGeocode } from '../services/geocode.ts';
-import { analytics, groupCounts, healthScores } from '../services/stats.ts';
-import { page, parseFilters, search } from './complaints.ts';
+import { analytics, cityScores, groupCounts, healthScores } from '../services/stats.ts';
+import { day, dayEnd, dayStart, page, parseFilters, search } from './complaints.ts';
 
 export const general = Router();
 
@@ -17,11 +18,20 @@ general.get('/meta', (_req, res) => {
     demoMode: config.demoMode,
     categories: all('SELECT id, key, label, label_ur labelUr, department_id departmentId FROM categories WHERE active = 1 ORDER BY id'),
     departments: all('SELECT id, name FROM departments WHERE active = 1 ORDER BY name'),
-    areas: all('SELECT id, name, name_ur nameUr, lat, lng, radius_m radiusM FROM areas ORDER BY name'),
+    areas: all('SELECT id, name, name_ur nameUr, lat, lng, radius_m radiusM FROM areas ORDER BY name').map((a) => ({ ...a, city: cityFor(a.lat, a.lng)?.key ?? null })),
   });
 });
-general.get('/analytics', (_req, res) => {
-  res.json(analytics());
+const slice = z.object({
+  city: z.string().refine((k) => cityByKey(k), 'Unknown city.').optional(),
+  areaId: z.coerce.number().int().optional(),
+  from: day.transform(dayStart).optional(),
+  to: day.transform(dayEnd).optional(),
+});
+general.get('/analytics', (req, res) => {
+  res.json(analytics(parse(slice, req.query)));
+});
+general.get('/cities', (_req, res) => {
+  res.json({ items: cityScores() });
 });
 general.get('/health-scores', (_req, res) => {
   res.json({ items: healthScores() });
@@ -88,6 +98,7 @@ general.get('/dashboard/officer', requireRole('OFFICER'), (req, res) => {
   const u = req.user!;
   const rows = search(parseFilters({ sort: 'priority' }), ['c.department_id = ?'], [u.department_id!]);
   const review = rows.filter((r) => r.status === 'PENDING' || r.status === 'VERIFIED');
+  const mine = analytics({ departmentId: u.department_id! });
   const working = rows.filter((r) => ['ACCEPTED', 'ASSIGNED', 'IN_PROGRESS', 'REOPENED', 'DISPUTED'].includes(r.status));
   res.json({
     department: get('SELECT id, name FROM departments WHERE id = ?', u.department_id!),
@@ -100,7 +111,12 @@ general.get('/dashboard/officer', requireRole('OFFICER'), (req, res) => {
     },
     queue: rows.filter((r) => !isClosed(r.status) && r.status !== 'AWAITING_CONFIRMATION').slice(0, 8),
     dueSoon: rows.filter((r) => r.dueAt && !isClosed(r.status) && r.status !== 'AWAITING_CONFIRMATION' && !r.overdue && r.dueAt < Date.now() + 2 * DAY).length,
-    performance: analytics().departments.find((d) => d.id === u.department_id) ?? null,
+    critical: rows.filter((r) => !isClosed(r.status) && r.status !== 'AWAITING_CONFIRMATION' && r.priority.level === 'CRITICAL').length,
+    recentlyResolved: rows.filter((r) => RESOLVED.includes(r.status) || r.status === 'AWAITING_CONFIRMATION').sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 5),
+    performance: mine.departments[0] ?? null,
+    priorities: mine.priorities,
+    trend: mine.trend,
+    demoRecords: mine.demoRecords,
   });
 });
 general.get('/officer/complaints', requireRole('OFFICER'), (req, res) => {

@@ -55,5 +55,7 @@ const limiter = (limit: number, minutes: number, message: string, opts = {}) =>
   rateLimit({ windowMs: minutes * 60_000, limit, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: message }, ...opts });
 export const apiLimit = limiter(1200, 5, 'Too many requests. Please wait a moment.');
 export const authLimit = limiter(20, 10, 'Too many failed attempts. Please try again in 10 minutes.', { skipSuccessfulRequests: true });
+/** Three neighbours verify a report, so one person must not be able to open accounts freely. Successful sign-ups count here. */
+export const signupLimit = limiter(15, 60, 'Too many new accounts from this connection. Please try again in an hour.', { skipFailedRequests: true });
 export const writeLimit = limiter(150, 10, 'You are doing that too often. Please wait a few minutes.', { skip: (r: Request) => r.method === 'GET' });
 export const geoLimit = limiter(40, 5, 'Too many address lookups. Please wait a moment.');

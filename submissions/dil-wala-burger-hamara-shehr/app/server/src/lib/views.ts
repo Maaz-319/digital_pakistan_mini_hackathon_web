@@ -1,11 +1,13 @@
 /** Shapes database rows for the API. Reporter identity is reduced to a first name and initial. */
 import type { Request } from 'express';
-import { CLOSED, type Status } from '../../../shared/rules.ts';
+import { cityFor } from '../../../shared/cities.ts';
+import { CLOSED, DAY, RESOLVED, type Status } from '../../../shared/rules.ts';
 import { all, get, type Row } from '../db.ts';
 import { canVote, checkLedger, priorityOf, ref } from '../services/complaints.ts';
 
 export const LIST_SQL = `SELECT c.*, k.key cat_key, k.label cat_label, k.label_ur cat_ur, d.name dept_name, a.name area_name, a.name_ur area_ur, w.name worker_name,
-  (SELECT url FROM evidence e WHERE e.complaint_id = c.id AND e.kind = 'REPORT' ORDER BY e.id LIMIT 1) photo
+  (SELECT url FROM evidence e WHERE e.complaint_id = c.id AND e.kind = 'REPORT' ORDER BY e.id LIMIT 1) photo,
+  (SELECT url FROM evidence e WHERE e.complaint_id = c.id AND e.kind = 'RESOLUTION' ORDER BY e.id DESC LIMIT 1) after
   FROM complaints c JOIN categories k ON k.id = c.category_id JOIN departments d ON d.id = c.department_id
   LEFT JOIN areas a ON a.id = c.area_id LEFT JOIN workers w ON w.id = c.worker_id`;
 
@@ -21,11 +23,14 @@ export function summary(c: Row, now = Date.now()) {
     category: { id: c.category_id, key: c.cat_key, label: c.cat_label, labelUr: c.cat_ur },
     department: { id: c.department_id, name: c.dept_name },
     area: c.area_name ? { id: c.area_id, name: c.area_name, nameUr: c.area_ur } : null,
+    city: cityFor(c.lat, c.lng)?.key ?? null,
     lat: c.lat, lng: c.lng, address: c.address, status: c.status as Status, hazard: c.hazard,
     confirmations: c.confirmations, communityVerified: Boolean(c.community_verified_at),
     priority: { score: p.score, level: p.level, override: p.override },
-    worker: c.worker_name ?? null, photo: c.photo ?? null, isDemo: Boolean(c.is_demo),
-    createdAt: c.created_at, updatedAt: c.updated_at, dueAt: c.due_at,
+    worker: c.worker_name ?? null, photo: c.photo ?? null, after: c.after ?? null, isDemo: Boolean(c.is_demo),
+    createdAt: c.created_at, updatedAt: c.updated_at, closedAt: c.closed_at, dueAt: c.due_at,
+    // Days from the report to the finished repair, measured as in the analytics.
+    repairDays: RESOLVED.includes(c.status) && c.resolution_at ? Math.round(((c.resolution_at - c.created_at) / DAY) * 10) / 10 : null,
     overdue: Boolean(c.due_at && c.due_at < now && !CLOSED.includes(c.status) && c.status !== 'AWAITING_CONFIRMATION'),
   };
 }

@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { createApp } from './app.ts';
 import { ROOT, config } from './config.ts';
 import { get } from './db.ts';
-import { seed, seedReference } from './seed.ts';
+import { ensureAdmin, seed, seedReference, topUpCities } from './seed.ts';
 import { sweepUnconfirmed } from './services/complaints.ts';
 
 if (!get('SELECT 1 FROM departments')) {
@@ -11,7 +11,11 @@ if (!get('SELECT 1 FROM departments')) {
     seed();
     console.log('Created the demonstration data.');
   } else seedReference();
+} else if (config.demoMode) {
+  const added = topUpCities();
+  if (added) console.log(`Added ${added} demonstration reports for cities outside Lahore.`);
 }
+ensureAdmin();
 sweepUnconfirmed();
 setInterval(sweepUnconfirmed, 10 * 60_000).unref();
 

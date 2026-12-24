@@ -1,6 +1,6 @@
-import { AlertTriangle, ArrowLeft, ArrowRight, Check, CloudOff, Copy, LocateFixed, MapPin, RefreshCw } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, CircleCheckBig, CloudOff, Copy, LocateFixed, MapPin, RefreshCw } from 'lucide-react';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { HAZARDS, IMPACTS, PRIORITY_LABEL, SEVERITIES, SLA_HOURS, computePriority, inPakistan, suggestHazard, type Status } from '../../../shared/rules.ts';
 import { CategoryIcon } from '../components/CategoryIcon.tsx';
 import { Button, Field, LinkButton, Notice, PageHead, PhotoPicker, PriorityBadge, Skeleton, cx, useToast } from '../components/ui.tsx';
@@ -11,7 +11,10 @@ import { queueReport, toForm } from '../lib/outbox.ts';
 import { useSession } from '../lib/session.tsx';
 
 const PointMap = lazy(() => import('../components/PointMap.tsx'));
-const STEPS = ['Problem', 'Location', 'Seriousness', 'Check and send'];
+const STEPS = ['Category', 'Details', 'Photos', 'Location', 'Seriousness', 'Check and send'];
+const TITLES = ['What kind of problem is it?', 'Describe it', 'Show what you see', 'Where is it?', 'How serious is it?', 'Check and send'];
+/** The step where each field from the server is filled in, so an error can open the right one. */
+const STEP_OF: Record<string, number> = { categoryId: 0, title: 1, description: 1, photos: 2, lat: 3, lng: 3, location: 3, address: 3, severity: 4, impact: 4, hazard: 4 };
 const LOW_ACCURACY_M = 150;
 const DRAFT = 'hs-draft';
 interface Draft { title: string; description: string; categoryId: number | null; severity: number | null; impact: number | null; hazard: string | null }
@@ -30,7 +33,7 @@ const uuid = () => {
 export function EmergencyNotice() {
   const { t } = useI18n();
   return (
-    <Notice tone="danger" title={t('Is anyone in danger right now? Call Rescue 1122 first.')} action={<a href="tel:1122" className="inline-flex min-h-9 items-center rounded-lg bg-danger px-3 text-sm font-semibold text-white">{t('Call 1122')}</a>}>
+    <Notice tone="danger" title={t('Is anyone in danger right now? Call Rescue 1122 first.')} action={<a href="tel:1122" className="inline-flex min-h-9 items-center rounded-[3px] bg-crit px-3.5 text-[0.8125rem] font-semibold text-inkblack">{t('Call 1122')}</a>}>
       {t('This website does not send emergency help. Keep people away and never touch an electric wire.')}
     </Notice>
   );
@@ -38,9 +41,9 @@ export function EmergencyNotice() {
 
 function Choice({ name, on, onPick, title, hint }: { name: string; on: boolean; onPick: () => void; title: string; hint?: string }) {
   return (
-    <label className={cx('flex min-h-14 items-center gap-3 rounded-xl border bg-surface px-4 py-3 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-emerald', on ? 'border-emerald bg-mint/60' : 'border-line-strong hover:border-[#b4bfb6]')}>
-      <input type="radio" name={name} checked={on} onChange={onPick} className="size-4.5 shrink-0 accent-[#176B4A]" />
-      <span><span className="block font-semibold">{title}</span>{hint && <span className="text-sm text-muted">{hint}</span>}</span>
+    <label className={cx('flex min-h-12 items-center gap-3 rounded-[4px] border px-3.5 py-2 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-fg', on ? 'border-fg on-pine bg-pine' : 'border-line-strong hover:border-fg hover:bg-fg/6')}>
+      <input type="radio" name={name} checked={on} onChange={onPick} className="size-4 shrink-0 accent-mark" />
+      <span><span className="block text-sm font-semibold">{title}</span>{hint && <span className={cx('text-[0.8125rem]', on ? 'opacity-85' : 'text-muted')}>{hint}</span>}</span>
     </label>
   );
 }
@@ -50,6 +53,7 @@ export default function Report() {
   const f = useFormat();
   const { user, meta, refreshUnread } = useSession();
   const toast = useToast();
+  const [params] = useSearchParams();
   const [step, setStep] = useState(0);
   const [d, setD] = useState<Draft>(() => {
     try { return { ...EMPTY, ...JSON.parse(sessionStorage.getItem(DRAFT) ?? '{}') }; } catch { return EMPTY; }
@@ -65,10 +69,13 @@ export default function Report() {
   const [done, setDone] = useState<{ ref: string | null } | null>(null);
   const [key, setKey] = useState(uuid);
   const top = useRef<HTMLDivElement>(null);
-  // The location request starts as soon as the form opens, so it is usually ready by step 2.
+  // The location request starts as soon as the form opens, so it is usually ready when that step is reached.
   const { geo, locate } = useGeolocation(true);
 
   const set = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }));
+  // A shortcut such as /report?category=road opens with that category chosen.
+  const wanted = meta?.categories.find((c) => c.key === params.get('category'))?.id;
+  useEffect(() => { if (wanted) { setD((x) => ({ ...x, categoryId: wanted })); setStep((s) => (s === 0 ? 1 : s)); } }, [wanted]);
   useEffect(() => sessionStorage.setItem(DRAFT, JSON.stringify(d)), [d]);
 
   const place = useMemo(() => (manual ? { ...manual, accuracy: null, source: 'MANUAL' as const } : geo.state === 'ok' ? { lat: geo.lat, lng: geo.lng, accuracy: geo.accuracy, source: 'GPS' as const } : null), [manual, geo]);
@@ -96,17 +103,17 @@ export default function Report() {
 
   const check = (s: number) => {
     const e: Record<string, string> = {};
-    if (s === 0) {
-      if (!photos.length) e.photos = 'Add at least one photo.';
-      if (!d.categoryId) e.categoryId = 'Choose a category.';
+    if (s === 0 && !d.categoryId) e.categoryId = 'Choose a category.';
+    if (s === 2 && !photos.length) e.photos = 'Add at least one photo.';
+    if (s === 1) {
       if (d.title.trim().length < 8) e.title = 'Write a short title, at least 8 characters.';
       if (d.description.trim().length < 15) e.description = 'Describe the problem in at least 15 characters.';
     }
-    if (s === 1) {
+    if (s === 3) {
       if (!place) e.location = 'We need a location before you continue.';
       else if (!inPakistan(place.lat, place.lng)) e.location = 'This location is outside Pakistan. Please check it and try again.';
     }
-    if (s === 2) {
+    if (s === 4) {
       if (!d.severity) e.severity = 'Choose how serious it is.';
       if (!d.impact) e.impact = 'Choose who is affected.';
     }
@@ -122,7 +129,7 @@ export default function Report() {
   const reset = () => { setD(EMPTY); setPhotos([]); setManual(null); setDone(null); setKey(uuid()); setFormError(''); go(0); locate(); };
 
   const submit = async () => {
-    for (const s of [0, 1, 2]) if (!check(s)) return go(s);
+    for (const s of [0, 1, 2, 3, 4]) if (!check(s)) return go(s);
     const fields: Record<string, string> = {
       title: d.title, description: d.description, categoryId: String(d.categoryId), lat: String(place!.lat), lng: String(place!.lng), locationSource: place!.source,
       address: address ?? '', severity: String(d.severity), impact: String(d.impact), clientKey: key,
@@ -147,7 +154,9 @@ export default function Report() {
         }
       } else {
         setFormError(err.message);
+        const first = Math.min(...Object.keys(err.fields).map((k) => STEP_OF[k] ?? 9));
         if (Object.keys(err.fields).length) setErrors(err.fields);
+        if (first < 9) setStep(first);
       }
     } finally {
       setBusy(false);
@@ -157,19 +166,19 @@ export default function Report() {
 
   if (done)
     return (
-      <div className="mx-auto max-w-xl py-6 text-center">
-        <div className={cx('mx-auto grid size-16 place-items-center rounded-2xl', done.ref ? 'bg-emerald text-white' : 'bg-cream text-gold-ink')}>{done.ref ? <Check size={32} aria-hidden /> : <CloudOff size={30} aria-hidden />}</div>
+      <div className={cx('tile pin-corner max-w-3xl p-5 sm:p-7', done.ref ? 'on-pine bg-pine!' : 'bg-deep!')}>
+        {done.ref ? <CircleCheckBig size={30} className="text-good" aria-hidden /> : <CloudOff size={28} className="text-wait-ink" aria-hidden />}
         {done.ref ? (
           <>
-            <h1 className="mt-6 text-3xl">{t('Your report is live')}</h1>
-            <p className="mt-6 text-sm text-muted">{t('Tracking ID')}</p>
-            <p className="mt-1 flex items-center justify-center gap-2">
-              <span dir="ltr" data-testid="tracking-id" className="tnum text-4xl font-bold tracking-tight">{done.ref}</span>
-              <button type="button" aria-label={t('Copy tracking ID')} onClick={() => navigator.clipboard?.writeText(done.ref!).then(() => toast(t('Tracking ID copied')))} className="grid size-10 place-items-center rounded-lg text-muted hover:bg-ink/5"><Copy size={18} /></button>
+            <h1 className="headline mt-3">{t('Your report is live')}</h1>
+            <p className="mt-5 text-[0.8125rem] font-semibold text-muted">{t('Tracking ID')}</p>
+            <p className="mt-1 flex items-center gap-2">
+              <span dir="ltr" data-testid="tracking-id" className="figure-lg">{done.ref}</span>
+              <button type="button" aria-label={t('Copy tracking ID')} onClick={() => navigator.clipboard?.writeText(done.ref!).then(() => toast(t('Tracking ID copied')))} className="grid size-9 place-items-center rounded-[3px] hover:bg-fg/10"><Copy size={18} /></button>
             </p>
-            <p className="mx-auto mt-5 max-w-md text-muted">{d.hazard ? t('This is a safety hazard, so it went straight to the department with a 24 hour target.') : t('It is on the Civic Grid now. Share the ID with neighbours: three confirmations start the department’s deadline.')}</p>
-            {d.hazard && <div className="mt-6 text-start"><EmergencyNotice /></div>}
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <p className="mt-3 max-w-lg text-sm text-muted">{d.hazard ? t('This is a safety hazard, so it went straight to the department with a 24 hour target.') : t('It is on the Civic Grid now. Share the ID with neighbours: three confirmations start the department’s deadline.')}</p>
+            {d.hazard && <div className="mt-4 max-w-2xl rounded-[4px] bg-inkblack/70"><EmergencyNotice /></div>}
+            <div className="mt-6 flex flex-wrap gap-2.5">
               <LinkButton to={`/explore?id=${done.ref}`} icon={MapPin}>{t('See it on the map')}</LinkButton>
               <LinkButton to={`/complaints/${done.ref}`} variant="secondary">{t('Open report')}</LinkButton>
               <Button variant="ghost" onClick={reset}>{t('Report another')}</Button>
@@ -177,9 +186,9 @@ export default function Report() {
           </>
         ) : (
           <>
-            <h1 className="mt-6 text-3xl">{t('Saved on this device')}</h1>
-            <p className="mx-auto mt-4 max-w-md text-muted">{t('There is no connection right now. Your report and photos are safe here and will be sent when you are online and this website is open. You will get the tracking ID then.')}</p>
-            <div className="mt-8 flex justify-center gap-3"><LinkButton to="/dashboard">{t('Go to dashboard')}</LinkButton><Button variant="ghost" onClick={reset}>{t('Report another')}</Button></div>
+            <h1 className="headline mt-3">{t('Saved on this device')}</h1>
+            <p className="mt-2 max-w-lg text-sm text-muted">{t('There is no connection right now. Your report and photos are safe here and will be sent when you are online and this website is open. You will get the tracking ID then.')}</p>
+            <div className="mt-5 flex flex-wrap gap-2.5"><LinkButton to="/dashboard">{t('Go to dashboard')}</LinkButton><Button variant="ghost" onClick={reset}>{t('Report another')}</Button></div>
           </>
         )}
       </div>
@@ -188,52 +197,76 @@ export default function Report() {
   const cat = meta?.categories.find((c) => c.id === d.categoryId);
   const low = geo.state === 'ok' && !manual && geo.accuracy > LOW_ACCURACY_M;
 
+  const last = STEPS.length - 1;
+  const area = address ?? (areaName ? f.name(areaName) : null);
+  const facts: [number, string, React.ReactNode][] = [
+    [0, 'Category', cat && <span className="flex items-center gap-2"><CategoryIcon k={cat.key} size={18} />{f.name(cat)}</span>],
+    [1, 'Details', d.title.trim() && <span dir="auto" className="line-clamp-2">{d.title}</span>],
+    [2, 'Photos', photos.length > 0 && <Thumbs files={photos} small />],
+    [3, 'Location', place ? <span dir="auto" className="line-clamp-2">{area ?? `${place.lat.toFixed(4)}, ${place.lng.toFixed(4)}`}</span> : geo.state === 'locating' ? <span className="font-normal text-muted">{t('Finding your location…')}</span> : null],
+    [4, 'Seriousness', preview && <PriorityBadge level={preview.level} score={preview.score} />],
+  ];
+
   return (
-    <div ref={top} tabIndex={-1} className="mx-auto max-w-2xl outline-none">
+    <div ref={top} tabIndex={-1} className="outline-none">
       <PageHead title={t('Report an Issue')} />
-      <ol className="mb-8 grid grid-cols-4 gap-2" aria-label={t('Steps')}>
+      {formError && <div className="mb-4"><Notice tone="danger" title={t(formError)} /></div>}
+      <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <section className="tile overflow-hidden" aria-labelledby="step-title">
+      <ol className="grid grid-cols-6 gap-px border-b border-line bg-line" aria-label={t('Steps')}>
         {STEPS.map((s, i) => (
           <li key={s} aria-current={i === step ? 'step' : undefined}>
-            <button type="button" disabled={i >= step} onClick={() => go(i)} className="block w-full text-start">
-              <span className={cx('block h-1.5 rounded-full transition-colors duration-300', i <= step ? 'bg-emerald' : 'bg-line-strong')} />
-              <span className={cx('mt-2 block text-sm leading-snug max-xs:text-xs', i === step ? 'font-semibold' : 'text-muted')}>{t(s)}</span>
+            <button type="button" disabled={i >= step} onClick={() => go(i)} aria-label={t(s)} className={cx('flex h-full min-h-11 w-full items-center gap-2 px-2 py-2 text-start transition-colors duration-300 max-lg:justify-center lg:px-3', i === step ? 'on-pine bg-pine' : i < step ? 'bg-surface hover:bg-raised' : 'bg-surface text-muted')}>
+              <span className={cx('tabular grid size-6 shrink-0 place-items-center rounded-[3px] text-xs font-bold', i === step ? 'bg-mark text-on-mark' : i < step ? 'bg-good text-inkblack' : 'border border-line-strong')}>{i < step ? <Check size={14} strokeWidth={3} aria-hidden /> : i + 1}</span><span className="hidden min-w-0 text-xs leading-tight font-semibold lg:block" aria-hidden>{t(s)}</span>
             </button>
           </li>
         ))}
       </ol>
+      <div className="flex flex-1 flex-col p-4 sm:p-6">
+      <p className="text-xs font-semibold text-muted">{t('Step {a} of {b}', { a: step + 1, b: STEPS.length })}</p>
+      <h2 id="step-title" key={step} className="headline anim-page mt-0.5 mb-4">{t(TITLES[step])}</h2>
 
       {step === 0 && (
-        <div key="0" className="anim-page grid gap-6">
-          <PhotoPicker files={photos} onChange={(p) => { setPhotos(p); setErrors((e) => ({ ...e, photos: '' })); }} error={errors.photos} label={t('Photos of the problem')} />
-          <fieldset>
-            <legend className="mb-1.5 text-sm font-semibold">{t('Category')}</legend>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-              {(meta?.categories ?? []).map((c) => (
-                <label key={c.id} className={cx('flex min-h-14 items-center gap-2.5 rounded-xl border bg-surface px-3 py-2 text-[0.9rem] font-semibold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-emerald', d.categoryId === c.id ? 'border-emerald bg-mint/60 text-emerald' : 'border-line-strong hover:border-[#b4bfb6]')}>
-                  <input type="radio" name="category" className="sr-only" checked={d.categoryId === c.id} onChange={() => set({ categoryId: c.id })} />
-                  <CategoryIcon k={c.key} size={21} className="shrink-0" /><span className="leading-snug">{f.name(c)}</span>
-                </label>
-              ))}
-            </div>
-            {errors.categoryId && <p className="mt-1.5 text-sm text-danger">{t(errors.categoryId)}</p>}
-          </fieldset>
-          <Field label={t('Title')} error={errors.title}>{(p) => <input {...p} dir="auto" maxLength={120} placeholder={t('For example: Garbage pile beside the park gate')} value={d.title} onChange={(e) => set({ title: e.target.value })} />}</Field>
-          <Field label={t('Description')} error={errors.description} hint={t('What is wrong, since when, and who does it affect? You can write in Urdu or English.')}>{(p) => <textarea {...p} dir="auto" rows={4} maxLength={2000} value={d.description} onChange={(e) => set({ description: e.target.value })} />}</Field>
-        </div>
+        <fieldset key="0" className="anim-page">
+          <legend className="sr-only">{t('Category')}</legend>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {(meta?.categories ?? []).map((c) => (
+              <label key={c.id} className={cx('flex min-h-14 items-center gap-3 rounded-[4px] border px-3.5 py-3 text-sm leading-tight font-semibold transition-colors duration-200 max-sm:last:odd:col-span-2 sm:min-h-22 sm:flex-col sm:items-start sm:justify-between sm:last:[&:nth-child(3n+1)]:col-span-3 sm:last:[&:nth-child(3n+1)]:min-h-0 sm:last:[&:nth-child(3n+1)]:flex-row sm:last:[&:nth-child(3n+1)]:items-center sm:last:[&:nth-child(3n+1)]:justify-start has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-fg', d.categoryId === c.id ? 'border-fg on-pine bg-pine' : 'border-line-strong hover:border-fg hover:bg-fg/6')}>
+                <input type="radio" name="category" className="sr-only" checked={d.categoryId === c.id} onChange={() => { set({ categoryId: c.id }); setErrors({}); }} />
+                <CategoryIcon k={c.key} size={34} className="shrink-0" /><span>{f.name(c)}</span>
+              </label>
+            ))}
+          </div>
+          {errors.categoryId && <p role="alert" className="mt-3 text-sm text-crit-ink">{t(errors.categoryId)}</p>}
+        </fieldset>
       )}
 
       {step === 1 && (
-        <div key="1" className="anim-page grid gap-5" aria-live="polite">
+        <div key="1" className="anim-page grid gap-6">
+          <Field label={t('Title')} error={errors.title}>{(p) => <input {...p} dir="auto" maxLength={120} placeholder={t('For example: Garbage pile beside the park gate')} value={d.title} onChange={(e) => set({ title: e.target.value })} />}</Field>
+          <Field label={t('Description')} error={errors.description} hint={t('What is wrong, since when, and who does it affect? You can write in Urdu or English.')}>{(p) => <textarea {...p} dir="auto" rows={6} maxLength={2000} value={d.description} onChange={(e) => set({ description: e.target.value })} />}</Field>
+        </div>
+      )}
+
+      {step === 2 && (
+        <div key="2" className="anim-page">
+          <PhotoPicker files={photos} onChange={(p) => { setPhotos(p); setErrors((e) => ({ ...e, photos: '' })); }} error={errors.photos} label={t('Photos of the problem')} />
+          <p className="mt-5 max-w-prose text-muted">{t('One clear photo from a few steps away helps most. Leave out faces and number plates if you can, because photos are public.')}</p>
+        </div>
+      )}
+
+      {step === 3 && (
+        <div key="3" className="anim-page grid gap-5" aria-live="polite">
           {geo.state === 'locating' && !manual && <Notice tone="info" title={t('Finding your location…')}>{t('Allow location access if your browser asks. This can take up to 15 seconds.')}</Notice>}
           {geo.state === 'error' && !manual && (
             <Notice tone="warn" title={t('We could not get your location')} action={<><Button size="sm" icon={RefreshCw} onClick={locate}>{t('Try again')}</Button><Button size="sm" variant="secondary" onClick={() => { const a = meta?.areas.find((x) => x.id === user?.area?.id); setManual({ lat: a?.lat ?? 31.515, lng: a?.lng ?? 74.315 }); }}>{t('Set it on the map instead')}</Button></>}>{t(GEO_ERROR[geo.reason])}</Notice>
           )}
           {place && (
             <>
-              <div className="panel overflow-hidden">
-                <Suspense fallback={<Skeleton className="h-64 rounded-none!" />}><PointMap lat={place.lat} lng={place.lng} accuracy={place.accuracy} zoom={manual ? 14 : 17} onMove={manual ? (lat, lng) => setManual({ lat, lng }) : undefined} className="h-64 w-full" label={t('Location of the problem')} /></Suspense>
-                <div className="flex items-start gap-3 p-4">
-                  <LocateFixed size={20} className="mt-0.5 shrink-0 text-emerald" aria-hidden />
+              <div className="overflow-hidden rounded-[4px] border border-line">
+                <Suspense fallback={<Skeleton className="h-64 sm:h-72" />}><PointMap lat={place.lat} lng={place.lng} accuracy={place.accuracy} zoom={manual ? 14 : 17} onMove={manual ? (lat, lng) => setManual({ lat, lng }) : undefined} className="h-64 w-full sm:h-72" label={t('Location of the problem')} /></Suspense>
+                <div className="flex items-start gap-3 border-t border-line bg-raised px-4 py-3">
+                  <LocateFixed size={18} className="mt-0.5 shrink-0 text-good-ink" aria-hidden />
                   <div className="min-w-0 flex-1">
                     <p dir="auto" className="font-semibold">{address === undefined ? t('Looking up the address…') : address ?? (areaName ? t('Inside {area}. The street address is not available.', { area: f.name(areaName) }) : t('Address not available. The coordinates will be saved.'))}</p>
                     <p className="tnum mt-1 text-sm text-muted"><span dir="ltr">{place.lat.toFixed(5)}, {place.lng.toFixed(5)}</span> · {place.source === 'GPS' ? t('GPS, accurate to about {n} m', { n: f.n(Math.round(place.accuracy!)) }) : t('Set by hand on the map')}</p>
@@ -251,21 +284,21 @@ export default function Report() {
               <ul className="mt-2 grid gap-1.5">{nearby.map((n) => <li key={n.ref}><Link to={`/complaints/${n.ref}`} className="link"><span dir="ltr">{n.ref}</span>: <bdi>{n.title}</bdi></Link> <span className="text-sm">({t('{n} m away', { n: n.distanceM })}{n.mine ? `, ${t('your report')}` : ''})</span></li>)}</ul>
             </Notice>
           )}
-          {errors.location && <p className="text-sm text-danger">{t(errors.location)}</p>}
+          {errors.location && <p className="text-sm text-crit-ink">{t(errors.location)}</p>}
         </div>
       )}
 
-      {step === 2 && (
-        <div key="2" className="anim-page grid gap-7">
+      {step === 4 && (
+        <div key="4" className="anim-page grid gap-5">
           <fieldset>
-            <legend className="mb-2 font-semibold">{t('How serious is it?')}</legend>
-            <div className="grid gap-2.5 sm:grid-cols-2">{SEVERITIES.map((s) => <Choice key={s.value} name="severity" on={d.severity === s.value} onPick={() => set({ severity: s.value })} title={t(s.label)} hint={t(s.hint)} />)}</div>
-            {errors.severity && <p className="mt-1.5 text-sm text-danger">{t(errors.severity)}</p>}
+            <legend className="sr-only">{t('How serious is it?')}</legend>
+            <div className="grid gap-2 sm:grid-cols-2">{SEVERITIES.map((s) => <Choice key={s.value} name="severity" on={d.severity === s.value} onPick={() => set({ severity: s.value })} title={t(s.label)} hint={t(s.hint)} />)}</div>
+            {errors.severity && <p className="mt-1.5 text-sm text-crit-ink">{t(errors.severity)}</p>}
           </fieldset>
           <fieldset>
             <legend className="mb-2 font-semibold">{t('Who is affected?')}</legend>
-            <div className="grid gap-2.5 sm:grid-cols-2">{IMPACTS.map((s) => <Choice key={s.value} name="impact" on={d.impact === s.value} onPick={() => set({ impact: s.value })} title={t(s.label)} />)}</div>
-            {errors.impact && <p className="mt-1.5 text-sm text-danger">{t(errors.impact)}</p>}
+            <div className="grid gap-2 sm:grid-cols-2">{IMPACTS.map((s) => <Choice key={s.value} name="impact" on={d.impact === s.value} onPick={() => set({ impact: s.value })} title={t(s.label)} />)}</div>
+            {errors.impact && <p className="mt-1.5 text-sm text-crit-ink">{t(errors.impact)}</p>}
           </fieldset>
           <fieldset>
             <legend className="mb-1 font-semibold">{t('Is it an immediate danger to life?')}</legend>
@@ -278,41 +311,52 @@ export default function Report() {
           </fieldset>
           {d.hazard && <EmergencyNotice />}
           {preview && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-mint p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-line bg-raised p-4">
               <span className="font-semibold">{t('Starting priority')}</span><PriorityBadge level={preview.level} score={preview.score} />
-              <p className="w-full text-sm text-ink/75">{t('Target once verified: {n} hours for {level} priority. Confirmations and time raise the score.', { n: SLA_HOURS[preview.level], level: t(PRIORITY_LABEL[preview.level]) })}</p>
+              <p className="w-full text-sm text-fg/75">{t('Target once verified: {n} hours for {level} priority. Confirmations and time raise the score.', { n: SLA_HOURS[preview.level], level: t(PRIORITY_LABEL[preview.level]) })}</p>
             </div>
           )}
         </div>
       )}
 
-      {step === 3 && place && (
-        <div key="3" className="anim-page grid gap-5">
-          {formError && <Notice tone="danger" title={t(formError)} />}
+      {step === last && place && (
+        <div key="5" className="anim-page grid gap-4">
           {d.hazard && <EmergencyNotice />}
-          <dl className="panel grid divide-y divide-line [&>div]:grid [&>div]:gap-1 [&>div]:p-4 sm:[&>div]:grid-cols-[9rem_1fr_auto] [&_dt]:text-muted">
+          <dl className="grid divide-y divide-line border-y border-line [&>div]:grid [&>div]:gap-1 text-sm [&>div]:py-2.5 sm:[&>div]:grid-cols-[9rem_1fr_auto] [&_dt]:text-muted">
             {([
-              [0, 'Problem', <><p dir="auto" className="font-semibold">{d.title}</p><p dir="auto" className="mt-1 whitespace-pre-line text-ink/80">{d.description}</p></>],
+              [1, 'Problem', <><p dir="auto" className="font-semibold">{d.title}</p><p dir="auto" className="mt-1 whitespace-pre-line text-fg/80">{d.description}</p></>],
               [0, 'Category', cat && f.name(cat)],
-              [0, 'Photos', <Thumbs files={photos} />],
-              [1, 'Location', <><p dir="auto">{address ?? (areaName ? f.name(areaName) : t('Address not available. The coordinates will be saved.'))}</p><p dir="ltr" className="tnum text-sm text-muted rtl:text-end">{place.lat.toFixed(5)}, {place.lng.toFixed(5)}</p></>],
-              [2, 'Seriousness', `${t(SEVERITIES[d.severity! - 1].label)} · ${t(IMPACTS[d.impact! - 1].label)}${d.hazard ? ` · ${t(HAZARDS.find((h) => h.value === d.hazard)!.label)}` : ''}`],
+              [2, 'Photos', <Thumbs files={photos} />],
+              [3, 'Location', <><p dir="auto">{address ?? (areaName ? f.name(areaName) : t('Address not available. The coordinates will be saved.'))}</p><p dir="ltr" className="tnum text-sm text-muted rtl:text-end">{place.lat.toFixed(5)}, {place.lng.toFixed(5)}</p></>],
+              [4, 'Seriousness', `${t(SEVERITIES[d.severity! - 1].label)} · ${t(IMPACTS[d.impact! - 1].label)}${d.hazard ? ` · ${t(HAZARDS.find((h) => h.value === d.hazard)!.label)}` : ''}`],
             ] as [number, string, React.ReactNode][]).map(([s, l, v]) => <div key={l}><dt>{t(l)}</dt><dd className="min-w-0 break-words">{v}</dd><button type="button" onClick={() => go(s)} className="link justify-self-start text-sm" aria-label={`${t('Change')}: ${t(l)}`}>{t('Change')}</button></div>)}
           </dl>
           <p className="text-sm text-muted">{t('Your report will be public. Others will see your first name and initial, not your email.')}</p>
         </div>
       )}
 
-      <div className="mt-8 flex justify-between gap-3 border-t border-line-strong pt-5">
+      <div className="mt-auto pt-6"><div className="flex justify-between gap-3 border-t border-line pt-4">
         {step > 0 ? <Button variant="ghost" onClick={() => go(step - 1)}><ArrowLeft size={17} className="rtl:rotate-180" aria-hidden />{t('Back')}</Button> : <span />}
-        {step < 3 ? <Button size="lg" onClick={next}>{t('Continue')}<ArrowRight size={17} className="rtl:rotate-180" aria-hidden /></Button> : <Button size="lg" busy={busy} onClick={submit}>{busy ? t('Sending…') : t('Submit report')}</Button>}
+        {step < last ? <Button size="lg" onClick={next}>{t('Continue')}<ArrowRight size={17} className="rtl:rotate-180" aria-hidden /></Button> : <Button size="lg" busy={busy} onClick={submit}>{busy ? t('Sending…') : t('Submit report')}</Button>}
+      </div></div>
+      </div>
+      </section>
+      <aside className="max-lg:hidden">
+        <section className="tile h-full p-4 sm:p-5">
+          <h2 className="feature">{t('Your report so far')}</h2>
+          <dl className="mt-3 divide-y divide-line border-y border-line">
+            {facts.map(([s, l, v]) => <div key={l} className="py-2.5 text-sm"><dt className="flex items-center justify-between text-xs text-muted">{t(l)}{v ? <Check size={14} strokeWidth={3} className="text-good-ink" aria-hidden /> : null}</dt><dd className="mt-0.5 min-h-5 font-semibold break-words">{v || <span className="font-normal text-muted">{t(s < step ? 'Missing' : 'Not yet')}</span>}</dd></div>)}
+          </dl>
+          <p className="mt-auto pt-5 text-xs text-muted">{t('If the connection drops, your report is kept on this device and sent later.')}</p>
+        </section>
+      </aside>
       </div>
     </div>
   );
 }
 
-function Thumbs({ files }: { files: File[] }) {
+function Thumbs({ files, small }: { files: File[]; small?: boolean }) {
   const urls = useMemo(() => files.map((f) => URL.createObjectURL(f)), [files]);
   useEffect(() => () => urls.forEach((u) => URL.revokeObjectURL(u)), [urls]);
-  return <div className="flex gap-2">{urls.map((u) => <img key={u} src={u} alt="" className="size-16 rounded-lg object-cover" />)}</div>;
+  return <div className="flex gap-2">{urls.map((u) => <img key={u} src={u} alt="" className={cx('object-cover', small ? 'size-10 rounded-[3px]' : 'size-14 rounded-[3px]')} />)}</div>;
 }

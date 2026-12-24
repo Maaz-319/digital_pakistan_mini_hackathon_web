@@ -13,7 +13,7 @@ process.env.GEOCODER_URL = '';
 const { createApp } = await import('../src/app.ts');
 const { config } = await import('../src/config.ts');
 const { db, get, run } = await import('../src/db.ts');
-const { DEMO_PASSWORD, seed } = await import('../src/seed.ts');
+const { DEMO_PASSWORD, seed, topUpCities } = await import('../src/seed.ts');
 const { sweepUnconfirmed } = await import('../src/services/complaints.ts');
 
 let base = '';
@@ -240,4 +240,71 @@ test('seeded areas show scores, or say there is not enough data', async () => {
     assert.equal((await admin.get(p)).status, 200, p);
   assert.equal((await officer.get('/dashboard/officer')).status, 200);
   assert.equal((await ayesha.get('/dashboard/citizen')).status, 200);
+});
+
+test('analytics and filters can be narrowed to a city, an area and a period', async () => {
+  const anon = new Client();
+  const everything = (await anon.get('/analytics')).body;
+  const karachi = (await anon.get('/analytics?city=karachi')).body;
+  assert.ok(karachi.totals.total > 0 && karachi.totals.total < everything.totals.total);
+  assert.equal(karachi.totals.total, (await anon.get('/complaints?city=karachi&pageSize=1')).body.total, 'the chart and the list count the same records');
+  assert.equal(karachi.demoRecords, karachi.totals.total, 'demo records are reported as such');
+  assert.ok(karachi.areas.length && karachi.areas.every((a: any) => a.city === 'karachi'));
+  assert.equal(karachi.categories.reduce((s: number, c: any) => s + c.count, 0), karachi.totals.total);
+  assert.equal(karachi.priorities.reduce((s: number, p: any) => s + p.open + p.closed, 0), karachi.totals.total);
+
+  const day = (ago: number) => new Date(Date.now() - ago * 86_400_000 + 5 * 3_600_000).toISOString().slice(0, 10);
+  const range = `from=${day(30)}&to=${day(0)}`;
+  const recent = (await anon.get(`/analytics?${range}`)).body;
+  assert.ok(recent.totals.total > 0 && recent.totals.total < everything.totals.total);
+  assert.equal(recent.trend.day.reduce((s: number, d: any) => s + d.reported, 0), recent.totals.total, 'the daily chart adds up to the total');
+  // Counted from dates, because an earlier test closed some reports a week in the future.
+  assert.equal(recent.trend.day.at(-1).pending, get('SELECT COUNT(*) n FROM complaints WHERE closed_at IS NULL OR closed_at > ?', Date.now())!.n, 'the backlog line ends at what is open now');
+  assert.equal(recent.totals.total, (await anon.get(`/complaints?${range}`)).body.total);
+
+  assert.equal((await anon.get('/analytics?city=atlantis')).status, 400);
+  assert.equal((await anon.get('/complaints?from=yesterday')).status, 400);
+});
+
+test('complaint lists sort by column in both directions', async () => {
+  const anon = new Client();
+  const ids = async (q: string) => (await anon.get(`/complaints?pageSize=100&${q}`)).body.items.map((c: any) => c.id);
+  const up = await ids('sort=id&dir=asc');
+  assert.deepEqual(up, [...up].sort((a, b) => a - b));
+  assert.deepEqual((await ids('sort=id&dir=desc')).slice(0, 5), (await ids('')).slice().sort((a: number, b: number) => b - a).slice(0, 5));
+  const scores = (await anon.get('/complaints?pageSize=100&sort=priority&dir=asc')).body.items.filter((c: any) => !c.priority.override).map((c: any) => c.priority.score);
+  assert.deepEqual(scores, [...scores].sort((a, b) => a - b));
+});
+
+test('every city is listed, and a city with too few active people gets no score', async () => {
+  const items = (await new Client().get('/cities')).body.items;
+  assert.equal(items.length, 12);
+  const karachi = items.find((c: any) => c.key === 'karachi');
+  assert.equal(karachi.health.state, 'OK');
+  assert.equal(items.find((c: any) => c.key === 'quetta').health.state, 'INSUFFICIENT');
+  assert.equal(topUpCities(), 0, 'demo cities are never added twice');
+});
+
+test('people can edit their profile and change their password', async () => {
+  const c = new Client();
+  await c.post('/auth/register', { name: 'Settings Person', email: 'settings@test.example', password: 'abcd12345' });
+  const other = new Client();
+  await other.post('/auth/login', { email: 'settings@test.example', password: 'abcd12345' });
+  const areaId = get("SELECT id FROM areas WHERE name = 'Gulberg'")!.id;
+  const saved = (await c.call('PATCH', '/auth/me', { name: 'New Name', areaId, role: 'ADMIN' })).body.user;
+  assert.deepEqual([saved.name, saved.area.name, saved.role], ['New Name', 'Gulberg', 'CITIZEN']);
+  assert.equal((await c.post('/auth/password', { current: 'wrong-one-1', next: 'efgh67890' })).status, 400);
+  assert.equal((await c.post('/auth/password', { current: 'abcd12345', next: 'efgh67890' })).status, 200);
+  assert.equal((await c.get('/auth/me')).body.user.name, 'New Name', 'this device stays signed in');
+  assert.equal((await other.get('/auth/me')).body.user, null, 'other devices are signed out');
+  assert.equal((await new Client().post('/auth/login', { email: 'settings@test.example', password: 'efgh67890' })).status, 200);
+  assert.equal((await bilal.post('/auth/password', { current: DEMO_PASSWORD, next: 'efgh67890' })).status, 409, 'shared demo passwords stay');
+  assert.equal((await new Client().call('PATCH', '/auth/me', { name: 'Nobody' })).status, 401);
+});
+
+test('system details are for administrators only', async () => {
+  assert.equal((await ayesha.get('/admin/system')).status, 403);
+  const s = await admin.get('/admin/system');
+  assert.equal(s.status, 200);
+  assert.ok(s.body.records.demoComplaints > 0 && !JSON.stringify(s.body).includes(config.jwtSecret));
 });

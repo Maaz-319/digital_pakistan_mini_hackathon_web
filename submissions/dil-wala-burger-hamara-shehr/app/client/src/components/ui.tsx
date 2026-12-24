@@ -1,34 +1,37 @@
-import { AlertCircle, CheckCircle2, ChevronLeft, ChevronRight, ImagePlus, Info, Loader2, X } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, ChevronsUp, ImagePlus, Info, Loader2, Siren, X } from 'lucide-react';
 import {
-  createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState,
-  type ButtonHTMLAttributes, type ComponentType, type ReactNode,
+  createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState,
+  type ButtonHTMLAttributes, type CSSProperties, type ComponentType, type ReactNode,
 } from 'react';
 import { Link } from 'react-router-dom';
-import { BAND_LABEL, MAX_FILES, PRIORITY_LABEL, STATUS_LABEL, groupOf, type HealthBand, type Priority, type Status } from '../../../shared/rules.ts';
+import { BAND_LABEL, MAX_FILES, PRIORITY_LABEL, STATUS_LABEL, type HealthBand, type Priority, type Status } from '../../../shared/rules.ts';
 import type { ApiError } from '../lib/api.ts';
+import { STATUS_ICON, bandCond, blockOf, markOf, priorityCond, statusCond, textOf, type Cond } from '../lib/conditions.ts';
 import { useI18n } from '../lib/i18n.tsx';
 import { kb, preparePhoto } from '../lib/photos.ts';
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
-type Icon = ComponentType<{ size?: number | string; className?: string; 'aria-hidden'?: boolean }>;
+export type Icon = ComponentType<{ size?: number | string; className?: string; 'aria-hidden'?: boolean }>;
 
 /* ---------- Buttons ---------- */
 
 const variants = {
-  primary: 'bg-emerald text-white hover:bg-emerald-deep shadow-[0_1px_2px_rgb(23_28_25/0.12)]',
-  secondary: 'bg-surface text-ink border border-line-strong hover:border-[#b4bfb6] hover:bg-[#fafbfa]',
-  ghost: 'text-ink hover:bg-ink/5',
-  danger: 'bg-danger text-white hover:bg-[#8d2f23]',
-  gold: 'bg-gold text-ink hover:bg-[#b8924a]',
+  /* The fill comes from the surface: Pine Teal on dark and light tiles, Cornsilk on teal ones. */
+  primary: 'bg-fill text-on-fill shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-fill-hover',
+  secondary: 'border border-line-strong text-fg hover:border-fg hover:bg-fg hover:text-inv',
+  ghost: 'text-fg hover:bg-fg/8',
+  danger: 'bg-crit text-inkblack hover:brightness-110',
+  /* The one Cornsilk button of a dark page. */
+  light: 'bg-mark text-on-mark hover:bg-mark-hover',
 };
-const sizes = { sm: 'min-h-9 px-3 text-sm gap-1.5', md: 'min-h-11 px-4 gap-2', lg: 'min-h-12 px-5 text-base gap-2' };
+const sizes = { sm: 'min-h-9 px-3 text-[0.8125rem] gap-1.5', md: 'min-h-10 px-4 text-sm gap-2', lg: 'min-h-11 px-5 text-[0.9375rem] gap-2' };
 export const btn = (v: keyof typeof variants = 'primary', s: keyof typeof sizes = 'md', extra = '') =>
-  cx('inline-flex items-center justify-center rounded-[var(--radius-control)] font-semibold whitespace-nowrap transition-[background-color,border-color,transform] duration-150 active:translate-y-px disabled:opacity-55 disabled:active:translate-y-0', variants[v], sizes[s], extra);
+  cx('inline-flex items-center justify-center rounded-[var(--radius-control)] font-semibold text-center leading-tight transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.975] disabled:opacity-55 disabled:active:scale-100', variants[v], sizes[s], extra);
 
 export function Button({ variant, size, busy, icon: I, className, children, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof variants; size?: keyof typeof sizes; busy?: boolean; icon?: Icon }) {
   return (
     <button type="button" {...p} disabled={p.disabled || busy} aria-busy={busy || undefined} className={btn(variant, size, className)}>
-      {busy ? <Loader2 size={17} className="animate-spin" aria-hidden /> : I && <I size={17} aria-hidden />}
+      {busy ? <Loader2 size={16} className="animate-spin" aria-hidden /> : I && <I size={16} className="shrink-0" aria-hidden />}
       {children}
     </button>
   );
@@ -36,7 +39,7 @@ export function Button({ variant, size, busy, icon: I, className, children, ...p
 export function LinkButton({ to, variant, size, icon: I, className, children }: { to: string; variant?: keyof typeof variants; size?: keyof typeof sizes; icon?: Icon; className?: string; children: ReactNode }) {
   return (
     <Link to={to} className={btn(variant, size, className)}>
-      {I && <I size={17} aria-hidden />}
+      {I && <I size={16} className="shrink-0" aria-hidden />}
       {children}
     </Link>
   );
@@ -54,7 +57,7 @@ export function Field({ label, error, hint, optional, children }: { label: strin
       </label>
       {children({ id, 'aria-invalid': error ? true : undefined, 'aria-describedby': error || hint ? `${id}-d` : undefined, className: 'field' })}
       {(error || hint) && (
-        <p id={`${id}-d`} className={cx('mt-1.5 text-sm', error ? 'text-danger' : 'text-muted')}>
+        <p id={`${id}-d`} className={cx('mt-1.5 text-sm', error ? 'text-crit-ink' : 'text-muted')}>
           {error ? t(error) : hint}
         </p>
       )}
@@ -92,15 +95,15 @@ export function PhotoPicker({ files, onChange, error, label, optional, max = MAX
       <div className="flex flex-wrap gap-3">
         {files.map((f, i) => (
           <figure key={urls[i]} className="anim-pop relative">
-            <img src={urls[i]} alt={t('Selected photo {n}', { n: i + 1 })} className="size-28 rounded-xl border border-line object-cover" />
-            <figcaption dir="ltr" className="absolute bottom-1.5 start-1.5 rounded-md bg-ink/75 px-1.5 text-xs text-white">{kb(f.size)}</figcaption>
-            <button type="button" onClick={() => onChange(files.filter((_, j) => j !== i))} aria-label={t('Remove photo {n}', { n: i + 1 })} className="absolute -end-2 -top-2 grid size-7 place-items-center rounded-full border border-line-strong bg-surface shadow-sm hover:bg-canvas">
+            <img src={urls[i]} alt={t('Selected photo {n}', { n: i + 1 })} className="size-24 rounded-[4px] object-cover" />
+            <figcaption dir="ltr" className="mt-1 text-center text-[0.6875rem] text-muted">{kb(f.size)}</figcaption>
+            <button type="button" onClick={() => onChange(files.filter((_, j) => j !== i))} aria-label={t('Remove photo {n}', { n: i + 1 })} className="absolute -end-2 -top-2 grid size-7 place-items-center rounded-[3px] bg-mark text-on-mark hover:bg-crit">
               <X size={14} />
             </button>
           </figure>
         ))}
         {files.length < max && (
-          <label className={cx('grid size-28 place-items-center rounded-xl border border-dashed bg-surface text-center text-sm text-muted transition-colors focus-within:outline-2 focus-within:outline-emerald hover:border-emerald hover:text-emerald', message ? 'border-danger' : 'border-line-strong')}>
+          <label className={cx('grid size-24 place-items-center rounded-[4px] border border-dashed bg-surface text-center text-sm text-muted transition-colors focus-within:outline-2 focus-within:outline-accent hover:border-accent hover:text-accent', message ? 'border-crit' : 'border-line-strong')}>
             <input type="file" accept="image/*" multiple={max > 1} className="sr-only" onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
             <span className="grid justify-items-center gap-1 px-2">
               {busy ? <Loader2 size={20} className="animate-spin" aria-hidden /> : <ImagePlus size={20} aria-hidden />}
@@ -109,66 +112,88 @@ export function PhotoPicker({ files, onChange, error, label, optional, max = MAX
           </label>
         )}
       </div>
-      <p className={cx('mt-1.5 text-sm', message ? 'text-danger' : 'text-muted')}>{message ? t(message) : t('Photos are made smaller on your device to save data.')}</p>
+      <p className={cx('mt-1.5 text-sm', message ? 'text-crit-ink' : 'text-muted')}>{message ? t(message) : t('Photos are made smaller on your device to save data.')}</p>
     </fieldset>
   );
 }
 
 /* ---------- Status ---------- */
 
-const groupTone = { pending: 'bg-ink/6 text-ink', verified: 'bg-info-soft text-info', progress: 'bg-cream text-gold-ink', resolved: 'bg-mint text-emerald', rejected: 'bg-ink/6 text-muted' };
-const groupDot = { pending: 'border-2 border-ink/60 bg-transparent', verified: 'bg-info', progress: 'bg-gold', resolved: 'bg-emerald', rejected: 'bg-[#9aa39d]' };
-const pill = 'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[0.8125rem] font-semibold whitespace-nowrap';
+/** The six public stages of every complaint, in order. */
+export const STAGES = ['Reported', 'Verified', 'Assigned', 'In progress', 'Resolution submitted', 'Citizen confirmed'] as const;
+export const stageOf = (s: Status) => ({ PENDING: 1, VERIFIED: 2, ACCEPTED: 3, ASSIGNED: 3, REOPENED: 3, IN_PROGRESS: 4, AWAITING_CONFIRMATION: 5, DISPUTED: 5, RESOLVED: 6, RESOLVED_UNCONFIRMED: 6, REJECTED: 0 })[s];
+export const pad2 = (n: number) => String(n).padStart(2, '0');
 
-export function StatusBadge({ status }: { status: Status }) {
-  const { t } = useI18n();
-  const hot = status === 'DISPUTED' || status === 'REOPENED';
-  const g = groupOf(status);
+/** A condition in words: its symbol on a solid block of the colour, then the label on a tint of it. */
+export function CondBlock({ cond, icon: I, children, note }: { cond: Cond; icon: Icon; children: ReactNode; note?: ReactNode }) {
   return (
-    <span className={cx(pill, hot ? 'bg-danger-soft text-danger' : groupTone[g])}>
-      <span className={cx('size-2 rounded-full', hot ? 'bg-danger' : groupDot[g])} aria-hidden />
-      {t(STATUS_LABEL[status])}
+    <span className={cx('inline-flex max-w-full items-stretch overflow-hidden rounded-[4px] border text-start align-middle text-[0.8125rem] leading-tight font-semibold', blockOf[cond])}>
+      <span className={cx('grid w-7 shrink-0 place-items-center text-inkblack', markOf[cond])} aria-hidden><I size={15} /></span>
+      <span className="grid min-h-7 content-center px-2.5 py-1 text-fg">{children}{note && <span className="text-xs font-normal opacity-80">{note}</span>}</span>
     </span>
   );
 }
-const prioTone: Record<Priority, string> = { CRITICAL: 'text-danger', HIGH: 'text-warn', NORMAL: 'text-ink', LOW: 'text-muted' };
+export function StatusBadge({ status, note }: { status: Status; note?: ReactNode }) {
+  const { t } = useI18n();
+  return <CondBlock cond={statusCond[status]} icon={STATUS_ICON[status]} note={note}>{t(STATUS_LABEL[status])}</CondBlock>;
+}
+/** Six connected segments: finished ones are green, the current one has the colour of the status, later ones are open. */
+export function StageTrack({ status, className }: { status: Status; className?: string }) {
+  const n = stageOf(status);
+  return <span className={cx('flex h-1.5 gap-[2px]', className)} aria-hidden>{STAGES.map((s, i) => <span key={s} className={cx('flex-1 rounded-[1px]', status === 'REJECTED' ? (i ? 'bg-fg/14' : 'bg-crit') : i + 1 === n ? markOf[statusCond[status]] : i + 1 < n ? 'bg-good/55' : 'bg-fg/14')} />)}</span>;
+}
+/** The status column of tables and lists: symbol and words, the position, and the track beneath. */
+export function StatusCell({ status }: { status: Status }) {
+  const { t } = useI18n();
+  const n = stageOf(status);
+  const I = STATUS_ICON[status];
+  return (
+    <span className="grid w-44 max-w-full gap-1.5">
+      <span className="flex items-start justify-between gap-2 text-[0.8125rem] leading-tight font-semibold"><span className={cx('flex min-w-0 items-start gap-1.5', textOf[statusCond[status]])}><I size={15} className="mt-px shrink-0" aria-hidden />{t(STATUS_LABEL[status])}</span>{n > 0 && <span className="tabular font-medium text-muted" aria-hidden>{n}/6</span>}</span>
+      <StageTrack status={status} />
+    </span>
+  );
+}
+const PRIORITY_ICON = { CRITICAL: Siren, HIGH: ChevronsUp, NORMAL: ChevronUp, LOW: ChevronDown };
 const prioBars: Record<Priority, number> = { CRITICAL: 4, HIGH: 3, NORMAL: 2, LOW: 1 };
+/** The level in words and its score, over a four-step gauge. Critical is a solid red block and cannot be missed. */
 export function PriorityBadge({ level, score }: { level: Priority; score?: number }) {
   const { t } = useI18n();
+  const c = priorityCond[level];
+  const I = PRIORITY_ICON[level];
   return (
-    <span className={cx('inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold whitespace-nowrap', prioTone[level])}>
-      <svg width="14" height="12" viewBox="0 0 14 12" aria-hidden className="rtl:-scale-x-100">
-        {[0, 1, 2, 3].map((i) => <rect key={i} x={i * 3.6} y={9 - i * 3} width="2.6" height={3 + i * 3} rx="1" fill="currentColor" opacity={i < prioBars[level] ? 1 : 0.22} />)}
-      </svg>
-      {t(PRIORITY_LABEL[level])}
-      {score !== undefined && <span className="tnum font-medium text-muted">{score}</span>}
+    <span className="inline-grid w-26 gap-1.5 align-middle">
+      <span className={cx('flex items-center justify-between gap-2 text-[0.8125rem] leading-tight font-semibold whitespace-nowrap', level === 'CRITICAL' ? 'rounded-[3px] bg-crit px-1.5 py-1 text-inkblack' : textOf[c])}><span className="flex items-center gap-1"><I size={15} strokeWidth={2.4} aria-hidden />{t(PRIORITY_LABEL[level])}</span>{score !== undefined && <span className={cx('tabular', level !== 'CRITICAL' && 'text-fg')}>{score}</span>}</span>
+      {level !== 'CRITICAL' && <span className="grid h-1.5 grid-cols-4 gap-[2px]" aria-hidden>{[0, 1, 2, 3].map((i) => <span key={i} className={cx('rounded-[1px]', i < prioBars[level] ? markOf[c] : 'bg-fg/14')} />)}</span>}
     </span>
   );
 }
-export const bandColor: Record<HealthBand, string> = { HEALTHY: '#176B4A', MINOR: '#C5A059', MODERATE: '#C27A2C', CRITICAL: '#A93A2C' };
+const bandSteps: Record<HealthBand, number> = { HEALTHY: 4, MINOR: 3, MODERATE: 2, CRITICAL: 1 };
 export function BandLabel({ band }: { band: HealthBand }) {
   const { t } = useI18n();
+  const c = bandCond[band];
   return (
-    <span className="inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap">
-      <span className="size-2.5 rounded-full" style={{ background: bandColor[band] }} aria-hidden />
+    <span className={cx('inline-flex items-center gap-2 text-[0.8125rem] leading-tight font-semibold', textOf[c])}>
+      <span className="flex shrink-0 items-end gap-[2px]" aria-hidden>{[0, 1, 2, 3].map((i) => <span key={i} className={cx('w-1 rounded-[1px]', i < bandSteps[band] ? markOf[c] : 'bg-fg/16')} style={{ height: 5 + i * 3 }} />)}</span>
       {t(BAND_LABEL[band])}
     </span>
   );
 }
 export function DemoTag({ children }: { children?: ReactNode }) {
   const { t } = useI18n();
-  return <span className={cx(pill, 'border border-gold/50 bg-cream font-medium text-gold-ink')}>{children ?? t('Demo record')}</span>;
+  return <span className="inline-block rounded-[3px] border border-dashed border-line-strong px-1.5 py-px text-[0.6875rem] leading-relaxed font-medium whitespace-nowrap text-muted">{children ?? t('Demo record')}</span>;
 }
 
 export function Notice({ tone = 'info', title, children, action }: { tone?: 'info' | 'warn' | 'danger' | 'success'; title?: string; children?: ReactNode; action?: ReactNode }) {
-  const s = { info: 'bg-info-soft text-info', warn: 'bg-warn-soft text-warn', danger: 'bg-danger-soft text-danger', success: 'bg-mint text-emerald' }[tone];
+  const s = { info: 'border-active/40 bg-active/10', warn: 'border-wait/45 bg-wait/10', danger: 'border-crit/55 bg-crit/12', success: 'border-good/45 bg-good/10' }[tone];
+  const ink = { info: 'text-active-ink', warn: 'text-wait-ink', danger: 'text-crit-ink', success: 'text-good-ink' }[tone];
   const I = tone === 'success' ? CheckCircle2 : tone === 'info' ? Info : AlertCircle;
   return (
-    <div className={cx('flex gap-3 rounded-xl p-3.5', s)} role={tone === 'danger' ? 'alert' : undefined}>
-      <I size={19} className="mt-0.5 shrink-0" aria-hidden />
-      <div className="min-w-0 flex-1 text-ink">
+    <div className={cx('flex gap-3 rounded-[4px] border p-3.5', s)} role={tone === 'danger' ? 'alert' : undefined}>
+      <I size={18} className={cx('mt-0.5 shrink-0', ink)} aria-hidden />
+      <div className="min-w-0 flex-1 text-fg">
         {title && <p className="font-semibold">{title}</p>}
-        {children && <div className="text-[0.9rem] text-ink/80">{children}</div>}
+        {children && <div className="text-sm text-fg/85">{children}</div>}
         {action && <div className="mt-2.5 flex flex-wrap gap-2">{action}</div>}
       </div>
     </div>
@@ -194,10 +219,10 @@ export function LoadingRows({ rows = 4 }: { rows?: number }) {
 }
 export function Empty({ icon: I, title, children, action }: { icon: Icon; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="grid justify-items-center gap-1 px-6 py-12 text-center">
-      <I size={26} className="mb-2 text-emerald" aria-hidden />
+    <div className="grid justify-items-center gap-1 px-5 py-9 text-center">
+      <I size={24} className="mb-1.5 text-muted" aria-hidden />
       <p className="font-semibold">{title}</p>
-      {children && <p className="max-w-sm text-muted">{children}</p>}
+      {children && <p className="max-w-sm text-sm text-muted">{children}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
@@ -221,11 +246,11 @@ export function Async<T>({ q, children, loading }: { q: { data: T | null; error:
 
 export function Tabs<K extends string>({ value, onChange, items, label }: { value: K; onChange: (k: K) => void; items: { key: K; label: string; count?: number }[]; label: string }) {
   return (
-    <div role="group" aria-label={label} className="-mx-1 flex gap-1 overflow-x-auto px-1 py-1 [scrollbar-width:none]">
+    <div role="group" aria-label={label} className="flex overflow-x-auto [scrollbar-width:none]">
       {items.map((i) => (
-        <button key={i.key} type="button" aria-pressed={value === i.key} onClick={() => onChange(i.key)} className={cx('inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition-colors', value === i.key ? 'bg-ink text-white' : 'text-muted hover:bg-ink/5 hover:text-ink')}>
+        <button key={i.key} type="button" aria-pressed={value === i.key} onClick={() => onChange(i.key)} className={cx('inline-flex min-h-11 items-center gap-1.5 border-b-2 px-3 text-sm font-semibold whitespace-nowrap transition-colors', value === i.key ? 'border-fg on-pine bg-pine' : 'border-transparent text-muted hover:border-line-strong hover:text-fg')}>
           {i.label}
-          {i.count !== undefined && <span className={cx('tnum font-medium', value === i.key ? 'text-white/75' : 'text-muted')}>{i.count}</span>}
+          {i.count !== undefined && <span className={cx('tabular min-w-5 rounded-[3px] px-1 text-center text-xs leading-5', value === i.key ? 'bg-mark text-on-mark' : 'bg-fg/10 text-fg')}>{i.count}</span>}
         </button>
       ))}
     </div>
@@ -248,23 +273,48 @@ export function Pager({ page, pageSize, total, onPage }: { page: number; pageSiz
 
 /* ---------- Dialog ---------- */
 
+/** Leaves a fading, inert copy behind for a moment, so an element React removes at once still closes smoothly. */
+function leaveGhost(el: HTMLElement) {
+  if (!el.isConnected || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = el.getBoundingClientRect();
+  if (!box.width) return;
+  const ghost = document.createElement('div');
+  ghost.className = 'ghost';
+  ghost.inert = true;
+  ghost.setAttribute('aria-hidden', 'true');
+  Object.assign(ghost.style, { position: 'fixed', left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px`, zIndex: '90', overflow: 'hidden', borderRadius: getComputedStyle(el).borderRadius, background: getComputedStyle(el).backgroundColor });
+  ghost.innerHTML = el.innerHTML;
+  // Copies must not repeat ids or be found by labels.
+  ghost.querySelectorAll('[id],[name]').forEach((n) => { n.removeAttribute('id'); n.removeAttribute('name'); });
+  document.body.append(ghost);
+  setTimeout(() => ghost.remove(), 220);
+}
+/** Layout effects are cleaned up while the element is still in the page, which the copy needs. */
+export function useLeaveGhost(ref: { current: HTMLElement | null }) {
+  useLayoutEffect(() => {
+    const el = ref.current;
+    return () => { if (el) leaveGhost(el); };
+  }, [ref]);
+}
+
 export function Modal({ title, onClose, children, footer, wide }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { t } = useI18n();
   const id = useId();
-  useEffect(() => {
+  useLeaveGhost(ref);
+  useLayoutEffect(() => {
     const d = ref.current!;
     if (!d.open) d.showModal();
     return () => d.close();
   }, []);
   return (
-    <dialog ref={ref} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); onClose(); }} onMouseDown={(e) => e.target === ref.current && onClose()} className={cx('w-[calc(100%-2rem)] rounded-2xl bg-surface shadow-float', wide ? 'max-w-2xl' : 'max-w-lg')}>
-      <div className="flex items-start justify-between gap-4 px-5 pt-5">
-        <h2 id={id} className="text-lg">{title}</h2>
-        <button type="button" onClick={onClose} aria-label={t('Close')} className="-me-1.5 -mt-1 grid size-9 place-items-center rounded-lg text-muted hover:bg-ink/5"><X size={18} /></button>
+    <dialog ref={ref} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); onClose(); }} onMouseDown={(e) => e.target === ref.current && onClose()} className={cx('max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] overflow-hidden rounded-[6px] border border-line-strong bg-surface text-fg shadow-float open:flex open:flex-col', wide ? 'max-w-2xl' : 'max-w-lg')}>
+      <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 py-3.5">
+        <h2 id={id} className="feature min-w-0 pt-0.5">{title}</h2>
+        <button type="button" onClick={onClose} aria-label={t('Close')} className="-me-2 -mt-0.5 grid size-9 shrink-0 place-items-center rounded-[3px] hover:bg-fg/10"><X size={18} /></button>
       </div>
-      <div className="px-5 pt-3 pb-5">{children}</div>
-      {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-4">{footer}</div>}
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
+      {footer && <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-line bg-canvas px-5 py-3">{footer}</div>}
     </dialog>
   );
 }
@@ -286,8 +336,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-24 z-[60] grid justify-items-center gap-2 md:bottom-6">
         {items.map((i) => (
-          <div key={i.id} className="anim-pop pointer-events-auto flex max-w-md items-start gap-2.5 rounded-xl bg-ink px-4 py-3 text-white shadow-float">
-            {i.tone === 'success' ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#7fc6a4]" aria-hidden /> : <AlertCircle size={18} className="mt-0.5 shrink-0 text-[#f0a89d]" aria-hidden />}
+          <div key={i.id} className="anim-pop pointer-events-auto flex max-w-md items-start gap-2.5 rounded-[5px] border bg-canvas px-4 py-3 text-sm text-fg shadow-float" style={{ borderColor: `var(--color-${i.tone === 'success' ? 'good' : 'crit'})` }}>
+            {i.tone === 'success' ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-good-ink" aria-hidden /> : <AlertCircle size={18} className="mt-0.5 shrink-0 text-crit-ink" aria-hidden />}
             <span>{i.text}</span>
           </div>
         ))}
@@ -321,22 +371,25 @@ export function WhenVisible({ children, fallback, className }: { children: React
 export function Counter({ value, decimals = 0 }: { value: number; decimals?: number }) {
   const [ref, seen] = useInView<HTMLSpanElement>('0px');
   const [shown, setShown] = useState(0);
+  // Later changes count from the last figure, so a new filter does not restart from zero.
+  const from = useRef(0);
   useEffect(() => {
     if (!seen) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setShown(value);
     let raf = 0;
     const start = performance.now();
     const tick = (t: number) => {
-      const k = Math.min(1, (t - start) / 900);
+      const k = Math.min(1, (t - start) / 700);
       setShown(value * (1 - (1 - k) ** 3));
       if (k < 1) raf = requestAnimationFrame(tick);
+      else from.current = value;
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [seen, value]);
   return (
-    <span ref={ref} className="tnum">
-      <span aria-hidden>{shown.toFixed(decimals)}</span>
+    <span ref={ref} className="tnum leading-[inherit]">
+      <span aria-hidden className="leading-[inherit]">{shown.toFixed(decimals)}</span>
       <span className="sr-only">{value}</span>
     </span>
   );
@@ -354,27 +407,86 @@ export function useMedia(query: string) {
   return on;
 }
 
+/* ---------- Bento layout ---------- */
+
+/** `at` lists the columns out of twelve for a narrow, medium and wide container, such as "12 6 4". */
+const spans = (at: string, rows?: number) => {
+  const [s, m = s, l = m] = at.split(' ');
+  return { '--s': s, '--m': m, '--l': l, ...(rows ? { '--r': rows } : {}) } as CSSProperties;
+};
+export function Bento({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className="bento-box"><div className={cx('bento', className)}>{children}</div></div>;
+}
+const tones = {
+  plain: '',
+  /* Pine Teal, for the tile that leads. */
+  pine: 'on-pine bg-pine! border-transparent!',
+  /* A step between Ink Black and Pine Teal. */
+  deep: 'bg-deep!',
+  /* Cornsilk, the light contrast. At most one or two on a page. */
+  corn: 'on-corn bg-cornsilk!',
+  /* No fill: the page shows through and only the outline remains. */
+  line: 'bg-transparent!',
+  bare: 'bg-transparent! border-0!',
+};
+export type Tone = keyof typeof tones;
+export function Tile({ at = '12 6 4', rows, tone = 'plain', to, pad = true, className, children, label, as: As = 'section' }: { at?: string; rows?: number; tone?: Tone; to?: string; pad?: boolean; className?: string; children: ReactNode; label?: string; as?: 'section' | 'div' | 'li' }) {
+  const cls = cx('tile', tones[tone], pad && 'p-4 sm:p-5', to && 'tile-link', className);
+  if (to) return <Link to={to} style={spans(at, rows)} aria-label={label} className={cls}>{children}</Link>;
+  return <As style={spans(at, rows)} aria-label={label} className={cls}>{children}</As>;
+}
+export function TileHead({ title, sub, action, level = 2 }: { title: ReactNode; sub?: ReactNode; action?: ReactNode; level?: 2 | 3 }) {
+  const H = level === 2 ? 'h2' : 'h3';
+  return (
+    <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-1.5">
+      <div className="min-w-0"><H className="feature">{title}</H>{sub && <p className="mt-0.5 text-[0.8125rem] text-muted">{sub}</p>}</div>
+      {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
+    </div>
+  );
+}
+/** One headline number. `to` makes the whole tile a link. */
+export function StatTile({ label, value, note, to, at = '6 4 2', tone, cond, icon: I, decimals = 0, className }: { label: string; value: number | string | null; note?: ReactNode; to?: string; at?: string; tone?: Tone; cond?: Cond; icon?: Icon; decimals?: number; className?: string }) {
+  return (
+    <Tile at={at} to={to} tone={tone} className={cx('justify-between gap-4', className)} as="div">
+      <p className="flex items-start justify-between gap-2 text-[0.8125rem] leading-snug font-semibold text-muted"><span className="min-w-0">{label}</span>{I ? <I size={16} className={cx('shrink-0', cond && textOf[cond])} aria-hidden /> : to && <ArrowUpRight size={15} className="shrink-0 opacity-70 rtl:-scale-x-100" aria-hidden />}</p>
+      <div>
+        <p className={cx('figure', cond && textOf[cond])}>{value === null ? '—' : typeof value === 'number' ? <Counter value={value} decimals={decimals} /> : value}</p>
+        {note && <p className="mt-1.5 text-xs text-muted">{note}</p>}
+      </div>
+    </Tile>
+  );
+}
+/** A small set of exclusive choices, such as Day, Week and Month. */
+export function Segmented<K extends string>({ value, onChange, items, label, className }: { value: K; onChange: (k: K) => void; items: { key: K; label: string; icon?: Icon }[]; label: string; className?: string }) {
+  return (
+    <div role="group" aria-label={label} className={cx('inline-flex overflow-hidden rounded-[4px] border border-line-strong', className)}>
+      {items.map((i) => (
+        <button key={i.key} type="button" aria-pressed={value === i.key} onClick={() => onChange(i.key)} className={cx('inline-flex min-h-9 items-center justify-center gap-1.5 border-s border-line-strong px-2.5 text-[0.8125rem] font-semibold whitespace-nowrap transition-colors duration-200 first:border-s-0', value === i.key ? 'bg-mark text-on-mark' : 'text-fg hover:bg-fg/8')}>
+          {i.icon && <i.icon size={15} aria-hidden />}{i.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function PageHead({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-      <div className="max-w-2xl">
-        <h1 className="text-2xl sm:text-[1.75rem]">{title}</h1>
-        {children && <p className="mt-1.5 text-muted">{children}</p>}
+    <header className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-3.5">
+      <div className="min-w-0 max-w-3xl">
+        <h1 className="headline">{title}</h1>
+        {children && <p className="mt-1.5 max-w-2xl text-sm text-muted">{children}</p>}
       </div>
-      {action && <div className="flex flex-wrap gap-2">{action}</div>}
+      {action && <div className="flex flex-wrap items-center gap-2">{action}</div>}
     </header>
   );
 }
-/** One bordered strip of figures instead of a row of separate cards. */
-export function StatStrip({ items }: { items: { label: string; value: ReactNode; tone?: 'danger'; to?: string }[] }) {
-  return (
-    <dl className={cx('panel grid grid-cols-2 overflow-hidden', items.length === 6 ? 'sm:grid-cols-3 xl:grid-cols-6' : 'sm:grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))]')}>
-      {items.map((s) => (
-        <div key={s.label} className="relative -mb-px -me-px border-e border-b border-line px-5 py-4 has-[a:hover]:bg-canvas/60">
-          <dt className="text-sm text-muted">{s.to ? <Link to={s.to} className="after:absolute after:inset-0">{s.label}</Link> : s.label}</dt>
-          <dd className={cx('tnum mt-0.5 text-[1.65rem] leading-tight font-semibold tracking-tight', s.tone === 'danger' && 'text-danger')}>{s.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
+/** Placeholder tiles in the shape of a dashboard, so nothing jumps when the figures arrive. */
+export const BentoLoading = () => (
+  <Bento>{['6 3 2', '6 3 2', '6 3 2', '6 3 2', '6 6 2', '6 6 2'].map((at, i) => <Tile key={i} at={at} as="div"><Skeleton className="h-4 w-2/3" /><Skeleton className="mt-5 h-7 w-1/2" /></Tile>)}{['12 12 8', '12 12 4', '12 6 6', '12 6 6'].map((at) => <Tile key={at} at={at} as="div"><Skeleton className="h-5 w-1/3" /><Skeleton className="mt-4 h-48" /></Tile>)}</Bento>
+);
+/** Says plainly when figures include fictional records. */
+export function DemoNote({ demo, total }: { demo: number; total: number }) {
+  const { t } = useI18n();
+  if (!demo) return null;
+  return <p className="flex flex-wrap items-center gap-2 text-[0.8125rem] text-muted"><DemoTag>{t('Demonstration data')}</DemoTag>{demo === total ? t('All of these reports are fictional examples. The figures are calculated live from the database.') : t('{n} of these {total} reports are fictional examples. The figures are calculated live from the database.', { n: demo, total })}</p>;
 }

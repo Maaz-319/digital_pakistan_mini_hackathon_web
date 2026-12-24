@@ -9,25 +9,42 @@ import { flush } from './lib/outbox.ts';
 import { homeFor, useSession } from './lib/session.tsx';
 import Landing from './pages/Landing.tsx';
 
-const Explore = lazy(() => import('./pages/Explore.tsx'));
-const ComplaintPage = lazy(() => import('./pages/ComplaintPage.tsx'));
-const Impact = lazy(() => import('./pages/Impact.tsx'));
+/** Pages load on demand, and the likely next ones are fetched quietly while the browser is idle. */
+const load = {
+  Explore: () => import('./pages/Explore.tsx'), ComplaintPage: () => import('./pages/ComplaintPage.tsx'), Impact: () => import('./pages/Impact.tsx'), Cities: () => import('./pages/Cities.tsx'), CityPage: () => import('./pages/CityPage.tsx'),
+  Report: () => import('./pages/Report.tsx'), Dashboard: () => import('./pages/citizen/Dashboard.tsx'), MyReports: () => import('./pages/citizen/MyReports.tsx'),
+  OfficerHome: () => import('./pages/officer/OfficerHome.tsx'), OfficerQueue: () => import('./pages/officer/OfficerQueue.tsx'),
+  AdminHome: () => import('./pages/admin/AdminHome.tsx'), AdminComplaints: () => import('./pages/admin/AdminComplaints.tsx'), AdminReview: () => import('./pages/admin/AdminReview.tsx'),
+};
+const LIKELY: Record<Role | 'VISITOR', (keyof typeof load)[]> = {
+  VISITOR: ['Explore', 'Cities', 'Impact'], CITIZEN: ['Dashboard', 'Explore', 'Report', 'MyReports', 'ComplaintPage'],
+  OFFICER: ['OfficerHome', 'OfficerQueue', 'ComplaintPage', 'Explore'], ADMIN: ['AdminHome', 'AdminComplaints', 'AdminReview', 'ComplaintPage'],
+};
+const Explore = lazy(load.Explore);
+const ComplaintPage = lazy(load.ComplaintPage);
+const Impact = lazy(load.Impact);
+const Cities = lazy(load.Cities);
+const CityPage = lazy(load.CityPage);
+const Report = lazy(load.Report);
+const Dashboard = lazy(load.Dashboard);
+const MyReports = lazy(load.MyReports);
+const OfficerHome = lazy(load.OfficerHome);
+const OfficerQueue = lazy(load.OfficerQueue);
+const AdminHome = lazy(load.AdminHome);
+const AdminComplaints = lazy(load.AdminComplaints);
+const AdminReview = lazy(load.AdminReview);
 const Awareness = lazy(() => import('./pages/Awareness.tsx'));
 const Auth = lazy(() => import('./pages/Auth.tsx'));
-const Report = lazy(() => import('./pages/Report.tsx'));
-const Dashboard = lazy(() => import('./pages/citizen/Dashboard.tsx'));
-const MyReports = lazy(() => import('./pages/citizen/MyReports.tsx'));
+const Tutorial = lazy(() => import('./pages/Tutorial.tsx'));
+const Settings = lazy(() => import('./pages/Settings.tsx'));
 const Contributions = lazy(() => import('./pages/citizen/Contributions.tsx'));
 const Notifications = lazy(() => import('./pages/Notifications.tsx'));
-const OfficerHome = lazy(() => import('./pages/officer/OfficerHome.tsx'));
-const OfficerQueue = lazy(() => import('./pages/officer/OfficerQueue.tsx'));
-const AdminHome = lazy(() => import('./pages/admin/AdminHome.tsx'));
-const AdminReview = lazy(() => import('./pages/admin/AdminReview.tsx'));
-const AdminComplaints = lazy(() => import('./pages/admin/AdminComplaints.tsx'));
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers.tsx'));
 const AdminDepartments = lazy(() => import('./pages/admin/AdminDepartments.tsx'));
+const AdminCategories = lazy(() => import('./pages/admin/AdminDepartments.tsx').then((m) => ({ default: m.AdminCategories })));
 const AdminAreas = lazy(() => import('./pages/admin/AdminAreas.tsx'));
 const AdminAudit = lazy(() => import('./pages/admin/AdminAudit.tsx'));
+const AdminSystem = lazy(() => import('./pages/admin/AdminSystem.tsx'));
 const NotFound = lazy(() => import('./pages/NotFound.tsx'));
 
 const Waiting = () => <div className="container-page py-28"><LoadingRows rows={5} /></div>;
@@ -100,12 +117,18 @@ function OutboxSender() {
 
 export function App() {
   const { pathname, hash } = useLocation();
-  const { user } = useSession();
+  const { user, ready } = useSession();
   const { forceEnglish } = useI18n();
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
     else setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 60);
   }, [pathname, hash]);
+  const role = ready ? (user?.role ?? 'VISITOR') : null;
+  useEffect(() => {
+    if (!role || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const h = setTimeout(() => LIKELY[role].forEach((k) => load[k]().catch(() => {})), 2500);
+    return () => clearTimeout(h);
+  }, [role]);
   useEffect(() => forceEnglish(Boolean(user && user.role !== 'CITIZEN')), [user, forceEnglish]);
   return (
     <>
@@ -119,6 +142,8 @@ export function App() {
         <Route element={<SharedLayout />}>
           <Route path="explore" element={<Explore />} />
           <Route path="complaints/:ref" element={<ComplaintPage />} />
+          <Route path="cities" element={<Cities />} />
+          <Route path="cities/:slug" element={<CityPage />} />
           <Route path="impact" element={<Impact />} />
           <Route path="awareness" element={<Awareness />} />
           <Route path="awareness/:slug" element={<Awareness />} />
@@ -126,6 +151,8 @@ export function App() {
         </Route>
         <Route element={<Private />}>
           <Route path="notifications" element={<Notifications />} />
+          <Route path="settings" element={<Settings />} />
+          <Route path="tutorial" element={<Tutorial />} />
         </Route>
         <Route element={<Private role="CITIZEN" />}>
           <Route path="dashboard" element={<Dashboard />} />
@@ -139,12 +166,18 @@ export function App() {
         </Route>
         <Route path="admin" element={<Private role="ADMIN" />}>
           <Route index element={<AdminHome />} />
-          <Route path="review" element={<AdminReview />} />
+          <Route path="review" element={<Navigate to="/admin/disputes" replace />} />
+          <Route path="disputes" element={<AdminReview kind="disputes" />} />
+          <Route path="flags" element={<AdminReview kind="flags" />} />
+          <Route path="duplicates" element={<AdminReview kind="duplicates" />} />
           <Route path="complaints" element={<AdminComplaints />} />
           <Route path="users" element={<AdminUsers />} />
+          <Route path="officers" element={<AdminUsers officers />} />
           <Route path="departments" element={<AdminDepartments />} />
+          <Route path="categories" element={<AdminCategories />} />
           <Route path="areas" element={<AdminAreas />} />
           <Route path="audit" element={<AdminAudit />} />
+          <Route path="system" element={<AdminSystem />} />
         </Route>
       </Routes>
     </>

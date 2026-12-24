@@ -36,7 +36,7 @@ export default function PointMap({ lat, lng, accuracy, radius, pin, onMove, zoom
     const g = layer.current!;
     g.clearLayers();
     const r = radius ?? accuracy;
-    if (r) L.circle([lat, lng], { radius: r, color: '#176B4A', weight: 1.5, fillColor: '#176B4A', fillOpacity: 0.08, interactive: false }).addTo(g);
+    if (r) L.circle([lat, lng], { radius: r, color: '#004643', weight: 1.5, fillColor: '#004643', fillOpacity: 0.08, interactive: false }).addTo(g);
     const icon = pin ? L.divIcon({ html: pinSvg(pin), className: '', iconSize: [34, 42], iconAnchor: [17, 41] }) : L.divIcon({ html: '<div class="here"></div>', className: '', iconSize: [18, 18] });
     const mk = L.marker([lat, lng], { icon, draggable: Boolean(move.current), keyboard: false, title: label }).addTo(g);
     mk.on('dragend', () => move.current?.(mk.getLatLng().lat, mk.getLatLng().lng));

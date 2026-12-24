@@ -14,9 +14,10 @@ export function AuditList({ items }: { items: AuditRow[] }) {
   if (!items.length) return <Empty icon={ScrollText} title="No matching entries" />;
   return (
     <ul>{items.map((e) => (
-      <li key={e.id} className="flex flex-wrap gap-x-4 gap-y-0.5 border-t border-line px-5 py-3 text-sm">
-        <div className="min-w-0 flex-1 basis-60"><p><span className="font-semibold">{words(e.action)}</span>{e.ref && <> <Link to={`/complaints/${e.ref}`} className="link">{e.ref}</Link></>}</p>{e.detail && <p dir="auto" className="break-words text-ink/75">{e.detail}</p>}</div>
-        <p className="text-muted sm:text-end">{e.actor ?? 'System rule'}<br />{f.dateTime(e.createdAt)}</p>
+      <li key={e.id} className="grid gap-x-6 gap-y-1 border-t border-line px-4 py-2.5 text-[0.8125rem] transition-colors hover:bg-tint sm:grid-cols-[12rem_1fr_auto] sm:px-5">
+        <p><span className="font-semibold">{words(e.action)}</span>{e.ref && <span className="tnum block max-sm:ms-2 max-sm:inline"><Link to={`/complaints/${e.ref}`} className="link">{e.ref}</Link></span>}</p>
+        <p dir="auto" className="min-w-0 break-words text-fg/80">{e.detail}</p>
+        <p className="text-muted sm:text-end"><span className="font-medium text-fg">{e.actor ?? 'System rule'}</span><span className="mx-1.5 sm:hidden" aria-hidden>·</span><span className="sm:block">{f.dateTime(e.createdAt)}</span></p>
       </li>
     ))}</ul>
   );
@@ -31,7 +32,7 @@ export default function AdminAudit() {
     <>
       <PageHead title="Audit log">Every complaint change and administrative action. Entries cannot be edited or deleted.</PageHead>
       <section className="panel overflow-hidden">
-        <div className="flex flex-wrap gap-3 p-3"><SearchBox value={q} onChange={search} label="Search by action, person, ID or detail" /><Pick label="Type" all="All activity" value={kind} onChange={(v) => { setKind(v); setPage(1); }} options={[['complaint', 'Complaints'], ['admin', 'Administration']]} /></div>
+        <div className="flex flex-wrap gap-2 px-4 py-3"><SearchBox value={q} onChange={search} label="Search by action, person, ID or detail" /><Pick label="Type" all="All activity" value={kind} onChange={(v) => { setKind(v); setPage(1); }} options={[['complaint', 'Complaints'], ['admin', 'Administration']]} /></div>
         <Async q={r}>{(d) => <><AuditList items={d.items} /><Pager {...d} onPage={setPage} /></>}</Async>
       </section>
     </>

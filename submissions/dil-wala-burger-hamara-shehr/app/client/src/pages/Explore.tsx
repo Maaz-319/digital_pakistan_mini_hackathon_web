@@ -1,157 +1,246 @@
-import { List, LocateFixed, Map as MapIcon, Search, SlidersHorizontal, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { GROUP_LABEL, PRIORITIES, PRIORITY_LABEL, STATUS_GROUPS, type StatusGroup } from '../../../shared/rules.ts';
-import CivicMap, { PIN, pinStyle } from '../components/CivicMap.tsx';
+import { ArrowUpRight, ChevronRight, Flame, Layers, List, LocateFixed, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { cityByKey } from '../../../shared/cities.ts';
+import { BAND_LABEL, CLOSED, GROUP_LABEL, PRIORITY_LABEL, RESOLVED, distanceM, type Priority, type StatusGroup } from '../../../shared/rules.ts';
 import { CategoryIcon } from '../components/CategoryIcon.tsx';
-import { Async, Button, DemoTag, Empty, ErrorState, LinkButton, LoadingRows, Notice, PriorityBadge, Skeleton, StatusBadge, btn, cx } from '../components/ui.tsx';
-import { qs, useApi, type Detail, type MapItem } from '../lib/api.ts';
+import CivicMap, { type MapMode, type Spot } from '../components/CivicMap.tsx';
+import { ComplaintTable, listQuery } from '../components/ComplaintTable.tsx';
+import { HeatLegend, StatusLegend } from '../components/HeatLegend.tsx';
+import { PeriodPick, PlacePick, ResetFilters, SearchBox, StatusPicks, useFilters } from '../components/ListFilters.tsx';
+import { Button, DemoTag, Empty, ErrorState, LinkButton, Notice, PriorityBadge, Segmented, Skeleton, StatusBadge, cx, useMedia } from '../components/ui.tsx';
+import { qs, useApi, type Analytics, type MapItem } from '../lib/api.ts';
+import { bandCond, textOf, type Cond } from '../lib/conditions.ts';
 import { GEO_ERROR, useGeolocation } from '../lib/geo.ts';
 import { useFormat, useI18n } from '../lib/i18n.tsx';
+import { PERIODS, useSavedCity } from '../lib/place.ts';
 import { useSession } from '../lib/session.tsx';
 
-function Panel({ id, onClose }: { id: string; onClose: () => void }) {
+const FILTERS = ['category', 'group', 'priority', 'areaId', 'period', 'from', 'to', 'q'];
+type View = MapMode | 'list';
+const open = (c: MapItem) => !CLOSED.includes(c.status);
+const urgent = (c: MapItem) => open(c) && ['CRITICAL', 'HIGH'].includes(c.priority.level);
+const round = (n: number) => Math.round(n * 10) / 10;
+
+const CloseButton = ({ onClose }: { onClose: () => void }) => {
+  const { t } = useI18n();
+  return <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute end-2 top-2 z-10 grid size-8 place-items-center rounded-[3px] border border-line-strong bg-canvas text-fg transition-colors hover:bg-mark hover:text-on-mark"><X size={16} /></button>;
+};
+
+/** The marker card. It uses the record already on the map, so it appears at once. */
+function ReportCard({ c, onClose }: { c: MapItem; onClose: () => void }) {
   const { t } = useI18n();
   const f = useFormat();
-  const q = useApi<Detail>(`/complaints/${id}`);
   return (
-    <aside aria-label={t('Report details')} className="anim-pop absolute inset-x-3 bottom-3 z-[1000] max-h-[62%] overflow-y-auto rounded-2xl border border-line-strong bg-surface shadow-float md:inset-x-auto md:start-auto md:end-4 md:top-4 md:bottom-auto md:max-h-[calc(100%-2rem)] md:w-[23rem]">
-      <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute end-3 top-3 z-10 grid size-9 place-items-center rounded-lg bg-white/90 shadow-sm hover:bg-white"><X size={18} /></button>
-      <Async q={q} loading={<div className="grid gap-3 p-4"><Skeleton className="h-40" /><Skeleton className="h-5 w-3/4" /><Skeleton className="h-4 w-1/2" /></div>}>
-        {(c) => (
-          <>
-            {c.photo && <img src={c.photo} alt="" className="h-40 w-full object-cover max-md:h-28" />}
-            <div className="p-4">
-              <p className="flex flex-wrap items-center gap-2 text-sm text-muted"><span dir="ltr" className="tnum font-semibold text-ink">{c.ref}</span>{c.isDemo && <DemoTag />}</p>
-              <h2 dir="auto" className="mt-1.5 text-lg">{c.title}</h2>
-              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2"><StatusBadge status={c.status} /><PriorityBadge level={c.priority.level} score={c.priority.score} /></div>
-              <p dir="auto" className="mt-3 line-clamp-3 text-ink/80">{c.description}</p>
-              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-line pt-4 text-sm [&_dt]:text-muted">
-                <dt>{t('Category')}</dt><dd className="flex items-center gap-1.5"><CategoryIcon k={c.category.key} size={16} />{f.name(c.category)}</dd>
-                <dt>{t('Location')}</dt><dd dir="auto">{c.address || `${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}`}</dd>
-                <dt>{t('Submitted')}</dt><dd>{f.date(c.createdAt)}</dd>
-                <dt>{t('Verification')}</dt><dd>{c.communityVerified ? t('Community verified') : t('{n} of 3 confirmations', { n: c.confirmations })}</dd>
-              </dl>
-              <LinkButton to={`/complaints/${c.ref}`} className="mt-4 w-full">{c.viewer.canVerify ? t('Open and confirm') : t('Open full report')}</LinkButton>
-            </div>
-          </>
-        )}
-      </Async>
+    <aside aria-label={t('Report details')} className="anim-pop tile min-h-0 overflow-hidden border-line-strong! shadow-float">
+      <CloseButton onClose={onClose} />
+      {c.photo && <img src={c.photo} alt="" className="h-28 w-full shrink-0 object-cover max-lg:h-20 [@media(max-height:850px)]:h-20" />}
+      <div className="min-h-0 flex-1 overflow-y-auto p-4 [scrollbar-width:thin]">
+        <p className="flex flex-wrap items-center gap-2.5 pe-9 text-[0.8125rem]"><span dir="ltr" className="tnum font-semibold">{c.ref}</span>{c.isDemo && <DemoTag />}</p>
+        <h2 dir="auto" className="feature mt-1">{c.title}</h2>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5"><StatusBadge status={c.status} /><PriorityBadge level={c.priority.level} score={c.priority.score} /></div>
+        {c.excerpt && <p dir="auto" className="mt-3 text-sm text-fg/85">{c.excerpt}</p>}
+        <dl className="mt-3 divide-y divide-line border-y border-line text-[0.8125rem] [&>div]:grid [&>div]:grid-cols-[6rem_1fr] [&>div]:gap-3 [&>div]:py-1.5 [&_dd]:font-medium [&_dt]:text-muted">
+          <div><dt>{t('Category')}</dt><dd className="flex items-center gap-1.5"><CategoryIcon k={c.category.key} size={16} />{f.name(c.category)}</dd></div>
+          <div><dt>{t('Location')}</dt><dd dir="auto">{c.address || `${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}`}</dd></div>
+          <div><dt>{t('Submitted')}</dt><dd>{f.date(c.createdAt)}</dd></div>
+          <div><dt>{t('Verification')}</dt><dd>{c.communityVerified ? t('Community verified') : t('{n} of 3 confirmations', { n: c.confirmations })}</dd></div>
+        </dl>
+      </div>
+      <div className="border-t border-line px-4 py-3"><LinkButton to={`/complaints/${c.ref}`} className="w-full">{t('Open full report')}</LinkButton></div>
     </aside>
   );
 }
 
-function Legend() {
+/** What is inside the circle someone selected on the heatmap, or inside a whole neighbourhood. */
+function SpotCard({ spot, items, onClose, onPick }: { spot: Spot & { name?: string }; items: MapItem[]; onClose: () => void; onPick: (ref: string) => void }) {
   const { t } = useI18n();
+  const f = useFormat();
+  const { meta } = useSession();
+  const inside = items.filter((c) => distanceM(spot.lat, spot.lng, c.lat, c.lng) <= spot.radiusM);
+  // The score belongs to the mapped neighbourhood around the chosen point, whatever the filters say.
+  const area = [...(meta?.areas ?? [])].map((a) => ({ a, d: distanceM(spot.lat, spot.lng, a.lat, a.lng) })).filter((x) => x.d <= x.a.radiusM).sort((x, y) => x.d - y.d)[0]?.a;
+  const score = useApi<Analytics>(area ? `/analytics${qs({ areaId: area.id })}` : null).data?.areas[0]?.health;
+  const byCat = new Map<string, { c: MapItem['category']; n: number }>();
+  for (const c of inside) byCat.set(c.category.key, { c: c.category, n: (byCat.get(c.category.key)?.n ?? 0) + 1 });
+  const common = [...byCat.values()].sort((a, b) => b.n - a.n)[0];
+  const top = inside.filter(open).sort((a, b) => Number(b.priority.override) - Number(a.priority.override) || b.priority.score - a.priority.score).slice(0, 3);
+  const days = inside.flatMap((c) => c.repairDays ?? []);
+  const km = spot.radiusM >= 1000 ? t('{n} km', { n: (spot.radiusM / 1000).toFixed(1) }) : t('{n} m', { n: Math.round(spot.radiusM / 10) * 10 });
+  const rows: [string, ReactNode, Cond?][] = [
+    [t('Pending verification'), inside.filter((c) => c.status === 'PENDING').length, 'wait'], [t('Unresolved'), inside.filter(open).length, 'active'], [t('Resolved'), inside.filter((c) => RESOLVED.includes(c.status)).length, 'good'],
+    [t('High priority, open'), inside.filter(urgent).length, 'high'], [t('Average repair time'), days.length ? t('{n} days', { n: round(days.reduce((a, b) => a + b, 0) / days.length) }) : '—'],
+  ];
   return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted">
-      {(Object.keys(STATUS_GROUPS) as StatusGroup[]).map((g) => <li key={g} className="flex items-center gap-1.5"><span className="size-3 rounded-full border-[1.5px]" style={{ background: PIN[g].fill, borderColor: g === 'pending' ? PIN[g].stroke : PIN[g].fill }} aria-hidden />{t(GROUP_LABEL[g])}</li>)}
-      <li className="flex items-center gap-1.5"><span className="size-3 rounded-full" style={{ background: PIN.hazard.fill }} aria-hidden />{t('Safety hazard')}</li>
-    </ul>
+    <aside aria-label={t('Selected area')} className="anim-pop tile min-h-0 border-line-strong! shadow-float">
+      <CloseButton onClose={onClose} />
+      <div className="min-h-0 overflow-y-auto p-4 [scrollbar-width:thin]">
+        <h2 className="feature pe-9">{spot.name ?? (area ? t('Around {area}', { area: f.name(area) }) : t('Selected area'))}</h2>
+        <p className="mt-0.5 text-[0.8125rem] text-muted">{t('Within {r} of the point you chose', { r: km })}</p>
+        {!inside.length ? <p className="mt-3 text-sm text-muted">{t('No reports here with the current filters.')}</p> : (
+          <>
+            <p className="mt-3 flex items-baseline gap-2"><span className="figure-lg">{inside.length}</span><span className="text-sm font-semibold">{t('Reports')}</span></p>
+            <dl className="mt-3 divide-y divide-line border-y border-line text-[0.8125rem]">{rows.map(([l, v, c]) => <div key={l} className="flex justify-between gap-4 py-1.5"><dt className="text-muted">{l}</dt><dd className={cx('tabular font-semibold', c && v !== 0 && textOf[c])}>{v}</dd></div>)}
+              {common && <div className="flex justify-between gap-4 py-1.5"><dt className="shrink-0 text-muted">{t('Most common')}</dt><dd className="flex items-center gap-1.5 text-end font-semibold"><CategoryIcon k={common.c.key} size={16} className="shrink-0" />{f.name(common.c)} ({common.n})</dd></div>}
+              {area && <div className="flex justify-between gap-4 py-1.5"><dt className="shrink-0 text-muted">{t('Civic Health')}, {f.name(area)}</dt><dd className="text-end font-semibold">{!score ? '…' : score.state === 'OK' ? <span className={textOf[bandCond[score.band]]}>{score.score} · {t(BAND_LABEL[score.band])}</span> : t('Insufficient Data')}</dd></div>}
+            </dl>
+            {top.length > 0 && (
+              <>
+                <h3 className="mt-3.5 text-[0.8125rem]">{t('Most urgent here')}</h3>
+                <ul className="-mx-4 mt-1.5 divide-y divide-line border-t border-line">{top.map((c) => <li key={c.ref}><button type="button" onClick={() => onPick(c.ref)} className="flex w-full items-center gap-3 px-4 py-2 text-start transition-colors hover:bg-hover"><span className="min-w-0 flex-1"><span dir="auto" className="line-clamp-2 text-sm leading-snug font-semibold">{c.title}</span><span dir="ltr" className="tnum text-xs text-muted">{c.ref}</span></span><PriorityBadge level={c.priority.level} /></button></li>)}</ul>
+              </>
+            )}
+          </>
+        )}
+      </div>
+    </aside>
   );
 }
 
-const FILTERS = ['category', 'group', 'priority', 'areaId'];
+function Check({ on, onChange, children }: { on: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
+  return <label className="flex min-h-8 items-center gap-2.5 text-[0.8125rem] font-medium"><input type="checkbox" checked={on} onChange={(e) => onChange(e.target.checked)} className="size-4 shrink-0 accent-mark" />{children}</label>;
+}
 
 export default function Explore() {
   const { t } = useI18n();
   const f = useFormat();
-  const { meta, user } = useSession();
-  const [params, setParams] = useSearchParams();
-  const get = (k: string) => params.get(k) ?? '';
-  const set = (k: string, v: string) => setParams((p) => { const n = new URLSearchParams(p); if (v) n.set(k, v); else n.delete(k); return n; }, { replace: true });
-  const [text, setText] = useState(get('q'));
-  const [filters, setFilters] = useState(false);
-  const view = get('view') === 'list' ? 'list' : 'map';
+  const { user, meta } = useSession();
+  const { get, patch } = useFilters();
+  const { city: saved, save } = useSavedCity();
+  const wide = useMedia('(min-width: 1024px)');
+  const [more, setMore] = useState(false);
+  const [rings, setRings] = useState(false);
+  const [weigh, setWeigh] = useState(false);
+  const [spot, setSpot] = useState<(Spot & { name?: string }) | null>(null);
+  const view: View = (['heat', 'both', 'pins', 'list'] as const).find((v) => v === get('view')) ?? 'both';
   const selected = get('id') || null;
-  // The delayed search must write to the latest address-bar state. Otherwise choosing a report right after typing is undone.
-  const search = useRef(() => {});
-  search.current = () => { if (text.trim() !== get('q')) set('q', text.trim()); };
-  useEffect(() => {
-    const h = setTimeout(() => search.current(), 300);
-    return () => clearTimeout(h);
-  }, [text]);
-  const query = qs({ q: get('q'), category: get('category'), group: get('group'), priority: get('priority'), areaId: get('areaId') });
-  const q = useApi<{ items: MapItem[] }>(`/complaints/map${query}`);
+
+  // Without a choice in the address bar, open the person's own city. A shared report or search looks everywhere.
+  const city = get('city') === 'all' ? '' : get('city') || (get('id') || get('q') || get('areaId') ? '' : (saved ?? ''));
+  const read = useCallback((k: string) => (k === 'city' ? city : ['sort', 'dir', 'page'].includes(k) ? '' : get(k)), [city, get]);
+  const query = listQuery(read, { page: '' });
+  const q = useApi<{ items: MapItem[] }>(`/complaints/map${query}`, 30_000);
   const items = useMemo(() => q.data?.items ?? [], [q.data]);
   const { geo, locate } = useGeolocation(false);
   const here = useMemo(() => (geo.state === 'ok' ? geo : null), [geo]);
-  const active = FILTERS.filter((k) => get(k)).length;
+  const extra = ['category', 'group', 'priority', 'period'].filter((k) => get(k)).length;
   const demo = items.filter((i) => i.isDemo).length;
+  const chosen = items.find((i) => i.ref === selected);
+  const place = cityByKey(city);
+  useEffect(() => setSpot(null), [query]);
 
-  const select = (k: string, label: string, options: [string, string][]) => (
-    <label className="block">
-      <span className="mb-1 block text-xs font-semibold text-muted">{label}</span>
-      <select className="field min-h-10! py-1.5! text-sm" value={get(k)} onChange={(e) => set(k, e.target.value)}>
-        <option value="">{t('All')}</option>
-        {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-      </select>
-    </label>
+  // Opening or closing a report never changes which reports are on the map, so the city is kept in the address.
+  const openRef = (id: string) => patch({ id, city: city || 'all' });
+  const pick = (ref: string) => { setSpot(null); openRef(ref); };
+  const choosePlace = (c: Record<string, string>) => patch('city' in c ? { ...c, city: c.city || 'all', id: '' } : c);
+  const areas = useMemo(() => (meta?.areas ?? []).filter((a) => a.city && (!city || a.city === city)).map((a) => ({ ...a, name: f.name(a) })), [meta, city, f]);
+  const busiest = useMemo(() => {
+    const m = new Map<number, { n: number; open: number }>();
+    for (const c of items) if (c.area) { const x = m.get(c.area.id) ?? { n: 0, open: 0 }; m.set(c.area.id, { n: x.n + 1, open: x.open + Number(open(c)) }); }
+    return [...m].flatMap(([id, x]) => { const a = meta?.areas.find((y) => y.id === id); return a ? [{ a, ...x }] : []; }).sort((x, y) => y.open - x.open || y.n - x.n).slice(0, 6);
+  }, [items, meta]);
+  const worst = Math.max(1, ...busiest.map((b) => b.open));
+  const card = chosen && view !== 'list' ? <ReportCard key={chosen.ref} c={chosen} onClose={() => openRef('')} /> : spot && view !== 'list' ? <SpotCard key={`${spot.lat}${spot.lng}`} spot={spot} items={items} onClose={() => setSpot(null)} onPick={pick} /> : null;
+
+  const cat = meta?.categories.find((c) => c.key === get('category'));
+  const active = [
+    get('areaId') && f.name(meta?.areas.find((a) => String(a.id) === get('areaId'))), cat && f.name(cat), get('group') && t(GROUP_LABEL[get('group') as StatusGroup] ?? ''), get('priority') && t(PRIORITY_LABEL[get('priority') as Priority] ?? ''),
+    get('period') && t(PERIODS.find(([v]) => v === get('period'))?.[1] ?? ''), get('q') && `“${get('q')}”`,
+  ].filter(Boolean) as string[];
+
+  const figures: [string, number, Cond?][] = [[t('Total'), items.length], [t('Active'), items.filter(open).length, 'active'], [t('Resolved'), items.filter((c) => RESOLVED.includes(c.status)).length, 'good'], [t('High priority, open'), items.filter(urgent).length, 'high']];
+  const modes = <Segmented<View> label={t('View')} value={view} onChange={(v) => patch({ view: v === 'both' ? '' : v })} items={[{ key: 'heat', label: t('Density'), icon: Flame }, { key: 'pins', label: t('Reports'), icon: MapPin }, { key: 'both', label: t('Combined'), icon: Layers }, { key: 'list', label: t('List'), icon: List }]} className="bg-canvas shadow-float max-lg:w-full max-lg:shadow-none max-lg:[&>button]:flex-1 max-sm:[&>button]:px-1.5 max-sm:[&_svg]:hidden" />;
+  const summary = (
+    <section aria-label={t('Summary')}>
+      <h2 className="feature">{place ? f.name(place) : t('All cities')}</h2>
+      <p className="settle mt-0.5 text-[0.8125rem] text-muted" aria-live="polite" data-busy={q.loading}>{q.data ? t('{n} reports shown', { n: items.length }) : t('Loading')}{demo > 0 && ` · ${t('{n} are fictional demonstration records', { n: demo })}`}</p>
+      <dl className="mt-3 grid grid-cols-4 gap-px overflow-hidden rounded-[4px] border border-line bg-line lg:grid-cols-2">{figures.map(([l, n, c]) => <div key={l} className="flex flex-col-reverse justify-end bg-canvas px-3 py-2"><dd className={cx('figure-sm', c && n > 0 && textOf[c])}>{n}</dd><dt className="mb-1 text-xs leading-tight text-muted">{l}</dt></div>)}</dl>
+    </section>
   );
-  const height = user ? 'h-[calc(100svh-7.5rem)] md:h-[calc(100svh-4rem)]' : 'h-[calc(100svh-6rem)]';
+  const filters = (
+    <section aria-label={t('Filters')} className="grid gap-2 [&_select]:w-full">
+      <PlacePick get={read} patch={choosePlace} onCity={save} />
+      <SearchBox value={get('q')} onChange={(v) => patch({ q: v })} label={t('Search by place, words or ID')} />
+      <StatusPicks get={get} patch={patch} /><PeriodPick get={get} patch={patch} />
+      <div className="flex min-h-9 items-center justify-between gap-3 text-xs"><p className="text-muted">{active.length ? `${t('Filtered by')}: ${active.join(t(', '))}` : t('No filters are on')}</p><ResetFilters on={FILTERS.some((k) => get(k))} onClick={() => patch(Object.fromEntries(FILTERS.map((k) => [k, ''])))} /></div>
+    </section>
+  );
+  const layers = view !== 'list' && (
+    <section aria-label={t('Layers')} className="border-t border-line pt-3">
+      <Check on={rings} onChange={setRings}>{t('Show neighbourhood boundaries')}</Check>
+      {view !== 'pins' && <Check on={weigh} onChange={setWeigh}>{t('Weigh by urgency')}</Check>}
+    </section>
+  );
+  const legend = view !== 'list' && (
+    <section className="grid gap-4 border-t border-line pt-4" aria-label={t('Legend')}>
+      {view !== 'pins' && <HeatLegend urgent={weigh} />}
+      {view !== 'heat' && <div><p className="mb-2 text-[0.8125rem] font-semibold">{t('Colour of each report')}</p><StatusLegend /></div>}
+    </section>
+  );
+  const ranking = busiest.length > 0 && view !== 'list' && (
+    <section className="border-t border-line pt-4">
+      <h2 className="text-[0.8125rem] font-semibold">{t('Most unresolved reports')}</h2>
+      <ul className="-mx-2 mt-1">
+        {busiest.map(({ a, open: n }) => (
+          <li key={a.id}>
+            <button type="button" onClick={() => { openRef(''); setSpot({ lat: a.lat, lng: a.lng, radiusM: a.radiusM, name: f.name(a) }); }} className="w-full rounded-[3px] px-2 py-1.5 text-start transition-colors hover:bg-hover">
+              <span className="flex items-center justify-between gap-3 text-[0.8125rem]"><span className="font-medium">{f.name(a)}</span><span className="tabular flex items-center gap-1 font-semibold">{n}<ChevronRight size={15} className="rtl:rotate-180" aria-hidden /></span></span>
+              <span className="mt-1 block h-1.5 rounded-[1px] bg-fg/12"><span className="block h-full rounded-[1px] bg-active transition-[width] duration-500" style={{ width: `${(n / worst) * 100}%` }} /></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {place && <Link to={`/cities/${place.key}`} className="link mt-3 inline-flex items-center gap-1 text-sm">{t('Open the {city} page', { city: f.name(place) })}<ArrowUpRight size={15} className="rtl:-scale-x-100" aria-hidden /></Link>}
+    </section>
+  );
+
+  const map = (
+    <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-[5px] border border-line">
+    <div className="relative isolate min-h-0 flex-1 overflow-hidden">
+      <CivicMap items={items} mode={view as MapMode} urgent={weigh} areas={rings ? areas : undefined} selected={selected} onSelect={pick} onSpot={(s) => { openRef(''); setSpot(s); }} spot={spot} here={here} focus={place ? { lat: place.lat, lng: place.lng, zoom: 12 } : { lat: 30.6, lng: 70.4, zoom: 5 }} fitKey={`${city}|${get('areaId')}`} className="size-full" label={t('Map of reports')} />
+      <div className="absolute start-3 top-3 z-[500] flex flex-wrap items-center gap-2 lg:start-4 lg:top-4">
+        {wide && modes}
+        <button type="button" onClick={locate} className="inline-flex min-h-9.5 items-center gap-1.5 rounded-[4px] border border-line-strong bg-canvas px-3 text-[0.8125rem] font-semibold text-fg shadow-float transition-colors hover:bg-hover"><LocateFixed size={15} aria-hidden />{geo.state === 'locating' ? t('Finding you…') : t('My location')}</button>
+      </div>
+      {geo.state === 'error' && <div className="absolute start-3 top-16 z-[500] w-[min(24rem,calc(100%-1.5rem))] rounded-[4px] bg-canvas shadow-float lg:start-4 lg:top-18"><Notice tone="warn">{t(GEO_ERROR[geo.reason])}</Notice></div>}
+      {!q.data && <div role="status" className="absolute inset-0 z-[450] grid place-content-center bg-canvas/75"><Skeleton className="h-2 w-40" /><span className="mt-3 text-center text-sm">{t('Loading reports…')}</span></div>}
+      {q.data && !items.length && <div className="absolute inset-x-3 top-1/4 z-[450] mx-auto w-fit rounded-[5px] border border-line-strong bg-canvas shadow-float"><Empty icon={Search} title={t('No reports match')}>{t('Try fewer filters or a different search.')}</Empty></div>}
+      {/* The details open over the map, beside the place they describe. */}
+      {card && <div className={cx('absolute z-[600] flex flex-col', wide ? 'end-3 top-3 max-h-[calc(100%-6.5rem)] w-[20rem]' : 'inset-x-2 bottom-2 max-h-[80%]')}>{card}</div>}
+    </div>
+    {/* The key sits under the map, never over a city. */}
+    {wide && (
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] items-start gap-x-8 gap-y-3 border-t border-line bg-surface px-4 py-3" aria-label={t('Legend')} role="group">
+        {view !== 'pins' && <HeatLegend brief urgent={weigh} />}
+        {view !== 'heat' && <div><p className="mb-2 text-[0.8125rem] font-semibold">{t('Colour of each report')}</p><StatusLegend /></div>}
+        {view !== 'pins' && <p className="text-xs text-muted">{t('Select any place on the heatmap to see what is reported there.')}{view === 'heat' && ` ${t('Contour lines mark each step of the scale.')}`}</p>}
+      </div>
+    )}
+    </div>
+  );
+  const body = q.error && !q.data ? <ErrorState error={q.error} retry={q.reload} /> : view === 'list' ? (
+    <section className="panel h-full overflow-y-auto">{wide && <div className="flex items-center justify-between gap-4 p-4">{modes}</div>}<ComplaintTable path="/complaints" get={(k) => (k === 'city' ? city : get(k))} patch={patch} /></section>
+  ) : map;
+
+  if (wide)
+    return (
+      <div className={cx('grid grid-cols-[17.5rem_minmax(0,1fr)] gap-3 p-3 xl:grid-cols-[19rem_minmax(0,1fr)]', user ? 'h-[calc(100svh-3.5rem)] min-h-[38rem]' : 'h-[calc(100svh-4rem)] min-h-[38rem]')}>
+        <aside aria-label={t('Map controls')} className="tile gap-4 overflow-y-auto p-4 [scrollbar-color:#3b4f50_transparent] [scrollbar-width:thin]">
+          <h1 className="sr-only">{t('Civic Grid')}</h1>
+          {summary}{filters}{layers}{ranking}
+        </aside>
+        {body}
+      </div>
+    );
   return (
-    <div className={cx('flex min-h-[34rem] flex-col', height)}>
-      <div className="z-10 border-b border-line bg-surface px-4 py-3 md:px-6">
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="me-auto text-xl">{t('Civic Grid')}</h1>
-          <label className="relative order-last w-full sm:order-none sm:w-72">
-            <span className="sr-only">{t('Search reports')}</span>
-            <Search size={17} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
-            <input type="search" className="field min-h-10! py-1.5! ps-9!" placeholder={t('Search by place, words or ID')} value={text} onChange={(e) => setText(e.target.value)} />
-          </label>
-          <Button variant="secondary" size="sm" icon={SlidersHorizontal} aria-expanded={filters} onClick={() => setFilters(!filters)}>{t('Filters')}{active > 0 && <span className="tnum grid size-5 place-items-center rounded-full bg-emerald text-xs text-white">{active}</span>}</Button>
-          <div role="group" aria-label={t('View')} className="flex rounded-[var(--radius-control)] border border-line-strong p-0.5">
-            {([['map', MapIcon, 'Map'], ['list', List, 'List']] as const).map(([k, I, l]) => (
-              <button key={k} type="button" aria-pressed={view === k} onClick={() => set('view', k === 'map' ? '' : k)} className={cx('flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold', view === k ? 'bg-ink text-white' : 'text-muted hover:text-ink')}><I size={16} aria-hidden />{t(l)}</button>
-            ))}
-          </div>
-        </div>
-        {filters && (
-          <div className="anim-fade mt-3 grid grid-cols-2 gap-3 md:grid-cols-[repeat(4,1fr)_auto] md:items-end">
-            {select('category', t('Category'), (meta?.categories ?? []).map((c) => [c.key, f.name(c)]))}
-            {select('group', t('Status'), (Object.keys(STATUS_GROUPS) as StatusGroup[]).map((g) => [g, t(GROUP_LABEL[g])]))}
-            {select('priority', t('Priority'), PRIORITIES.map((p) => [p, t(PRIORITY_LABEL[p])]))}
-            {select('areaId', t('Area'), (meta?.areas ?? []).map((a) => [String(a.id), f.name(a)]))}
-            <Button variant="ghost" size="sm" disabled={!active} onClick={() => setParams((p) => { const n = new URLSearchParams(p); FILTERS.forEach((k) => n.delete(k)); return n; }, { replace: true })}>{t('Clear')}</Button>
-          </div>
-        )}
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <p className="text-sm text-muted" aria-live="polite">{q.data ? t('{n} reports shown', { n: items.length }) : t('Loading')}{demo > 0 && ` · ${t('{n} are fictional demonstration records', { n: demo })}`}</p>
-          <Legend />
-        </div>
-      </div>
-      <div className="relative min-h-0 flex-1">
-        {q.error && <div className="absolute inset-x-0 top-0 z-[1000]"><ErrorState error={q.error} retry={q.reload} /></div>}
-        {view === 'map' ? (
-          <>
-            <CivicMap items={items} selected={selected} onSelect={(r) => set('id', r)} here={here} fitKey={query} className="size-full" label={t('Map of reports')} />
-            <button type="button" onClick={locate} className={cx(btn('secondary', 'sm'), 'absolute start-3 top-3 z-[900] shadow-panel')}><LocateFixed size={16} aria-hidden />{geo.state === 'locating' ? t('Finding you…') : t('My location')}</button>
-            {geo.state === 'error' && <div className="absolute start-3 top-15 z-[900] w-[min(22rem,calc(100%-1.5rem))] rounded-xl bg-surface shadow-float"><Notice tone="warn">{t(GEO_ERROR[geo.reason])}</Notice></div>}
-            {q.data && !items.length && <div className="absolute inset-x-0 top-1/3 z-[900] mx-auto w-fit rounded-2xl bg-surface shadow-float"><Empty icon={Search} title={t('No reports match')}>{t('Try fewer filters or a different search.')}</Empty></div>}
-            {selected && <Panel key={selected} id={selected} onClose={() => set('id', '')} />}
-          </>
-        ) : (
-          <div className="h-full overflow-y-auto px-4 py-5 md:px-6">
-            {!q.data ? <LoadingRows /> : !items.length ? <Empty icon={Search} title={t('No reports match')}>{t('Try fewer filters or a different search.')}</Empty> : (
-              <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 min-[1700px]:grid-cols-4">
-                {items.map((c) => (
-                  <li key={c.ref} className="panel overflow-hidden transition-shadow hover:shadow-panel">
-                    <a href={`/complaints/${c.ref}`} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); setParams((p) => { const n = new URLSearchParams(p); n.delete('view'); n.set('id', c.ref); return n; }); }} className="flex h-full gap-4 p-3.5">
-                      {c.photo && <img src={c.photo} alt="" loading="lazy" className="size-24 shrink-0 rounded-lg object-cover" />}
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-1.5 text-sm text-muted"><span className="size-2.5 rounded-full border" style={{ background: pinStyle(c).fill, borderColor: pinStyle(c).icon === '#171C19' ? '#3D4741' : pinStyle(c).fill }} aria-hidden /><span dir="ltr" className="tnum">{c.ref}</span> · {f.ago(c.createdAt)}</span>
-                        <span dir="auto" className="mt-0.5 line-clamp-2 leading-snug font-semibold">{c.title}</span>
-                        <span className="mt-0.5 block truncate text-sm text-muted">{f.name(c.category)}{c.area && ` · ${f.name(c.area)}`}</span>
-                        <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1"><StatusBadge status={c.status} /><PriorityBadge level={c.priority.level} /></span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-      </div>
+    <div className="grid gap-2.5 px-3.5 pt-4 pb-4 sm:px-5">
+      <h1 className="headline">{t('Civic Grid')}</h1>
+      {modes}
+      <div className="flex flex-wrap gap-2 [&>label]:grow"><PlacePick get={read} patch={choosePlace} onCity={save} /></div>
+      <div className="flex gap-2 [&>:first-child]:min-w-0 [&>:first-child]:flex-1"><SearchBox value={get('q')} onChange={(v) => patch({ q: v })} label={t('Search by place, words or ID')} /><Button variant="secondary" size="sm" className="min-h-10!" icon={SlidersHorizontal} aria-expanded={more} onClick={() => setMore(!more)}>{t('Filters')}{extra > 0 && <span className="tabular grid size-5 place-items-center rounded-[3px] bg-mark text-xs text-on-mark">{extra}</span>}</Button></div>
+      {more && <div className="anim-fade grid gap-2 sm:grid-cols-2"><StatusPicks get={get} patch={patch} /><PeriodPick get={get} patch={patch} /><div className="sm:col-span-2"><ResetFilters on={FILTERS.some((k) => get(k))} onClick={() => patch(Object.fromEntries(FILTERS.map((k) => [k, ''])))} /></div></div>}
+      <div className={view === 'list' ? '' : 'h-[max(26rem,64svh)]'}>{body}</div>
+      <div className="grid gap-5 rounded-[5px] border border-line bg-surface p-4 sm:p-5 md:grid-cols-2"><div className="grid content-start gap-4">{summary}{ranking}</div><div className="grid content-start gap-4">{layers}{legend}</div></div>
     </div>
   );
 }

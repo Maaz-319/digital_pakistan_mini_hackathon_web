@@ -1,8 +1,9 @@
-import { UserPlus, Users } from 'lucide-react';
+import { CircleCheckBig, CircleMinus, UserPlus, Users } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { SortButton } from '../../components/ComplaintTable.tsx';
 import { Pick, SearchBox } from '../../components/ListFilters.tsx';
-import { Async, Button, DemoTag, Empty, Field, Modal, Notice, PageHead, Pager, cx, useToast } from '../../components/ui.tsx';
+import { Async, Button, DemoTag, Empty, Field, Modal, Notice, PageHead, Pager, cx, useToast, CondBlock } from '../../components/ui.tsx';
 import { ApiError, api, post, qs, useApi, type Paged } from '../../lib/api.ts';
 import { useFormat } from '../../lib/i18n.tsx';
 import { useSession } from '../../lib/session.tsx';
@@ -10,16 +11,22 @@ import { useSession } from '../../lib/session.tsx';
 interface Row { id: number; name: string; email: string; role: string; active: number; isDemo: number; departmentId: number | null; department: string | null; area: string | null; createdAt: number; lastActiveAt: number; reports: number; confirmations: number }
 const ROLE: Record<string, string> = { CITIZEN: 'Citizen', OFFICER: 'Officer', ADMIN: 'Administrator' };
 
-export default function AdminUsers() {
+const COLS = [['name', 'Name'], ['role', 'Role'], ['place', 'Department or area'], ['reports', 'Reports'], ['confirmations', 'Confirmations'], ['active', 'Last active'], ['status', 'Status']] as const;
+/** The first press on these columns shows the largest or latest first. */
+const DOWN = ['reports', 'confirmations', 'active'];
+
+export default function AdminUsers({ officers }: { officers?: boolean }) {
   const f = useFormat();
   const toast = useToast();
   const { meta, user } = useSession();
   const [p, setP] = useSearchParams();
-  const role = p.get('role') ?? '';
+  const role = officers ? 'OFFICER' : (p.get('role') ?? '');
+  const [sort, setSort] = useState({ key: officers ? 'name' : 'role', down: false });
+  const cols = COLS.filter(([k]) => !officers || !['role', 'reports', 'confirmations'].includes(k));
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
   const search = useCallback((v: string) => { setQ(v); setPage(1); }, []);
-  const r = useApi<Paged<Row>>(`/admin/users${qs({ q, role, page, pageSize: 15 })}`);
+  const r = useApi<Paged<Row>>(`/admin/users${qs({ q, role, sort: sort.key, dir: sort.down ? 'desc' : 'asc', page, pageSize: 15 })}`);
   const [detail, setDetail] = useState<Row | null>(null);
   const [adding, setAdding] = useState(false);
   const [sure, setSure] = useState(false);
@@ -36,17 +43,17 @@ export default function AdminUsers() {
   const show = (u: Row) => { setErr(null); setDept(String(u.departmentId ?? '')); setSure(false); setDetail(u); };
   return (
     <>
-      <PageHead title="Users and officers" action={<Button icon={UserPlus} onClick={() => { setErr(null); setV({ name: '', email: '', password: '', departmentId: '' }); setAdding(true); }}>Add officer</Button>}>Suspending an account signs it out immediately. Its reports stay on the public record.</PageHead>
+      <PageHead title={officers ? 'Officers' : 'Users'} action={officers && <Button icon={UserPlus} onClick={() => { setErr(null); setV({ name: '', email: '', password: '', departmentId: '' }); setAdding(true); }}>Add officer</Button>}>{officers ? 'Officers handle the reports of one department. Only administrators can create these accounts.' : 'Everyone with an account. Suspending one signs it out immediately, and its reports stay on the public record.'}</PageHead>
       <section className="panel overflow-hidden">
-        <div className="flex flex-wrap gap-3 border-b border-line p-3"><SearchBox value={q} onChange={search} label="Search by name or email" /><Pick label="Role" all="Any role" value={role} onChange={(x) => { setP(x ? { role: x } : {}, { replace: true }); setPage(1); }} options={Object.entries(ROLE)} /></div>
+        <div className="flex flex-wrap gap-2 px-4 py-3"><SearchBox value={q} onChange={search} label="Search by name or email" />{!officers && <Pick label="Role" all="Any role" value={role} onChange={(x) => { setP(x ? { role: x } : {}, { replace: true }); setPage(1); }} options={Object.entries(ROLE)} />}</div>
         <Async q={r}>{(d) => d.items.length ? (
           <>
-            <div className="relative overflow-x-auto"><table className="w-full min-w-[46rem] text-sm">
-              <thead><tr className="text-muted [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-start [&_th]:font-medium [&_th]:first:ps-5"><th>Name</th><th>Role</th><th>Department or area</th><th>Last active</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
+            <div className="relative overflow-x-auto"><table className="grid-table lg:min-w-[46rem]">
+              <thead><tr>{cols.map(([k, l]) => <th key={k} scope="col" className={cx(k !== 'name' && 'max-lg:hidden')} aria-sort={sort.key === k ? (sort.down ? 'descending' : 'ascending') : 'none'}><SortButton on={sort.key === k} down={sort.down} onClick={() => { setSort({ key: k, down: sort.key === k ? !sort.down : DOWN.includes(k) }); setPage(1); }}>{officers && k === 'place' ? 'Department' : l}</SortButton></th>)}<th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>{d.items.map((u) => (
-                <tr key={u.id} className="border-t border-line [&_td]:px-3 [&_td]:py-3 [&_td]:first:ps-5">
-                  <td><p className="font-semibold">{u.name}</p><p className="text-muted">{u.email}</p></td><td>{ROLE[u.role]}</td><td>{u.department ?? u.area ?? '—'}</td><td className="whitespace-nowrap">{f.ago(u.lastActiveAt)}</td>
-                  <td><span className={cx('font-semibold', u.active ? 'text-emerald' : 'text-danger')}>{u.active ? 'Active' : 'Suspended'}</span></td><td className="text-end"><Button size="sm" variant="secondary" onClick={() => show(u)}>Details</Button></td>
+                <tr key={u.id}>
+                  <td><p className="font-semibold">{u.name}</p><p className="break-all text-muted">{u.email}</p><p className="mt-0.5 text-muted lg:hidden">{ROLE[u.role]}{u.department ? `, ${u.department}` : ''}{!u.active && <span className="font-semibold text-idle-ink"> · Suspended</span>}</p></td>{!officers && <td className="max-lg:hidden">{ROLE[u.role]}</td>}<td className="max-lg:hidden">{u.department ?? u.area ?? '—'}</td>{!officers && <><td className="tnum max-lg:hidden">{u.role === 'CITIZEN' ? u.reports : '—'}</td><td className="tnum max-lg:hidden">{u.role === 'CITIZEN' ? u.confirmations : '—'}</td></>}<td className="whitespace-nowrap max-lg:hidden">{f.ago(u.lastActiveAt)}</td>
+                  <td className="max-lg:hidden"><CondBlock cond={u.active ? 'good' : 'idle'} icon={u.active ? CircleCheckBig : CircleMinus}>{u.active ? 'Active' : 'Suspended'}</CondBlock></td><td className="text-end"><Button size="sm" variant="secondary" onClick={() => show(u)}>Details</Button></td>
                 </tr>
               ))}</tbody>
             </table></div>

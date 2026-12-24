@@ -1,18 +1,23 @@
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { CategoryIcon } from '../../components/CategoryIcon.tsx';
-import { Async, Button, Field, Modal, Notice, PageHead, cx, useToast } from '../../components/ui.tsx';
-import { ApiError, api, post, useApi } from '../../lib/api.ts';
+import { DepartmentTable } from '../../components/DepartmentTable.tsx';
+import { Async, Bento, Button, Field, Modal, Notice, PageHead, Tile, cx, useToast } from '../../components/ui.tsx';
+import { ApiError, api, post, useApi, type Analytics } from '../../lib/api.ts';
 import { useSession } from '../../lib/session.tsx';
 
 interface Dept { id: number; name: string; officers: number; workers: { id: number; name: string; active: number }[] }
 interface Cat { id: number; key: string; label: string; labelUr: string; departmentId: number; active: number; reports: number }
 type Form = { kind: 'department' | 'team' | 'category'; id?: number; name: string; nameUr: string; departmentId: string };
 
-export default function AdminDepartments() {
+export const AdminCategories = () => <Manage view="categories" />;
+export default function AdminDepartments() { return <Manage view="departments" />; }
+
+function Manage({ view }: { view: 'departments' | 'categories' }) {
   const toast = useToast();
   const { reloadMeta } = useSession();
   const q = useApi<{ items: Dept[]; categories: Cat[] }>('/admin/departments');
+  const stats = useApi<Analytics>(view === 'departments' ? '/analytics' : null);
   const [form, setForm] = useState<Form | null>(null);
   const [ask, setAsk] = useState<{ title: string; text: string; button: string; run: () => Promise<unknown>; done: string } | null>(null);
   const [err, setErr] = useState<ApiError | null>(null);
@@ -34,39 +39,50 @@ export default function AdminDepartments() {
   const e = err?.fields ?? {};
   return (
     <>
-      <PageHead title="Departments and categories" action={<><Button variant="secondary" icon={Plus} onClick={() => open({ kind: 'category' })}>Category</Button><Button icon={Plus} onClick={() => open({ kind: 'department' })}>Department</Button></>}>Each category sends its reports to one department.</PageHead>
+      {view === 'departments'
+        ? <PageHead title="Departments" action={<Button icon={Plus} onClick={() => open({ kind: 'department' })}>Add department</Button>}>Each department has its own officers and field teams.</PageHead>
+        : <PageHead title="Categories" action={<Button icon={Plus} onClick={() => open({ kind: 'category' })}>Add category</Button>}>A category sends its reports to one department. Hiding one does not change reports that already use it.</PageHead>}
       <Async q={q}>
-        {(d) => (
-          <div className="grid items-start gap-6 xl:grid-cols-2">
-            <section className="panel overflow-hidden">
-              <h2 className="border-b border-line px-5 py-4 text-lg">Departments and field teams</h2>
-              <ul>{d.items.map((x) => (
-                <li key={x.id} className="border-t border-line px-5 py-4 first:border-0">
-                  <div className="flex items-center justify-between gap-3"><div><h3 className="font-semibold tracking-normal">{x.name}</h3><p className="text-sm text-muted">{x.officers} {x.officers === 1 ? 'officer' : 'officers'}</p></div><div className="flex gap-1"><Button size="sm" variant="ghost" onClick={() => open({ kind: 'department', id: x.id, name: x.name })}>Rename</Button><Button size="sm" variant="secondary" onClick={() => open({ kind: 'team', departmentId: String(x.id) })}>Add team</Button></div></div>
-                  <ul className="mt-2 flex flex-wrap gap-2">{x.workers.map((w) => <li key={w.id}><button type="button" title={w.active ? 'Retire this team' : 'Restore this team'} onClick={() => {
+        {(d) => view === 'departments' ? (
+          <Bento>
+            {d.items.map((x, i) => {
+              const cats = d.categories.filter((c) => c.departmentId === x.id && c.active);
+              return (
+                <Tile key={x.id} at={i % 3 === 0 ? '12 12 5' : i % 3 === 1 ? '12 12 7' : '12'} tone={i % 3 === 0 ? 'pine' : 'plain'} className="justify-between gap-4">
+                  <div className="flex items-start justify-between gap-3"><div><h2 className="feature">{x.name}</h2><p className="mt-0.5 text-[0.8125rem] text-muted">{x.officers} {x.officers === 1 ? 'officer' : 'officers'}{cats.length > 0 && ` · ${cats.map((c) => c.label).join(', ')}`}</p></div><Button size="sm" variant="ghost" className="-me-2" onClick={() => open({ kind: 'department', id: x.id, name: x.name })}>Rename</Button></div>
+                  <div className="border-t border-line pt-3"><h3 className="text-[0.8125rem] text-muted">Field teams</h3>
+                  <ul className="mt-2 flex flex-wrap gap-1.5">{x.workers.map((w) => <li key={w.id}><button type="button" title={w.active ? 'Retire this team' : 'Restore this team'} onClick={() => {
                     const run = () => api(`/admin/workers/${w.id}`, { method: 'PATCH', body: { active: !w.active } });
                     if (w.active) setAsk({ title: `Retire ${w.name}?`, text: 'Officers can no longer assign new work to this team. Work it already has is not changed, and you can restore it later.', button: 'Retire team', run, done: `${w.name} retired.` });
                     else act(run, `${w.name} restored.`);
-                  }} className={cx('rounded-lg border px-2.5 py-1 text-sm', w.active ? 'border-line-strong hover:border-danger hover:text-danger' : 'border-dashed border-line-strong text-muted line-through')}>{w.name}</button></li>)}</ul>
-                </li>
-              ))}</ul>
-            </section>
-            <section className="panel overflow-hidden">
-              <h2 className="border-b border-line px-5 py-4 text-lg">Categories</h2>
-              <ul>{d.categories.map((c) => (
-                <li key={c.id} className="flex items-center gap-4 border-t border-line px-5 py-3 first:border-0">
-                  <CategoryIcon k={c.key} className={c.active ? 'text-emerald' : 'text-muted'} />
-                  <div className="min-w-0 flex-1"><p className={cx('font-semibold', !c.active && 'text-muted line-through')}>{c.label} <span lang="ur" className="ms-1 font-normal text-muted">{c.labelUr}</span></p><p className="text-sm text-muted">{d.items.find((x) => x.id === c.departmentId)?.name} · {c.reports} {c.reports === 1 ? 'report' : 'reports'}</p></div>
+                  }} className={cx('min-h-8 rounded-[3px] border px-2.5 py-1 text-[0.8125rem] font-medium transition-colors', w.active ? 'border-line-strong hover:border-crit hover:text-crit-ink' : 'border-dashed border-line-strong text-muted line-through')}>{w.name}</button></li>)}
+                    <li><Button size="sm" variant="ghost" icon={Plus} onClick={() => open({ kind: 'team', departmentId: String(x.id) })}>Add team</Button></li></ul></div>
+                </Tile>
+              );
+            })}
+            {stats.data && <DepartmentTable departments={stats.data.departments} />}
+          </Bento>
+        ) : (
+          <Bento>{d.categories.map((c, i) => (
+            <Tile key={c.id} at={[0, 1, 5, 6].includes(i) ? '12 6 6' : '12 6 4'} className="justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <CategoryIcon k={c.key} size={22} className={cx('mt-0.5 shrink-0', c.active ? 'text-accent' : 'text-muted')} />
+                <div className="min-w-0 flex-1"><h2 className={cx('feature', !c.active && 'text-muted line-through')}>{c.label}</h2><p lang="ur" dir="rtl" className="text-left text-[0.8125rem] text-muted">{c.labelUr}</p></div>
+                <p className="text-end"><span className="figure-sm block">{c.reports}</span><span className="block text-xs text-muted">{c.reports === 1 ? 'report' : 'reports'}</span></p>
+              </div>
+              <div className="flex items-center justify-between gap-2 border-t border-line pt-3">
+                <p className="text-sm text-muted">{c.active ? d.items.find((x) => x.id === c.departmentId)?.name : 'Hidden from new reports'}</p>
+                <div className="flex gap-1.5">
                   <Button size="sm" variant="ghost" onClick={() => open({ kind: 'category', id: c.id, name: c.label, nameUr: c.labelUr, departmentId: String(c.departmentId) })}>Edit</Button>
                   <Button size="sm" variant="secondary" onClick={() => {
                     const run = () => api(`/admin/categories/${c.id}`, { method: 'PATCH', body: { active: !c.active } });
                     if (c.active) setAsk({ title: `Hide “${c.label}”?`, text: 'Citizens can no longer choose it for new reports. Existing reports stay as they are, and you can restore it later.', button: 'Hide category', run, done: 'Category hidden from new reports.' });
                     else act(run, 'Category restored.');
                   }}>{c.active ? 'Hide' : 'Restore'}</Button>
-                </li>
-              ))}</ul>
-            </section>
-          </div>
+                </div>
+              </div>
+            </Tile>
+          ))}</Bento>
         )}
       </Async>
       {ask && (
