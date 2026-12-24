@@ -105,8 +105,7 @@ function createApp() {
 
   // HTML page routes with server-side role guards
   app.get('/', (req, res) => {
-    if (!req.user) return res.redirect('/login');
-    return res.redirect(req.user.role === 'focal' ? '/focal/queue' : '/student/overview');
+    res.sendFile('index.html', { root: PUBLIC_DIR, dotfiles: 'allow' });
   });
 
   app.get('/login', (req, res) => {
@@ -117,12 +116,18 @@ function createApp() {
   });
 
   app.get('/student', requirePageRole('student'), (req, res) => res.redirect('/student/overview'));
-  app.get(['/student/overview', '/student/matches', '/student/city-guide'], requirePageRole('student'), (req, res) => {
+  app.get([
+    '/student/overview', '/student/application-profile', '/student/courses',
+    '/student/matches', '/student/applications', '/student/city-guide',
+  ], requirePageRole('student'), (req, res) => {
     res.sendFile('student.html', { root: PUBLIC_DIR, dotfiles: 'allow' });
   });
 
   app.get('/focal', requirePageRole('focal'), (req, res) => res.redirect('/focal/queue'));
-  app.get(['/focal/queue', '/focal/home-approvals'], requirePageRole('focal'), (req, res) => {
+  app.get([
+    '/focal/queue', '/focal/home-approvals', '/focal/noc-confirmations',
+    '/focal/programs', '/focal/university-overview',
+  ], requirePageRole('focal'), (req, res) => {
     res.sendFile('focal.html', { root: PUBLIC_DIR, dotfiles: 'allow' });
   });
 

@@ -26,6 +26,9 @@
   const hostQueueList = document.getElementById('hostQueueList');
   const homeQueueMessage = document.getElementById('homeQueueMessage');
   const homeQueueList = document.getElementById('homeQueueList');
+  const nocConfirmationList = document.getElementById('nocConfirmationList');
+  const nocConfirmMessage = document.getElementById('nocConfirmMessage');
+  const focalDossierNav = document.getElementById('focalDossierNav');
   const ownCityGuide = document.getElementById('ownCityGuide');
   const programForm = document.getElementById('programForm');
   const programFormTitle = document.getElementById('programFormTitle');
@@ -216,6 +219,7 @@
     myPrograms = progRes.programs || [];
     renderHostQueue();
     renderHomeQueue();
+    renderNocConfirmations();
     renderPrograms();
   }
 
@@ -414,6 +418,9 @@
   function renderHostQueue() {
     hostQueueList.innerHTML = '';
     hostQueueList.classList.add('tactical-table');
+    if (focalDossierNav && hostApplications.length) {
+      focalDossierNav.href = `/focal/application/${hostApplications[0].id}`;
+    }
     const header = document.createElement('div');
     header.className = 'tactical-head';
     header.setAttribute('role', 'row');
@@ -454,6 +461,85 @@
     }
     for (const app of homeApplications) {
       homeQueueList.appendChild(buildQueueCard(app, 'home'));
+    }
+  }
+
+  function renderNocConfirmations() {
+    if (!nocConfirmationList) return;
+    nocConfirmationList.innerHTML = '';
+    const applications = hostApplications.filter((app) => app.status === 'approved_by_home' && app.noc);
+    if (!applications.length) {
+      const empty = document.createElement('p');
+      empty.className = 'muted small';
+      empty.textContent = t('noNocConfirmations');
+      nocConfirmationList.appendChild(empty);
+      return;
+    }
+
+    for (const app of applications) {
+      const item = document.createElement('article');
+      item.className = 'program-item';
+      const heading = document.createElement('h3');
+      heading.textContent = `${app.student.fullName} — ${localized(app.programTitleEn, app.programTitleUr)}`;
+      item.appendChild(heading);
+      const status = document.createElement('span');
+      status.className = `badge status-${app.noc.status}`;
+      status.textContent = t(`nocStatus_${app.noc.status}`);
+      item.appendChild(status);
+      if (app.noc.fileUrl) {
+        const file = document.createElement('a');
+        file.className = 'doc-card';
+        file.href = app.noc.fileUrl;
+        file.target = '_blank';
+        file.rel = 'noopener';
+        file.textContent = t('viewNocBtn');
+        item.appendChild(file);
+      }
+      const detail = document.createElement('a');
+      detail.className = 'btn btn-outline btn-sm';
+      detail.href = `/focal/application/${app.id}`;
+      detail.textContent = t('viewFullAppBtn');
+      item.appendChild(detail);
+
+      if (app.noc.status === 'submitted') {
+        const note = document.createElement('textarea');
+        note.maxLength = 300;
+        note.setAttribute('aria-label', t('nocRequestNoteLabel'));
+        note.placeholder = t('nocRequestNotePlaceholder');
+        const actions = document.createElement('div');
+        actions.className = 'form-actions';
+        const confirm = document.createElement('button');
+        confirm.type = 'button';
+        confirm.className = 'btn btn-primary';
+        confirm.textContent = t('confirmNocBtn');
+        const requestNew = document.createElement('button');
+        requestNew.type = 'button';
+        requestNew.className = 'btn btn-outline';
+        requestNew.textContent = t('requestNewNocBtn');
+        const review = async (action) => {
+          confirm.disabled = true;
+          requestNew.disabled = true;
+          try {
+            await apiFetch(`/api/focal/applications/${app.id}/noc-review`, {
+              method: 'POST',
+              body: JSON.stringify({ action, note: note.value.trim() }),
+            });
+            await refreshQueuesAndPrograms();
+            showBanner(nocConfirmMessage, action === 'confirm' ? t('nocConfirmedMsg') : t('nocRequestSentMsg'), true);
+          } catch (err) {
+            showBanner(nocConfirmMessage, err.message || t('saveErrorGeneric'), false);
+            confirm.disabled = false;
+            requestNew.disabled = false;
+          }
+        };
+        confirm.addEventListener('click', () => review('confirm'));
+        requestNew.addEventListener('click', () => review('request_new'));
+        actions.appendChild(confirm);
+        actions.appendChild(requestNew);
+        item.appendChild(note);
+        item.appendChild(actions);
+      }
+      nocConfirmationList.appendChild(item);
     }
   }
 
@@ -530,6 +616,7 @@
     renderActivityFilterOptions();
     renderHostQueue();
     renderHomeQueue();
+    renderNocConfirmations();
     renderSemesterOptions();
     renderCourses();
     updateFormModeUI();

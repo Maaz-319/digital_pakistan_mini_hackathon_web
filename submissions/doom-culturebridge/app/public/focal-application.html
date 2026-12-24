@@ -17,12 +17,14 @@
       </div>
       <span class="topbar-meta" data-i18n="topbarMeta">LOCAL EXCHANGE / SECURE</span>
       <nav class="editorial-nav" aria-label="Application sections">
-        <a href="#dossier-academic"><span>01</span><span data-i18n="navIdentity">Identity</span></a>
-        <a href="#dossier-activities"><span>02</span><span data-i18n="navActivities">Activities</span></a>
-        <a href="#dossier-courses"><span>03</span><span data-i18n="navAlignment">Alignment</span></a>
-        <a href="#dossier-decision"><span>04</span><span data-i18n="navDecision">Decision</span></a>
+        <a href="/focal/queue"><span>01</span><span data-i18n="navHostQueue">Host queue</span></a>
+        <a id="focalDossierNav" href="/focal/queue"><span>02</span><span data-i18n="navDossier">Application dossier</span></a>
+        <a href="/focal/home-approvals"><span>03</span><span data-i18n="navHomeQueue">Home approvals</span></a>
+        <a href="/focal/noc-confirmations"><span>04</span><span data-i18n="navNoc">NOC confirmations</span></a>
+        <a href="/focal/programs"><span>05</span><span data-i18n="navPrograms">Programs</span></a>
+        <a href="/focal/university-overview"><span>06</span><span data-i18n="navUniversity">University overview</span></a>
       </nav>
-      <span class="route-progress" aria-hidden="true"><span data-route-current>03</span><i></i><span data-route-next>04</span></span>
+      <span class="route-progress" aria-hidden="true"><span data-route-current>02</span><i></i><span data-route-next>03</span></span>
       <span class="role-indicator" data-i18n="roleFocal">Focal Person</span>
       <div class="topbar-actions">
         <button id="langToggle" type="button" class="btn btn-outline btn-sm" data-i18n="langToggle">اردو</button>
@@ -71,17 +73,23 @@
           </section>
           <section id="nocReviewCard" class="card" hidden>
             <h2 data-i18n="nocReviewTitle">NOC review</h2>
-            <div id="nocReviewSection" class="form-stack"></div>
+            <div id="nocReviewSection" class="form-stack" data-route-dirty></div>
           </section>
           <section id="dossier-decision" class="card">
             <h2 data-i18n="fullAppDecisionTitle">Decision</h2>
             <div id="notesSection" class="form-stack"></div>
             <div id="decisionMessage" class="alert" role="alert" hidden></div>
-            <div id="decisionArea" class="form-stack"></div>
+            <div id="decisionArea" class="form-stack" data-route-dirty></div>
           </section>
         </div>
       </div>
     </div>
+
+    <nav class="route-pager" data-route-set="focal" aria-label="Focal page navigation">
+      <a class="btn btn-outline" data-route-back href="/focal/queue" data-i18n="routeBack">Back</a>
+      <span class="route-step" data-route-step></span>
+      <a class="btn btn-primary" data-route-next href="/focal/home-approvals" data-i18n="routeNext">Next</a>
+    </nav>
 
     <p class="footer-note" data-i18n="offlineNote">Team Doom</p>
   </main>

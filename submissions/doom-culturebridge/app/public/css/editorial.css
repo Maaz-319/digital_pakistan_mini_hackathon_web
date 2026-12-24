@@ -67,35 +67,55 @@ html[lang="ur"] body { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastalee
 html[lang="ur"] .hero-card h1, html[lang="ur"] #authHeading { max-width: none; font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", Tahoma, sans-serif; font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: 1.85; letter-spacing: 0; }
 html[lang="ur"] .editorial-nav a { letter-spacing: 0; }
 
-html[data-route="student-matches"] #student-overview,
-html[data-route="student-matches"] #lifecycleHeading,
-html[data-route="student-matches"] .lifecycle-panel,
-html[data-route="student-matches"] #student-profile,
-html[data-route="student-matches"] #student-course-profile,
-html[data-route="student-matches"] #student-applications,
-html[data-route="student-city-guide"] #student-overview,
-html[data-route="student-city-guide"] .lifecycle-panel,
-html[data-route="student-city-guide"] #student-profile,
-html[data-route="student-city-guide"] #student-course-profile,
-html[data-route="student-city-guide"] #student-applications { display: none !important; }
-html[data-route="student-overview"] #student-matching { display: none !important; }
-html[data-route="focal-queue"] #home-queue,
-html[data-route="focal-queue"] #program-editor,
-html[data-route="focal-queue"] #focal-programs,
-html[data-route="focal-queue"] #sector-intel,
-html[data-route="focal-home-approvals"] #host-queue,
-html[data-route="focal-home-approvals"] #program-editor,
-html[data-route="focal-home-approvals"] #focal-programs,
-html[data-route="focal-home-approvals"] #sector-intel { display: none !important; }
+html[data-route^="student-"] #student-overview,
+html[data-route^="student-"] #student-profile,
+html[data-route^="student-"] #student-course-profile,
+html[data-route^="student-"] #student-matching,
+html[data-route^="student-"] #student-applications { display: none !important; }
+html[data-route="student-overview"] #student-overview,
+html[data-route="student-profile"] #student-profile,
+html[data-route="student-courses"] #student-course-profile,
 html[data-route="student-matches"] #student-matching,
 html[data-route="student-city-guide"] #student-matching,
+html[data-route="student-applications"] #student-applications { display: block !important; }
+html[data-route^="focal-"] #focal-overview,
+html[data-route^="focal-"] #host-queue,
+html[data-route^="focal-"] #home-queue,
+html[data-route^="focal-"] #noc-confirmations,
+html[data-route^="focal-"] #program-editor,
+html[data-route^="focal-"] #focal-programs,
+html[data-route^="focal-"] #sector-intel { display: none !important; }
 html[data-route="focal-queue"] #host-queue,
-html[data-route="focal-home-approvals"] #home-queue { scroll-margin-block-start: 90px; }
+html[data-route="focal-home-approvals"] #home-queue,
+html[data-route="focal-noc-confirmations"] #noc-confirmations,
+html[data-route="focal-programs"] #program-editor,
+html[data-route="focal-programs"] #focal-programs,
+html[data-route="focal-university-overview"] #sector-intel { display: block !important; }
+.route-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block: 18px 36px; padding-block-start: 14px; border-block-start: 1px solid #232923; }
+.route-step { color: #8f988f; font: 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.route-bundle { display: contents; }
+.landing-page { max-width: 1380px; }
+.landing-hero { padding-block: clamp(35px, 8vw, 120px); border-block-end: 1px solid #232923; }
+.landing-hero h1 { max-width: 100%; margin-block: 10px 20px; font-size: clamp(2.75rem, 7vw, 6.5rem); }
+.landing-lede { max-width: 42rem; color: #e5e7eb; font-size: clamp(1rem, 1.5vw, 1.3rem); }
+.landing-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 26px; }
+.landing-principle { margin-block: 20px; border-inline-start: 3px solid #cee49f; }
+.landing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.landing-people { display: grid; gap: 10px; padding-inline-start: 1.2rem; }
+.landing-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.landing-steps li { display: grid; gap: 16px; min-height: 96px; padding: 14px; border: 1px solid #232923; background: #0b0b0b; }
+.landing-steps li > span { color: #cee49f; font: 11px var(--font-mono); letter-spacing: 0.08em; }
+.landing-steps strong { color: #e5e7eb; font-size: 0.95rem; }
+#authHeading { max-width: 100%; overflow-wrap: normal; word-break: normal; white-space: normal; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.08; letter-spacing: -0.035em; }
+.page.narrow > .card { padding: clamp(18px, 3vw, 30px); }
+html[lang="ur"] #authHeading { max-width: 100%; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.75; letter-spacing: 0; }
+html[lang="ur"] .landing-hero h1 { font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.55; letter-spacing: 0; }
 @media (max-width: 900px) {
   .topbar-meta { display: none; }
   .editorial-nav { order: 5; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; border-block-start: 1px solid #232923; }
   .topbar-actions { margin-inline-start: auto; }
   .page { padding-block-start: 24px; }
+  .landing-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .topbar-inner { column-gap: 10px; }
@@ -104,6 +124,9 @@ html[data-route="focal-home-approvals"] #home-queue { scroll-margin-block-start:
   .editorial-nav a { font-size: 0.66rem; }
   .page.narrow { padding-inline: 14px; }
   .hero-card h1, #authHeading { font-size: clamp(2.8rem, 13vw, 4.6rem); }
+  #authHeading, html[lang="ur"] #authHeading { font-size: clamp(2rem, 4vw, 3.25rem); }
+  .landing-page { padding-inline: 14px; }
+  .landing-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (hover: hover) and (pointer: fine) {
   .card:hover, .program-item:hover, .tactical-row:hover { border-color: #58664a; }

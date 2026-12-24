@@ -482,6 +482,7 @@
     for (const app of myApplications) {
       const card = document.createElement('article');
       card.className = 'program-item';
+      card.dataset.routeDirty = 'true';
 
       const head = document.createElement('div');
       head.className = 'program-item-head';

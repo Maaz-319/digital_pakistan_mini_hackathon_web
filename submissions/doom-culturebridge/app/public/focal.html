@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.dataset.route = location.pathname === '/focal/home-approvals' ? 'focal-home-approvals' : 'focal-queue';</script>
+  <script>document.documentElement.dataset.route = ({ '/focal/queue': 'focal-queue', '/focal/home-approvals': 'focal-home-approvals', '/focal/noc-confirmations': 'focal-noc-confirmations', '/focal/programs': 'focal-programs', '/focal/university-overview': 'focal-university-overview' })[location.pathname] || 'focal-queue';</script>
   <title>CultureBridge — Focal Person</title>
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/editorial.css" />
@@ -18,7 +18,11 @@
       <span class="topbar-meta" data-i18n="topbarMeta">LOCAL EXCHANGE / SECURE</span>
       <nav class="editorial-nav" aria-label="Focal sections">
         <a href="/focal/queue"><span>01</span><span data-i18n="navHostQueue">Host queue</span></a>
-        <a href="/focal/home-approvals"><span>02</span><span data-i18n="navHomeQueue">Home approvals</span></a>
+        <a id="focalDossierNav" href="/focal/queue"><span>02</span><span data-i18n="navDossier">Application dossier</span></a>
+        <a href="/focal/home-approvals"><span>03</span><span data-i18n="navHomeQueue">Home approvals</span></a>
+        <a href="/focal/noc-confirmations"><span>04</span><span data-i18n="navNoc">NOC confirmations</span></a>
+        <a href="/focal/programs"><span>05</span><span data-i18n="navPrograms">Programs</span></a>
+        <a href="/focal/university-overview"><span>06</span><span data-i18n="navUniversity">University overview</span></a>
       </nav>
       <span class="route-progress" aria-hidden="true"><span data-route-current>01</span><i></i><span data-route-next>02</span></span>
       <span class="role-indicator" data-i18n="roleFocal">Focal Person</span>
@@ -67,6 +71,13 @@
       </div>
     </section>
 
+    <section id="noc-confirmations" class="card">
+      <h2 data-i18n="navNoc">NOC confirmations</h2>
+      <div id="nocConfirmMessage" class="alert" role="alert" hidden></div>
+      <div id="nocConfirmationList" class="program-list"></div>
+    </section>
+
+    <section id="focal-programs" class="route-bundle">
     <section id="program-editor" class="card">
       <h2 id="programFormTitle" data-i18n="programFormNewTitle">Post New Program</h2>
       <div id="programMessage" class="alert" role="alert" hidden></div>
@@ -178,17 +189,24 @@
       </form>
     </section>
 
-    <section id="focal-programs" class="card">
+    <section id="programs-list-section" class="card">
       <h2 data-i18n="focalProgramsTitle">My University Exchange Programs</h2>
       <div id="programsList" class="program-list">
         <p class="muted small" data-i18n="loading">Loading...</p>
       </div>
+    </section>
     </section>
 
     <section id="sector-intel" class="card">
       <h2 data-i18n="focalUniversityBadge">Read-only university profile &amp; city guide</h2>
       <div id="ownCityGuide"></div>
     </section>
+
+    <nav class="route-pager" data-route-set="focal" aria-label="Focal page navigation">
+      <a class="btn btn-outline" data-route-back href="/focal/queue" data-i18n="routeBack">Back</a>
+      <span class="route-step" data-route-step></span>
+      <a class="btn btn-primary" data-route-next href="/focal/home-approvals" data-i18n="routeNext">Next</a>
+    </nav>
 
     <p class="footer-note" data-i18n="offlineNote">Team Doom</p>
   </main>

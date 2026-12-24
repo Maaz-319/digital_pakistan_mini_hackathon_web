@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.dataset.route = ({ '/student/overview': 'student-overview', '/student/matches': 'student-matches', '/student/city-guide': 'student-city-guide' })[location.pathname] || 'student-overview';</script>
+  <script>document.documentElement.dataset.route = ({ '/student/overview': 'student-overview', '/student/application-profile': 'student-profile', '/student/courses': 'student-courses', '/student/matches': 'student-matches', '/student/applications': 'student-applications', '/student/city-guide': 'student-city-guide' })[location.pathname] || 'student-overview';</script>
   <title>CultureBridge — Student</title>
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/editorial.css" />
@@ -18,8 +18,11 @@
       <span class="topbar-meta" data-i18n="topbarMeta">LOCAL EXCHANGE / SECURE</span>
       <nav class="editorial-nav" aria-label="Student sections">
         <a href="/student/overview"><span>01</span><span data-i18n="navOverview">Overview</span></a>
-        <a href="/student/matches"><span>02</span><span data-i18n="navMatching">Programs</span></a>
-        <a href="/student/city-guide"><span>03</span><span data-i18n="navIntel">Sector intel</span></a>
+        <a href="/student/application-profile"><span>02</span><span data-i18n="navProfile">Application profile</span></a>
+        <a href="/student/courses"><span>03</span><span data-i18n="navCourses">Courses</span></a>
+        <a href="/student/matches"><span>04</span><span data-i18n="navMatching">Matches</span></a>
+        <a href="/student/applications"><span>05</span><span data-i18n="navApplications">Applications</span></a>
+        <a href="/student/city-guide"><span>06</span><span data-i18n="navIntel">City guide</span></a>
       </nav>
       <span class="route-progress" aria-hidden="true"><span data-route-current>01</span><i></i><span data-route-next>02</span></span>
       <span class="role-indicator" data-i18n="roleStudent">Student</span>
@@ -35,15 +38,14 @@
       <p class="eyebrow" data-i18n="studentEyebrow">Student Dashboard</p>
       <h1 id="welcomeHeading" data-i18n="loading">Loading...</h1>
       <div id="profileBadges" class="badge-row"></div>
-    </section>
-
-    <section class="lifecycle-panel" aria-labelledby="lifecycleHeading">
-      <p id="lifecycleHeading" class="eyebrow" data-i18n="lifecycleLabel">Exchange lifecycle</p>
-      <ol class="lifecycle-stepper">
-        <li data-stage="profile"><span class="step-index">01</span><span data-i18n="lifecycleProfile">Profile locked</span></li>
-        <li data-stage="host"><span class="step-index">02</span><span data-i18n="lifecycleHost">Host review</span></li>
-        <li data-stage="home"><span class="step-index">03</span><span data-i18n="lifecycleHome">Home final approval</span></li>
-      </ol>
+      <div class="lifecycle-panel" aria-labelledby="lifecycleHeading">
+        <p id="lifecycleHeading" class="eyebrow" data-i18n="lifecycleLabel">Exchange lifecycle</p>
+        <ol class="lifecycle-stepper">
+          <li data-stage="profile"><span class="step-index">01</span><span data-i18n="lifecycleProfile">Profile locked</span></li>
+          <li data-stage="host"><span class="step-index">02</span><span data-i18n="lifecycleHost">Host review</span></li>
+          <li data-stage="home"><span class="step-index">03</span><span data-i18n="lifecycleHome">Home final approval</span></li>
+        </ol>
+      </div>
     </section>
 
     <section id="student-profile" class="card">
@@ -245,6 +247,12 @@
         <p class="muted small" data-i18n="loading">Loading...</p>
       </div>
     </section>
+
+    <nav class="route-pager" data-route-set="student" aria-label="Student page navigation">
+      <a class="btn btn-outline" data-route-back href="/student/overview" data-i18n="routeBack">Back</a>
+      <span class="route-step" data-route-step></span>
+      <a class="btn btn-primary" data-route-next href="/student/application-profile" data-i18n="routeNext">Next</a>
+    </nav>
 
     <p class="footer-note" data-i18n="offlineNote">Team Doom</p>
   </main>

@@ -27,12 +27,11 @@
     <section class="card">
       <p class="eyebrow" data-i18n="clearanceTerminal">Clearance terminal / Team Doom</p>
 
+      <h1 id="authHeading" data-i18n="loginTitle">Sign in to CultureBridge</h1>
       <div class="auth-tabs" role="tablist">
         <button id="tabSignIn" type="button" class="auth-tab active" role="tab" aria-selected="true" data-i18n="tabSignIn">Sign in</button>
         <button id="tabSignUp" type="button" class="auth-tab" role="tab" aria-selected="false" data-i18n="tabSignUp">Student Sign-up</button>
       </div>
-
-      <h1 id="authHeading" data-i18n="loginTitle">Sign in to CultureBridge</h1>
       <p id="authSubtitle" class="muted support-copy" data-i18n="loginSubtitle">Explore matching semester exchange programs in other provinces.</p>
 
       <div id="loginError" class="alert" role="alert" hidden></div>
@@ -136,6 +135,7 @@
   <script src="/js/i18n.js"></script>
   <script src="/js/common.js"></script>
   <script src="/js/login.js"></script>
+  <script>if (new URLSearchParams(location.search).get('view') === 'signup') document.getElementById('tabSignUp').click();</script>
   <script src="/js/transitions.js"></script>
 </body>
 </html>

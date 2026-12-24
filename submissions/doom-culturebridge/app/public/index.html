@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.dataset.route = 'landing';</script>
+  <title>CultureBridge</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/editorial.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="CultureBridge home">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span data-i18n="appName">CultureBridge</span>
+      </a>
+      <span class="topbar-meta" data-i18n="topbarMeta">LOCAL EXCHANGE / SECURE</span>
+      <div class="topbar-actions">
+        <button id="langToggle" type="button" class="btn btn-outline btn-sm" data-i18n="langToggle">اردو</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page landing-page">
+    <section class="landing-hero">
+      <p class="eyebrow" data-i18n="landingEyebrow">Inter-provincial exchange</p>
+      <h1 data-i18n="landingTitle">CultureBridge</h1>
+      <p class="landing-lede" data-i18n="landingDescription">A semester exchange platform connecting students and universities across provinces.</p>
+      <div class="landing-actions" data-landing-auth-links>
+        <a class="btn btn-primary" href="/login" data-i18n="tabSignIn">Sign in</a>
+        <a class="btn btn-outline" href="/login?view=signup" data-i18n="tabSignUp">Student Sign-up</a>
+      </div>
+      <a id="dashboardLink" class="btn btn-primary" href="/student/overview" hidden data-i18n="goToDashboard">Go to dashboard</a>
+    </section>
+
+    <section class="landing-principle card">
+      <p class="eyebrow" data-i18n="landingUnityEyebrow">Unity principle</p>
+      <h2 data-i18n="landingUnityTitle">Exchange across provinces</h2>
+      <p data-i18n="landingUnityBody">Students apply only to exchange programs at universities in another province.</p>
+    </section>
+
+    <div class="landing-grid">
+      <section class="card">
+        <p class="eyebrow" data-i18n="landingProblemEyebrow">01 / Challenge</p>
+        <h2 data-i18n="landingProblemTitle">A shared process</h2>
+        <p data-i18n="landingProblemBody">Students and focal persons need one clear process for matching, application review, approvals, and NOC confirmation.</p>
+      </section>
+      <section class="card">
+        <p class="eyebrow" data-i18n="landingPeopleEyebrow">02 / People</p>
+        <h2 data-i18n="landingPeopleTitle">Who it helps</h2>
+        <ul class="landing-people">
+          <li data-i18n="landingStudent">Students applying for a semester exchange</li>
+          <li data-i18n="landingHomeFocal">Home university focal persons</li>
+          <li data-i18n="landingHostFocal">Host university focal persons</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card landing-flow">
+      <p class="eyebrow" data-i18n="landingFlowEyebrow">03 / Exchange sequence</p>
+      <h2 data-i18n="landingFlowTitle">From application to confirmation</h2>
+      <ol class="landing-steps">
+        <li><span>01</span><strong data-i18n="landingStepApply">Apply</strong></li>
+        <li><span>02</span><strong data-i18n="landingStepHost">Host accepts</strong></li>
+        <li><span>03</span><strong data-i18n="landingStepHome">Home approves</strong></li>
+        <li><span>04</span><strong data-i18n="landingStepUpload">Upload NOC</strong></li>
+        <li><span>05</span><strong data-i18n="landingStepConfirm">Host confirms</strong></li>
+      </ol>
+    </section>
+
+    <p class="footer-note" data-i18n="offlineNote">Team Doom</p>
+  </main>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/landing.js"></script>
+  <script src="/js/transitions.js"></script>
+</body>
+</html>
