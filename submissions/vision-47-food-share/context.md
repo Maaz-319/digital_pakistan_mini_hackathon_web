@@ -159,6 +159,10 @@ concurrent requests cannot both claim the same available donation.
   frontend reads the trusted `user_roles` table for access decisions.
 - Admin is excluded from public registration. Trusted operators must assign
   admin in Supabase; there is no client-side role-grant path.
+- The admin dashboard is a read-only workspace that loads recent profiles,
+  donations, requests, donation events, and audit entries from RLS-protected
+  tables, with exact totals and a pending-request count. Admin access still
+  requires the trusted `admin` role in `user_roles`.
 - Focused Node tests cover registration/login/logout service behavior,
   persistent-session settings, trusted-role loading, route access, and
   donation/image validation.
@@ -226,7 +230,7 @@ Declared in `app/src/app/App.jsx`:
 | `/donor/donations/new` | Donor-only validated create/publish form |
 | `/donor/donations/:donationId/edit` | Owner-scoped edit/republish form |
 | `/receiver/dashboard` | Protected by receiver role; displays account profile and donation link |
-| `/admin/dashboard` | Protected by trusted admin role; admin tools remain a placeholder |
+| `/admin/dashboard` | Protected by trusted admin role; read-only overview of accounts, donations, requests, and recorded activity |
 | `/donations` | Placeholder |
 | `/donations/:donationId` | Placeholder |
 | `/profile` | Protected account profile read from Supabase |
