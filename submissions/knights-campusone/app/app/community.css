@@ -1,0 +1,549 @@
+.schoolPic {
+  display: block;
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--light);
+}
+.countTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--fill);
+  color: #fff;
+  min-width: 22px;
+  border-radius: 30px;
+  height: 22px;
+  padding: 0 6px;
+  margin-inline-start: auto;
+}
+.portrait {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  background: #cff1e3;
+  color: #205c4e;
+}
+.portrait.tone1 {
+  background: #e2e3fa;
+  color: #4f4788;
+}
+.portrait.tone2 {
+  background: #f8e9ca;
+  color: #885629;
+}
+.portrait.tone3 {
+  background: #f8dfe0;
+  color: #903b51;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.socialLaunch,
+.networkStat,
+.miniAction,
+.networkWelcome,
+.threadRow,
+.chatTitle,
+.compose,
+.recordRow,
+.memberActions,
+.memberHead,
+.roleLine,
+.seeking,
+.subdued span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+}
+.socialLaunch,
+.networkStat,
+.networkWelcome,
+.bioCard,
+.memberCard,
+.chatFrame {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.socialLaunch,
+.networkStat {
+  width: 100%;
+  padding: 18px;
+  color: var(--ink);
+}
+.socialLaunch {
+  margin-top: 16px;
+  background: linear-gradient(120deg, var(--paper) 55%, var(--light));
+}
+.socialLaunch:hover,
+.networkStat:hover,
+.memberCard:hover {
+  border-color: var(--accent);
+}
+.socialLaunch small,
+.networkStat small,
+.threadRow small,
+.chatTitle small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.socialLaunch > svg,
+.networkStat > svg,
+.miniAction,
+.roleLine,
+.openFor,
+.memberName:hover {
+  color: var(--accent);
+}
+.profileLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(235px, 30%);
+  gap: 20px;
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+.profileLayout > .stack,
+.profileForm .grow,
+.threadRow .grow,
+.chatTitle .grow {
+  min-width: 0;
+}
+.bioBanner {
+  height: clamp(165px, 17vw, 234px);
+  background-size: cover;
+  background-position: center 43%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 20px;
+  padding-inline-start: 146px;
+}
+.bioBanner span {
+  color: white;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  text-shadow: 0 1px 4px #0009;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.bioBanner svg {
+  flex-shrink: 0;
+}
+.bioBody {
+  padding: 0 26px 26px;
+}
+.bioBody .bioIdentity {
+  align-items: flex-end;
+  margin-top: -53px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.bioIdentity > .portrait {
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.bioBody h2,
+.networkWelcome h2,
+.profileLayout .score {
+  font:
+    600 2rem/1.16 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  margin: 20px 0 8px;
+}
+.roleLine,
+.subdued span,
+.seeking {
+  gap: 6px;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+.roleLine svg,
+.subdued svg,
+.seeking svg {
+  width: 17px;
+  height: 17px;
+}
+.bioLead {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin: 16px 0 10px;
+}
+.subdued,
+.preline,
+.muted {
+  color: var(--muted);
+}
+.preline,
+.bubble p {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.seeking {
+  display: inline-flex;
+  margin-top: 18px;
+}
+.seeking,
+.chips span,
+.recordIcon {
+  background: var(--light);
+  color: var(--accent);
+  border-radius: 18px;
+  padding: 7px 12px;
+}
+.chips,
+.memberActions,
+.networkWelcome {
+  flex-wrap: wrap;
+}
+.chips {
+  display: flex;
+  gap: 6px;
+}
+.chips span {
+  font-weight: 550;
+  font-size: 0.83rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.chips span:nth-child(3n + 2) {
+  color: var(--ink);
+  background: var(--bg);
+}
+.recordRow {
+  align-items: flex-start;
+  padding: 14px 0;
+}
+.recordRow + .recordRow {
+  border-top: 1px solid var(--line);
+}
+.recordIcon {
+  border-radius: 12px;
+  padding: 10px;
+  display: grid;
+  place-items: center;
+}
+.recordRow p {
+  margin: 6px 0;
+}
+.miniAction {
+  font-weight: 600;
+  padding: 6px 0;
+  font-size: 0.9rem;
+}
+.miniAction svg {
+  width: 17px;
+  flex-shrink: 0;
+}
+.miniAction svg:last-child {
+  margin-inline-start: auto;
+}
+.profileLayout .score {
+  color: var(--accent);
+  font-size: 2.45rem;
+  margin: 10px 0 6px;
+}
+.profileLayout progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+}
+.entryForm {
+  border-top: 1px solid var(--line);
+  padding-block: 18px;
+}
+.profileForm {
+  max-width: 890px;
+  margin: auto;
+}
+.profileForm .panel h2 {
+  overflow-wrap: anywhere;
+}
+.profileForm .panel .actionButton {
+  flex-shrink: 0;
+}
+.networkWelcome {
+  padding: 23px;
+  background:
+    radial-gradient(circle at 95% 95%, var(--light), transparent 65%),
+    var(--paper);
+}
+.networkWelcome h2 {
+  font-size: 1.55rem;
+  margin: 0;
+}
+.networkWelcome p,
+.memberCard p {
+  margin: 6px 0;
+  line-height: 1.45;
+}
+.networkWelcome p,
+.memberCard small {
+  color: var(--muted);
+}
+.networkSearch {
+  display: grid;
+  grid-template-columns: 1fr minmax(150px, 22%) auto;
+  gap: 10px;
+}
+.memberGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.memberCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 21px;
+  min-height: 288px;
+  background: linear-gradient(175deg, var(--light), var(--paper) 37%);
+  transition: border-color 0.15s;
+}
+.memberHead {
+  justify-content: space-between;
+}
+.memberName {
+  font-weight: 700;
+  font-size: 1.2rem;
+  align-self: flex-start;
+  text-align: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.memberCard p {
+  margin: 0;
+}
+.openFor {
+  font-size: 0.87rem;
+}
+.memberActions {
+  margin-top: auto;
+  justify-content: space-between;
+  padding-top: 10px;
+}
+.invitation {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+.noChat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 18px;
+  gap: 12px;
+  color: var(--muted);
+}
+.noChat > svg {
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 14px;
+  background: var(--light);
+  color: var(--accent);
+}
+.noChat h2,
+.noChat h3,
+.noChat p {
+  margin: 0;
+}
+.chatFrame {
+  display: grid;
+  grid-template-columns: minmax(240px, 30%) minmax(0, 1fr);
+  height: clamp(425px, 67dvh, 790px);
+  grid-template-rows: minmax(0, 1fr);
+}
+.threadList {
+  border-inline-end: 1px solid var(--line);
+  overflow-y: auto;
+}
+.threadSearch {
+  padding: 16px;
+}
+.threadRow {
+  padding: 16px;
+  width: 100%;
+  color: var(--ink);
+}
+.threadRow.selected,
+.threadRow:hover {
+  background: var(--light);
+}
+.convo {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  min-height: 0;
+}
+.chatTitle,
+.compose {
+  padding: 15px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.messages .noChat {
+  margin: auto;
+}
+.bubble {
+  padding: 11px 15px;
+  max-width: 81%;
+  background: var(--paper);
+  border-radius: 18px 18px 18px 3px;
+  align-self: flex-start;
+}
+.bubble p {
+  margin: 0;
+}
+.bubble small {
+  color: inherit;
+  opacity: 0.8;
+  font-size: 0.72rem;
+}
+.outgoing {
+  align-self: flex-end;
+  background: var(--fill);
+  color: white;
+  border-radius: 18px 18px 3px 18px;
+}
+.compose {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  gap: 8px;
+}
+.compose textarea {
+  resize: none;
+  min-height: 44px;
+}
+.compose button {
+  padding: 12px;
+}
+@media (max-width: 1030px) {
+  .profileLayout {
+    grid-template-columns: 1fr;
+  }
+  .profileLayout > .stack {
+    min-width: 0;
+  }
+}
+@media (max-width: 720px) {
+  .chatFrame {
+    grid-template-columns: minmax(0, 1fr);
+    height: 68dvh;
+  }
+  .chatFrame.reading .threadList,
+  .chatFrame:not(.reading) .conversationHint {
+    display: none;
+  }
+  .threadList {
+    border: none;
+  }
+  .networkSearch {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .networkSearch input {
+    grid-column: span 2;
+  }
+  .bioBanner {
+    padding: 15px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    box-shadow: inset 0 80px 75px -50px #091b1e;
+  }
+  .bioBody {
+    padding: 0 18px 18px;
+  }
+  .bioBody h2 {
+    font-size: 1.65rem;
+  }
+  .bioIdentity .outline {
+    padding-inline: 10px;
+  }
+  .bioIdentity > .portrait {
+    width: 86px !important;
+    height: 86px !important;
+  }
+  .bioBody .bioIdentity {
+    margin-top: -35px;
+  }
+  .profileForm .row,
+  .profileForm .flex {
+    flex-wrap: wrap;
+  }
+  .profileForm .picture {
+    max-width: 100%;
+  }
+  .profileForm .picture input {
+    max-width: 100%;
+  }
+  .socialLaunch {
+    padding: 13px;
+  }
+  .memberCard {
+    min-height: auto;
+  }
+}
+
+.schoolThumb {
+  display: block;
+  width: 54px;
+  height: 43px;
+  object-fit: cover;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.schoolResults button {
+  gap: 10px;
+}
+.schoolResults .grow {
+  min-width: 0;
+}
+@media (min-width: 1024px) and (max-height: 1020px) {
+  aside nav .section {
+    margin-top: 14px;
+  }
+  aside nav .nav {
+    padding-block: 8px;
+    margin-bottom: 2px;
+  }
+  aside .foot {
+    margin-block: 12px;
+    padding-top: 10px;
+  }
+}
+@media (min-width: 1024px) and (max-height: 850px) {
+  aside nav .section {
+    margin-top: 10px;
+  }
+  aside nav .nav {
+    padding-block: 6px;
+  }
+}

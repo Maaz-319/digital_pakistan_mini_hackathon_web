@@ -1,0 +1,33 @@
+name: campusone-email
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: campus
+      POSTGRES_DB: campus
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Configure .env.smtp first}
+    volumes:
+      - mail_records:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus -d campus"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env.smtp
+    environment:
+      MAIL_MODE: smtp
+      CAMPUS_DATABASE_URL: postgresql://campus:${DB_PASSWORD}@db:5432/campus
+    ports:
+      - "127.0.0.1:8010:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/config')"]
+      interval: 4s
+      retries: 20
+      timeout: 3s
+volumes:
+  mail_records: {}

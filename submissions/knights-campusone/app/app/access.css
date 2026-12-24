@@ -1,0 +1,202 @@
+.accessGuide,
+.accessBox {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  font-size: 0.93rem;
+}
+.accessGuide summary,
+.accessBox summary {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.accessBox h3,
+.workspaceChoice {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.accessGuide p,
+.accessBox details form {
+  margin-top: 12px;
+}
+.accessBox .workspaceChoice {
+  justify-content: space-between;
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 12px;
+  border: 1px solid var(--line);
+  width: 100%;
+  text-align: start;
+}
+.accessBox .workspaceChoice:disabled {
+  opacity: 1;
+  background: var(--light);
+  color: var(--accent);
+}
+.domainHelp {
+  overflow-wrap: anywhere;
+}
+.access .entryform > .stack {
+  max-width: 450px;
+}
+.access input::placeholder {
+  font-size: 0.95rem;
+}
+
+/* Secondary actions use the active university theme in both colour modes. */
+.app .actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 8px 13px;
+  font: inherit;
+  font-size: 0.89rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: var(--light);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--paper));
+  border-radius: 10px;
+  vertical-align: middle;
+  transition:
+    background-color 130ms ease,
+    border-color 130ms ease;
+}
+.app .actionButton svg {
+  width: 16px;
+  height: 16px;
+}
+.app .actionButton:not(:disabled):hover {
+  background: var(--paper);
+  border-color: var(--accent);
+  text-decoration: none;
+  filter: none;
+}
+.app .actionButton:active:not(:disabled) {
+  background: var(--light);
+}
+.app :is(button, a, summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.accessGuide .actionButton,
+.panel small + .actionButton,
+.domainHelp .actionButton {
+  margin-top: 8px;
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .app .actionButton {
+    min-height: 44px;
+  }
+  .entryform form + .row > .actionButton {
+    flex: 1 1 auto;
+  }
+}
+
+.app .tabs button {
+  border-color: var(--line);
+  min-height: 38px;
+}
+.app .tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.app .tabs button:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.app aside nav {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.app aside .foot,
+.app aside .brand {
+  flex-shrink: 0;
+}
+.app aside .user {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.app aside .user .grow {
+  min-width: 0;
+}
+.app aside .user:hover {
+  border-color: var(--accent);
+}
+@media (max-height: 440px) {
+  .app aside nav {
+    min-height: auto;
+    overflow: visible;
+  }
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .app .tabs button {
+    min-height: 44px;
+  }
+}
+.listenerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.listenerCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.listenerCard .actionButton {
+  margin-top: auto;
+  background: var(--paper);
+}
+.listenerIcon {
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--light);
+  color: var(--accent);
+  display: inline-flex;
+}
+.listenerLog {
+  background: var(--bg);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  margin: 16px 0;
+  max-height: 46vh;
+  overflow: auto;
+}
+.listenerLine {
+  align-self: flex-start;
+  max-width: 88%;
+  background: var(--paper);
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.listenerLine.mine {
+  align-self: flex-end;
+  background: var(--light);
+}
+.listenerLine small {
+  font-size: 0.8rem;
+  margin-bottom: 5px;
+}

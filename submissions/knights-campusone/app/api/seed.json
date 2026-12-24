@@ -1,0 +1,94 @@
+{
+  "issues": [],
+  "food": [
+    {
+      "name": "Chicken biryani",
+      "cafe": "Green Café",
+      "price": 220,
+      "available": true,
+      "drink": false,
+      "ratings": {}
+    },
+    {
+      "name": "Chicken biryani",
+      "cafe": "Campus Bites",
+      "price": 260,
+      "available": true,
+      "drink": false,
+      "ratings": {}
+    },
+    {
+      "name": "Chicken shawarma",
+      "cafe": "Green Café",
+      "price": 190,
+      "available": true,
+      "drink": false,
+      "ratings": {}
+    },
+    {
+      "name": "Chicken shawarma",
+      "cafe": "Campus Bites",
+      "price": 180,
+      "available": true,
+      "drink": false,
+      "ratings": {}
+    },
+    {
+      "name": "Lemonade",
+      "cafe": "Green Café",
+      "price": 60,
+      "available": true,
+      "drink": true,
+      "ratings": {}
+    },
+    {
+      "name": "Chai",
+      "cafe": "Campus Bites",
+      "price": 70,
+      "available": true,
+      "drink": true,
+      "ratings": {}
+    },
+    {
+      "name": "Lemonade",
+      "cafe": "Campus Bites",
+      "price": 80,
+      "available": true,
+      "drink": true,
+      "ratings": {}
+    },
+    {
+      "name": "Daal chawal",
+      "cafe": "Green Café",
+      "price": 160,
+      "available": true,
+      "drink": false,
+      "ratings": {}
+    }
+  ],
+  "events": [],
+  "groups": [],
+  "items": [],
+  "loans": [],
+  "topics": [],
+  "notes": [],
+  "bookings": [],
+  "universities": [
+    {
+      "name": "University of the Punjab",
+      "area": "Lahore",
+      "link": "https://pu.edu.pk/",
+      "programmes": "Computing at FCIT",
+      "saved": []
+    },
+    {
+      "name": "UET Lahore",
+      "area": "Lahore",
+      "link": "https://www.uet.edu.pk/",
+      "programmes": "Engineering and computing",
+      "saved": []
+    }
+  ],
+  "lessons": {},
+  "adminCafe": true
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusOne · Presentation guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1020px;padding:clamp(14px,3vw,38px);background:#f4f7f5;color:#183d35;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header{padding:26px;background:#104f40;color:white;border-radius:20px}
+h1,h2{font:normal clamp(26px,4.3vw,42px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:9px 0 12px}h2{font-size:29px}
+p{margin:7px 0 13px}small{font-size:13px;font-weight:600;letter-spacing:.04em}header small{color:#c0f0cb}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}button{border:1px solid #b9d5c9;border-radius:10px;padding:10px 13px;font:600 14px "Segoe UI",Arial;cursor:pointer;color:#135741;background:white}
+button:hover{background:#ecfaf2}button[aria-pressed=true]{background:#114f3e;color:white}button:focus-visible{outline:3px solid #f0af49}
+article{background:white;border:1px solid #d6e2dc;padding:clamp(14px,3vw,27px);border-radius:18px;margin-bottom:14px}
+section{display:flex;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid #dae7df;padding:12px 0}
+section b{font-weight:600;display:block;font-size:13px;color:#497266;margin-bottom:3px}section span{overflow-wrap:anywhere}section button{flex:none;background:#e8f6ee}
+article small{color:#12654b}footer{color:#48665d;font-size:14px}#status{min-height:22px}
+@media print{nav,button,#status{display:none}article[hidden]{display:block}article{break-inside:avoid}header{color:#16382c;background:white}body{font-size:12px}section{padding:5px 0}h2{font-size:20px}}
+</style>
+<header><small>CAMPUSONE &nbsp; / &nbsp; PUCIT &nbsp; / &nbsp; LOCAL PRESENTATION</small>
+<h1>Try each role</h1>
+<p>Run <strong>PRESENTATION_WINDOWS.bat</strong> once. Use <strong>OPEN_ROLE_WINDOWS.bat</strong> to open a separate sign-in window for each account. Use the password printed during setup or recover it through Mailpit. Keep passwords off screen.</p>
+</header>
+<nav aria-label="Select a demo account"></nav>
+<main></main>
+<footer><div role="status" id="status"></div>
+<p><strong>Conversation rehearsal</strong> · Start with 1 and T. Send a request from Student, accept it as Teacher, then exchange messages. Try 9, 7 or 8 for another listener. Refresh if the request has not appeared yet.</p>
+<p>These examples are fictional. Use them in the local portal only. Printing this guide includes every account. Sign out of each window when finished.</p></footer>
+<script>
+const roles=[
+["1","Student","student","Areeba Malik","HumRaah → Talk to someone → Teacher → Request a chat. Wait for acceptance before sending the message.",[["Message","I am new here and I feel left out in class. Could we talk for a few minutes?"],["Report & Resolve · Location","Room 12"],["Category","Projector"],["New issue","The projector loses its signal when the HDMI cable moves."]]],
+["2","Administrator","admin","Ayesha Khan","Report & Resolve → Open the new Room 12 case. Assign the technician, then set a target. Check Administration → Approvals for volunteer applications.",[["Assign to","Bilal Farooq"],["Priority","Standard"],["Target in hours","24"],["Plan","Inspect the HDMI cable and test the projector with a second laptop."]]],
+["3","Facilities","facilities","Bilal Farooq","Report & Resolve → Assigned to me → Start work. Request verification, then switch back to Student to confirm or reopen.",[["Repair note","Replaced the loose HDMI cable and tested the projector with two laptops."]]],
+["4","Café manager","cafe","Sana Riaz","Campus Food → Courtyard Kitchen → Add item.",[["Item","Chicken and cheese sandwich"],["Price in Rs.","220"],["Serving size","Two triangles"],["Category","Lunch"],["Type","Meal"],["Availability","Available"]]],
+["5","Organizer","organizer","Hira Ahmed","Societies & Study → Create group. After saving, open the group from a student account.",[["Kind","Society"],["Name","Campus Reading Circle"],["Focus or subject","Weekly discussions about short stories and creative writing."],["Meeting place and schedule","Library, Wednesdays at 2 pm"]]],
+["6","Applicant","applicant","Hamza Tariq","Ask a Senior → Publish a question. Switch to the senior panel to answer.",[["Programme or topic","BS Computer Science"],["Question","I studied biology in college. How can I prepare for my first programming lab?"]]],
+["7","Senior","senior","Zoya Shah","Answer the applicant in Ask a Senior. You can also accept a one-to-one request in HumRaah.",[["Answer","Start with input, variables and simple conditions. Try writing a program that calculates your average marks."],["Support reply","I remember finding the first few weeks difficult too. Which part of your day feels hardest?"]]],
+["8","Alumni","alumni","Omar Hassan","HumRaah → Alumni → Share an opportunity. The administrator reviews it before publication.",[["Title and organisation","CV review circle at Campus Makers"],["Official HTTPS link · placeholder","https://example.org/"],["Deadline",new Date(Date.now()+14*86400000).toISOString().slice(0,10)],["Details","Bring a one-page CV to the student centre for a short review with graduates."]]],
+["9","Peer","peer","Mahnoor Ali","HumRaah → Talk to someone → Accept request. This is an additional student account.",[["Reply","Thanks for reaching out. Would you like me to listen, or would it help to brainstorm ways to meet classmates?"]]],
+["T","Teacher","teacher","Kamran Saeed","HumRaah → Accept request. This is an approved teacher listener on a basic account. It has no administrator access.",[["Reply","Of course. I can listen. Would you like to tell me what happened in class?"]]]
+]
+const nav=document.querySelector("nav"),main=document.querySelector("main")
+function el(tag,parent,txt){const e=document.createElement(tag);e.textContent=txt||"";parent.append(e);return e}
+roles.forEach(([key,label,alias,name,task,items],i)=>{
+const b=el("button",nav,key+" · "+label),a=el("article",main)
+b.onclick=()=>{[...nav.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));[...main.children].forEach(x=>x.hidden=x!==a);document.getElementById("status").textContent=""}
+el("small",a,label.toUpperCase());el("h2",a,name);el("p",a,task)
+for(const [field,value] of [["Login email",alias+"@roles.pucit.test"],...items]){
+const row=el("section",a),d=el("div",row);el("b",d,field);const s=el("span",d,value)
+const copy=el("button",row,"Copy");copy.setAttribute("aria-label","Copy "+field)
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(value);copy.textContent="Copied";setTimeout(()=>copy.textContent="Copy",1500)}catch{const r=document.createRange();r.selectNodeContents(s);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.getElementById("status").textContent="Text selected. Press Ctrl+C to copy."}}
+}
+});nav.firstChild.click()
+</script></html>

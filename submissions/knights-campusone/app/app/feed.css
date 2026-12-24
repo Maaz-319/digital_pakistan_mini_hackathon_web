@@ -1,0 +1,232 @@
+.feedLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(222px, 28%);
+  gap: 22px;
+  align-items: start;
+  max-width: 1100px;
+  margin: auto;
+}
+.feedLayout > * {
+  min-width: 0;
+}
+.feedSide,
+.feedComposer,
+.feedReplies,
+.projectBox,
+.feedSide .panel > div {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  align-items: stretch;
+}
+.feedSide .panel:first-child {
+  padding: 0;
+  overflow: hidden;
+}
+.feedSide .panel > div {
+  padding: 20px;
+  align-items: start;
+  gap: 9px;
+}
+.feedSide img {
+  width: 100%;
+  height: 116px;
+  object-fit: cover;
+  display: block;
+}
+.feedSide p {
+  font-size: 0.93rem;
+}
+.feedLine,
+.feedActions,
+.feedTabs,
+.postAuthor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.feedLine > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.feedLine > :first-child {
+  margin-inline-end: auto;
+}
+.feedComposer .feedLine > svg {
+  margin: 0;
+  color: var(--accent);
+}
+.feedComposer select {
+  width: auto;
+  max-width: 60%;
+  font-size: 0.9rem;
+  background-color: var(--bg);
+}
+.feedComposer .primary {
+  margin-inline-start: auto;
+}
+.feedComposer textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+.feedComposer h2 {
+  font-size: 1.12rem;
+}
+.feedTabs,
+.feedActions {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.feedTabs button,
+.feedActions button {
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 9px 10px;
+  font-size: 0.89rem;
+  font-weight: 600;
+  gap: 6px;
+}
+.feedTabs button[aria-pressed="true"] {
+  color: white;
+  background: var(--fill);
+}
+.feedTabs button:last-child {
+  margin-inline-start: auto;
+}
+.feedActions button[aria-pressed="true"],
+.feedActions button:hover,
+.feedTabs button:not([aria-pressed="true"]):hover,
+.feedTag {
+  background: var(--light);
+  color: var(--accent);
+}
+.feedPost .postAuthor {
+  text-align: start;
+  justify-content: start;
+}
+.feedPost .icon[aria-pressed="true"] {
+  color: var(--accent);
+}
+.feedPost .feedCopy,
+.feedReply p {
+  white-space: pre-wrap;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  margin: 14px 0 18px;
+}
+.feedTag {
+  display: inline-flex;
+  padding: 5px 11px;
+  margin-top: 18px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+.projectBox,
+.feedReply {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 13px 16px;
+  gap: 7px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+.projectBox .row {
+  width: 100%;
+  flex-wrap: wrap;
+}
+.feedActions {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.feedActions button:last-child {
+  margin-inline-start: auto;
+}
+.feedActions svg,
+.feedTabs svg,
+.feedSide svg {
+  width: 17px;
+  height: 17px;
+}
+.feedReplies {
+  margin-top: 14px;
+  gap: 10px;
+}
+.feedReply {
+  margin: 0;
+}
+.feedReply p {
+  margin: 6px 0 0;
+}
+.feedEmpty {
+  text-align: center;
+  padding-block: 32px;
+}
+.feedEmpty > svg {
+  color: var(--accent);
+  width: 30px;
+  height: 30px;
+  margin-bottom: 9px;
+}
+.feedEmpty h3 {
+  margin: 0 0 5px;
+}
+.feedAlerts {
+  overflow-wrap: anywhere;
+}
+.feedAlerts .listrow {
+  width: 100%;
+  justify-content: start;
+}
+.feedAlerts .listrow span {
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  .feedLayout {
+    grid-template-columns: 1fr;
+  }
+  .feedSide {
+    display: none;
+  }
+}
+@media (max-width: 580px) {
+  .feedPost,
+  .feedComposer {
+    padding: 14px;
+  }
+  .feedLine {
+    gap: 6px;
+  }
+  .feedTabs button,
+  .feedActions button {
+    font-size: 0.8rem;
+    padding: 8px 6px;
+  }
+  .feedActions button:last-child {
+    margin: 0;
+  }
+  .feedComposer .primary {
+    padding-inline: 12px;
+  }
+  .feedComposer select {
+    font-size: 0.82rem;
+    padding-left: 7px;
+  }
+  .postAuthor small {
+    font-size: 0.76rem;
+  }
+  .feedLine .icon {
+    width: 30px;
+    flex-shrink: 0;
+  }
+  .feedComposer h2 {
+    font-size: 1rem;
+  }
+  .feedReply .feedLine {
+    flex-wrap: wrap;
+  }
+  .feedReply {
+    padding: 10px;
+  }
+}

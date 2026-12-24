@@ -1,0 +1,13 @@
+team_name: knights
+problem: 6
+principle: Discipline, duty and public service
+live_url:
+features:
+  - Report a campus fault with a location, category and optional photo.
+  - Find a similar open case and join it so others can follow one record.
+  - Assign work to facilities staff, set a priority and give a repair deadline.
+  - Filter repair statistics by location and period, review overdue cases and export CSV totals.
+  - Record the repair and ask affected students to confirm it or reopen the case.
+  - Download the case history with the location, case number and updates.
+  - Use Urdu controls for reporting and verifying a repair.
+ai_tools: ChatGPT and Codex assisted with planning, implementation, tests, debugging and documentation.
