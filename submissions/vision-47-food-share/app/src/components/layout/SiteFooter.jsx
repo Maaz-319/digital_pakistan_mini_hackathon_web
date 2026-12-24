@@ -1,48 +1,47 @@
 import { Link } from "react-router-dom";
-import Icon from "../common/Icon.jsx";
 
 const footerLinks = [
-  { href: "/#how-it-works", label: "How it works" },
-  { to: "/donations", label: "Browse donations" },
+  { href: "/#journey", label: "How it works" },
+  { to: "/donations", label: "Discover food" },
   { to: "/register", label: "Join the community" },
   { to: "/login", label: "Sign in" },
 ];
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-[#17382b] text-white">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_0.6fr] md:py-16">
+    <footer className="bg-ink text-ivory">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_0.6fr] md:px-12 md:py-16">
         <div>
-          <Link to="/" className="inline-flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#d9edae]">
-              <Icon name="leaf" />
-            </span>
-            <span className="text-xl font-bold tracking-[-0.04em]">
-              FoodShare.
-            </span>
+          <Link
+            className="font-display text-3xl font-extrabold tracking-tight text-ivory"
+            to="/"
+          >
+            Food<span className="text-tomato">Share</span>
           </Link>
-          <p className="mt-5 max-w-md text-sm leading-7 text-white/70">
-            Share Food. Spread Hope. A community-first idea for making it
-            easier to share surplus food with care.
+          <p className="mt-4 max-w-md text-sm leading-7 text-ivory/75">
+            Good food. Shared better. Connecting surplus food from kitchens,
+            bakeries, shops, and homes with the people and organizations who can
+            use it.
           </p>
         </div>
+
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-[#d9edae]">
+          <h2 className="font-display text-sm font-extrabold uppercase tracking-[0.16em] text-lime">
             Explore
           </h2>
-          <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4">
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
             {footerLinks.map((link) => (
               <li key={link.href || link.to}>
                 {link.href ? (
                   <a
-                    className="text-sm text-white/75 transition hover:text-white"
+                    className="text-sm text-ivory/80 transition hover:text-lime"
                     href={link.href}
                   >
                     {link.label}
                   </a>
                 ) : (
                   <Link
-                    className="text-sm text-white/75 transition hover:text-white"
+                    className="text-sm text-ivory/80 transition hover:text-lime"
                     to={link.to}
                   >
                     {link.label}
@@ -52,11 +51,14 @@ export default function SiteFooter() {
             ))}
           </ul>
         </div>
-        <div className="flex flex-col gap-3 border-t border-white/15 pt-5 text-xs leading-5 text-white/55 md:col-span-2 md:flex-row md:items-center md:justify-between">
+
+        <div className="flex flex-col gap-2 border-t border-white/15 pt-5 text-xs text-ivory/60 md:col-span-2 md:flex-row md:items-center md:justify-between">
           <p>
-            A project concept for connecting surplus food with community need.
+            FoodShare Pakistan · Discipline, duty and public service (Vision 47).
           </p>
-          <p>FoodShare Pakistan · Share Food. Spread Hope.</p>
+          <p>
+            All listing and impact counts on the homepage are loaded live from active donations.
+          </p>
         </div>
       </div>
     </footer>

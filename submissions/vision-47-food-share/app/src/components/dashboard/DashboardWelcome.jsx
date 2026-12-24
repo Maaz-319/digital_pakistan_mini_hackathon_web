@@ -9,46 +9,54 @@ export default function DashboardWelcome({
   const { profile, user } = useAuth();
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
-      <div className="rounded-3xl border border-[#e4e9df] bg-white p-6 shadow-sm sm:p-10">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[#66814d]">
+    <section className="mx-auto max-w-7xl px-5 py-8 md:px-12 lg:py-12">
+      <div className="rounded-[2rem] border border-ink/10 bg-white p-6 shadow-sm sm:p-10">
+        <p className="inline-flex rounded-full bg-butter px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-ink">
           {role} dashboard
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#193a2d] sm:text-4xl">
+        <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
           Welcome, {profile?.full_name ?? "FoodShare member"}
         </h1>
-        <p className="mt-4 max-w-2xl leading-7 text-[#526258]">{description}</p>
+        <p className="mt-4 max-w-2xl leading-7 text-ink/75">{description}</p>
 
         <dl className="mt-8 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl bg-[#f6f7f1] p-5">
-            <dt className="text-sm text-[#66736a]">Account role</dt>
-            <dd className="mt-2 font-semibold capitalize text-[#193a2d]">
+          <div className="rounded-2xl bg-peach/50 p-5">
+            <dt className="text-xs font-bold uppercase tracking-wide text-ink/70">
+              Account role
+            </dt>
+            <dd className="mt-2 font-display text-xl font-extrabold capitalize text-ink">
               {role}
             </dd>
           </div>
-          <div className="rounded-2xl bg-[#f6f7f1] p-5">
-            <dt className="text-sm text-[#66736a]">City</dt>
-            <dd className="mt-2 font-semibold text-[#193a2d]">
+          <div className="rounded-2xl bg-butter/60 p-5">
+            <dt className="text-xs font-bold uppercase tracking-wide text-ink/70">
+              City
+            </dt>
+            <dd className="mt-2 font-display text-xl font-extrabold text-ink">
               {profile?.city ?? "Not provided"}
             </dd>
           </div>
-          <div className="rounded-2xl bg-[#f6f7f1] p-5">
-            <dt className="text-sm text-[#66736a]">Signed-in email</dt>
-            <dd className="mt-2 break-all font-semibold text-[#193a2d]">
+          <div className="rounded-2xl bg-lime/60 p-5">
+            <dt className="text-xs font-bold uppercase tracking-wide text-ink/70">
+              Signed-in email
+            </dt>
+            <dd className="mt-2 break-all text-sm font-semibold text-ink">
               {user?.email}
             </dd>
           </div>
         </dl>
 
-        <div className="mt-8 rounded-2xl border border-[#e4e9df] p-5">
-          <p className="font-semibold text-[#193a2d]">Your account is active</p>
-          <p className="mt-2 text-sm leading-6 text-[#66736a]">
-            Donation management and request tools are being connected. No
-            donation or impact totals are shown until verified data is available.
+        <div className="mt-8 rounded-[1.5rem] border border-ink/10 bg-ivory p-6">
+          <p className="font-display text-xl font-extrabold text-ink">
+            Your account is active
+          </p>
+          <p className="mt-2 text-sm leading-6 text-ink/75">
+            Admin moderation tools are not connected yet. No donation or impact
+            totals are shown until verified data is available.
           </p>
           {action && (
             <Link
-              className="mt-5 inline-flex rounded-full bg-[#1f4937] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#163829]"
+              className="mt-5 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-semibold text-ivory transition hover:bg-tomato"
               to={action.to}
             >
               {action.label}

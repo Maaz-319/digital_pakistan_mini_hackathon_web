@@ -180,15 +180,15 @@ export default function DonationLocationPicker({
 
   return (
     <div>
-      <p className="mb-3 text-xs leading-5 text-slate-600">
+      <p className="mb-3 text-xs leading-5 text-ink/70">
         Search for a place, use your current location, or click the map. The exact pin and address stay private until a request is accepted; public listing maps show only a coarse approximate point.
       </p>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <label className="min-w-0 flex-1 text-sm font-medium text-slate-800">
+        <label className="min-w-0 flex-1 text-sm font-semibold text-ink">
           Search for a pickup place
           <input
             autoComplete="off"
-            className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20"
+            className="mt-2 w-full rounded-xl border border-ink/20 bg-white px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-butter"
             maxLength={200}
             onChange={handleSearchInputChange}
             onKeyDown={(event) => {
@@ -204,7 +204,7 @@ export default function DonationLocationPicker({
           />
         </label>
         <button
-          className="inline-flex min-h-11 items-center justify-center self-end rounded-full bg-brand-900 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center self-end rounded-full bg-ink px-5 py-2 text-sm font-semibold text-ivory transition hover:bg-tomato disabled:cursor-not-allowed disabled:opacity-60"
           disabled={busy}
           onClick={() => void handleSearch()}
           type="button"
@@ -212,7 +212,7 @@ export default function DonationLocationPicker({
           {busy ? "Searching…" : "Search"}
         </button>
         <button
-          className="inline-flex min-h-11 items-center justify-center self-end rounded-full border border-brand-700 px-4 py-2 text-sm font-semibold text-brand-900 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center self-end rounded-full border border-ink bg-butter px-5 py-2 text-sm font-semibold text-ink transition hover:bg-lime disabled:cursor-not-allowed disabled:opacity-60"
           disabled={busy}
           onClick={handleUseCurrentLocation}
           type="button"
@@ -220,15 +220,15 @@ export default function DonationLocationPicker({
           Use current location
         </button>
       </div>
-      <p className="mt-2 text-xs text-slate-500">
+      <p className="mt-2 text-xs text-ink/60">
         Submitted place searches and map-point lookups are sent to OpenStreetMap Nominatim; searches are not sent while typing.
       </p>
       {results.length > 0 && (
-        <ul className="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+        <ul className="mt-3 divide-y divide-ink/10 rounded-2xl border border-ink/15 bg-white">
           {results.map((result, index) => (
             <li key={`${result.latitude},${result.longitude},${index}`}>
               <button
-                className="w-full px-4 py-3 text-left text-sm text-slate-800 hover:bg-slate-50"
+                className="w-full px-4 py-3 text-left text-sm text-ink hover:bg-butter/40"
                 onClick={() => selectLocation(result)}
                 type="button"
               >
@@ -238,11 +238,11 @@ export default function DonationLocationPicker({
           ))}
         </ul>
       )}
-      {error && <p className="mt-3 text-sm text-red-700" role="alert">{error}</p>}
-      {status && <p className="mt-3 text-sm text-slate-600" role="status">{status}</p>}
+      {error && <p className="mt-3 text-sm font-semibold text-tomato" role="alert">{error}</p>}
+      {status && <p className="mt-3 text-sm text-ink/75" role="status">{status}</p>}
 
       <MapContainer
-        className="mt-4 h-72 w-full rounded-xl"
+        className="mt-4 h-72 w-full rounded-[1.5rem] border border-ink/10"
         center={position ?? PAKISTAN_CENTER}
         scrollWheelZoom={false}
         zoom={position ? 14 : 5}

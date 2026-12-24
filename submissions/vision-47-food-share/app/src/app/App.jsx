@@ -28,7 +28,7 @@ function AuthPageFallback() {
   return (
     <div
       aria-live="polite"
-      className="mx-auto max-w-6xl px-5 py-12 text-sm text-[#526258] sm:px-8"
+      className="mx-auto max-w-6xl px-5 pb-16 pt-28 text-sm font-medium text-ink/75 sm:px-8"
       role="status"
     >
       Loading page…

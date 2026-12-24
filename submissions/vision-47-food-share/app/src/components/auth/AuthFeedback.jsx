@@ -8,10 +8,10 @@ export default function AuthFeedback({ error, success }) {
   return (
     <div
       aria-live="polite"
-      className={`rounded-xl border px-4 py-3 text-sm leading-6 ${
+      className={`rounded-2xl border px-4 py-3 text-sm font-medium leading-6 ${
         isError
-          ? "border-[#efc5c1] bg-[#fff4f2] text-[#8f302b]"
-          : "border-[#cfe0c6] bg-[#f2f7ed] text-[#31583a]"
+          ? "border-tomato bg-peach/40 text-ink"
+          : "border-ink/20 bg-lime/50 text-ink"
       }`}
       role={isError ? "alert" : "status"}
     >

@@ -8,7 +8,7 @@ import { signInWithEmail } from "../services/authService.js";
 import { validateLogin } from "../utils/authValidation.js";
 
 const inputClassName =
-  "w-full rounded-xl border border-[#dce3da] bg-white px-4 py-3 text-sm text-[#233b2d] outline-none transition placeholder:text-[#9aa49a] focus:border-[#66814d] focus:ring-4 focus:ring-[#66814d]/10";
+  "w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink/40 focus:border-ink focus:ring-2 focus:ring-butter";
 
 export default function LoginPage() {
   const location = useLocation();
@@ -100,7 +100,7 @@ export default function LoginPage() {
               />
               <button
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute inset-y-0 right-3 my-auto h-9 rounded-lg px-2 text-xs font-semibold text-[#52704e] hover:bg-[#f2f5ef]"
+                className="absolute inset-y-0 right-3 my-auto h-9 rounded-lg px-2 text-xs font-semibold text-tomato hover:bg-butter/40"
                 onClick={() => setShowPassword((shown) => !shown)}
                 type="button"
               >
@@ -111,7 +111,7 @@ export default function LoginPage() {
         </FormField>
 
         <button
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1f4937] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#163829] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3.5 text-sm font-semibold text-ivory transition hover:bg-tomato disabled:cursor-not-allowed disabled:opacity-60"
           disabled={isLoading}
           type="submit"
         >

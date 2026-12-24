@@ -12,48 +12,62 @@ export default function DashboardLayout() {
   const { profile, roles, user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <div className="min-h-screen bg-ivory text-ink">
+      <header className="sticky top-0 z-40 px-3 pt-3 md:px-10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 rounded-3xl border border-white bg-ivory/85 px-5 py-3 shadow-lg backdrop-blur-xl md:px-6">
           <NavLink
+            className="font-display text-2xl font-extrabold tracking-tight text-ink"
             to="/"
-            className="text-lg font-bold tracking-tight text-brand-900"
           >
-            FoodShare Pakistan
+            Food<span className="text-tomato">Share</span>
           </NavLink>
           <nav
             aria-label="Dashboard navigation"
-            className="flex flex-wrap items-center gap-4"
+            className="flex flex-wrap items-center gap-4 md:gap-6"
           >
+            <NavLink
+              className={({ isActive }) =>
+                `text-sm font-semibold transition ${
+                  isActive ? "text-tomato" : "text-ink hover:text-tomato"
+                }`
+              }
+              to="/donations"
+            >
+              Browse food
+            </NavLink>
             {dashboardLinks
               .filter((link) => roles.includes(link.role))
               .map((link) => (
                 <NavLink
-                  key={link.to}
-                  to={link.to}
                   className={({ isActive }) =>
-                    `text-sm font-medium ${
-                      isActive ? "text-brand-700" : "text-slate-600"
+                    `text-sm font-semibold transition ${
+                      isActive ? "text-tomato" : "text-ink hover:text-tomato"
                     }`
                   }
+                  key={link.to}
+                  to={link.to}
                 >
                   {link.label}
                 </NavLink>
               ))}
             <NavLink
+              className={({ isActive }) =>
+                `text-sm font-semibold transition ${
+                  isActive ? "text-tomato" : "text-ink hover:text-tomato"
+                }`
+              }
               to="/profile"
-              className="text-sm font-medium text-slate-600 hover:text-brand-700"
             >
               Profile
             </NavLink>
-            <span className="hidden text-sm text-slate-500 lg:inline">
+            <span className="hidden rounded-full bg-butter px-3 py-1 text-xs font-semibold text-ink lg:inline">
               {profile?.full_name ?? user?.email}
             </span>
-            <SignOutButton className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60" />
+            <SignOutButton className="rounded-full border border-ink/20 bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:bg-peach disabled:opacity-60" />
           </nav>
         </div>
       </header>
-      <main>
+      <main className="pb-16 pt-6">
         <Outlet />
       </main>
     </div>

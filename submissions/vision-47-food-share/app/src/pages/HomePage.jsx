@@ -1,431 +1,924 @@
-import { Link } from "react-router-dom";
-import Icon from "../components/common/Icon.jsx";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import {
+  ArrowRight,
+  Clock,
+  HandHeart,
+  MapPin,
+  Store,
+  Users,
+  Utensils,
+} from "lucide-react";
+import {
+  Burst,
+  Count,
+  Magnetic,
+  Photo,
+} from "../components/common/MotionPrimitives.jsx";
+import { formatDonationCategory } from "../components/donations/DonationCard.jsx";
+import { listAvailableDonations } from "../services/donationService.js";
+import { createDonationImageUrl } from "../services/donationImageService.js";
+import {
+  getPickupUrgency,
+  isDonationEligibleAt,
+  sortDonationsByUrgency,
+} from "../utils/donationPriority.js";
 
-const steps = [
+const categoryOptions = [
+  ["", "All"],
+  ["prepared_meals", "Prepared Meals"],
+  ["bakery", "Bakery"],
+  ["fresh_produce", "Fruits & Vegetables"],
+  ["pantry_staples", "Pantry Staples"],
+  ["other", "Other"],
+];
+
+const tones = ["bg-butter", "bg-peach", "bg-lime", "bg-ivory border border-ink/15"];
+
+const journeySteps = [
   {
-    number: "01",
-    icon: "basket",
-    title: "Share what you have",
-    description:
-      "A donor adds a simple listing with food details, quantity, pickup area, and a collection deadline.",
+    icon: Utensils,
+    title: "Surplus Food",
+    text: "A kitchen, bakery, shop, or home has good food left over.",
   },
   {
-    number: "02",
-    icon: "pin",
-    title: "Find a nearby match",
-    description:
-      "A community kitchen or receiver can discover available food and request what they can use.",
+    icon: Store,
+    title: "Donor",
+    text: "The donor lists it with quantity, safety disclosures, and a pickup deadline.",
   },
   {
-    number: "03",
-    icon: "check",
-    title: "Coordinate with care",
-    description:
-      "Both sides confirm the handover details and arrange a timely pickup directly.",
+    icon: MapPin,
+    title: "FoodShare",
+    text: "The listing appears to nearby receivers with coarse public map markers.",
+  },
+  {
+    icon: HandHeart,
+    title: "Recipient",
+    text: "A community kitchen or charity requests an amount and confirms handover.",
+  },
+  {
+    icon: Users,
+    title: "Less Food Waste",
+    text: "Both parties confirm collection so good food gets served instead of wasted.",
   },
 ];
 
-const categories = [
+const roleCards = [
   {
-    icon: "plate",
-    title: "Prepared meals",
-    description: "Freshly prepared food, ready to be shared.",
-    tone: "bg-[#f3e8d8] text-[#7b5536]",
-  },
-  {
-    icon: "produce",
-    title: "Fresh produce",
-    description: "Fruit and vegetables with more to give.",
-    tone: "bg-[#e6eedb] text-[#42663d]",
-  },
-  {
-    icon: "bread",
-    title: "Bakery",
-    description: "Bread and baked goods for a second home.",
-    tone: "bg-[#f5ecd1] text-[#82682a]",
-  },
-  {
-    icon: "basket",
-    title: "Pantry staples",
-    description: "Packaged essentials ready for a community table.",
-    tone: "bg-[#e4ece9] text-[#3d6657]",
-  },
-];
-
-const demoMetrics = [
-  { value: "1,240", label: "meals shared", icon: "plate" },
-  { value: "86", label: "community partners", icon: "people" },
-  { value: "18", label: "neighbourhoods reached", icon: "pin" },
-];
-
-const roles = [
-  {
-    icon: "leaf",
-    label: "For donors",
-    title: "Give good food another destination.",
+    icon: Store,
+    title: "Food Donors",
     description:
-      "Restaurants, grocers, caterers, and neighbours can share surplus food with clear details and a pickup window.",
-    points: [
-      "Post food and pickup information",
-      "Review requests in one place",
-      "Coordinate a confirmed handover",
-    ],
-    action: "I have food to share",
+      "Restaurants, bakeries, grocers, and households with safe surplus food to spare.",
+    cta: "Share food",
+    to: "/donor/donations/new",
+  },
+  {
+    icon: HandHeart,
+    title: "Food Recipients",
+    description:
+      "People and volunteer teams looking for available food donations near them.",
+    cta: "Find food",
+    to: "/donations",
+  },
+  {
+    icon: Users,
+    title: "NGOs and Organizations",
+    description:
+      "Shelters and community kitchens coordinating timely pickups for many.",
+    cta: "Join FoodShare",
     to: "/register",
-    className: "bg-[#e9efdf]",
-  },
-  {
-    icon: "heart",
-    label: "For receivers",
-    title: "Find food for your community.",
-    description:
-      "Community kitchens and local organizations can discover available listings and request food they can collect.",
-    points: [
-      "Browse what is available",
-      "Request a suitable donation",
-      "Plan a timely pickup",
-    ],
-    action: "I’m looking for food",
-    to: "/register",
-    className: "bg-[#f4eadb]",
   },
 ];
 
-function SectionEyebrow({ children, light = false }) {
+function Hero({ liveCount, topDonation }) {
+  const navigate = useNavigate();
+  const mx = useMotionValue(-500);
+  const my = useMotionValue(-500);
+  const { scrollY } = useScroll();
+  const lift = useTransform(scrollY, [0, 800], [0, -100]);
+  const glow = useTransform(
+    [mx, my],
+    ([a, b]) => `radial-gradient(450px at ${a}px ${b}px, rgba(255,255,255,0.8), transparent)`,
+  );
+
   return (
-    <p
-      className={`mb-4 text-xs font-bold uppercase tracking-[0.18em] ${
-        light ? "text-[#d7e9b4]" : "text-[#66814d]"
-      }`}
+    <section
+      className="relative grid min-h-screen items-center gap-10 overflow-hidden px-5 pb-20 pt-32 md:px-12 lg:grid-cols-[1.25fr_1fr]"
+      id="top"
+      onPointerMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        mx.set(event.clientX - rect.left);
+        my.set(event.clientY - rect.top);
+      }}
     >
-      {children}
-    </p>
+      {[
+        "bg-peach -left-20 -top-20",
+        "bg-butter right-0 top-1/3",
+        "bg-tomato/40 -bottom-32 left-1/3",
+      ].map((cls, index) => (
+        <motion.div
+          animate={{ x: [0, 60, 0], y: [0, -40, 0] }}
+          aria-hidden="true"
+          className={`pointer-events-none absolute h-[30rem] w-[30rem] rounded-full blur-3xl ${cls}`}
+          key={cls}
+          transition={{ duration: 12 + index * 3, repeat: Infinity }}
+        />
+      ))}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: glow }}
+      />
+
+      <div className="relative z-10">
+        <h1 className="font-display text-[15.5vw] font-extrabold leading-[0.88] tracking-tight text-ink sm:text-[13vw] lg:text-[7.8vw]">
+          {["Good Food.", "Shared", "Better."].map((line, index) => (
+            <span className="block overflow-hidden pb-2" key={line}>
+              <motion.span
+                animate={{ y: 0 }}
+                className={`block ${index ? "text-tomato" : ""}`}
+                initial={{ y: "110%" }}
+                transition={{ delay: index * 0.12, duration: 0.7 }}
+              >
+                {line}
+              </motion.span>
+            </span>
+          ))}
+        </h1>
+        <p className="my-7 max-w-md text-lg leading-relaxed text-ink/85">
+          Surplus food from Pakistan’s kitchens, bakeries, shops, and homes—matched
+          with community kitchens and organizations who can collect it on time.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Magnetic
+            className="bg-ink text-ivory hover:bg-tomato"
+            onClick={() => navigate("/donor/donations/new")}
+          >
+            Share Food
+          </Magnetic>
+          <Magnetic
+            className="bg-tomato text-white hover:bg-ink"
+            onClick={() => navigate("/donations")}
+          >
+            Discover Food
+          </Magnetic>
+        </div>
+      </div>
+
+      <motion.div
+        className="relative z-10 h-[26rem] sm:h-[32rem] md:h-[36rem]"
+        style={{ y: lift }}
+      >
+        <Photo
+          alt={
+            topDonation
+              ? topDonation.title
+              : "Warm bowl of authentic Pakistani chicken biryani on ivory linen"
+          }
+          className="absolute right-0 top-0 h-4/5 w-3/4 rounded-b-3xl rounded-t-full shadow-2xl"
+          src={topDonation?.imageUrl || "/images/hero-biryani.jpg"}
+        />
+        <motion.div
+          animate={{ y: [0, -18, 0], rotate: [-6, 0, -6] }}
+          className="absolute bottom-0 left-0 aspect-square w-1/2"
+          transition={{ duration: 6, repeat: Infinity }}
+        >
+          <motion.div
+            className="h-full w-full cursor-grab"
+            drag
+            dragSnapToOrigin
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ rotate: 180, scale: 1.1 }}
+          >
+            <Photo
+              alt="Freshly baked warm tandoori naan flatbreads on a ceramic plate"
+              className="pointer-events-none h-full w-full rounded-full border-8 border-ivory shadow-xl"
+              src="/images/hero-naan.jpg"
+            />
+          </motion.div>
+        </motion.div>
+        <div className="absolute bottom-8 right-4 rotate-3 rounded-2xl bg-lime p-4 font-semibold text-ink shadow-lg">
+          {topDonation ? (
+            <Link className="block hover:underline" to={`/donations/${topDonation.id}`}>
+              {topDonation.available_quantity} {topDonation.unit} in {topDonation.pickup_area}
+              <br />
+              <span className="text-sm font-normal">
+                {liveCount} live {liveCount === 1 ? "listing" : "listings"} available
+              </span>
+            </Link>
+          ) : (
+            <>
+              0 live listings right now
+              <br />
+              <span className="text-sm font-normal">Be the first to share food</span>
+            </>
+          )}
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+function Marquee() {
+  const text = "Good food. Shared better. Rescue a meal. Feed a neighbour. ";
+  return (
+    <div
+      aria-hidden="true"
+      className="-rotate-2 scale-105 overflow-hidden whitespace-nowrap bg-ink py-5 text-lime"
+    >
+      <motion.div
+        animate={{ x: ["0%", "-50%"] }}
+        className="inline-block font-display text-3xl font-extrabold md:text-4xl"
+        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+      >
+        {text.repeat(6)}
+      </motion.div>
+    </div>
+  );
+}
+
+function SwipeCard({ item, onSwipe, top, depth, now }) {
+  const x = useMotionValue(0);
+  const rotate = useTransform(x, [-200, 200], [-18, 18]);
+  const yes = useTransform(x, [20, 100], [0, 1]);
+  const no = useTransform(x, [-100, -20], [1, 0]);
+  const pickup = getPickupUrgency(item.pickup_deadline, now);
+
+  return (
+    <motion.div
+      animate={{ scale: 1 - depth * 0.06, y: depth * 22 }}
+      className="absolute inset-0 cursor-grab touch-pan-y overflow-hidden rounded-[2rem] bg-white text-ink shadow-2xl"
+      drag={top ? "x" : false}
+      dragConstraints={{ left: 0, right: 0 }}
+      dragElastic={0.9}
+      onDragEnd={(_, info) => {
+        if (Math.abs(info.offset.x) > 90) onSwipe(info.offset.x > 0);
+      }}
+      style={{ x, rotate, zIndex: 10 - depth }}
+    >
+      <Photo
+        alt={`Food image for ${item.title}`}
+        className="pointer-events-none h-2/3 w-full"
+        src={item.imageUrl}
+      />
+      <div className="space-y-1 p-4 text-left">
+        <span
+          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+            pickup.approaching ? "bg-tomato text-white" : "bg-lime text-ink"
+          }`}
+        >
+          <Clock className="h-3 w-3" />
+          {pickup.label} left
+        </span>
+        <h3 className="truncate font-display text-2xl font-extrabold">
+          {item.title}
+        </h3>
+        <p className="text-sm font-medium text-ink/75">
+          {item.available_quantity} {item.unit}, {item.pickup_area}
+        </p>
+      </div>
+      <motion.b
+        className="absolute left-4 top-6 -rotate-12 rounded-xl bg-lime px-4 py-2 font-display text-2xl font-extrabold text-ink"
+        style={{ opacity: yes }}
+      >
+        View
+      </motion.b>
+      <motion.b
+        className="absolute right-4 top-6 rotate-12 rounded-xl bg-ink px-4 py-2 font-display text-2xl font-extrabold text-white"
+        style={{ opacity: no }}
+      >
+        Skip
+      </motion.b>
+    </motion.div>
+  );
+}
+
+function SwipeDeck({ items, loading, error, onRetry, onOpenDonation, now }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (index >= items.length) {
+      setIndex(0);
+    }
+  }, [index, items.length]);
+
+  const deckCount = Math.min(3, items.length);
+  const swipe = (interested) => {
+    if (!items.length) return;
+    const current = items[index % items.length];
+    if (interested) {
+      onOpenDonation(current);
+      return;
+    }
+    setIndex((currentIdx) => (currentIdx + 1) % items.length);
+  };
+
+  return (
+    <section className="overflow-hidden bg-peach px-5 py-24 text-center md:px-12">
+      <h2 className="mb-4 font-display text-5xl font-extrabold leading-[0.95] tracking-tight text-ink md:text-7xl">
+        Swipe to rescue.
+      </h2>
+      <p className="mb-10 text-lg text-ink/80">
+        {items.length > 0
+          ? "Live surplus food listings. Swipe right to open details and request, left to skip."
+          : "Only real, active donations appear here — no placeholder food listings."}
+      </p>
+
+      {loading ? (
+        <div
+          className="mx-auto max-w-md rounded-[2rem] bg-white/80 p-10 text-sm font-semibold text-ink/75 shadow-lg"
+          role="status"
+        >
+          Loading live donations…
+        </div>
+      ) : error ? (
+        <div
+          className="mx-auto max-w-md rounded-[2rem] bg-white p-8 text-ink shadow-lg"
+          role="alert"
+        >
+          <p className="font-semibold">Could not load live donations.</p>
+          <p className="mt-2 text-sm text-ink/70">{error}</p>
+          <button
+            className="mt-5 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-ivory transition hover:bg-tomato"
+            onClick={onRetry}
+            type="button"
+          >
+            Try again
+          </button>
+        </div>
+      ) : items.length === 0 ? (
+        <div className="mx-auto max-w-md rounded-[2rem] border-2 border-dashed border-ink/25 bg-ivory/80 p-10 text-center">
+          <p className="font-display text-2xl font-extrabold text-ink">
+            No live donations right now
+          </p>
+          <p className="mt-2 text-sm text-ink/75">
+            When donors publish food, it will appear right here to swipe and request.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link
+              className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-ivory transition hover:bg-tomato"
+              to="/donor/donations/new"
+            >
+              Share food
+            </Link>
+            <Link
+              className="rounded-full border border-ink bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-butter"
+              to="/donations"
+            >
+              Open map & list
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="relative mx-auto mb-20 h-96 w-full max-w-xs">
+            {Array.from({ length: deckCount }, (_, depth) => {
+              const item = items[(index + depth) % items.length];
+              return (
+                <SwipeCard
+                  depth={depth}
+                  item={item}
+                  key={`${item.id}-${index + depth}`}
+                  now={now}
+                  onSwipe={swipe}
+                  top={depth === 0}
+                />
+              );
+            })}
+          </div>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Magnetic className="bg-ink text-white" onClick={() => swipe(false)}>
+              Skip
+            </Magnetic>
+            <Magnetic className="bg-tomato text-white" onClick={() => swipe(true)}>
+              View & request
+            </Magnetic>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+function LiveDiscover({ items, loading, error, onRetry, now }) {
+  const [selectedCat, setSelectedCat] = useState("");
+  const [query, setQuery] = useState("");
+
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return items.filter(
+      (item) =>
+        (!selectedCat || item.category === selectedCat) &&
+        (!q ||
+          `${item.title} ${item.pickup_area}`
+            .toLowerCase()
+            .includes(q)),
+    );
+  }, [items, query, selectedCat]);
+
+  return (
+    <section className="scroll-mt-10 px-5 py-24 md:px-12" id="discover">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2 className="mb-4 font-display text-5xl font-extrabold leading-[0.95] tracking-tight text-ink md:text-7xl">
+              Food looking for
+              <br />a table.
+            </h2>
+            <p className="max-w-lg text-ink/75">
+              Live active donations sorted by pickup urgency. Exact pickup
+              locations stay private until a request is accepted.
+            </p>
+          </div>
+          <Link
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-ivory transition hover:bg-tomato"
+            to="/donations"
+          >
+            Open map & full list <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <input
+          aria-label="Search live food or pickup area"
+          className="mb-4 w-full max-w-md rounded-xl border border-ink/20 bg-white p-3 text-ink"
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search food or pickup area"
+          value={query}
+        />
+
+        <div className="mb-8 flex flex-wrap gap-2">
+          {categoryOptions.map(([value, label]) => (
+            <button
+              aria-pressed={selectedCat === value}
+              className={`rounded-full border border-ink px-5 py-2 text-sm font-semibold transition ${
+                selectedCat === value
+                  ? "bg-ink text-ivory"
+                  : "bg-ivory text-ink hover:bg-butter"
+              }`}
+              key={value || "all"}
+              onClick={() => setSelectedCat(value)}
+              type="button"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {loading ? (
+          <p
+            className="rounded-[2rem] border border-ink/10 bg-white p-8 text-sm font-medium text-ink/75"
+            role="status"
+          >
+            Loading available donations…
+          </p>
+        ) : error ? (
+          <div
+            className="rounded-[2rem] border border-tomato bg-peach/40 p-6 text-sm text-ink"
+            role="alert"
+          >
+            <p className="font-semibold">{error}</p>
+            <button
+              className="mt-4 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-ivory"
+              onClick={onRetry}
+              type="button"
+            >
+              Try again
+            </button>
+          </div>
+        ) : shown.length === 0 ? (
+          <div className="rounded-[2rem] border-2 border-dashed border-ink/20 bg-white p-10 text-center">
+            <p className="font-display text-2xl font-extrabold text-ink">
+              {items.length > 0
+                ? "No live donations match these filters"
+                : "No live donations available right now"}
+            </p>
+            <p className="mt-2 text-sm text-ink/70">
+              {items.length > 0
+                ? "Try clearing your search or choosing another category."
+                : "Check back soon or publish a surplus-food listing if you have food to share."}
+            </p>
+            {items.length === 0 ? (
+              <Link
+                className="mt-5 inline-flex rounded-full bg-tomato px-6 py-3 text-sm font-semibold text-white transition hover:bg-ink"
+                to="/donor/donations/new"
+              >
+                Share food
+              </Link>
+            ) : null}
+          </div>
+        ) : (
+          <motion.div className="grid gap-6 md:grid-cols-2" layout>
+            <AnimatePresence>
+              {shown.map((item) => {
+                const pickup = getPickupUrgency(item.pickup_deadline, now);
+                return (
+                  <motion.article
+                    animate={{ opacity: 1 }}
+                    className={`grid overflow-hidden rounded-[2rem] border bg-white shadow-sm sm:grid-cols-2 ${
+                      pickup.approaching
+                        ? "border-tomato ring-2 ring-tomato/30"
+                        : "border-ink/10"
+                    }`}
+                    exit={{ opacity: 0 }}
+                    initial={{ opacity: 0 }}
+                    key={item.id}
+                    layout
+                    whileHover={{ y: -6, rotate: -0.5 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <Photo
+                      alt={`Food image for ${item.title}`}
+                      className="min-h-56"
+                      src={item.imageUrl}
+                    />
+                    <div className="flex flex-col justify-between gap-4 p-6">
+                      <div className="space-y-2.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-block rounded-full bg-butter px-3 py-1 text-xs font-semibold text-ink">
+                            {formatDonationCategory(item.category)}
+                          </span>
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                              pickup.approaching
+                                ? "bg-tomato text-white"
+                                : "bg-lime text-ink"
+                            }`}
+                          >
+                            <Clock className="h-3 w-3" />
+                            {pickup.label} left
+                          </span>
+                        </div>
+                        <h3 className="font-display text-3xl font-extrabold text-ink">
+                          {item.title}
+                        </h3>
+                        <p className="font-semibold text-tomato">
+                          {item.available_quantity} {item.unit} available
+                        </p>
+                        <p className="flex items-center gap-2 text-sm text-ink/80">
+                          <MapPin className="h-4 w-4 shrink-0 text-tomato" />
+                          {item.pickup_area}
+                        </p>
+                      </div>
+                      <Link
+                        className="inline-flex w-fit items-center justify-center rounded-full bg-tomato px-6 py-3 text-sm font-semibold text-white transition hover:bg-ink"
+                        to={`/donations/${item.id}`}
+                      >
+                        View details
+                      </Link>
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </AnimatePresence>
+          </motion.div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function ShareCallout() {
+  return (
+    <section className="bg-tomato px-5 py-24 text-white md:px-12" id="share">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <h2 className="mb-6 font-display text-5xl font-extrabold leading-[0.95] tracking-tight md:text-7xl">
+            Cooked too much?
+            <br />
+            Pass it on.
+          </h2>
+          <p className="max-w-md text-lg leading-relaxed text-white/90">
+            Publish surplus food in minutes with quantity, pickup deadline,
+            allergen and storage disclosures, and a single pickup pin.
+          </p>
+        </div>
+        <div className="rounded-[2rem] bg-white/15 p-8 backdrop-blur-sm">
+          <ul className="space-y-4 text-base font-semibold">
+            <li className="flex items-center gap-3">
+              <span className="h-3 w-3 rounded-full bg-lime" />
+              Exact pickup address stays private until a request is accepted
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="h-3 w-3 rounded-full bg-butter" />
+              Draft, publish, edit, or cancel listings anytime
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="h-3 w-3 rounded-full bg-peach" />
+              Two-party confirmation keeps pickup records honest
+            </li>
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              className="inline-flex items-center gap-2 rounded-full bg-lime px-7 py-4 text-sm font-semibold text-ink transition hover:bg-butter"
+              to="/donor/donations/new"
+            >
+              List a donation <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              className="inline-flex items-center rounded-full border-2 border-white px-7 py-4 text-sm font-semibold text-white transition hover:bg-white hover:text-tomato"
+              to="/register"
+            >
+              Create donor account
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Journey() {
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    if (!playing) return undefined;
+    const timer = setInterval(
+      () => setActive((value) => (value + 1) % journeySteps.length),
+      2800,
+    );
+    return () => clearInterval(timer);
+  }, [playing]);
+
+  const select = (nextIndex) => {
+    setPlaying(false);
+    setActive((nextIndex + journeySteps.length) % journeySteps.length);
+  };
+
+  const step = journeySteps[active];
+  const StepIcon = step.icon;
+
+  return (
+    <section
+      className="scroll-mt-10 overflow-hidden bg-butter px-5 py-24 md:px-12"
+      id="journey"
+    >
+      <div className="mx-auto max-w-5xl">
+        <h2 className="mb-10 font-display text-5xl font-extrabold leading-[0.95] tracking-tight text-ink md:text-7xl">
+          From spare to shared.
+        </h2>
+
+        <div className="relative mb-10 flex justify-between">
+          <div className="absolute inset-x-6 top-1/2 -mt-1 h-2 rounded bg-white">
+            <motion.div
+              animate={{ width: `${active * 25}%` }}
+              className="h-full rounded bg-tomato"
+            />
+          </div>
+          {journeySteps.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.button
+                animate={{ scale: active === idx ? 1.25 : 1 }}
+                aria-label={item.title}
+                aria-pressed={active === idx}
+                className={`relative grid h-12 w-12 place-items-center rounded-full border-4 border-white md:h-20 md:w-20 ${
+                  idx <= active ? "bg-tomato text-white" : "bg-ivory text-ink"
+                }`}
+                key={item.title}
+                onClick={() => select(idx)}
+                type="button"
+                whileTap={{ scale: 0.85 }}
+              >
+                <Icon className="h-5 w-5 md:h-7 md:w-7" />
+              </motion.button>
+            );
+          })}
+        </div>
+
+        <motion.div
+          animate={{ opacity: 1, x: 0, rotate: 0 }}
+          className="mx-auto min-h-72 max-w-xl cursor-grab touch-pan-y rounded-[2rem] bg-ink p-8 text-center text-ivory shadow-xl"
+          drag="x"
+          dragSnapToOrigin
+          initial={{ opacity: 0, x: 70, rotate: 3 }}
+          key={active}
+          onDragEnd={(_, info) => {
+            if (Math.abs(info.offset.x) > 60) {
+              select(active + (info.offset.x < 0 ? 1 : -1));
+            }
+          }}
+        >
+          <motion.div
+            animate={{ y: [0, -12, 0], rotate: [-6, 6, -6] }}
+            className="inline-block text-lime"
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            <StepIcon size={72} />
+          </motion.div>
+          <h3 className="my-3 font-display text-4xl font-extrabold">{step.title}</h3>
+          <p className="text-lg text-ivory/85">{step.text}</p>
+        </motion.div>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Magnetic className="bg-ivory text-ink" onClick={() => select(active - 1)}>
+            Back
+          </Magnetic>
+          <Magnetic
+            className="bg-ink text-ivory"
+            onClick={() => setPlaying((current) => !current)}
+          >
+            {playing ? "Pause" : "Play"}
+          </Magnetic>
+          <Magnetic
+            className="bg-tomato text-white"
+            onClick={() => select(active + 1)}
+          >
+            Next step
+          </Magnetic>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Impact({ items, loading, error }) {
+  const stats = useMemo(() => {
+    const activeListings = items.length;
+    const totalAvailableUnits = Math.round(
+      items.reduce((sum, item) => sum + Number(item.available_quantity || 0), 0),
+    );
+    const uniqueAreas = new Set(
+      items.map((item) => (item.pickup_area || "").trim().toLowerCase()).filter(Boolean),
+    ).size;
+    const uniqueCategories = new Set(
+      items.map((item) => item.category).filter(Boolean),
+    ).size;
+
+    return [
+      { value: activeListings, label: "active donations right now", color: "text-lime" },
+      { value: totalAvailableUnits, label: "units currently available", color: "text-peach" },
+      { value: uniqueAreas, label: "pickup areas covered", color: "text-butter" },
+      { value: uniqueCategories, label: "food categories active", color: "text-tomato" },
+    ];
+  }, [items]);
+
+  return (
+    <section
+      className="scroll-mt-10 bg-ink px-5 py-24 text-ivory md:px-12"
+      id="impact"
+    >
+      <div className="mx-auto max-w-7xl">
+        <h2 className="mb-4 font-display text-5xl font-extrabold leading-[0.95] tracking-tight md:text-7xl">
+          Impact, live.
+        </h2>
+        <p className="mb-10 text-ivory/75">
+          {loading
+            ? "Loading live counts from active donations…"
+            : error
+              ? "Live counts are temporarily unavailable."
+              : "Real-time counts calculated directly from currently active published donations."}
+        </p>
+        <div className="grid gap-x-16 md:grid-cols-2">
+          {stats.map((stat) => (
+            <div className="border-t border-white/20 py-8" key={stat.label}>
+              <p
+                className={`font-display text-7xl font-extrabold md:text-9xl ${stat.color}`}
+              >
+                {loading || error ? "—" : <Count to={stat.value} />}
+              </p>
+              <p className="text-xl text-ivory/85">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Roles() {
+  const [selected, setSelected] = useState(0);
+
+  return (
+    <section className="scroll-mt-10 px-5 py-24 md:px-12" id="roles">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="mb-10 font-display text-5xl font-extrabold leading-[0.95] tracking-tight text-ink md:text-7xl">
+          Where do you
+          <br />
+          come in?
+        </h2>
+        <div className="flex flex-col gap-4 md:flex-row">
+          {roleCards.map((role, index) => {
+            const Icon = role.icon;
+            return (
+              <motion.div
+                className={`flex min-h-72 cursor-pointer flex-col justify-between gap-6 rounded-[2rem] p-8 ${tones[index]} ${
+                  selected === index ? "md:flex-[2]" : "md:flex-1"
+                }`}
+                key={role.title}
+                layout
+                onClick={() => setSelected(index)}
+                onFocus={() => setSelected(index)}
+                onPointerEnter={() => setSelected(index)}
+              >
+                <Icon className="h-12 w-12 text-ink" />
+                <div>
+                  <h3 className="mb-2 font-display text-3xl font-extrabold text-ink">
+                    {role.title}
+                  </h3>
+                  <p className="mb-5 text-ink/80">{role.description}</p>
+                  <Link
+                    className="inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-ivory transition hover:bg-tomato"
+                    to={role.to}
+                  >
+                    {role.cta}
+                  </Link>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }
 
 export default function HomePage() {
+  const navigate = useNavigate();
+  const [donations, setDonations] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [now, setNow] = useState(() => Date.now());
+  const [burstCount, setBurstCount] = useState(0);
+
+  const loadLiveDonations = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const records = await listAvailableDonations();
+      const withImages = await Promise.all(
+        records.map(async (donation) => {
+          try {
+            return {
+              ...donation,
+              imageUrl: await createDonationImageUrl(donation.image_path),
+            };
+          } catch {
+            return { ...donation, imageUrl: "" };
+          }
+        }),
+      );
+      setDonations(withImages);
+    } catch (loadError) {
+      setError(loadError.message || "Could not load available donations.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadLiveDonations();
+  }, [loadLiveDonations]);
+
+  useEffect(() => {
+    const timerId = window.setInterval(() => setNow(Date.now()), 15_000);
+    return () => window.clearInterval(timerId);
+  }, []);
+
+  const liveDonations = useMemo(
+    () =>
+      sortDonationsByUrgency(
+        donations.filter((donation) => isDonationEligibleAt(donation, now)),
+      ),
+    [donations, now],
+  );
+
+  const handleOpenDonation = (item) => {
+    setBurstCount((count) => count + 1);
+    navigate(`/donations/${item.id}`);
+  };
+
   return (
     <>
-      <section className="overflow-hidden bg-[#f7f5ee]">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:pb-24 lg:pt-20">
-          <div className="relative z-10">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#d9e1d2] bg-white/70 px-4 py-2 text-sm font-medium text-[#45634d]">
-              <span className="h-2 w-2 rounded-full bg-[#82a75a]" />
-              A community-powered food rescue idea
-            </div>
-            <h1 className="max-w-2xl text-[2.85rem] font-semibold leading-[1.08] tracking-[-0.055em] text-[#193a2d] sm:text-6xl lg:text-[4.35rem]">
-              Good food belongs{" "}
-              <span className="font-serif font-medium italic text-[#718a50]">
-                on the table.
-              </span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-[#59675d]">
-              FoodShare brings people with surplus food closer to the
-              community kitchens and organizations ready to share it.
-            </p>
-            <p className="mt-3 text-sm font-semibold tracking-wide text-[#365544]">
-              Share Food. Spread Hope.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                className="inline-flex items-center gap-2 rounded-full bg-[#1f4937] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#163829]"
-                to="/register"
-              >
-                Become a food partner <Icon name="arrow" className="h-4 w-4" />
-              </Link>
-              <a
-                className="inline-flex items-center gap-2 rounded-full border border-[#cbd6c8] bg-white/70 px-6 py-3.5 text-sm font-semibold text-[#294b39] transition hover:bg-white"
-                href="#how-it-works"
-              >
-                Explore the idea
-              </a>
-            </div>
-            <div className="mt-8 flex items-center gap-3 text-sm text-[#66736a]">
-              <span className="flex -space-x-2" aria-hidden="true">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#f7f5ee] bg-[#dce8ca] text-[#42613b]">
-                  <Icon name="leaf" className="h-4 w-4" />
-                </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#f7f5ee] bg-[#f1dfc5] text-[#805a3b]">
-                  <Icon name="people" className="h-4 w-4" />
-                </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#f7f5ee] bg-[#d8e6e2] text-[#3d6657]">
-                  <Icon name="heart" className="h-4 w-4" />
-                </span>
-              </span>
-              Built around community, trust, and care
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-[590px] lg:ml-auto">
-            <div className="absolute -right-5 -top-5 h-28 w-28 rounded-full border border-[#cdd9bd] sm:-right-8 sm:-top-8 sm:h-40 sm:w-40" />
-            <div className="absolute -bottom-6 -left-5 h-36 w-36 rounded-full bg-[#e8eddd] sm:-bottom-8 sm:-left-8 sm:h-48 sm:w-48" />
-            <div className="relative overflow-hidden rounded-[2rem] bg-[#d5dfcc] shadow-[0_28px_70px_-35px_rgba(27,56,40,0.42)]">
-              <img
-                alt="A colorful, freshly prepared meal ready to be shared."
-                className="h-[390px] w-full object-cover sm:h-[500px]"
-                fetchPriority="high"
-                src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=85"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#17382b]/55 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-7 sm:left-7 sm:right-7">
-                <div className="max-w-xs text-white">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
-                    A little more connection
-                  </p>
-                  <p className="mt-2 text-xl font-semibold leading-snug sm:text-2xl">
-                    From extra food to shared possibility.
-                  </p>
-                </div>
-                <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#1f4937] sm:flex">
-                  <Icon name="heart" className="h-5 w-5" />
-                </span>
-              </div>
-            </div>
-            <div className="absolute -left-2 top-7 flex items-center gap-3 rounded-2xl border border-white/80 bg-white px-4 py-3 shadow-lg sm:-left-9 sm:top-12">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf3e6] text-[#507345]">
-                <Icon name="spark" />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-[#213d2e]">
-                  Shared with care
-                </span>
-                <span className="block text-xs text-[#748075]">
-                  People first, always
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="impact-title"
-        className="scroll-mt-24 border-y border-[#ece9df] bg-white"
-        id="impact"
-      >
-        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14">
-          <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <SectionEyebrow>Imagine the possibility</SectionEyebrow>
-              <h2
-                className="text-2xl font-semibold tracking-[-0.04em] text-[#193a2d] sm:text-3xl"
-                id="impact-title"
-              >
-                Small acts can add up.
-              </h2>
-            </div>
-            <p className="w-fit rounded-full bg-[#f5f0e2] px-3 py-1.5 text-xs font-semibold text-[#725d31]">
-              Illustrative demo data · Not live results
-            </p>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {demoMetrics.map((metric) => (
-              <div
-                className="flex items-center gap-4 rounded-2xl bg-[#f8f8f4] px-5 py-5"
-                key={metric.label}
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e8efdf] text-[#567448]">
-                  <Icon name={metric.icon} />
-                </span>
-                <div>
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-2xl font-semibold tracking-tight text-[#193a2d]">
-                      {metric.value}
-                    </span>
-                    <span className="text-xs font-semibold uppercase tracking-wide text-[#869083]">
-                      demo
-                    </span>
-                  </div>
-                  <p className="text-sm text-[#637065]">{metric.label}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-xs leading-5 text-[#838b80]">
-            Sample figures show how future platform impact might be presented;
-            they do not represent actual donations, users, or beneficiaries.
-          </p>
-        </div>
-      </section>
-
-      <section
-        className="scroll-mt-24 bg-[#fbfaf6] px-5 py-20 sm:px-8 sm:py-24"
-        id="how-it-works"
-      >
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <SectionEyebrow>A clearer way to share</SectionEyebrow>
-            <h2 className="text-3xl font-semibold tracking-[-0.05em] text-[#193a2d] sm:text-4xl">
-              Three steps. One more seat at the table.
-            </h2>
-            <p className="mt-4 leading-7 text-[#69756b]">
-              Good coordination helps a willing donor and a local organization
-              find each other at the right time.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {steps.map((step) => (
-              <article
-                className="relative rounded-3xl border border-[#e6e8df] bg-white p-7 sm:p-8"
-                key={step.number}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eaf0e2] text-[#4f7043]">
-                    <Icon name={step.icon} className="h-6 w-6" />
-                  </span>
-                  <span className="font-serif text-3xl italic text-[#c2cbb8]">
-                    {step.number}
-                  </span>
-                </div>
-                <h3 className="mt-7 text-xl font-semibold tracking-tight text-[#1d3d2e]">
-                  {step.title}
-                </h3>
-                <p className="mt-3 leading-7 text-[#6b776e]">
-                  {step.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="scroll-mt-24 bg-[#f0eee5] px-5 py-20 sm:px-8 sm:py-24"
-        id="food-categories"
-      >
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-          <div>
-            <SectionEyebrow>Everyday food, shared thoughtfully</SectionEyebrow>
-            <h2 className="max-w-lg text-3xl font-semibold tracking-[-0.05em] text-[#193a2d] sm:text-4xl">
-              There’s more than one way to fill a table.
-            </h2>
-            <p className="mt-5 max-w-lg leading-7 text-[#647167]">
-              Different communities need different things. FoodShare is
-              designed to make it easier to describe what is available so
-              people can decide what works for them.
-            </p>
-            <Link
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#315d3f] hover:text-[#17382b]"
-              to="/donations"
-            >
-              Explore available food <Icon name="arrow" className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {categories.map((category) => (
-              <article
-                className="flex gap-4 rounded-2xl border border-black/[0.04] bg-white p-5 sm:p-6"
-                key={category.title}
-              >
-                <span
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${category.tone}`}
-                >
-                  <Icon name={category.icon} className="h-6 w-6" />
-                </span>
-                <div>
-                  <h3 className="font-semibold text-[#253e30]">
-                    {category.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-6 text-[#748075]">
-                    {category.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="scroll-mt-24 bg-white px-5 py-20 sm:px-8 sm:py-24"
-        id="our-community"
-      >
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <SectionEyebrow>There’s room for everyone</SectionEyebrow>
-            <h2 className="text-3xl font-semibold tracking-[-0.05em] text-[#193a2d] sm:text-4xl">
-              One community, two ways to help.
-            </h2>
-            <p className="mt-4 leading-7 text-[#69756b]">
-              Whether you have food to give or people to serve, a thoughtful
-              handover starts with a simple connection.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-5 lg:grid-cols-2">
-            {roles.map((role) => (
-              <article
-                className={`rounded-[1.75rem] p-7 sm:p-9 ${role.className}`}
-                key={role.label}
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 text-[#355b3d]">
-                  <Icon name={role.icon} className="h-6 w-6" />
-                </span>
-                <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-[#6a7d57]">
-                  {role.label}
-                </p>
-                <h3 className="mt-2 max-w-md text-2xl font-semibold tracking-[-0.04em] text-[#1d3d2e] sm:text-3xl">
-                  {role.title}
-                </h3>
-                <p className="mt-4 max-w-xl leading-7 text-[#58675c]">
-                  {role.description}
-                </p>
-                <ul className="mt-6 space-y-3">
-                  {role.points.map((point) => (
-                    <li
-                      className="flex items-center gap-3 text-sm font-medium text-[#385543]"
-                      key={point}
-                    >
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/80">
-                        <Icon name="check" className="h-3.5 w-3.5" />
-                      </span>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#1f4937] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#163829]"
-                  to={role.to}
-                >
-                  {role.action} <Icon name="arrow" className="h-4 w-4" />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#1c4433] px-7 py-12 sm:px-12 sm:py-16 lg:px-16">
-          <div className="absolute -right-20 -top-28 h-80 w-80 rounded-full border border-white/10" />
-          <div className="absolute -right-4 -top-12 h-52 w-52 rounded-full border border-white/10" />
-          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <SectionEyebrow light>A better kind of abundance</SectionEyebrow>
-              <h2 className="text-3xl font-semibold tracking-[-0.05em] text-white sm:text-4xl lg:text-5xl">
-                Let’s make sharing the easiest part.
-              </h2>
-              <p className="mt-5 max-w-xl leading-7 text-white/75">
-                Join a growing idea built on practical coordination, local
-                relationships, and care for food and one another.
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <Link
-                className="inline-flex items-center gap-2 rounded-full bg-[#e2f0c5] px-5 py-3.5 text-sm font-semibold text-[#1b3c2b] transition hover:bg-white"
-                to="/register"
-              >
-                Get started <Icon name="arrow" className="h-4 w-4" />
-              </Link>
-              <Link
-                className="inline-flex items-center rounded-full border border-white/30 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
-                to="/login"
-              >
-                Sign in
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Burst trigger={burstCount} />
+      <Hero liveCount={liveDonations.length} topDonation={liveDonations[0] || null} />
+      <Marquee />
+      <SwipeDeck
+        error={error}
+        items={liveDonations}
+        loading={loading}
+        now={now}
+        onOpenDonation={handleOpenDonation}
+        onRetry={() => void loadLiveDonations()}
+      />
+      <LiveDiscover
+        error={error}
+        items={liveDonations}
+        loading={loading}
+        now={now}
+        onRetry={() => void loadLiveDonations()}
+      />
+      <ShareCallout />
+      <Journey />
+      <Impact error={error} items={liveDonations} loading={loading} />
+      <Roles />
     </>
   );
 }

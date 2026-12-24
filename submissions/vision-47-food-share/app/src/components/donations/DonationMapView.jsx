@@ -25,6 +25,19 @@ export const OSM_TILE_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
 export const OSM_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
 
+const pinTones = ["bg-butter", "bg-peach", "bg-lime", "bg-ivory"];
+
+function createFoodPinIcon(index = 0) {
+  const tone = pinTones[index % pinTones.length];
+  return L.divIcon({
+    className: "",
+    iconSize: [36, 36],
+    iconAnchor: [18, 36],
+    popupAnchor: [0, -34],
+    html: `<div class="w-9 h-9 rounded-full rounded-br-none rotate-45 border-4 border-ink shadow-md ${tone}"></div>`,
+  });
+}
+
 function FitDonationMarkers({ positions }) {
   const map = useMap();
   const positionsKey = positions.map((point) => point.join(",")).join("|");
@@ -57,16 +70,21 @@ export function DonationLocationMap({
 
   return (
     <MapContainer
-      className={`w-full rounded-xl ${className}`}
+      className={`w-full rounded-[1.5rem] border border-ink/10 ${className}`}
       center={position}
       scrollWheelZoom={false}
       zoom={zoom}
     >
       <TileLayer attribution={OSM_ATTRIBUTION} url={OSM_TILE_URL} />
-      <Marker position={position}>
+      <Marker icon={createFoodPinIcon(0)} position={position}>
         <Popup>
           <strong>{title}</strong>
-          {pickupArea && <><br />{pickupArea}</>}
+          {pickupArea && (
+            <>
+              <br />
+              {pickupArea}
+            </>
+          )}
         </Popup>
       </Marker>
     </MapContainer>
@@ -83,15 +101,16 @@ export default function DonationMapView({ donations, className = "h-80" }) {
 
   return (
     <MapContainer
-      className={`w-full rounded-2xl ${className}`}
+      className={`w-full rounded-[2rem] ${className}`}
       center={center}
       scrollWheelZoom={false}
       zoom={positions.length ? 8 : 5}
     >
       <TileLayer attribution={OSM_ATTRIBUTION} url={OSM_TILE_URL} />
       <FitDonationMarkers positions={positions} />
-      {mappedDonations.map((donation) => (
+      {mappedDonations.map((donation, index) => (
         <Marker
+          icon={createFoodPinIcon(index)}
           key={donation.id}
           position={[Number(donation.latitude), Number(donation.longitude)]}
         >

@@ -127,26 +127,26 @@ export default function DonorDonationFormPage() {
   }
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
+    <section className="mx-auto max-w-4xl px-5 py-8 md:px-12 lg:py-12">
       <Link
-        className="text-sm font-semibold text-brand-700 hover:text-brand-900"
+        className="inline-flex items-center rounded-full border border-ink/15 bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:bg-butter"
         to="/donor/dashboard"
       >
         ← Back to donor dashboard
       </Link>
       <div className="mb-6 mt-5">
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand-700">
+        <p className="inline-flex rounded-full bg-lime px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-ink">
           Donor workspace
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
           {isEditing ? "Edit donation" : "Share a food donation"}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/75">
           Add clear food, storage and pickup details. Your exact pickup address stays private.
         </p>
       </div>
       {loadError ? (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-800" role="alert">
+        <div className="rounded-[1.5rem] border border-tomato bg-peach/40 p-5 text-sm font-semibold text-ink" role="alert">
           {loadError}
         </div>
       ) : (
