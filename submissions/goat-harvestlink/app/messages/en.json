@@ -1,0 +1,1410 @@
+{
+  "meta": {
+    "description": "Compare buyers by what the farmer keeps, then arrange storage and transport."
+  },
+  "common": {
+    "appName": "HarvestLink",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirmed": "Confirmed",
+    "estimate": "Estimate",
+    "language": "Language",
+    "menu": "Menu",
+    "more": "More",
+    "notifications": "Notifications",
+    "planned": "Planned",
+    "sample": "Sample",
+    "save": "Save",
+    "saved": "Saved",
+    "search": "Search",
+    "skipToContent": "Skip to content",
+    "tryAgain": "Try again",
+    "signOut": "Sign out",
+    "loading": "Loading",
+    "actions": "Actions",
+    "edit": "Edit",
+    "pages": "Pages",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "pageOf": "Page <n>{page}</n> of <n>{count}</n>",
+    "sampleBanner": "Demonstration data. Prices are not live market rates."
+  },
+  "money": {
+    "amount": "Rs <n>{value}</n>",
+    "rate": {
+      "kg": "Rs <n>{value}</n> per kg",
+      "maund": "Rs <n>{value}</n> per maund",
+      "tonne": "Rs <n>{value}</n> per tonne"
+    }
+  },
+  "quantity": {
+    "kg": "<n>{value}</n> kg",
+    "maund": "<n>{value}</n> maund",
+    "tonne": "<n>{value}</n> {count, plural, one {tonne} other {tonnes}}",
+    "conversion": "<from></from> = <to></to>"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "dashboard": "Dashboard",
+    "farmers": "Farmers",
+    "harvests": "Harvests",
+    "availableHarvests": "Available harvests",
+    "requirements": "Buyer requirements",
+    "myRequirements": "My requirements",
+    "matches": "Matches",
+    "storage": "Storage",
+    "vehicles": "Vehicles",
+    "shipments": "Shipments",
+    "network": "Supply network",
+    "organizations": "Organizations",
+    "referenceData": "Crops, towns and costs",
+    "settings": "Settings",
+    "auditLog": "Activity log"
+  },
+  "status": {
+    "organization": {
+      "pending": "Waiting for approval",
+      "approved": "Approved",
+      "suspended": "Suspended"
+    },
+    "lot": {
+      "draft": "Draft",
+      "available": "Available",
+      "withdrawn": "Withdrawn",
+      "sold": "Sold out"
+    },
+    "requirement": {
+      "open": "Open",
+      "paused": "Paused",
+      "closed": "Closed",
+      "expired": "Date passed"
+    },
+    "facility": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "match": {
+      "proposed": "Proposed",
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "declined": "Declined",
+      "cancelled": "Cancelled",
+      "delivery_failed": "Delivery failed"
+    },
+    "decision": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "declined": "Declined"
+    },
+    "allocation": {
+      "requested": "Requested",
+      "approved": "Approved",
+      "declined": "Declined",
+      "released": "Released",
+      "cancelled": "Cancelled"
+    },
+    "vehicle": {
+      "available": "Available",
+      "unavailable": "Not available"
+    },
+    "shipment": {
+      "pending": "Pending",
+      "assigned": "Assigned",
+      "in_transit": "In transit",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "reference": {
+      "active": "In use",
+      "inactive": "Switched off"
+    }
+  },
+  "landing": {
+    "title": "Sell where the farmer keeps the most",
+    "intro": "HarvestLink helps agricultural agents compare buyers by estimated net return: what is left after transport, storage and other costs. The farmer makes the final decision.",
+    "seeHow": "See how it works",
+    "example": {
+      "title": "The highest price is not always the best sale",
+      "lot": "Potato, Grade B, from Okara",
+      "faisalabad": "Buyer in Faisalabad",
+      "lahore": "Buyer in Lahore",
+      "multan": "Buyer in Multan",
+      "net": "Net to farmer",
+      "offer": "Offered price",
+      "transport": "Transport cost",
+      "storage": "Storage cost",
+      "other": "Other costs",
+      "best": "Best estimated return",
+      "highest": "Highest price, but the longest distance",
+      "note": "These buyers, prices and costs are invented to show the idea. They are not market data. Net return also allows for produce lost on the way."
+    },
+    "how": {
+      "title": "How it works",
+      "registerTitle": "Register the harvest",
+      "registerText": "The agent records the crop, quantity, grade and place. The farmer needs no phone and no account.",
+      "compareTitle": "Compare the buyers",
+      "compareText": "Buyers that fit are listed by estimated net return, with every cost shown.",
+      "decideTitle": "The farmer decides",
+      "decideText": "The agent explains the options. Nothing is sold until the farmer has said yes.",
+      "deliverTitle": "Arrange storage and transport",
+      "deliverText": "Cold storage and vehicles are booked in the same place, and the load is followed until it is delivered."
+    },
+    "who": {
+      "title": "Who it is for",
+      "agents": "Agricultural agents who sell on behalf of farmers",
+      "buyers": "Buyers who need a certain quantity and quality by a certain date",
+      "storage": "Storage owners with free space",
+      "transport": "Transporters looking for loads"
+    },
+    "footer": "Built by Team GOAT for Digital Pakistan.",
+    "createAccount": "Create account",
+    "signIn": "Sign in",
+    "eyebrow": "For farmers' agents, buyers, storage and transport",
+    "points": {
+      "compare": "Compare buyers by what the farmer really keeps",
+      "decide": "Nothing is sold until the farmer says yes",
+      "costs": "Storage and vehicles arranged in the same place"
+    },
+    "principles": {
+      "title": "Built around a fair decision",
+      "farmerTitle": "The farmer has the last word",
+      "farmerText": "A sale is confirmed only after the farmer's own answer is recorded.",
+      "costsTitle": "Every cost is shown",
+      "costsText": "Transport, storage, commission and expected loss are listed line by line, and estimates are marked as estimates.",
+      "privacyTitle": "The farmer's details stay private",
+      "privacyText": "Buyers never see the farmer's name, lowest price or net return."
+    }
+  },
+  "pages": {
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page does not exist, or you do not have access to it.",
+    "goHome": "Go to the home page",
+    "errorTitle": "Something went wrong",
+    "errorText": "The page could not be loaded. Check your connection and try again.",
+    "errorReference": "Reference: {id}",
+    "goToDashboard": "Go to the dashboard"
+  },
+  "roles": {
+    "admin": "Administrator",
+    "agent": "Agricultural agent",
+    "buyer": "Buyer",
+    "storage_provider": "Storage owner",
+    "transport_provider": "Transporter"
+  },
+  "auth": {
+    "fields": {
+      "fullName": "Your name",
+      "organizationName": "Business name",
+      "organizationHint": "If you work alone, write your own name.",
+      "town": "Town",
+      "chooseTown": "Choose a town",
+      "phone": "Phone number",
+      "phoneHint": "For example 0300 1234567",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password",
+      "passwordHint": "At least 10 characters"
+    },
+    "signUp": {
+      "title": "Create account",
+      "intro": "An administrator checks every new account before it can be used for business.",
+      "role": "What do you do?",
+      "roleText": {
+        "agent": "I sell harvests on behalf of farmers",
+        "buyer": "I buy produce for my business",
+        "storage_provider": "I have space to store produce",
+        "transport_provider": "I carry goods in my vehicles"
+      },
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "confirmTitle": "Check your email",
+      "confirmText": "Open the link we sent you to confirm your address. Then you can sign in."
+    },
+    "signIn": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "noAccount": "New to HarvestLink?"
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "intro": "Enter your email and we will send you a link to choose a new password.",
+      "submit": "Send link",
+      "sentTitle": "Check your email",
+      "sentText": "If this address has an account, a link is on its way.",
+      "unavailableTitle": "Password recovery is not available yet",
+      "unavailableText": "HarvestLink cannot send emails yet, so we cannot send you a link. If you remember your password, you can sign in."
+    },
+    "update": {
+      "title": "Choose a new password",
+      "submit": "Save password",
+      "done": "Your new password is saved.",
+      "signedOutTitle": "Sign in first",
+      "signedOutText": "To change your password, sign in or open the link from your email."
+    },
+    "linkExpired": {
+      "title": "This link no longer works",
+      "text": "It may be old or already used. Try to sign in, or ask for a new link."
+    }
+  },
+  "account": {
+    "pendingTitle": "Waiting for approval",
+    "pendingText": "Your account is ready. An administrator will check it. Until then you cannot publish anything or make a deal.",
+    "suspendedTitle": "Your account is suspended",
+    "suspendedText": "You can still see your own records, but you cannot change anything or make a deal.",
+    "organization": "Business",
+    "status": "Status",
+    "name": "Name",
+    "role": "Role"
+  },
+  "validation": {
+    "required": "Please fill this in.",
+    "invalid": "Please check this.",
+    "email": "Enter a full email address, such as name@example.com.",
+    "phone": "Enter a phone number with 10 to 15 digits.",
+    "nameLength": "Use 2 to 120 letters.",
+    "passwordLength": "Use at least 10 characters.",
+    "passwordTooLong": "This password is too long. Use a shorter one.",
+    "number": "Enter a number, such as 12.5.",
+    "wholeNumber": "Enter a whole number from 0 to 999.",
+    "percent": "Enter a number from 0 to 100.",
+    "positive": "Enter a number above 0. Very large numbers are not accepted.",
+    "notNegative": "Enter 0 or more. Very large numbers are not accepted.",
+    "atLeastOne": "Enter a number from 1 to 99.",
+    "latitude": "Enter a latitude from 23 to 38, inside Pakistan.",
+    "longitude": "Enter a longitude from 60 to 78, inside Pakistan.",
+    "latinName": "Write this name in English letters.",
+    "duplicate": "This name is already in the list.",
+    "tooLong": "This text is too long. Shorten it.",
+    "date": "Choose a date within one year of today.",
+    "dayPast": "Choose today or a later day.",
+    "deadlineBeforeStart": "The last date cannot be before the first date.",
+    "minLotTooLarge": "This cannot be more than the quantity needed.",
+    "chooseAnswer": "Choose what the farmer said.",
+    "externalTooLarge": "This cannot be more than the total capacity.",
+    "chooseCrops": "Choose at least one crop.",
+    "dayAfterStart": "The last day must be after the first day.",
+    "registration": "Use 3 to 20 letters and numbers.",
+    "registrationTaken": "This number is already listed.",
+    "chooseRating": "Choose a number from 1 to 5.",
+    "moreThanLoaded": "This is more than what was loaded."
+  },
+  "errors": {
+    "UNAUTHENTICATED": "You are signed out. Sign in again to continue.",
+    "FORBIDDEN": "Your account cannot do this. It may still be waiting for approval.",
+    "VALIDATION": "Please check the marked fields.",
+    "INVALID_CREDENTIALS": "The email or password is not correct.",
+    "EMAIL_NOT_CONFIRMED": "Open the link in your email first, then sign in.",
+    "SIGN_UP_FAILED": "We could not create this account. If you already have one, sign in.",
+    "WEAK_PASSWORD": "Choose a different password that is harder to guess.",
+    "RATE_LIMITED": "Too many attempts. Wait a few minutes and try again.",
+    "NOT_FOUND": "This record does not exist, or you cannot see it.",
+    "FARM_NOT_FOUND": "This farm was not found. Choose another one.",
+    "ORG_NOT_APPROVED": "The other party cannot trade at the moment. Choose another option.",
+    "INSUFFICIENT_QUANTITY": "There is not enough quantity left. Check what remains and try again.",
+    "QUANTITY_BELOW_COMMITTED": "The quantity cannot be less than what is already agreed.",
+    "BELOW_MINIMUM_LOT": "This is less than the smallest quantity the buyer accepts.",
+    "CROP_MISMATCH": "The buyer wants a different crop.",
+    "GRADE_TOO_LOW": "The buyer wants a better quality.",
+    "LOT_NOT_AVAILABLE": "This harvest is no longer available.",
+    "LOT_LOCKED": "This harvest has open offers, so these details cannot change.",
+    "REQUIREMENT_NOT_OPEN": "The buyer is not accepting offers for this now.",
+    "REQUIREMENT_EXPIRED": "The buyer's last date has passed.",
+    "REQUIREMENT_LOCKED": "There are open offers, so these details cannot change.",
+    "MATCH_ALREADY_OPEN": "There is already an open offer for this.",
+    "MATCH_CHANGED": "The offer has changed. Please check again.",
+    "MATCH_NOT_OPEN": "This offer is already closed.",
+    "MATCH_NOT_CONFIRMED": "This sale is not confirmed yet.",
+    "DECISION_REQUIRED": "Record the decision and how it was given.",
+    "COSTS_REQUIRED": "Enter all the costs first. Write 0 if there was none.",
+    "NOTHING_DELIVERED": "Nothing has been delivered yet, so this sale cannot be closed.",
+    "DELIVERED_MORE_THAN_AGREED": "The delivered quantity is more than was agreed.",
+    "FACILITY_NOT_AVAILABLE": "This storage is not available. Choose another one.",
+    "CROP_NOT_SUPPORTED": "This storage does not accept this crop.",
+    "INSUFFICIENT_CAPACITY": "There is not enough free space.",
+    "CAPACITY_BELOW_RESERVED": "The space cannot be less than what is already in use or booked.",
+    "ALLOCATION_NOT_OPEN": "This storage request can no longer be changed.",
+    "VEHICLE_NOT_AVAILABLE": "This vehicle is not available. Choose another one.",
+    "VEHICLE_CAPACITY_EXCEEDED": "The load is too heavy for this vehicle. Choose a larger one or split the load.",
+    "VEHICLE_BUSY": "This vehicle already has a load on that day.",
+    "VEHICLE_HAS_ACTIVE_SHIPMENT": "This vehicle has an active load. Remove it from the load first.",
+    "INVALID_TRANSITION": "This step is not possible now. The status may have changed.",
+    "INVALID_LEG": "This route does not fit the sale or the storage.",
+    "INVALID_DELIVERED_QUANTITY": "The delivered quantity must be between 0 and the loaded quantity.",
+    "PICKUP_IN_PAST": "The pickup date has passed. Choose today or later.",
+    "SHIPMENT_IN_PROGRESS": "A load is still on its way or already delivered, so this cannot be done.",
+    "INVALID_ROLE": "This account could not be created.",
+    "UNEXPECTED": "Something went wrong. Try again. Reference: {reference}",
+    "HAS_ACTIVE_HARVEST": "There is still a harvest that is not sold. Withdraw it first.",
+    "NO_CONNECTION": "There was no answer. Check your connection and try again. What you typed is still here.",
+    "ALREADY_RATED": "You have already rated this sale.",
+    "REASON_REQUIRED": "Please write why nothing arrived.",
+    "DELIVERY_NOT_FAILED": "Some of the goods arrived, or no load was sent, so the sale cannot be closed this way."
+  },
+  "storageTypes": {
+    "ambient": "Ordinary storage",
+    "ventilated": "Ventilated storage",
+    "cold": "Cold storage"
+  },
+  "dashboard": {
+    "waiting": "Waiting for you",
+    "nothingWaiting": "Nothing is waiting for you",
+    "inProgress": "In progress",
+    "approvedOrganizations": "Approved organizations",
+    "market": "On the market now",
+    "roles": {
+      "agent": {
+        "intro": "Your farmers' harvests, offers and loads.",
+        "empty": "Offers that need a farmer's decision and loads without a vehicle will appear here."
+      },
+      "buyer": {
+        "intro": "What you need, what is agreed and what has arrived.",
+        "empty": "Offers to answer and requirements that end soon will appear here."
+      },
+      "storage_provider": {
+        "intro": "Requests for your storage and the space in use.",
+        "empty": "Requests to store produce will appear here."
+      },
+      "transport_provider": {
+        "intro": "Loads for your vehicles, from pickup to delivery.",
+        "empty": "Loads given to your vehicles will appear here."
+      },
+      "admin": {
+        "intro": "New accounts to check and an overview of the market.",
+        "empty": "New accounts that need approval will appear here."
+      }
+    },
+    "tasks": {
+      "farmerDecisions": "{count, plural, one {<n>#</n> offer needs the farmer''s decision} other {<n>#</n> offers need the farmer''s decision}}",
+      "shipmentsWithoutVehicle": "{count, plural, one {<n>#</n> load has no vehicle yet} other {<n>#</n> loads have no vehicle yet}}",
+      "buyerDecisions": "{count, plural, one {<n>#</n> offer needs your answer} other {<n>#</n> offers need your answer}}",
+      "expiringRequirements": "{count, plural, one {<n>#</n> requirement ends within 3 days} other {<n>#</n> requirements end within 3 days}}",
+      "storageRequests": "{count, plural, one {<n>#</n> storage request needs your answer} other {<n>#</n> storage requests need your answer}}",
+      "assignedLoads": "{count, plural, one {<n>#</n> load to pick up} other {<n>#</n> loads to pick up}}",
+      "loadsToDeliver": "{count, plural, one {<n>#</n> load to deliver} other {<n>#</n> loads to deliver}}",
+      "confirmedSales": "{count, plural, one {<n>#</n> confirmed sale to complete} other {<n>#</n> confirmed sales to complete}}",
+      "loadsOnTheWay": "{count, plural, one {<n>#</n> load on the way} other {<n>#</n> loads on the way}}",
+      "goodsInStorage": "{count, plural, one {<n>#</n> booking uses your storage} other {<n>#</n> bookings use your storage}}"
+    },
+    "figures": {
+      "available": "Available quantity",
+      "required": "Quantity you need",
+      "confirmed": "Confirmed quantity",
+      "delivered": "Delivered quantity",
+      "vehiclesToday": "Vehicles available today",
+      "activeLots": "Available harvests",
+      "openRequirements": "Open buyer requirements",
+      "capacity": "<used></used> of <total></total> in use",
+      "netComparison": "Farmers' net return, completed sales",
+      "freeStorage": "Free storage",
+      "ownFreeStorage": "Your free space",
+      "vehicles": "Available vehicles",
+      "loadsDelivered": "Loads delivered",
+      "estimatedNet": "Estimated",
+      "confirmedNet": "Confirmed",
+      "totalStorage": "Total space",
+      "storagePlaces": "Storage places",
+      "ownVehicles": "All your vehicles"
+    },
+    "seeAll": "See all",
+    "activity": "Recent activity",
+    "latestLoads": "Loads",
+    "space": "Space in use",
+    "opportunities": {
+      "title": "Best options for your harvests",
+      "none": "No buyer fits this harvest now",
+      "buyers": "{count, plural, one {<n>#</n> buyer fits this harvest} other {<n>#</n> buyers fit this harvest}}"
+    }
+  },
+  "settings": {
+    "intro": "Your details, your business and your language.",
+    "profile": "Your details",
+    "ownPhone": "Your phone number (optional)",
+    "saveProfile": "Save your details",
+    "business": "Your business",
+    "businessPhone": "Business phone number",
+    "saveBusiness": "Save your business",
+    "changePassword": "Change password"
+  },
+  "notifications": {
+    "open": "{count, plural, =0 {Notifications} one {Notifications, # new} other {Notifications, # new}}",
+    "new": "New",
+    "markAllRead": "Mark all as read",
+    "empty": "You have no notifications yet.",
+    "items": {
+      "organization": {
+        "pending": "Your account is waiting for approval again.",
+        "approved": "Your account is approved. You can start working.",
+        "suspended": "Your account is suspended. You can only look at your own records."
+      },
+      "other": "Something changed in your records.",
+      "match": {
+        "proposed": "You have a new offer. Please answer it.",
+        "farmer_accepted": "The farmer accepted. The offer waits for your answer.",
+        "farmer_declined": "The farmer declined the offer.",
+        "buyer_accepted": "The buyer accepted. Now ask the farmer.",
+        "buyer_declined": "The buyer declined the offer.",
+        "countered": "The other side suggested new terms.",
+        "confirmed": "A sale is confirmed.",
+        "cancelled": "An offer or sale was cancelled.",
+        "completed": "A sale is completed. You can rate it now.",
+        "delivery_failed": "Nothing arrived from a sale. Your requirement is open again for this quantity."
+      },
+      "storage": {
+        "requested": "An agent asks for space in your storage. Please answer.",
+        "accepted": "Your storage request was approved. The space is yours.",
+        "declined": "Your storage request was declined. Try another storage."
+      },
+      "shipment": {
+        "assigned": "A load is given to your vehicle.",
+        "unassigned": "A vehicle was taken off a load.",
+        "in_transit": "A load is on its way.",
+        "delivered": "A load was delivered.",
+        "cancelled": "A load was cancelled."
+      }
+    }
+  },
+  "admin": {
+    "organizations": {
+      "intro": "Check new accounts, and suspend those that should not trade.",
+      "registered": "Registered",
+      "approve": "Approve",
+      "approveNamed": "Approve {name}",
+      "suspend": "Suspend",
+      "suspendNamed": "Suspend {name}",
+      "suspendTitle": "Suspend {name}?",
+      "suspendText": "Its harvests, requirements, storage and vehicles disappear from the market, and it cannot make deals. It can still see its own records. You can approve it again later.",
+      "approvedToast": "{name} is approved.",
+      "suspendedToast": "{name} is suspended.",
+      "empty": {
+        "pending": "No account is waiting for approval",
+        "approved": "No approved organizations yet",
+        "suspended": "No organization is suspended"
+      },
+      "emptyText": "Choose another status above to see the rest."
+    },
+    "reference": {
+      "title": "Crops, towns and costs",
+      "intro": "The lists people choose from, and the figures behind every estimate.",
+      "sections": {
+        "towns": "Towns",
+        "crops": "Crops",
+        "assumptions": "Cost assumptions"
+      },
+      "add": {
+        "towns": "Add a town",
+        "crops": "Add a crop"
+      },
+      "editNamed": "Edit {name}",
+      "nameEn": "Name in English",
+      "nameUr": "Name in Urdu",
+      "nameRoman": "Name in Roman Urdu",
+      "province": "Province",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "coordinateHint": "The centre of the town, in degrees. Distances are calculated from it.",
+      "isActive": "People can choose it",
+      "isActiveHint": "If you switch it off, records that already use it stay as they are.",
+      "transitLoss": "Loss on the road, % per day",
+      "storageLoss": "Loss in storage, % per day",
+      "maxDaysUnstored": "Days it keeps without storage",
+      "preferredStorage": "Best storage",
+      "chooseStorage": "Choose a type"
+    },
+    "assumptions": {
+      "intro": "These figures are the team's assumptions, not market data. Every new estimate of a farmer's net return uses them.",
+      "updated": "Last changed: <date></date>",
+      "roadFactor": {
+        "label": "Road factor",
+        "hint": "Road distance divided by straight-line distance. 1.3 means 30% longer."
+      },
+      "minHaulKm": {
+        "label": "Shortest trip, km",
+        "hint": "Shorter trips are charged as this distance."
+      },
+      "averageSpeedKmh": {
+        "label": "Average truck speed, km per hour",
+        "hint": "Used to estimate the time on the road."
+      },
+      "fallbackRatePerTonneKm": {
+        "label": "Transport rate, Rs per tonne per km",
+        "hint": "Used when no listed vehicle fits the load."
+      },
+      "handlingCostPerKg": {
+        "label": "Loading and packing, Rs per kg",
+        "hint": "Part of the other costs in each estimate."
+      },
+      "commissionPct": {
+        "label": "Agent's commission, %",
+        "hint": "Shown to the farmer as a cost."
+      },
+      "maxLossPct": {
+        "label": "Largest loss counted, %",
+        "hint": "An estimate never counts more loss than this."
+      }
+    },
+    "audit": {
+      "title": "Activity log",
+      "intro": "Important changes: when, by whom and to which record. Farmers' details are never shown here.",
+      "empty": "Nothing has been recorded yet",
+      "emptyText": "Approvals, harvests, sales and storage decisions will appear here.",
+      "time": "Time",
+      "actor": "Who",
+      "action": "What",
+      "record": "Record",
+      "removedAccount": "Removed account",
+      "entities": {
+        "organization": "Organization",
+        "harvest_lot": "Harvest",
+        "match": "Sale",
+        "storage_allocation": "Storage request"
+      },
+      "actions": {
+        "organization": {
+          "pending": "Set back to waiting",
+          "approved": "Approved",
+          "suspended": "Suspended"
+        },
+        "lot": {
+          "created": "Registered a harvest",
+          "updated": "Changed a harvest"
+        },
+        "match": {
+          "farmer_accepted": "Recorded that the farmer accepted",
+          "farmer_declined": "Recorded that the farmer declined",
+          "confirmed": "Sale confirmed",
+          "cancelled": "Cancelled a sale",
+          "completed": "Completed a sale",
+          "delivery_failed": "Closed a sale of which nothing arrived"
+        },
+        "storage": {
+          "accepted": "Approved a storage request",
+          "declined": "Declined a storage request",
+          "released": "Released storage space"
+        }
+      }
+    }
+  },
+  "units": {
+    "label": "Unit",
+    "hint": "1 maund is 40 kg. 1 tonne is 1,000 kg.",
+    "names": {
+      "maund": "Maund (40 kg)",
+      "kg": "Kilogram",
+      "tonne": "Tonne (1,000 kg)"
+    }
+  },
+  "filters": {
+    "apply": "Show results",
+    "clear": "Clear filters",
+    "search": "Type to search",
+    "noResults": "Nothing found. Check the spelling.",
+    "all": "All",
+    "sort": "Order",
+    "show": "Show",
+    "noMatches": "Nothing matches",
+    "noMatchesText": "Change what you selected above, or clear it.",
+    "title": "Filter and order"
+  },
+  "trade": {
+    "crop": "Crop",
+    "chooseCrop": "Choose a crop",
+    "quantity": "Available quantity",
+    "committed": "Already agreed",
+    "grade": "Quality grade",
+    "chooseGrade": "Choose a grade",
+    "gradeNames": {
+      "A": "A: best",
+      "B": "B: good",
+      "C": "C: ordinary"
+    },
+    "harvestDate": "Harvest date",
+    "notes": "Notes (optional)",
+    "notesTitle": "Notes",
+    "total": "Harvest quantity"
+  },
+  "farmers": {
+    "intro": "The farmers you work for. They do not need an account.",
+    "empty": "No farmers yet",
+    "emptyText": "Add your first farmer. The name and the town are enough.",
+    "add": "Add farmer",
+    "newIntro": "The name and the town are enough. Only your organization sees the farmer.",
+    "farmer": "Farmer",
+    "name": "Farmer's name",
+    "phone": "Phone number (optional)",
+    "language": "Farmer's language",
+    "languageHint": "For what you show or read to the farmer.",
+    "notes": "Notes (optional)",
+    "village": "Village (optional)",
+    "area": "Area in acres (optional)",
+    "moreDetails": "More details (optional)",
+    "saveFarmer": "Save farmer",
+    "added": "Farmer added",
+    "edit": "Edit farmer",
+    "farms": "Farms",
+    "addFarm": "Add farm",
+    "editFarm": "Edit farm",
+    "noFarms": "No farm is recorded. A harvest needs one.",
+    "acres": "{area} acres",
+    "editNamed": "Edit {name}",
+    "archive": "Archive",
+    "archiveNamed": "Archive {name}",
+    "archiveTitle": "Archive {name}?",
+    "archiveText": "The farmer leaves your list and cannot be chosen for a new harvest. Older records stay, and you can restore the farmer later.",
+    "archiveFarmText": "The farm cannot be chosen for a new harvest. Older records stay.",
+    "farmerArchived": "Farmer archived",
+    "farmArchived": "Farm archived",
+    "restore": "Restore",
+    "restored": "Farmer restored",
+    "isArchived": "This farmer is archived.",
+    "seeHarvests": "See this farmer's harvests",
+    "views": {
+      "active": "Current farmers",
+      "archived": "Archived farmers"
+    }
+  },
+  "harvests": {
+    "intro": "Harvests you registered for your farmers.",
+    "empty": "No harvests yet",
+    "emptyText": "Register the first harvest. You can add the farmer on the way.",
+    "new": "Register new harvest",
+    "newIntro": "Approved buyers will see the crop, quantity, quality, town and date. They never see the farmer or the minimum price.",
+    "harvest": "Harvest",
+    "edit": "Edit harvest",
+    "farmer": "Farmer",
+    "farm": "Farmer and farm",
+    "chooseFarm": "Choose a farmer",
+    "form": {
+      "farmer": "Farmer and farm",
+      "crop": "Crop",
+      "price": "Price and notes"
+    },
+    "private": "Private. Buyers never see this.",
+    "minPrice": {
+      "maund": "Minimum price per maund (optional)",
+      "kg": "Minimum price per kg (optional)",
+      "tonne": "Minimum price per tonne (optional)"
+    },
+    "minPriceHint": "The lowest price the farmer wants, in rupees.",
+    "minPriceTitle": "Minimum price",
+    "noMinPrice": "Not set",
+    "register": "Publish harvest",
+    "saveDraft": "Save without publishing",
+    "saved": "Harvest saved",
+    "publish": "Publish",
+    "published": "Harvest published",
+    "withdraw": "Withdraw",
+    "withdrawTitle": "Withdraw this harvest?",
+    "withdrawText": "Buyers will no longer see it. Agreed sales stay as they are, and you can publish it again.",
+    "withdrawn": "Harvest withdrawn",
+    "sort": {
+      "newest": "Newest first",
+      "harvestDate": "Oldest harvest date first",
+      "quantity": "Largest quantity first"
+    },
+    "place": "Place of the farm"
+  },
+  "requirements": {
+    "title": "Requirements",
+    "requirement": "Requirement",
+    "intro": {
+      "buyer": "What you want to buy. Agents see it while it is open.",
+      "agent": "What approved buyers need now."
+    },
+    "empty": {
+      "buyer": "No requirements yet",
+      "agent": "No open requirements"
+    },
+    "emptyText": {
+      "buyer": "Publish what you need, so that agents can offer matching harvests.",
+      "agent": "Requirements appear here when a buyer publishes them."
+    },
+    "new": "Publish new requirement",
+    "newIntro": "Approved agents will see this requirement and your business name.",
+    "edit": "Edit requirement",
+    "form": {
+      "what": "What you need",
+      "where": "Delivery",
+      "when": "Dates and notes"
+    },
+    "quantity": "Quantity needed",
+    "remaining": "Still needed",
+    "minGrade": "Lowest quality accepted",
+    "price": {
+      "maund": "Price per maund in rupees",
+      "kg": "Price per kg in rupees",
+      "tonne": "Price per tonne in rupees"
+    },
+    "offeredPrice": "Offered price",
+    "minLot": {
+      "maund": "Smallest quantity in one sale, in maund (optional)",
+      "kg": "Smallest quantity in one sale, in kg (optional)",
+      "tonne": "Smallest quantity in one sale, in tonnes (optional)"
+    },
+    "minLotHint": "Leave it empty if any quantity is welcome.",
+    "minLotTitle": "Smallest quantity in one sale",
+    "town": "Delivery town",
+    "delivery": "Transport",
+    "deliveryModes": {
+      "delivered": "Delivered to the buyer",
+      "buyer_pickup": "The buyer collects it"
+    },
+    "maxDistance": "Longest distance to the farm in km (optional)",
+    "maxDistanceTitle": "Longest distance to the farm",
+    "anyDistance": "Any distance",
+    "kilometres": "<n>{value}</n> km",
+    "neededFrom": "Needed from",
+    "deadline": "Last date to buy",
+    "deadlineHint": "After this day agents no longer see the requirement.",
+    "notesHint": "Agents can read these notes.",
+    "publish": "Publish requirement",
+    "published": "Requirement published",
+    "pause": "Pause",
+    "paused": "Requirement paused",
+    "reopen": "Open again",
+    "reopened": "Requirement open again",
+    "duplicate": "Copy as new",
+    "close": "Close requirement",
+    "closeTitle": "Close this requirement?",
+    "closeText": "Agents will no longer see it. Agreed sales stay as they are. To buy again later, copy it as a new one.",
+    "closed": "Requirement closed",
+    "expiredText": "The last date has passed, so agents no longer see this. Edit it and choose a later date to open it again.",
+    "sort": {
+      "newest": "Newest first",
+      "deadline": "Ending soonest first",
+      "price": "Highest price first"
+    },
+    "anyQuantity": "Any quantity"
+  },
+  "matching": {
+    "title": "Buyers for this harvest",
+    "find": "Find buyers",
+    "intro": "Ordered by what the farmer would keep after transport, storage and other costs.",
+    "sort": {
+      "label": "Order",
+      "total": "Most money in total",
+      "rate": "Most money per unit"
+    },
+    "net": "Net to farmer",
+    "offer": "Offered price",
+    "highestPrice": "Highest price",
+    "position": "Option <n>{rank}</n>",
+    "fit": "Fit: <n>{value}</n> of <n>100</n>",
+    "calculation": "See calculation",
+    "calculationOf": "See calculation: {buyer}",
+    "cost": {
+      "item": "Item",
+      "amount": "Amount",
+      "revenue": "Buyer pays",
+      "transport": "Transport cost",
+      "storage": "Storage cost",
+      "other": "Other costs",
+      "otherNote": "Commission, loading and packing"
+    },
+    "distance": "Distance by road",
+    "loss": "Expected loss on the way",
+    "percent": "<n>{value}</n>%",
+    "wait": "Waiting before delivery",
+    "days": "{count, plural, one {<n>#</n> day} other {<n>#</n> days}}",
+    "store": "Storage",
+    "assumptions": "Transport, loss and commission are the team's assumptions, not market data.",
+    "reasons": {
+      "label": "Why it is here",
+      "helps": "Good:",
+      "caution": "Caution:",
+      "BEST_NET": "Best estimated return",
+      "HIGHEST_PRICE_NOT_BEST": "Highest price, but transport costs <cost></cost>",
+      "LOWER_PRICE_BETTER_NET": "{town} offers a higher price, but the farmer keeps <amount></amount> more here",
+      "FULL_QUANTITY": "Buys the whole harvest",
+      "PARTIAL_QUANTITY": "Buys <quantity></quantity>, and <rest></rest> stay with the farmer",
+      "EXACT_GRADE": "Wants exactly this quality",
+      "ABOVE_GRADE": "Better quality than the buyer needs",
+      "NEEDS_STORAGE": "Needs <n>{days}</n> days in storage (<facility></facility>)",
+      "NEAREST": "Nearest buyer, <n>{km}</n> km away",
+      "PERISHABLE_RISK": "About <n>{loss}</n>% may spoil on the way",
+      "DEADLINE_SOON": "The buyer's last date is <date></date>",
+      "BELOW_MINIMUM": "Less than the farmer's minimum price",
+      "STANDARD_RATE": "No vehicle is listed, so transport is a standard rate"
+    },
+    "rejected": {
+      "title": "Not possible right now",
+      "intro": "These buyers want the same crop, but one thing does not fit.",
+      "reason": "Reason",
+      "buyer": "Buyer",
+      "GRADE": "Needs a better quality",
+      "MIN_LOT": "Needs a larger quantity",
+      "TOO_FAR": "The farm is too far away",
+      "NO_STORAGE": "No store has room until the buyer needs it"
+    },
+    "notWorthwhile": {
+      "title": "Not worthwhile",
+      "intro": "The costs would be higher than what the buyer pays."
+    },
+    "split": {
+      "title": "Suggested plan to sell everything",
+      "intro": "Several buyers together. This is only a suggestion. Nothing is offered until you propose it.",
+      "total": "Net to farmer from all of them",
+      "left": "Still unsold: <q></q>"
+    },
+    "empty": "No buyer fits right now",
+    "emptyText": "New requirements appear here as soon as a buyer publishes them.",
+    "notPublished": "Publish this harvest first. Only a published harvest can be offered.",
+    "soldOut": "Everything from this harvest is already sold.",
+    "propose": "Propose to buyer",
+    "proposeTo": "Propose to buyer: {buyer}",
+    "proposed": "Proposal sent",
+    "openOffer": "Open the offer",
+    "showFarmer": "Show to farmer",
+    "showFarmerOf": "Show to farmer: {buyer}",
+    "showBest": "Show the best options to the farmer",
+    "kilometres": "<n>{value}</n> km"
+  },
+  "farmerView": {
+    "title": "Your options",
+    "titleOne": "The offer for you",
+    "option": "Buyer in {town}",
+    "receive": "Amount you would receive",
+    "estimate": "This is an estimate. The real amount can be a little more or less.",
+    "sells": "For <q></q> of {crop}",
+    "after": "The money comes after the buyer receives the goods.",
+    "afterDate": "The buyer needs the goods from <date></date>. The money comes after delivery.",
+    "risk": {
+      "storage": "The crop first waits <n>{days}</n> days in storage.",
+      "loss": "Some of the crop, about <n>{loss}</n>%, may spoil on the way.",
+      "far": "The road is long, about <n>{km}</n> km.",
+      "small": "Little is expected to spoil on the way."
+    },
+    "accept": "Farmer accepts",
+    "decline": "Farmer declines",
+    "free": "The decision is yours. You can also say no.",
+    "back": "Back",
+    "noEstimate": "The amount cannot be estimated now, because no store has room."
+  },
+  "matches": {
+    "intro": {
+      "agent": "Offers between your farmers and buyers, and the sales they became.",
+      "buyer": "Harvests offered to you or that you asked for, and your sales."
+    },
+    "match": "Offer",
+    "sale": "Sale",
+    "empty": "No offers yet",
+    "emptyText": {
+      "agent": "Open a harvest and press \"Find buyers\" to make the first offer.",
+      "buyer": "Look through the available harvests and ask for the one you need."
+    },
+    "views": {
+      "all": "All",
+      "open": "Waiting for an answer",
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "ended": "Ended"
+    },
+    "buyer": "Buyer",
+    "agent": "Agent",
+    "quantity": "Quantity",
+    "price": "Price",
+    "from": "From",
+    "to": "To",
+    "farmerDecision": "Farmer",
+    "buyerDecision": "Buyer's answer",
+    "removed": "Not available",
+    "worth": "Value of the offer",
+    "next": {
+      "farmer": "Next: ask the farmer and record the answer.",
+      "waitBuyer": "Waiting for the buyer's answer.",
+      "both": "The buyer has not answered yet. You can already ask the farmer.",
+      "buyer": "Next: accept, decline or suggest another price.",
+      "waitFarmer": "Waiting for the farmer's decision. The agent will ask the farmer.",
+      "confirmed": "Both sides agreed. The quantity is reserved for this sale.",
+      "deliver": "Next: arrange transport, and storage if the goods have to wait. Complete the sale after delivery.",
+      "failed": "Nothing arrived. Next: write why, and close the sale.",
+      "collect": "Next: the buyer collects the goods. Complete the sale after that.",
+      "complete": "The goods have arrived. Next: enter the costs and complete the sale."
+    },
+    "estimate": {
+      "title": "What the farmer would keep",
+      "private": "Private. The buyer never sees this.",
+      "shown": "This is the estimate the farmer decided on.",
+      "none": "There is no estimate now, because no store has room for the waiting time."
+    },
+    "decision": {
+      "title": "The farmer's decision",
+      "text": "Record what the farmer said, for exactly this price and quantity.",
+      "answer": "What did the farmer say?",
+      "method": "How did you ask the farmer?",
+      "chooseMethod": "Choose one",
+      "methods": {
+        "in_person": "In person",
+        "phone_call": "By phone",
+        "voice_message": "By voice message"
+      },
+      "note": "Note (optional)",
+      "noteHint": "Private. For example, the farmer's own words.",
+      "save": "Save the farmer's decision",
+      "saved": "The farmer's decision is saved",
+      "recorded": "Asked on"
+    },
+    "answer": {
+      "accept": "Accept",
+      "decline": "Decline",
+      "accepted": "You accepted the offer",
+      "declined": "You declined the offer",
+      "declineTitle": "Decline this offer?",
+      "declineText": "The offer ends. A new one can still be made later."
+    },
+    "counter": {
+      "title": "Suggest another price or quantity",
+      "text": {
+        "agent": "First see what the farmer would keep, then ask the farmer. The buyer has to answer again.",
+        "buyer": "The farmer has to decide again."
+      },
+      "price": {
+        "maund": "Price per maund, in rupees",
+        "kg": "Price per kg, in rupees",
+        "tonne": "Price per tonne, in rupees"
+      },
+      "preview": "See what the farmer would keep",
+      "agreed": "The farmer agrees to this price and quantity. Send it to the buyer.",
+      "send": "Send new offer",
+      "sent": "New offer sent"
+    },
+    "cancel": {
+      "offer": "Cancel the offer",
+      "sale": "Cancel the sale",
+      "title": "Cancel this?",
+      "text": "It ends for both sides, and a reserved quantity becomes available again. Waiting shipments and storage requests are cancelled too.",
+      "done": "Cancelled"
+    },
+    "history": {
+      "title": "What happened so far",
+      "proposed": "Offer made",
+      "farmer_accepted": "The farmer accepted",
+      "farmer_declined": "The farmer declined",
+      "buyer_accepted": "The buyer accepted",
+      "buyer_declined": "The buyer declined",
+      "agent_countered": "The farmer's side suggested new terms",
+      "buyer_countered": "The buyer suggested new terms",
+      "confirmed": "Sale confirmed",
+      "cancelled": "Cancelled",
+      "completed": "Sale completed",
+      "other": "Something changed",
+      "delivery_failed": "Closed because nothing arrived"
+    },
+    "completion": {
+      "title": "Complete the sale",
+      "text": "Enter what was really paid. Write 0 if there was no cost. This cannot be changed later.",
+      "wait": "You can complete the sale when every load has been delivered.",
+      "delivered": "Delivered to the buyer: <quantity></quantity>",
+      "collected": "Quantity the buyer collected",
+      "transport": "Transport cost, in rupees",
+      "transportHint": "For all loads together.",
+      "storage": "Storage cost, in rupees",
+      "storageHint": "For all days together.",
+      "other": "Other costs, in rupees",
+      "otherHint": "Commission, loading and packing.",
+      "submit": "Complete the sale",
+      "done": "Sale completed"
+    },
+    "result": {
+      "title": "What the farmer really keeps",
+      "quantity": "Quantity",
+      "more": "<amount></amount> more than the estimate",
+      "less": "<amount></amount> less than the estimate",
+      "noEstimate": "No estimate was saved with the farmer's decision."
+    },
+    "feedback": {
+      "title": "Rating",
+      "question": "How did this sale go?",
+      "scale": "1 is poor, 5 is very good. You can rate once.",
+      "comment": "Comment (optional)",
+      "save": "Save rating",
+      "saved": "Rating saved",
+      "own": "Your rating",
+      "fromBuyer": "The buyer's rating",
+      "fromAgent": "The agent's rating",
+      "value": "<n>{rating}</n> of <n>5</n>",
+      "commentHint": "The other side can read it."
+    },
+    "failure": {
+      "title": "Close as \"Delivery failed\"",
+      "text": "Every load arrived with weight 0. The buyer's requirement opens again for this quantity. The lost crop does not go back on sale. This cannot be changed later.",
+      "reason": "Why did nothing arrive?",
+      "reasonHint": "The buyer can read it.",
+      "submit": "Close the sale",
+      "done": "Sale closed: delivery failed"
+    },
+    "dealsOf": "Offers and sales",
+    "steps": {
+      "offer": "Offer",
+      "agreement": "Both agree",
+      "delivery": "Delivery",
+      "completed": "Completed"
+    }
+  },
+  "market": {
+    "intro": "Harvests from approved agents. The farmer's name and minimum price stay private.",
+    "forRequirement": "For which requirement?",
+    "anyRequirement": "Show every harvest",
+    "option": "{crop}, {quantity}, {town}",
+    "coverage": "{count, plural, one {<n>#</n> harvest covers} other {<n>#</n> harvests cover}} <covered></covered> of <needed></needed>.",
+    "fit": "Fit",
+    "distance": "Distance",
+    "empty": "No harvest is available right now",
+    "emptyText": "New harvests appear here as soon as an agent publishes them.",
+    "noFit": "No harvest fits this requirement",
+    "noFitText": "Agents can see your requirement and may offer something. You can also look at every harvest.",
+    "ask": {
+      "title": "Ask for this harvest",
+      "text": "Nothing is reserved until the farmer accepts.",
+      "requirement": "Your requirement",
+      "send": "Send request",
+      "sent": "Request sent. The agent will ask the farmer.",
+      "none": "To ask for this harvest, first publish an open requirement for this crop.",
+      "existing": "You already have an open offer for this harvest."
+    },
+    "see": "See harvests that fit"
+  },
+  "storage": {
+    "tabs": {
+      "label": "Storage pages",
+      "find": "Find storage",
+      "bookings": "My bookings",
+      "facilities": "My storage",
+      "requests": "Requests"
+    },
+    "days": "{count, plural, one {<n>#</n> day} other {<n>#</n> days}}",
+    "period": "<from></from> to <until></until>",
+    "capacity": {
+      "title": "Space",
+      "total": "Total",
+      "external": "Used elsewhere",
+      "reserved": "Reserved here",
+      "free": "Free"
+    },
+    "facilities": {
+      "intro": "Your storage places and the space in each one.",
+      "empty": "No storage yet",
+      "emptyText": "Add your storage, so that agents can ask for space.",
+      "new": "Add storage",
+      "newIntro": "Agents see it when it is open, takes their crop and has room.",
+      "edit": "Change storage",
+      "history": "Requests and bookings",
+      "noHistory": "Nobody has asked for space here yet.",
+      "type": "Kind of storage",
+      "crops": "Crops it takes",
+      "charge": "Charge per day",
+      "chargeValue": "<rate></rate> per day",
+      "phone": "Phone"
+    },
+    "form": {
+      "place": "Storage",
+      "space": "Space and charge",
+      "name": "Name of the storage",
+      "chooseType": "Choose a kind",
+      "phone": "Phone number (optional)",
+      "total": "Total space, in tonnes",
+      "external": "Space used elsewhere, in tonnes",
+      "externalHint": "What is taken by goods outside HarvestLink. Enter 0 if nothing.",
+      "charge": "Charge per maund for one day, in rupees",
+      "open": "Open for requests",
+      "openHint": "Agents cannot ask for space while it is closed. Bookings stay.",
+      "saved": "Storage saved"
+    },
+    "find": {
+      "intro": "Choose what you want to store. You then see only storage that takes the crop and has room.",
+      "sales": "Confirmed sales",
+      "harvests": "Harvests without a buyer",
+      "empty": "Nothing to store yet",
+      "emptyText": "Your confirmed sales and available harvests will appear here.",
+      "another": "Choose something else",
+      "forSale": "For the sale to {buyer}, needed from <date></date>.",
+      "from": "First day",
+      "until": "Last day",
+      "quantity": "Quantity to store",
+      "show": "Show storage",
+      "allBooked": "Nothing left to store",
+      "none": "No storage has room for this",
+      "noneText": "Try a smaller quantity. Storage appears here only when it is open, takes the crop and has enough room.",
+      "order": "Cheapest first, with transport and storage together.",
+      "transportSale": "Transport to the storage and on to the buyer",
+      "transportHarvest": "Transport to the storage",
+      "cost": "Storage for {days, plural, one {# day} other {# days}}",
+      "sum": "Together",
+      "request": "Ask for space",
+      "requestOf": "Ask for space: {name}",
+      "requested": "Request sent. No space is reserved until the owner approves.",
+      "allBookedText": "All of it already has storage or a waiting request."
+    },
+    "bookings": {
+      "intro": {
+        "agent": "Space you asked for and what became of it.",
+        "storage_provider": "Approve a request to reserve the space at once, or decline it."
+      },
+      "empty": "No requests yet",
+      "emptyText": {
+        "agent": "Find storage for a sale or a harvest and ask for space.",
+        "storage_provider": "Requests from agents will appear here."
+      },
+      "facility": "Storage",
+      "agent": "Asked by",
+      "period": "Days",
+      "cost": "Cost",
+      "quantity": "Quantity",
+      "views": {
+        "all": "All",
+        "requested": "Waiting",
+        "approved": "Approved",
+        "ended": "Ended"
+      },
+      "which": "{crop}, {name}",
+      "approve": "Approve",
+      "approved": "Approved. The space is reserved.",
+      "decline": "Decline",
+      "declineTitle": "Decline this request?",
+      "declineText": "The agent has to ask again or find other storage.",
+      "declined": "Declined",
+      "withdraw": "Take back",
+      "withdrawTitle": "Take back this request?",
+      "withdrawText": "The owner can no longer approve it.",
+      "withdrawn": "Request taken back",
+      "release": "Release space",
+      "releaseTitle": "Release this space?",
+      "releaseText": "Do this when the goods have left. The space can then be given to others.",
+      "released": "Space released",
+      "plan": "Plan transport"
+    },
+    "sale": {
+      "title": "Storage for this sale",
+      "text": "Book storage when the goods have to wait before delivery."
+    }
+  },
+  "vehicles": {
+    "intro": "Agents can give loads to your available vehicles.",
+    "empty": "No vehicles yet",
+    "emptyText": "Add a vehicle, so that agents can choose it.",
+    "new": "Add vehicle",
+    "newIntro": "Agents see its size, base town and price.",
+    "edit": "Change vehicle",
+    "registration": "Registration number",
+    "type": "Kind of vehicle",
+    "types": {
+      "pickup": "Pickup",
+      "mini_truck": "Mini truck",
+      "medium_truck": "Medium truck",
+      "large_truck": "Large truck",
+      "trailer": "Trailer"
+    },
+    "capacity": "Capacity",
+    "base": "Base town",
+    "rate": "Rate per km",
+    "baseCharge": "Fixed charge per trip",
+    "refrigerated": "The vehicle is cooled",
+    "cooled": "Cooled",
+    "form": {
+      "vehicle": "Vehicle",
+      "price": "Price",
+      "registrationHint": "As written on the number plate.",
+      "chooseType": "Choose a kind",
+      "capacity": "Largest load, in tonnes",
+      "rate": "Rate per km, in rupees",
+      "baseCharge": "Fixed charge per trip, in rupees",
+      "baseChargeHint": "For loading and waiting. Enter 0 if there is none.",
+      "available": "Available for loads",
+      "availableHint": "Agents cannot choose it while this is off.",
+      "saved": "Vehicle saved"
+    }
+  },
+  "shipments": {
+    "load": "Load",
+    "intro": {
+      "agent": "Every load from farm to storage and buyer.",
+      "buyer": "Loads that are coming to you, and those that arrived.",
+      "transport_provider": "Loads for your vehicles. Open one to see the next step."
+    },
+    "empty": "No loads yet",
+    "emptyText": {
+      "agent": "Open a confirmed sale and press \"Plan a load\".",
+      "buyer": "Loads appear here when the agent plans them.",
+      "transport_provider": "Loads appear here when an agent chooses your vehicle."
+    },
+    "views": {
+      "all": "All",
+      "planned": "Not started",
+      "in_transit": "On the way",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "route": "Route",
+    "fromTo": "{from} to {to}",
+    "kind": "Kind",
+    "legs": {
+      "farm_to_buyer": "Farm to buyer",
+      "farm_to_storage": "Farm to storage",
+      "storage_to_buyer": "Storage to buyer"
+    },
+    "quantity": "Loaded quantity",
+    "delivered": "Delivered quantity",
+    "pickup": "Pickup date",
+    "vehicle": "Vehicle",
+    "carrier": "Transporter",
+    "phone": "Phone",
+    "openSale": "Open the sale",
+    "sale": {
+      "title": "Transport for this sale",
+      "agent": "Plan the loads that bring the goods to the buyer.",
+      "buyer": "The agent has not planned a load yet.",
+      "pickup": "The buyer collects the goods, so no load to the buyer is needed.",
+      "plan": "Plan a load"
+    },
+    "plan": {
+      "title": "Plan a load",
+      "forSale": "{crop} for {buyer}",
+      "forStore": "{crop} for storage",
+      "back": "Go back",
+      "nothing": "Nothing left to plan",
+      "nothingText": "All of it already has a load, or the buyer collects it.",
+      "left": "Still to plan: <quantity></quantity>",
+      "split": "The largest vehicle carries <largest></largest>. Plan <n>{count}</n> loads.",
+      "quantity": "Quantity of this load",
+      "pickup": "Pickup date",
+      "save": "Plan this load",
+      "saved": "Load planned. Now choose a vehicle."
+    },
+    "assign": {
+      "title": "Choose a vehicle",
+      "text": "Cheapest first. The cost is an estimate for this trip.",
+      "choose": "Choose",
+      "chooseOf": "Choose {registration}",
+      "chosen": "Vehicle chosen. The transporter is told.",
+      "small": "Too small for this load",
+      "tooSmall": "Vehicles that are too small",
+      "split": "No free vehicle can carry this. The largest carries <largest></largest>. Cancel this load and plan <n>{count}</n> smaller ones.",
+      "none": "No vehicle is free on this day. Try again later or plan another day."
+    },
+    "next": {
+      "title": "Next step",
+      "assigned": "Press this when the goods are loaded and the vehicle leaves.",
+      "in_transit": "Weigh the goods on arrival and write the weight here."
+    },
+    "start": {
+      "button": "Start the trip",
+      "done": "The load is on its way"
+    },
+    "deliver": {
+      "quantity": "Weight delivered",
+      "note": "Note (optional)",
+      "noteHint": "For example, why some is missing. Write 0 above if nothing arrived.",
+      "button": "Mark as delivered",
+      "done": "Delivery saved"
+    },
+    "reason": {
+      "label": "Reason",
+      "optional": "Reason (optional)",
+      "hint": "Everyone on this load can read it."
+    },
+    "decline": {
+      "button": "Decline this load",
+      "title": "Decline this load?",
+      "text": "The agent has to find another vehicle.",
+      "done": "Load declined"
+    },
+    "swap": {
+      "button": "Take another vehicle",
+      "title": "Take another vehicle?",
+      "text": "This vehicle becomes free again. Then choose another one.",
+      "done": "Vehicle removed. Choose another one."
+    },
+    "cancel": {
+      "button": "Cancel this load",
+      "title": "Cancel this load?",
+      "text": "The quantity can then be planned again.",
+      "done": "Load cancelled"
+    },
+    "history": {
+      "title": "What happened so far",
+      "planned": "Load planned",
+      "assigned": "Vehicle chosen",
+      "removed": "Vehicle removed",
+      "in_transit": "Trip started",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "by": "Recorded by <name></name>",
+      "others": {
+        "agent": "Recorded by the agent",
+        "carrier": "Recorded by the transporter",
+        "either": "Recorded by the agent or the transporter"
+      }
+    },
+    "gone": {
+      "title": "This load is no longer yours",
+      "text": "It was declined, or it went to another vehicle.",
+      "back": "Open your loads"
+    }
+  },
+  "network": {
+    "intro": "Farms, buyers, storage and vehicles that you can see, and the routes between them.",
+    "empty": "Nothing to show yet",
+    "emptyText": "Harvests, requirements, storage and vehicles appear here as soon as you can see them.",
+    "count": "Showing: {places, plural, one {<n>#</n> place} other {<n>#</n> places}}, {routes, plural, one {<n>#</n> route} other {<n>#</n> routes}}",
+    "limited": "Showing the nearest <n>{shown}</n> of <n>{total}</n>. Your own deals come first. Use the filter to see others.",
+    "show": "Show",
+    "mine": "Only my deals",
+    "view": "How to show the network",
+    "views": {
+      "scene": "3D view",
+      "list": "List"
+    },
+    "noWebGl": "This device cannot show the 3D view. Here is the same information as a list.",
+    "places": "Places",
+    "kind": "Kind",
+    "name": "Name",
+    "town": "Town",
+    "kinds": {
+      "lot": "Harvests",
+      "requirement": "Buyer requirements",
+      "facility": "Storage",
+      "vehicle": "Vehicles",
+      "route": "Routes"
+    },
+    "one": {
+      "lot": "Harvest",
+      "requirement": "Buyer requirement",
+      "facility": "Storage",
+      "vehicle": "Vehicle",
+      "route": "Route"
+    },
+    "amount": {
+      "lot": "Available",
+      "requirement": "Still needed",
+      "facility": "Free space",
+      "vehicle": "Largest load"
+    },
+    "nodeName": "{kind}: {name}, {town}",
+    "routeName": "{from} to {to}: {crop}",
+    "choose": "Choose a sign in the picture to see its details here.",
+    "open": "Open the record",
+    "picture": "Supply network in 3D",
+    "help": "Drag to turn the picture. Towns stand about where they are in Pakistan. It is not a road map.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Show everything again",
+    "shapes": {
+      "lot": "Harvest: cylinder",
+      "requirement": "Buyer requirement: box",
+      "facility": "Storage: filled as much as it is used",
+      "vehicle": "Vehicle: wedge"
+    },
+    "lines": {
+      "proposed": "Offered",
+      "agreed": "Agreed",
+      "moving": "On the way",
+      "delivered": "Delivered"
+    }
+  },
+  "navGroups": {
+    "trade": "Buying and selling",
+    "logistics": "Storage and transport",
+    "admin": "Administration",
+    "account": "Account"
+  }
+}

@@ -1,0 +1,36 @@
+create index profiles_org_idx on public.profiles (organization_id);
+create index organizations_status_idx on public.organizations (status, kind);
+create index farmers_org_idx on public.farmers (organization_id) where archived_at is null;
+create index farms_farmer_idx on public.farms (farmer_id);
+create index lots_org_idx on public.harvest_lots (organization_id, created_at desc);
+create index lots_market_idx on public.harvest_lots (crop_code, grade) where status = 'available';
+create index lot_private_farmer_idx on public.harvest_lot_private (farmer_id);
+create index requirements_org_idx on public.buyer_requirements (organization_id, created_at desc);
+create index requirements_market_idx on public.buyer_requirements (crop_code, purchase_deadline) where status = 'open';
+create index facilities_org_idx on public.storage_facilities (organization_id);
+create index facility_crops_crop_idx on public.storage_facility_crops (crop_code);
+create index matches_agent_idx on public.matches (agent_org_id, status);
+create index matches_buyer_idx on public.matches (buyer_org_id, status);
+create index matches_lot_idx on public.matches (lot_id);
+create index matches_requirement_idx on public.matches (requirement_id);
+-- One live conversation per lot and requirement: blocks duplicate proposals.
+create unique index matches_one_open_pair on public.matches (lot_id, requirement_id) where status = 'proposed';
+create index match_events_match_idx on public.match_events (match_id, created_at);
+create index allocations_facility_idx on public.storage_allocations (facility_id, status);
+create index allocations_agent_idx on public.storage_allocations (agent_org_id, status);
+create index allocations_storage_org_idx on public.storage_allocations (storage_org_id, status);
+create index allocations_lot_idx on public.storage_allocations (lot_id);
+create index vehicles_org_idx on public.vehicles (organization_id);
+create index vehicles_market_idx on public.vehicles (capacity_kg) where status = 'available';
+create index shipments_agent_idx on public.shipments (agent_org_id, status);
+create index shipments_buyer_idx on public.shipments (buyer_org_id, status);
+create index shipments_transport_idx on public.shipments (transport_org_id, status);
+create index shipments_match_idx on public.shipments (match_id);
+create index shipments_allocation_idx on public.shipments (allocation_id);
+-- One active vehicle per shipment, one active shipment per vehicle per day.
+create unique index assignment_one_active_vehicle on public.shipment_assignments (shipment_id) where is_active;
+create unique index assignment_vehicle_day on public.shipment_assignments (vehicle_id, pickup_date) where is_active;
+create index assignments_vehicle_idx on public.shipment_assignments (vehicle_id);
+create index shipment_events_idx on public.shipment_events (shipment_id, created_at);
+create index notifications_user_idx on public.notifications (user_id, created_at desc);
+create index audit_entity_idx on public.audit_logs (entity, entity_id);

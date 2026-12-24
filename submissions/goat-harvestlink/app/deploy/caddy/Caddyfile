@@ -1,0 +1,18 @@
+(app) {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	request_body {
+		max_size 1MB
+	}
+}
+
+{$PRODUCTION_DOMAIN} {
+	import app
+	reverse_proxy production:3000
+}
+
+{$STAGING_DOMAIN} {
+	import app
+	header X-Robots-Tag "noindex"
+	reverse_proxy staging:3000
+}

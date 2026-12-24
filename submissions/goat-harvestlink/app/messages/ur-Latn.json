@@ -1,0 +1,1410 @@
+{
+  "meta": {
+    "description": "Khareedaron ka muqaabla us raqam se karein jo kisaan ko bachti hai, phir godaam aur gaari ka bandobast karein."
+  },
+  "common": {
+    "appName": "HarvestLink",
+    "cancel": "Rehnay Dein",
+    "close": "Band Karein",
+    "confirmed": "Asal",
+    "estimate": "Andaaza",
+    "language": "Zabaan",
+    "menu": "Menu",
+    "more": "Mazeed",
+    "notifications": "Ittelaaat",
+    "planned": "Aane Wala Hai",
+    "sample": "Namoona",
+    "save": "Mehfooz Karein",
+    "saved": "Mehfooz Ho Gaya",
+    "search": "Talaash Karein",
+    "skipToContent": "Seedha Mawaad Par Jaayein",
+    "tryAgain": "Dobara Koshish Karein",
+    "signOut": "Sign Out Karein",
+    "loading": "Khul Raha Hai",
+    "actions": "Kaarrawai",
+    "edit": "Tabdeel Karein",
+    "pages": "Safhay",
+    "previousPage": "Pichhla Safha",
+    "nextPage": "Agla Safha",
+    "pageOf": "Kul <n>{count}</n> mein se safha <n>{page}</n>",
+    "sampleBanner": "Yeh namoonay ka data hai. Qeematein mandi ke taaza rate nahin hain."
+  },
+  "money": {
+    "amount": "Rs <n>{value}</n>",
+    "rate": {
+      "kg": "Rs <n>{value}</n> fi kilo",
+      "maund": "Rs <n>{value}</n> fi mann",
+      "tonne": "Rs <n>{value}</n> fi ton"
+    }
+  },
+  "quantity": {
+    "kg": "<n>{value}</n> kilo",
+    "maund": "<n>{value}</n> mann",
+    "tonne": "<n>{value}</n> {count, plural, other {ton}}",
+    "conversion": "<from></from> = <to></to>"
+  },
+  "nav": {
+    "main": "Markazi Menu",
+    "dashboard": "Dashboard",
+    "farmers": "Kisaan",
+    "harvests": "Faslein",
+    "availableHarvests": "Dastiyab Faslein",
+    "requirements": "Khareedaron Ki Maang",
+    "myRequirements": "Meri Maang",
+    "matches": "Sauday",
+    "storage": "Godaam",
+    "vehicles": "Gaariyan",
+    "shipments": "Tarseel",
+    "network": "Supply Network",
+    "organizations": "Idaaray",
+    "referenceData": "Faslein, Shehar Aur Kharchay",
+    "settings": "Settings",
+    "auditLog": "Kaarrawaiyon Ka Record"
+  },
+  "status": {
+    "organization": {
+      "pending": "Manzoori Ka Intezaar",
+      "approved": "Manzoor Shuda",
+      "suspended": "Muattal"
+    },
+    "lot": {
+      "draft": "Abhi Shaaya Nahin Hui",
+      "available": "Dastiyab",
+      "withdrawn": "Wapas Le Li Gayi",
+      "sold": "Saari Bik Gayi"
+    },
+    "requirement": {
+      "open": "Jaari",
+      "paused": "Kuch Dair Ke Liye Band",
+      "closed": "Khatam",
+      "expired": "Tareekh Guzar Gayi"
+    },
+    "facility": {
+      "active": "Chaalu",
+      "inactive": "Band"
+    },
+    "match": {
+      "proposed": "Peshkash Ho Gayi",
+      "confirmed": "Tay Shuda",
+      "completed": "Mukammal",
+      "declined": "Inkaar Ho Gaya",
+      "cancelled": "Mansookh",
+      "delivery_failed": "Maal Nahin Pohancha"
+    },
+    "decision": {
+      "pending": "Intezaar Mein",
+      "accepted": "Raazi",
+      "declined": "Raazi Nahin"
+    },
+    "allocation": {
+      "requested": "Darkhwast Ho Gayi",
+      "approved": "Manzoor Shuda",
+      "declined": "Inkaar Ho Gaya",
+      "released": "Jagah Khaali Ho Gayi",
+      "cancelled": "Mansookh"
+    },
+    "vehicle": {
+      "available": "Dastiyab",
+      "unavailable": "Dastiyab Nahin"
+    },
+    "shipment": {
+      "pending": "Intezaar Mein",
+      "assigned": "Gaari Tay Ho Gayi",
+      "in_transit": "Raaste Mein",
+      "delivered": "Pohanch Gaya",
+      "cancelled": "Mansookh"
+    },
+    "reference": {
+      "active": "Istemaal Mein",
+      "inactive": "Band"
+    }
+  },
+  "landing": {
+    "title": "Wahan Baichein Jahan Kisaan Ko Sab Se Zyada Bachay",
+    "intro": "HarvestLink ki madad se agent yeh dekh sakte hain ke kis khareedar ko baichne se kisaan ko andaazan kitni khaalis aamdani ho gi, yaani gaari, godaam aur baaqi kharchay nikaal kar. Aakhri faisla kisaan ka hota hai.",
+    "seeHow": "Dekhein Yeh Kaise Kaam Karta Hai",
+    "example": {
+      "title": "Sab Se Oonchi Qeemat Hamesha Sab Se Achha Sauda Nahin Hoti",
+      "lot": "Aaloo, Quality B, Okara se",
+      "faisalabad": "Faisalabad Ka Khareedar",
+      "lahore": "Lahore Ka Khareedar",
+      "multan": "Multan Ka Khareedar",
+      "net": "Kisaan Ki Khaalis Aamdani",
+      "offer": "Khareedar Ki Qeemat",
+      "transport": "Gaari Ka Kiraaya",
+      "storage": "Godaam Ka Kharch",
+      "other": "Baaqi Kharchay",
+      "best": "Andaazan sab se zyada aamdani",
+      "highest": "Qeemat sab se oonchi, magar faasla bhi sab se zyada",
+      "note": "Yeh khareedar, qeematein aur kharchay sirf samjhane ke liye banaye gaye hain. Yeh mandi ke asal rate nahin hain. Khaalis aamdani mein raaste mein kharaab hone wala maal bhi gina gaya hai."
+    },
+    "how": {
+      "title": "Yeh Kaise Kaam Karta Hai",
+      "registerTitle": "Fasal Darj Karein",
+      "registerText": "Agent fasal, miqdaar, quality aur jagah likhta hai. Kisaan ko na phone chahiye, na account.",
+      "compareTitle": "Khareedaron Ka Muqaabla Karein",
+      "compareText": "Munasib khareedar andaazan khaalis aamdani ke hisaab se tarteeb mein aate hain, aur har kharch saamne hota hai.",
+      "decideTitle": "Faisla Kisaan Karta Hai",
+      "decideText": "Agent kisaan ko sab raaste samjhata hai. Jab tak kisaan haan na kahe, kuch nahin bikta.",
+      "deliverTitle": "Godaam Aur Gaari Ka Bandobast Karein",
+      "deliverText": "Cold storage aur gaari aik hi jagah se book hote hain, aur maal pohanchne tak us ki khabar rehti hai."
+    },
+    "who": {
+      "title": "Yeh Kin Ke Liye Hai",
+      "agents": "Agent jo kisaanon ki taraf se fasal baichte hain",
+      "buyers": "Khareedar jinhein waqt par poori miqdaar aur achhi quality chahiye",
+      "storage": "Godaam ke maalik jin ke paas khaali jagah hai",
+      "transport": "Gaari wale jinhein maal ki talaash hai"
+    },
+    "footer": "Team GOAT ne Digital Pakistan ke liye banaya.",
+    "createAccount": "Account Banayein",
+    "signIn": "Sign In Karein",
+    "eyebrow": "Kisaanon ke agent, khareedar, godaam aur gaari waalon ke liye",
+    "points": {
+      "compare": "Khareedaron ka muwazna us raqam se karein jo kisaan ko waqai bachti hai",
+      "decide": "Kisaan ki haan ke baghair kuch nahin bikta",
+      "costs": "Godaam aur gaari ka bandobast aik hi jagah"
+    },
+    "principles": {
+      "title": "Munsifana Faislay Ke Liye Banaya Gaya",
+      "farmerTitle": "Aakhri Faisla Kisaan Ka Hai",
+      "farmerText": "Sauda tab hi pakka hota hai jab kisaan ka apna jawab likh liya jaaye.",
+      "costsTitle": "Har Kharcha Saamnay Hai",
+      "costsText": "Kiraaya, godaam, commission aur mutawaqqe nuqsaan alag alag likhay hotay hain, aur andaazay par andaaza likha hota hai.",
+      "privacyTitle": "Kisaan Ki Maloomaat Mehfooz Rehti Hain",
+      "privacyText": "Khareedar ko kisaan ka naam, kam se kam qeemat ya khaalis aamdani kabhi nazar nahin aati."
+    }
+  },
+  "pages": {
+    "notFoundTitle": "Safha Nahin Mila",
+    "notFoundText": "Yeh safha maujood nahin, ya aap ko isay dekhne ki ijaazat nahin.",
+    "goHome": "Pehle Safhay Par Jaayein",
+    "errorTitle": "Kuch Garbar Ho Gayi",
+    "errorText": "Safha nahin khul saka. Apna internet dekhein aur dobara koshish karein.",
+    "errorReference": "Hawala number: {id}",
+    "goToDashboard": "Dashboard Par Jaayein"
+  },
+  "roles": {
+    "admin": "Muntazim",
+    "agent": "Zarai Agent",
+    "buyer": "Khareedar",
+    "storage_provider": "Godaam Ka Maalik",
+    "transport_provider": "Gaari Wala"
+  },
+  "auth": {
+    "fields": {
+      "fullName": "Aap Ka Naam",
+      "organizationName": "Kaarobaar Ka Naam",
+      "organizationHint": "Agar aap akele kaam karte hain to apna naam likhein.",
+      "town": "Shehar",
+      "chooseTown": "Shehar Chunein",
+      "phone": "Phone Number",
+      "phoneHint": "Maslan 0300 1234567",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "Naya Password",
+      "passwordHint": "Kam az kam 10 huroof ya hindsay"
+    },
+    "signUp": {
+      "title": "Account Banayein",
+      "intro": "Har naye account ko pehle hamara muntazim dekhta hai, is ke baad aap kaarobaar shuru kar sakte hain.",
+      "role": "Aap Kya Kaam Karte Hain?",
+      "roleText": {
+        "agent": "Main kisaanon ki taraf se fasal baichta ya baichti hoon",
+        "buyer": "Main apne kaarobaar ke liye maal khareedta ya khareedti hoon",
+        "storage_provider": "Mere paas maal rakhne ki jagah hai",
+        "transport_provider": "Meri gaariyan maal le jaati hain"
+      },
+      "submit": "Account Banayein",
+      "haveAccount": "Pehle Se Account Hai?",
+      "confirmTitle": "Apni Email Dekhein",
+      "confirmText": "Hum ne aap ko aik link bheja hai. Usay khol kar apni email ki tasdeeq karein, phir sign in karein."
+    },
+    "signIn": {
+      "title": "Sign In Karein",
+      "submit": "Sign In Karein",
+      "forgot": "Password Bhool Gaye?",
+      "noAccount": "HarvestLink Par Naye Hain?"
+    },
+    "forgot": {
+      "title": "Password Bhool Gaye?",
+      "intro": "Apni email likhein. Hum aap ko naya password rakhne ka link bhejein ge.",
+      "submit": "Link Bhejein",
+      "sentTitle": "Apni Email Dekhein",
+      "sentText": "Agar is email par account hai to link bhej diya gaya hai.",
+      "unavailableTitle": "Password Wapas Lene Ki Sahulat Abhi Maujood Nahin",
+      "unavailableText": "HarvestLink abhi email nahin bhej sakta, is liye hum aap ko link nahin bhej sakte. Agar password yaad aa jaye to sign in kar lein."
+    },
+    "update": {
+      "title": "Naya Password Rakhein",
+      "submit": "Password Mehfooz Karein",
+      "done": "Aap ka naya password mehfooz ho gaya.",
+      "signedOutTitle": "Pehle Sign In Karein",
+      "signedOutText": "Password badalne ke liye sign in karein, ya email mein aaya hua link kholein."
+    },
+    "linkExpired": {
+      "title": "Yeh Link Ab Kaam Nahin Karta",
+      "text": "Shayad yeh purana hai ya pehle istemaal ho chuka hai. Sign in kar ke dekhein, ya naya link mangwayein."
+    }
+  },
+  "account": {
+    "pendingTitle": "Manzoori Ka Intezaar",
+    "pendingText": "Aap ka account ban gaya hai. Ab hamara muntazim isay dekhe ga. Tab tak aap kuch shaaya nahin kar sakte aur na hi sauda kar sakte hain.",
+    "suspendedTitle": "Aap Ka Account Muattal Hai",
+    "suspendedText": "Aap apna record dekh sakte hain, magar kuch badal nahin sakte aur na hi sauda kar sakte hain.",
+    "organization": "Kaarobaar",
+    "status": "Haalat",
+    "name": "Naam",
+    "role": "Kaam"
+  },
+  "validation": {
+    "required": "Yeh khaana pur karein.",
+    "invalid": "Isay dobara dekhein.",
+    "email": "Poori email likhein, maslan name@example.com",
+    "phone": "Phone number mein 10 se 15 hindsay hone chahiyein.",
+    "nameLength": "Naam 2 se 120 huroof ka hona chahiye.",
+    "passwordLength": "Password kam az kam 10 huroof ya hindson ka rakhein.",
+    "passwordTooLong": "Yeh password bohat lamba hai. Chhota rakhein.",
+    "number": "Hindson mein likhein, maslan 12.5",
+    "wholeNumber": "0 se 999 tak poora adad likhein.",
+    "percent": "0 se 100 tak koi adad likhein.",
+    "positive": "0 se bara adad likhein. Bohat bara adad qabool nahin hoga.",
+    "notNegative": "0 ya is se zyada likhein. Bohat bara adad qabool nahin hoga.",
+    "atLeastOne": "1 se 99 tak koi adad likhein.",
+    "latitude": "Pakistan ke andar ka adad likhein, 23 se 38 tak.",
+    "longitude": "Pakistan ke andar ka adad likhein, 60 se 78 tak.",
+    "latinName": "Yeh naam angrezi huroof mein likhein.",
+    "duplicate": "Yeh naam fehrist mein pehle se maujood hai.",
+    "tooLong": "Yeh tehreer bohat lambi hai. Isay chhota karein.",
+    "date": "Aaj se aik saal ke andar ki tareekh chunein.",
+    "dayPast": "Aaj ya us ke baad ki tareekh chunein.",
+    "deadlineBeforeStart": "Aakhri tareekh pehli tareekh se pehle nahin ho sakti.",
+    "minLotTooLarge": "Yeh kul miqdaar se ziyada nahin ho sakti.",
+    "chooseAnswer": "Chunein ke kisaan ne kya kaha.",
+    "externalTooLarge": "Yeh kul gunjaaish se zyada nahin ho sakta.",
+    "chooseCrops": "Kam az kam aik fasal chunein.",
+    "dayAfterStart": "Aakhri din pehle din ke baad ka hona chahiye.",
+    "registration": "3 se 20 huroof aur hindsay likhein.",
+    "registrationTaken": "Yeh number pehle se darj hai.",
+    "chooseRating": "1 se 5 tak koi number chunein.",
+    "moreThanLoaded": "Yeh laadi gayi miqdaar se zyada hai."
+  },
+  "errors": {
+    "UNAUTHENTICATED": "Aap sign out ho chuke hain. Jaari rakhne ke liye dobara sign in karein.",
+    "FORBIDDEN": "Aap ke account ko is ki ijaazat nahin. Shayad abhi manzoori baaqi hai.",
+    "VALIDATION": "Nishaan wale khaane dobara dekhein.",
+    "INVALID_CREDENTIALS": "Email ya password durust nahin.",
+    "EMAIL_NOT_CONFIRMED": "Pehle email mein aaya hua link kholein, phir sign in karein.",
+    "SIGN_UP_FAILED": "Yeh account nahin ban saka. Agar aap ka account pehle se hai to sign in karein.",
+    "WEAK_PASSWORD": "Koi aur password rakhein jis ka andaaza lagana mushkil ho.",
+    "RATE_LIMITED": "Bohat baar koshish ho chuki hai. Chand minute baad dobara koshish karein.",
+    "NOT_FOUND": "Yeh record maujood nahin, ya aap isay nahin dekh sakte.",
+    "FARM_NOT_FOUND": "Yeh zameen nahin mili. Koi aur chunein.",
+    "ORG_NOT_APPROVED": "Doosra fareeq abhi kaarobaar nahin kar sakta. Koi aur raasta chunein.",
+    "INSUFFICIENT_QUANTITY": "Itni miqdaar baaqi nahin. Baaqi miqdaar dekh kar dobara koshish karein.",
+    "QUANTITY_BELOW_COMMITTED": "Miqdaar us se kam nahin ho sakti jis ka sauda ho chuka hai.",
+    "BELOW_MINIMUM_LOT": "Khareedar is se zyada miqdaar chahta hai.",
+    "CROP_MISMATCH": "Khareedar ko koi aur fasal chahiye.",
+    "GRADE_TOO_LOW": "Khareedar ko is se behtar quality chahiye.",
+    "LOT_NOT_AVAILABLE": "Yeh fasal ab dastiyab nahin.",
+    "LOT_LOCKED": "Is fasal par peshkash chal rahi hai, is liye yeh tafseel nahin badal sakti.",
+    "REQUIREMENT_NOT_OPEN": "Khareedar abhi is ke liye peshkash nahin le raha.",
+    "REQUIREMENT_EXPIRED": "Khareedar ki aakhri tareekh guzar chuki hai.",
+    "REQUIREMENT_LOCKED": "Is maang par peshkash chal rahi hai, is liye yeh tafseel nahin badal sakti.",
+    "MATCH_ALREADY_OPEN": "Is ke liye pehle se aik peshkash chal rahi hai.",
+    "MATCH_CHANGED": "Peshkash badal gayi hai. Barah-e-karam dobara dekhein.",
+    "MATCH_NOT_OPEN": "Yeh peshkash khatam ho chuki hai.",
+    "MATCH_NOT_CONFIRMED": "Yeh sauda abhi tay nahin hua.",
+    "DECISION_REQUIRED": "Faisla likhein, aur yeh bhi ke woh kaise bataya gaya.",
+    "COSTS_REQUIRED": "Pehle sab kharchay likhein. Agar kharch nahin hua to 0 likhein.",
+    "NOTHING_DELIVERED": "Abhi maal nahin pohancha, is liye yeh sauda mukammal nahin ho sakta.",
+    "DELIVERED_MORE_THAN_AGREED": "Pohanchne wala maal tay shuda miqdaar se zyada hai.",
+    "FACILITY_NOT_AVAILABLE": "Yeh godaam dastiyab nahin. Koi aur chunein.",
+    "CROP_NOT_SUPPORTED": "Is godaam mein yeh fasal nahin rakhi jaati.",
+    "INSUFFICIENT_CAPACITY": "Itni khaali jagah nahin hai.",
+    "CAPACITY_BELOW_RESERVED": "Jagah us se kam nahin ho sakti jo pehle se istemaal mein ya book hai.",
+    "ALLOCATION_NOT_OPEN": "Godaam ki yeh darkhwast ab nahin badal sakti.",
+    "VEHICLE_NOT_AVAILABLE": "Yeh gaari dastiyab nahin. Koi aur chunein.",
+    "VEHICLE_CAPACITY_EXCEEDED": "Yeh maal is gaari ke liye zyada hai. Bari gaari chunein ya maal ko do hisson mein bhejein.",
+    "VEHICLE_BUSY": "Us din yeh gaari pehle se book hai.",
+    "VEHICLE_HAS_ACTIVE_SHIPMENT": "Is gaari par abhi maal tay hai. Pehle isay us maal se hataayein.",
+    "INVALID_TRANSITION": "Yeh qadam abhi nahin uthaya ja sakta. Shayad haalat badal gayi hai.",
+    "INVALID_LEG": "Yeh raasta is sauday ya godaam se nahin milta.",
+    "INVALID_DELIVERED_QUANTITY": "Pohanchne wali miqdaar 0 aur laadi gayi miqdaar ke darmiyan honi chahiye.",
+    "PICKUP_IN_PAST": "Maal uthaane ki tareekh guzar chuki hai. Aaj ya baad ki tareekh chunein.",
+    "SHIPMENT_IN_PROGRESS": "Maal raaste mein hai ya pohanch chuka hai, is liye yeh nahin ho sakta.",
+    "INVALID_ROLE": "Yeh account nahin ban saka.",
+    "UNEXPECTED": "Kuch garbar ho gayi. Dobara koshish karein. Hawala number: {reference}",
+    "HAS_ACTIVE_HARVEST": "Abhi aik fasal baaqi hai jo biki nahin. Pehle usay wapas lein.",
+    "NO_CONNECTION": "Jawab nahin mila. Apna internet dekhein aur dobara koshish karein. Aap ka likha hua yahin maujood hai.",
+    "ALREADY_RATED": "Aap is sauday ko pehle hi number de chuke hain.",
+    "REASON_REQUIRED": "Barah-e-karam likhein ke maal kyun nahin pohancha.",
+    "DELIVERY_NOT_FAILED": "Kuch maal pohancha hai ya koi maal bheja nahin gaya, is liye sauda is tarah band nahin ho sakta."
+  },
+  "storageTypes": {
+    "ambient": "Aam Godaam",
+    "ventilated": "Hawadaar Godaam",
+    "cold": "Cold Storage"
+  },
+  "dashboard": {
+    "waiting": "Aap Ke Intezaar Mein",
+    "nothingWaiting": "Abhi Aap Ka Koi Kaam Baaqi Nahin",
+    "inProgress": "Jaari Kaam",
+    "approvedOrganizations": "Manzoor Shuda Idaaray",
+    "market": "Is Waqt Bazaar Mein",
+    "roles": {
+      "agent": {
+        "intro": "Aap ke kisaanon ki faslein, peshkashein aur maal.",
+        "empty": "Jin peshkashon par kisaan ka faisla chahiye aur jis maal ke liye gaari chahiye, woh yahan nazar aayein ge."
+      },
+      "buyer": {
+        "intro": "Aap ki maang, tay shuda sauday aur pohancha hua maal.",
+        "empty": "Jin peshkashon ka jawab dena hai aur jis maang ki aakhri tareekh qareeb hai, woh yahan nazar aayein gi."
+      },
+      "storage_provider": {
+        "intro": "Aap ke godaam ke liye darkhwastein aur istemaal shuda jagah.",
+        "empty": "Maal rakhne ki darkhwastein yahan nazar aayein gi."
+      },
+      "transport_provider": {
+        "intro": "Aap ki gaariyon ka maal, uthaane se pohanchaane tak.",
+        "empty": "Aap ki gaariyon ko milne wala maal yahan nazar aaye ga."
+      },
+      "admin": {
+        "intro": "Naye account jinhein dekhna hai, aur bazaar ka khulasa.",
+        "empty": "Jin naye accounts ko manzoori chahiye, woh yahan nazar aayein ge."
+      }
+    },
+    "tasks": {
+      "farmerDecisions": "{count, plural, one {<n>#</n> peshkash par kisaan ka faisla baaqi hai} other {<n>#</n> peshkashon par kisaan ka faisla baaqi hai}}",
+      "shipmentsWithoutVehicle": "{count, plural, one {<n>#</n> tarseel ke liye gaari tay karni hai} other {<n>#</n> tarseelon ke liye gaari tay karni hai}}",
+      "buyerDecisions": "{count, plural, one {<n>#</n> peshkash ko aap ke jawab ka intezaar hai} other {<n>#</n> peshkashon ko aap ke jawab ka intezaar hai}}",
+      "expiringRequirements": "{count, plural, other {<n>#</n> maang ki aakhri tareekh 3 din ke andar hai}}",
+      "storageRequests": "{count, plural, one {Godaam ki <n>#</n> darkhwast ko aap ke jawab ka intezaar hai} other {Godaam ki <n>#</n> darkhwaston ko aap ke jawab ka intezaar hai}}",
+      "assignedLoads": "{count, plural, other {<n>#</n> jagah se maal uthaana hai}}",
+      "loadsToDeliver": "{count, plural, other {<n>#</n> jagah maal pohanchaana hai}}",
+      "confirmedSales": "{count, plural, one {<n>#</n> tay shuda sauda abhi mukammal hona hai} other {<n>#</n> tay shuda sauday abhi mukammal hone hain}}",
+      "loadsOnTheWay": "{count, plural, one {<n>#</n> gaari maal le kar raaste mein hai} other {<n>#</n> gaariyan maal le kar raaste mein hain}}",
+      "goodsInStorage": "{count, plural, one {<n>#</n> booking ke liye aap ke godaam mein jagah rakhi hai} other {<n>#</n> bookings ke liye aap ke godaam mein jagah rakhi hai}}"
+    },
+    "figures": {
+      "available": "Dastiyab Miqdaar",
+      "required": "Aap Ki Kul Maang",
+      "confirmed": "Tay Shuda Miqdaar",
+      "delivered": "Pohanchi Hui Miqdaar",
+      "vehiclesToday": "Aaj Dastiyab Gaariyan",
+      "activeLots": "Dastiyab Faslein",
+      "openRequirements": "Khareedaron Ki Jaari Maang",
+      "capacity": "<total></total> Mein Se <used></used> Istemaal Mein",
+      "netComparison": "Kisaanon Ki Khaalis Aamdani, Mukammal Sauday",
+      "freeStorage": "Godaamon Mein Khaali Jagah",
+      "ownFreeStorage": "Aap Ki Khaali Jagah",
+      "vehicles": "Dastiyab Gaariyan",
+      "loadsDelivered": "Pohanchayi Gayi Tarseelein",
+      "estimatedNet": "Andaaza",
+      "confirmedNet": "Asal",
+      "totalStorage": "Kul Jagah",
+      "storagePlaces": "Aap Ke Godaam",
+      "ownVehicles": "Aap Ki Kul Gaariyan"
+    },
+    "seeAll": "Sab Dekhein",
+    "activity": "Taaza Khabrein",
+    "latestLoads": "Tarseelein",
+    "space": "Istemaal Mein Jagah",
+    "opportunities": {
+      "title": "Aap Ki Faslon Ke Behtareen Sauday",
+      "none": "Abhi koi khareedar is fasal ke liye munasib nahin",
+      "buyers": "{count, plural, one {<n>#</n> khareedar is fasal ke liye munasib hai} other {<n>#</n> khareedar is fasal ke liye munasib hain}}"
+    }
+  },
+  "settings": {
+    "intro": "Aap ki maloomaat, aap ka kaarobaar aur aap ki zabaan.",
+    "profile": "Aap Ki Maloomaat",
+    "ownPhone": "Aap Ka Phone Number (Zaroori Nahin)",
+    "saveProfile": "Apni Maloomaat Mehfooz Karein",
+    "business": "Aap Ka Kaarobaar",
+    "businessPhone": "Kaarobaar Ka Phone Number",
+    "saveBusiness": "Kaarobaar Ki Maloomaat Mehfooz Karein",
+    "changePassword": "Password Badlein"
+  },
+  "notifications": {
+    "open": "{count, plural, =0 {Ittelaaat} other {Ittelaaat, # Nayi}}",
+    "new": "Nayi",
+    "markAllRead": "Sab Parh Lein",
+    "empty": "Abhi koi ittela nahin aayi.",
+    "items": {
+      "organization": {
+        "pending": "Aap ka account dobara manzoori ke intezaar mein hai.",
+        "approved": "Aap ka account manzoor ho gaya hai. Ab aap kaam shuru kar sakte hain.",
+        "suspended": "Aap ka account muattal ho gaya hai. Aap sirf apna record dekh sakte hain."
+      },
+      "other": "Aap ke record mein kuch badla hai.",
+      "match": {
+        "proposed": "Aap ke liye nayi peshkash aayi hai. Jawab dein.",
+        "farmer_accepted": "Kisaan raazi hai. Ab aap ke jawab ka intezaar hai.",
+        "farmer_declined": "Kisaan ne peshkash se inkaar kar diya.",
+        "buyer_accepted": "Khareedar ne qabool kar liya. Ab kisaan se poochein.",
+        "buyer_declined": "Khareedar ne peshkash se inkaar kar diya.",
+        "countered": "Doosri taraf se nayi qeemat ya miqdaar aayi hai.",
+        "confirmed": "Sauda tay ho gaya hai.",
+        "cancelled": "Aik peshkash ya sauda mansookh ho gaya.",
+        "completed": "Ek sauda mukammal ho gaya. Ab aap isay number de sakte hain.",
+        "delivery_failed": "Aik sauday ka maal nahin pohancha. Itni miqdaar ki aap ki maang dobara khul gayi hai."
+      },
+      "storage": {
+        "requested": "Aik agent aap ke godaam mein jagah maang raha hai. Barah-e-karam jawab dein.",
+        "accepted": "Godaam ki darkhwast manzoor ho gayi. Jagah aap ke liye rakh di gayi hai.",
+        "declined": "Godaam ki darkhwast manzoor nahin hui. Koi aur godaam dekhein."
+      },
+      "shipment": {
+        "assigned": "Aap ki gaari ko maal diya gaya hai.",
+        "unassigned": "Ek maal se gaari hata di gayi.",
+        "in_transit": "Maal rawana ho gaya hai.",
+        "delivered": "Maal pohanch gaya hai.",
+        "cancelled": "Maal ki tarseel mansookh ho gayi."
+      }
+    }
+  },
+  "admin": {
+    "organizations": {
+      "intro": "Naye account dekhein, aur jinhein kaarobaar nahin karna chahiye unhein muattal karein.",
+      "registered": "Indraaj Ki Tareekh",
+      "approve": "Manzoor Karein",
+      "approveNamed": "{name} Ko Manzoor Karein",
+      "suspend": "Muattal Karein",
+      "suspendNamed": "{name} Ko Muattal Karein",
+      "suspendTitle": "{name} Ko Muattal Karein?",
+      "suspendText": "Is ki faslein, maang, godaam aur gaariyan bazaar mein nazar nahin aayein gi, aur yeh sauda nahin kar sake ga. Yeh apna record phir bhi dekh sake ga. Aap baad mein isay dobara manzoor kar sakte hain.",
+      "approvedToast": "{name} ko manzoori mil gayi.",
+      "suspendedToast": "{name} ko muattal kar diya gaya.",
+      "empty": {
+        "pending": "Koi Account Manzoori Ke Intezaar Mein Nahin",
+        "approved": "Abhi Koi Idaara Manzoor Nahin Hua",
+        "suspended": "Koi Idaara Muattal Nahin"
+      },
+      "emptyText": "Baaqi idaaray dekhne ke liye oopar se doosri haalat chunein."
+    },
+    "reference": {
+      "title": "Faslein, Shehar Aur Kharchay",
+      "intro": "Woh fehristein jin mein se log chunte hain, aur woh adaad jin par har andaaza banta hai.",
+      "sections": {
+        "towns": "Shehar",
+        "crops": "Faslein",
+        "assumptions": "Kharchon Ke Andaazay"
+      },
+      "add": {
+        "towns": "Naya Shehar Shaamil Karein",
+        "crops": "Nayi Fasal Shaamil Karein"
+      },
+      "editNamed": "{name} Mein Tabdeeli Karein",
+      "nameEn": "Angrezi Naam",
+      "nameUr": "Urdu Naam",
+      "nameRoman": "Roman Urdu Naam",
+      "province": "Sooba",
+      "latitude": "Arz-e-Balad (Latitude)",
+      "longitude": "Tool-e-Balad (Longitude)",
+      "coordinateHint": "Shehar ke markaz ka maqaam, degree mein. Faaslay isi se nikaalay jaate hain.",
+      "isActive": "Log Isay Chun Sakte Hain",
+      "isActiveHint": "Band karne se pehle se darj record nahin badlein ge.",
+      "transitLoss": "Raaste Mein Nuqsaan, % Fi Din",
+      "storageLoss": "Godaam Mein Nuqsaan, % Fi Din",
+      "maxDaysUnstored": "Godaam Ke Baghair Kitne Din Theek Rehti Hai",
+      "preferredStorage": "Behtareen Godaam",
+      "chooseStorage": "Qism Chunein"
+    },
+    "assumptions": {
+      "intro": "Yeh adaad team ke andaazay hain, mandi ke asal adaad nahin. Kisaan ki khaalis aamdani ka har naya andaaza inhi se banta hai.",
+      "updated": "Aakhri Tabdeeli: <date></date>",
+      "roadFactor": {
+        "label": "Sarak Ka Hisaab",
+        "hint": "Sarak ka faasla seedhay faaslay se kitne guna hai. 1.3 ka matlab hai 30% zyada."
+      },
+      "minHaulKm": {
+        "label": "Sab Se Chhota Safar, Kilometre",
+        "hint": "Is se chhotay safar ka kiraaya bhi itne hi faaslay ka lagta hai."
+      },
+      "averageSpeedKmh": {
+        "label": "Gaari Ki Ausat Raftaar, Kilometre Fi Ghanta",
+        "hint": "Is se raaste ke waqt ka andaaza lagta hai."
+      },
+      "fallbackRatePerTonneKm": {
+        "label": "Kiraaya, Rupay Fi Ton Fi Kilometre",
+        "hint": "Jab fehrist ki koi gaari munasib na ho tab istemaal hota hai."
+      },
+      "handlingCostPerKg": {
+        "label": "Laadne Aur Packing Ka Kharch, Rupay Fi Kilo",
+        "hint": "Har andaazay ke baaqi kharchon mein shaamil hota hai."
+      },
+      "commissionPct": {
+        "label": "Agent Ka Commission, %",
+        "hint": "Kisaan ko kharch ke taur par dikhaya jaata hai."
+      },
+      "maxLossPct": {
+        "label": "Zyada Se Zyada Nuqsaan, %",
+        "hint": "Kisi andaazay mein is se zyada nuqsaan nahin gina jaata."
+      }
+    },
+    "audit": {
+      "title": "Kaarrawaiyon Ka Record",
+      "intro": "Aham tabdeeliyan: kab, kis ne aur kis record mein keen. Kisaanon ki maloomaat yahan kabhi nahin dikhayi jaatein.",
+      "empty": "Abhi Koi Kaarrawai Darj Nahin",
+      "emptyText": "Manzooriyan, faslein, sauday aur godaam ke faislay yahan nazar aayein ge.",
+      "time": "Waqt",
+      "actor": "Kis Ne",
+      "action": "Kya Kiya",
+      "record": "Record",
+      "removedAccount": "Hataya Gaya Account",
+      "entities": {
+        "organization": "Idaara",
+        "harvest_lot": "Fasal",
+        "match": "Sauda",
+        "storage_allocation": "Godaam Ki Darkhwast"
+      },
+      "actions": {
+        "organization": {
+          "pending": "Dobara Intezaar Mein Rakha",
+          "approved": "Manzoor Kiya",
+          "suspended": "Muattal Kiya"
+        },
+        "lot": {
+          "created": "Fasal Darj Ki",
+          "updated": "Fasal Ki Maloomaat Badlein"
+        },
+        "match": {
+          "farmer_accepted": "Kisaan Ki Razamandi Darj Ki",
+          "farmer_declined": "Kisaan Ka Inkaar Darj Kiya",
+          "confirmed": "Sauda Tay Hua",
+          "cancelled": "Sauda Mansookh Kiya",
+          "completed": "Sauda Mukammal Kiya",
+          "delivery_failed": "Aisa sauda band kiya jis ka maal nahin pohancha"
+        },
+        "storage": {
+          "accepted": "Godaam Ki Darkhwast Manzoor Ki",
+          "declined": "Godaam Ki Darkhwast Se Inkaar Kiya",
+          "released": "Godaam Ki Jagah Khaali Ki"
+        }
+      }
+    }
+  },
+  "units": {
+    "label": "Paimaana",
+    "hint": "1 mann mein 40 kilo aur 1 ton mein 1,000 kilo hotay hain.",
+    "names": {
+      "maund": "Mann (40 Kilo)",
+      "kg": "Kilo",
+      "tonne": "Ton (1,000 Kilo)"
+    }
+  },
+  "filters": {
+    "apply": "Nateejay Dekhein",
+    "clear": "Sab Dikhaayein",
+    "search": "Talaash ke liye likhein",
+    "noResults": "Kuch nahin mila. Hijjay dekh lein.",
+    "all": "Sab",
+    "sort": "Tarteeb",
+    "show": "Kya Dekhna Hai",
+    "noMatches": "Is Talaash Se Kuch Nahin Mila",
+    "noMatchesText": "Oopar ka intikhaab badlein ya sab dikhaayein.",
+    "title": "Talaash Aur Tarteeb"
+  },
+  "trade": {
+    "crop": "Fasal",
+    "chooseCrop": "Fasal Chunein",
+    "quantity": "Dastiyab Miqdaar",
+    "committed": "Jis Ka Sauda Ho Chuka",
+    "grade": "Quality",
+    "chooseGrade": "Quality Chunein",
+    "gradeNames": {
+      "A": "A: Sab Se Achhi",
+      "B": "B: Achhi",
+      "C": "C: Aam"
+    },
+    "harvestDate": "Kataai Ki Tareekh",
+    "notes": "Note (Zaroori Nahin)",
+    "notesTitle": "Note",
+    "total": "Fasal Ki Kul Miqdaar"
+  },
+  "farmers": {
+    "intro": "Woh kisaan jin ke liye aap kaam karte hain. Unhein account ki zaroorat nahin.",
+    "empty": "Abhi Koi Kisaan Darj Nahin",
+    "emptyText": "Apna pehla kisaan darj karein. Naam aur shehar kaafi hain.",
+    "add": "Kisaan Darj Karein",
+    "newIntro": "Naam aur shehar kaafi hain. Kisaan ki maaloomat sirf aap ka idaara dekh sakta hai.",
+    "farmer": "Kisaan",
+    "name": "Kisaan Ka Naam",
+    "phone": "Phone Number (Zaroori Nahin)",
+    "language": "Kisaan Ki Zabaan",
+    "languageHint": "Us ke liye jo aap kisaan ko dikhaayein ya parh kar sunaayein.",
+    "notes": "Note (Zaroori Nahin)",
+    "village": "Gaaon (Zaroori Nahin)",
+    "area": "Raqba Acre Mein (Zaroori Nahin)",
+    "moreDetails": "Mazeed Tafseel (Zaroori Nahin)",
+    "saveFarmer": "Kisaan Mehfooz Karein",
+    "added": "Kisaan Darj Ho Gaya",
+    "edit": "Kisaan Ki Maaloomat Badlein",
+    "farms": "Zameenein",
+    "addFarm": "Zameen Darj Karein",
+    "editFarm": "Zameen Ki Maaloomat Badlein",
+    "noFarms": "Koi zameen darj nahin. Fasal darj karne ke liye zameen zaroori hai.",
+    "acres": "{area} acre",
+    "editNamed": "{name}: Tabdeel Karein",
+    "archive": "Fehrist Se Hataayein",
+    "archiveNamed": "{name}: Fehrist Se Hataayein",
+    "archiveTitle": "Kya {name} Ko Fehrist Se Hataana Hai?",
+    "archiveText": "Kisaan aap ki fehrist mein nazar nahin aaye ga aur nayi fasal ke liye nahin chuna ja sake ga. Purana record rahe ga, aur aap baad mein kisaan ko wapas la sakte hain.",
+    "archiveFarmText": "Yeh zameen nayi fasal ke liye nahin chuni ja sake gi. Purana record rahe ga.",
+    "farmerArchived": "Kisaan Fehrist Se Hata Diya Gaya",
+    "farmArchived": "Zameen Fehrist Se Hata Di Gayi",
+    "restore": "Wapas Laayein",
+    "restored": "Kisaan Wapas Aa Gaya",
+    "isArchived": "Yeh kisaan fehrist se hataaya hua hai.",
+    "seeHarvests": "Is Kisaan Ki Faslein Dekhein",
+    "views": {
+      "active": "Maujooda Kisaan",
+      "archived": "Hataaye Hue Kisaan"
+    }
+  },
+  "harvests": {
+    "intro": "Woh faslein jo aap ne apne kisaanon ke liye darj keen.",
+    "empty": "Abhi Koi Fasal Darj Nahin",
+    "emptyText": "Pehli fasal darj karein. Kisaan bhi wahin darj ho sakta hai.",
+    "new": "Nayi Fasal Darj Karein",
+    "newIntro": "Manzoor shuda khareedar fasal, miqdaar, quality, shehar aur tareekh dekhein ge. Kisaan ka naam aur kam se kam qeemat unhein kabhi nazar nahin aaye gi.",
+    "harvest": "Fasal",
+    "edit": "Fasal Ki Maaloomat Badlein",
+    "farmer": "Kisaan",
+    "farm": "Kisaan Aur Zameen",
+    "chooseFarm": "Kisaan Chunein",
+    "form": {
+      "farmer": "Kisaan Aur Zameen",
+      "crop": "Fasal",
+      "price": "Qeemat Aur Note"
+    },
+    "private": "Khufia. Khareedar yeh kabhi nahin dekh sakte.",
+    "minPrice": {
+      "maund": "Kam Se Kam Qeemat Fi Mann (Zaroori Nahin)",
+      "kg": "Kam Se Kam Qeemat Fi Kilo (Zaroori Nahin)",
+      "tonne": "Kam Se Kam Qeemat Fi Ton (Zaroori Nahin)"
+    },
+    "minPriceHint": "Kisaan kam az kam kitne rupay chahta hai.",
+    "minPriceTitle": "Kam Se Kam Qeemat",
+    "noMinPrice": "Darj Nahin",
+    "register": "Fasal Shaaya Karein",
+    "saveDraft": "Shaaya Kiye Baghair Mehfooz Karein",
+    "saved": "Fasal Mehfooz Ho Gayi",
+    "publish": "Shaaya Karein",
+    "published": "Fasal Shaaya Ho Gayi",
+    "withdraw": "Wapas Lein",
+    "withdrawTitle": "Kya Yeh Fasal Wapas Leni Hai?",
+    "withdrawText": "Khareedar isay nahin dekh sakein ge. Ho chuke sauday barqaraar rahein ge, aur aap isay dobara shaaya kar sakte hain.",
+    "withdrawn": "Fasal Wapas Le Li Gayi",
+    "sort": {
+      "newest": "Nayi Pehle",
+      "harvestDate": "Purani Kataai Pehle",
+      "quantity": "Ziyada Miqdaar Pehle"
+    },
+    "place": "Zameen Ki Jagah"
+  },
+  "requirements": {
+    "title": "Maang",
+    "requirement": "Maang",
+    "intro": {
+      "buyer": "Jo aap khareedna chahte hain. Jab tak maang jaari hai, zarai agent isay dekh sakte hain.",
+      "agent": "Manzoor shuda khareedaron ko abhi kya chahiye."
+    },
+    "empty": {
+      "buyer": "Abhi Koi Maang Darj Nahin",
+      "agent": "Abhi Koi Maang Jaari Nahin"
+    },
+    "emptyText": {
+      "buyer": "Jo chahiye woh shaaya karein, taake zarai agent munasib fasal ki peshkash kar sakein.",
+      "agent": "Jab koi khareedar maang shaaya kare ga to woh yahan nazar aaye gi."
+    },
+    "new": "Nayi Maang Darj Karein",
+    "newIntro": "Manzoor shuda zarai agent yeh maang aur aap ke kaarobaar ka naam dekhein ge.",
+    "edit": "Maang Tabdeel Karein",
+    "form": {
+      "what": "Kya Chahiye",
+      "where": "Kahan Chahiye",
+      "when": "Tareekhein Aur Note"
+    },
+    "quantity": "Kul Miqdaar",
+    "remaining": "Abhi Baaqi",
+    "minGrade": "Kam Se Kam Quality",
+    "price": {
+      "maund": "Fi Mann Qeemat, Rupay Mein",
+      "kg": "Fi Kilo Qeemat, Rupay Mein",
+      "tonne": "Fi Ton Qeemat, Rupay Mein"
+    },
+    "offeredPrice": "Pesh Ki Gayi Qeemat",
+    "minLot": {
+      "maund": "Aik Sauday Mein Kam Se Kam Miqdaar, Mann Mein (Zaroori Nahin)",
+      "kg": "Aik Sauday Mein Kam Se Kam Miqdaar, Kilo Mein (Zaroori Nahin)",
+      "tonne": "Aik Sauday Mein Kam Se Kam Miqdaar, Ton Mein (Zaroori Nahin)"
+    },
+    "minLotHint": "Agar har miqdaar qabool hai to khaali chhor dein.",
+    "minLotTitle": "Aik Sauday Mein Kam Se Kam Miqdaar",
+    "town": "Jis Shehar Mein Maal Chahiye",
+    "delivery": "Maal Kaun Pohanchaaye Ga",
+    "deliveryModes": {
+      "delivered": "Bechne Wala Khareedar Tak Pohanchaaye",
+      "buyer_pickup": "Khareedar Khud Uthaaye"
+    },
+    "maxDistance": "Zameen Ziyada Se Ziyada Kitne Kilometre Door Ho (Zaroori Nahin)",
+    "maxDistanceTitle": "Zameen Ka Ziyada Se Ziyada Faasla",
+    "anyDistance": "Koi Bhi Faasla",
+    "kilometres": "<n>{value}</n> kilometre",
+    "neededFrom": "Kis Tareekh Se Chahiye",
+    "deadline": "Khareedne Ki Aakhri Tareekh",
+    "deadlineHint": "Is din ke baad zarai agent yeh maang nahin dekh sakein ge.",
+    "notesHint": "Yeh note zarai agent parh sakte hain.",
+    "publish": "Maang Shaaya Karein",
+    "published": "Maang Shaaya Ho Gayi",
+    "pause": "Kuch Dair Ke Liye Band Karein",
+    "paused": "Maang Kuch Dair Ke Liye Band Ho Gayi",
+    "reopen": "Dobara Jaari Karein",
+    "reopened": "Maang Dobara Jaari Ho Gayi",
+    "duplicate": "Is Jaisi Nayi Maang Banaayein",
+    "close": "Maang Khatam Karein",
+    "closeTitle": "Kya Yeh Maang Khatam Karni Hai?",
+    "closeText": "Zarai agent isay nahin dekh sakein ge. Ho chuke sauday barqaraar rahein ge. Baad mein dobara khareedna ho to is jaisi nayi maang bana lein.",
+    "closed": "Maang Khatam Ho Gayi",
+    "expiredText": "Aakhri tareekh guzar chuki hai, is liye zarai agent yeh maang nahin dekh sakte. Dobara jaari karne ke liye baad ki tareekh likhein.",
+    "sort": {
+      "newest": "Nayi Pehle",
+      "deadline": "Jald Khatam Hone Wali Pehle",
+      "price": "Ziyada Qeemat Pehle"
+    },
+    "anyQuantity": "Koi Bhi Miqdaar"
+  },
+  "matching": {
+    "title": "Is Fasal Ke Khareedar",
+    "find": "Khareedar Talaash Karein",
+    "intro": "Tarteeb us raqam se hai jo kiraaya, godaam aur baaqi kharchay nikaal kar kisaan ko bachay gi.",
+    "sort": {
+      "label": "Tarteeb",
+      "total": "Kul Raqam Zyada Pehle",
+      "rate": "Fi Paimaana Raqam Zyada Pehle"
+    },
+    "net": "Kisaan Ki Khaalis Aamdani",
+    "offer": "Khareedar Ki Qeemat",
+    "highestPrice": "Sab Se Oonchi Qeemat",
+    "position": "Number <n>{rank}</n>",
+    "fit": "Munaasibat: <n>100</n> mein se <n>{value}</n>",
+    "calculation": "Hisaab Dekhein",
+    "calculationOf": "Hisaab Dekhein: {buyer}",
+    "cost": {
+      "item": "Tafseel",
+      "amount": "Raqam",
+      "revenue": "Khareedar De Ga",
+      "transport": "Gaari Ka Kiraaya",
+      "storage": "Godaam Ka Kharch",
+      "other": "Baaqi Kharchay",
+      "otherNote": "Commission, laadne aur packing ka kharch"
+    },
+    "distance": "Sarak Ka Faasla",
+    "loss": "Raaste Mein Mutawaqqa Nuqsaan",
+    "percent": "<n>{value}</n> feesad",
+    "wait": "Pohanchaane Se Pehle Intezaar",
+    "days": "{count, plural, other {<n>#</n> din}}",
+    "store": "Godaam",
+    "assumptions": "Kiraaya, nuqsaan aur commission team ke andaazay hain, mandi ke asal adaad nahin.",
+    "reasons": {
+      "label": "Is Number Par Kyun Hai",
+      "helps": "Faaida:",
+      "caution": "Ehtiyaat:",
+      "BEST_NET": "Andaazan sab se zyada aamdani",
+      "HIGHEST_PRICE_NOT_BEST": "Qeemat sab se oonchi, magar gaari ka kiraaya <cost></cost> hai",
+      "LOWER_PRICE_BETTER_NET": "{town} ki qeemat zyada hai, magar yahan kisaan ko <amount></amount> zyada bachte hain",
+      "FULL_QUANTITY": "Poori fasal khareeday ga",
+      "PARTIAL_QUANTITY": "<quantity></quantity> khareeday ga, <rest></rest> kisaan ke paas bachein ge",
+      "EXACT_GRADE": "Bilkul yahi quality chahiye",
+      "ABOVE_GRADE": "Quality khareedar ki zaroorat se behtar hai",
+      "NEEDS_STORAGE": "<n>{days}</n> din godaam mein rakhna ho ga (<facility></facility>)",
+      "NEAREST": "Sab se qareebi khareedar, <n>{km}</n> kilometre door",
+      "PERISHABLE_RISK": "Raaste mein taqreeban <n>{loss}</n> feesad maal kharaab ho sakta hai",
+      "DEADLINE_SOON": "Khareedar ki aakhri tareekh <date></date> hai",
+      "BELOW_MINIMUM": "Kisaan ki kam se kam qeemat se kam hai",
+      "STANDARD_RATE": "Koi gaari darj nahin, is liye kiraaya aam rate se lagaya hai"
+    },
+    "rejected": {
+      "title": "Abhi Mumkin Nahin",
+      "intro": "Yeh khareedar yahi fasal chahte hain, magar aik baat nahin milti.",
+      "reason": "Wajah",
+      "buyer": "Khareedar",
+      "GRADE": "Behtar quality chahiye",
+      "MIN_LOT": "Zyada miqdaar chahiye",
+      "TOO_FAR": "Zameen bohat door hai",
+      "NO_STORAGE": "Khareedar ki tareekh tak kisi godaam mein jagah nahin"
+    },
+    "notWorthwhile": {
+      "title": "Faaida Nahin",
+      "intro": "Kharchay khareedar ki raqam se zyada hon ge."
+    },
+    "split": {
+      "title": "Poori Fasal Bechne Ka Mashwara",
+      "intro": "Kai khareedar mil kar. Yeh sirf mashwara hai. Jab tak aap peshkash na karein, kuch nahin hota.",
+      "total": "Sab Mila Kar Kisaan Ki Khaalis Aamdani",
+      "left": "Baghair Bikay: <q></q>"
+    },
+    "empty": "Abhi Koi Munasib Khareedar Nahin",
+    "emptyText": "Jaise hi koi khareedar maang shaaya kare ga, woh yahan nazar aaye gi.",
+    "notPublished": "Pehle yeh fasal shaaya karein. Sirf shaaya shuda fasal ki peshkash ho sakti hai.",
+    "soldOut": "Yeh poori fasal bik chuki hai.",
+    "propose": "Khareedar Ko Peshkash Karein",
+    "proposeTo": "Khareedar Ko Peshkash Karein: {buyer}",
+    "proposed": "Peshkash Bhej Di Gayi",
+    "openOffer": "Peshkash Kholein",
+    "showFarmer": "Kisaan Ko Dikhaayein",
+    "showFarmerOf": "Kisaan Ko Dikhaayein: {buyer}",
+    "showBest": "Sab Se Achhay Sauday Kisaan Ko Dikhaayein",
+    "kilometres": "<n>{value}</n> kilometre"
+  },
+  "farmerView": {
+    "title": "Aap Ke Liye Sauday",
+    "titleOne": "Aap Ke Liye Peshkash",
+    "option": "{town} Ka Khareedar",
+    "receive": "Aap Ko Milne Wali Raqam",
+    "estimate": "Yeh andaaza hai. Asal raqam thori kam ya zyada ho sakti hai.",
+    "sells": "{crop}, <q></q> Ke Liye",
+    "after": "Jab maal khareedar tak pohanch jaaye ga, us ke baad raqam mile gi.",
+    "afterDate": "Khareedar ko maal <date></date> se chahiye. Maal pohanchne ke baad raqam mile gi.",
+    "risk": {
+      "storage": "Fasal pehle <n>{days}</n> din godaam mein rahe gi.",
+      "loss": "Raaste mein taqreeban <n>{loss}</n> feesad fasal kharaab ho sakti hai.",
+      "far": "Raasta lamba hai, taqreeban <n>{km}</n> kilometre.",
+      "small": "Raaste mein bohat kam fasal kharaab hone ka andaaza hai."
+    },
+    "accept": "Kisaan Raazi Hai",
+    "decline": "Kisaan Raazi Nahin",
+    "free": "Faisla aap ka hai. Aap inkaar bhi kar sakte hain.",
+    "back": "Wapas",
+    "noEstimate": "Abhi raqam ka andaaza nahin lag sakta, kyunke kisi godaam mein jagah nahin."
+  },
+  "matches": {
+    "intro": {
+      "agent": "Aap ke kisaanon aur khareedaron ke darmiyan peshkashein, aur jo sauday tay huay.",
+      "buyer": "Jo faslein aap ko pesh huin ya aap ne maangin, aur aap ke sauday."
+    },
+    "match": "Peshkash",
+    "sale": "Sauda",
+    "empty": "Abhi Koi Peshkash Nahin",
+    "emptyText": {
+      "agent": "Koi fasal kholein aur pehli peshkash ke liye \"Khareedar Talaash Karein\" dabaayein.",
+      "buyer": "Dastiyab faslein dekhein aur jo chahiye us ke liye peshkash bhejein."
+    },
+    "views": {
+      "all": "Sab",
+      "open": "Jawab Ka Intezaar",
+      "confirmed": "Tay Shuda",
+      "completed": "Mukammal",
+      "ended": "Khatam"
+    },
+    "buyer": "Khareedar",
+    "agent": "Zarai Agent",
+    "quantity": "Miqdaar",
+    "price": "Qeemat",
+    "from": "Kahan Se",
+    "to": "Kahan Tak",
+    "farmerDecision": "Kisaan",
+    "buyerDecision": "Khareedar Ka Jawab",
+    "removed": "Dastiyab Nahin",
+    "worth": "Peshkash Ki Kul Raqam",
+    "next": {
+      "farmer": "Agla qadam: Kisaan se poochein aur jawab darj karein.",
+      "waitBuyer": "Khareedar ke jawab ka intezaar hai.",
+      "both": "Khareedar ne abhi jawab nahin diya. Aap kisaan se pehle hi pooch sakte hain.",
+      "buyer": "Agla qadam: Qabool karein, inkaar karein ya doosri qeemat bataayein.",
+      "waitFarmer": "Kisaan ke faislay ka intezaar hai. Agent kisaan se poochay ga.",
+      "confirmed": "Donon raazi hain. Yeh miqdaar is sauday ke liye rakh di gayi hai.",
+      "deliver": "Agla qadam: Gaari ka bandobast karein, aur agar maal ko rukna ho to godaam ka bhi. Maal pohanchne ke baad sauda mukammal karein.",
+      "failed": "Maal nahin pohancha. Agla qadam: Wajah likhein aur sauda band karein.",
+      "collect": "Agla qadam: Khareedar khud maal uthaaye ga. Us ke baad sauda mukammal karein.",
+      "complete": "Maal pohanch gaya hai. Agla qadam: Kharchay likhein aur sauda mukammal karein."
+    },
+    "estimate": {
+      "title": "Kisaan Ko Kitna Bachay Ga",
+      "private": "Khufia. Khareedar yeh kabhi nahin dekh sakta.",
+      "shown": "Kisaan ne isi andaazay par faisla kiya.",
+      "none": "Abhi andaaza nahin lag sakta, kyunke intezaar ke dinon ke liye kisi godaam mein jagah nahin."
+    },
+    "decision": {
+      "title": "Kisaan Ka Faisla",
+      "text": "Kisaan ne jo kaha wohi darj karein, bilkul isi qeemat aur miqdaar ke liye.",
+      "answer": "Kisaan Ne Kya Kaha?",
+      "method": "Aap Ne Kisaan Se Kaise Poocha?",
+      "chooseMethod": "Aik Chunein",
+      "methods": {
+        "in_person": "Aamnay Saamnay",
+        "phone_call": "Phone Par",
+        "voice_message": "Voice Message Se"
+      },
+      "note": "Note (Zaroori Nahin)",
+      "noteHint": "Khufia. Maslan kisaan ke apne alfaaz.",
+      "save": "Kisaan Ka Faisla Mehfooz Karein",
+      "saved": "Kisaan Ka Faisla Mehfooz Ho Gaya",
+      "recorded": "Kab Poocha"
+    },
+    "answer": {
+      "accept": "Qabool Karein",
+      "decline": "Inkaar Karein",
+      "accepted": "Aap Ne Peshkash Qabool Kar Li",
+      "declined": "Aap Ne Inkaar Kar Diya",
+      "declineTitle": "Kya Is Peshkash Se Inkaar Karna Hai?",
+      "declineText": "Yeh peshkash khatam ho jaaye gi. Baad mein nayi peshkash ho sakti hai."
+    },
+    "counter": {
+      "title": "Doosri Qeemat Ya Miqdaar Bataayein",
+      "text": {
+        "agent": "Pehle dekhein kisaan ko kitna bachay ga, phir kisaan se poochein. Khareedar ko dobara jawab dena ho ga.",
+        "buyer": "Kisaan ko dobara faisla karna ho ga."
+      },
+      "price": {
+        "maund": "Fi Mann Qeemat, Rupay Mein",
+        "kg": "Fi Kilo Qeemat, Rupay Mein",
+        "tonne": "Fi Ton Qeemat, Rupay Mein"
+      },
+      "preview": "Dekhein Kisaan Ko Kitna Bachay Ga",
+      "agreed": "Kisaan is qeemat aur miqdaar par raazi hai. Khareedar ko bhejein.",
+      "send": "Nayi Peshkash Bhejein",
+      "sent": "Nayi Peshkash Bhej Di Gayi"
+    },
+    "cancel": {
+      "offer": "Peshkash Mansookh Karein",
+      "sale": "Sauda Mansookh Karein",
+      "title": "Kya Isay Mansookh Karna Hai?",
+      "text": "Yeh donon ke liye khatam ho jaaye ga, aur rakhi hui miqdaar dobara dastiyab ho jaaye gi. Intezaar wali tarseel aur godaam ki darkhwastein bhi mansookh hon gi.",
+      "done": "Mansookh Ho Gaya"
+    },
+    "history": {
+      "title": "Ab Tak Kya Hua",
+      "proposed": "Peshkash Hui",
+      "farmer_accepted": "Kisaan Raazi Ho Gaya",
+      "farmer_declined": "Kisaan Ne Inkaar Kiya",
+      "buyer_accepted": "Khareedar Ne Qabool Kiya",
+      "buyer_declined": "Khareedar Ne Inkaar Kiya",
+      "agent_countered": "Kisaan Ki Taraf Se Nayi Peshkash Aayi",
+      "buyer_countered": "Khareedar Ki Taraf Se Nayi Peshkash Aayi",
+      "confirmed": "Sauda Tay Ho Gaya",
+      "cancelled": "Mansookh Hua",
+      "completed": "Sauda Mukammal Hua",
+      "other": "Kuch Badla",
+      "delivery_failed": "Maal na pohanchne par sauda band hua"
+    },
+    "completion": {
+      "title": "Sauda Mukammal Karein",
+      "text": "Woh kharchay likhein jo asal mein hue. Kharch na hua ho to 0 likhein. Yeh baad mein badla nahin ja sakta.",
+      "wait": "Jab saara maal pohanch jaye to aap sauda mukammal kar sakte hain.",
+      "delivered": "Khareedar tak pohancha: <quantity></quantity>",
+      "collected": "Khareedar Ne Kitna Maal Uthaya",
+      "transport": "Gaari Ka Kiraaya, Rupay Mein",
+      "transportHint": "Sab chakkaron ka mil kar.",
+      "storage": "Godaam Ka Kharch, Rupay Mein",
+      "storageHint": "Sab dinon ka mil kar.",
+      "other": "Baaqi Kharchay, Rupay Mein",
+      "otherHint": "Commission, ladaai aur packing.",
+      "submit": "Sauda Mukammal Karein",
+      "done": "Sauda Mukammal Ho Gaya"
+    },
+    "result": {
+      "title": "Kisaan Ko Asal Mein Kitna Bacha",
+      "quantity": "Miqdaar",
+      "more": "Andaazay se <amount></amount> zyada",
+      "less": "Andaazay se <amount></amount> kam",
+      "noEstimate": "Kisaan ke faislay ke saath koi andaaza mehfooz nahin hua tha."
+    },
+    "feedback": {
+      "title": "Raaye",
+      "question": "Yeh sauda kaisa raha?",
+      "scale": "1 kharab hai, 5 bohat achha. Aap ek hi baar number de sakte hain.",
+      "comment": "Raaye (Zaroori Nahin)",
+      "save": "Number Mehfooz Karein",
+      "saved": "Number Mehfooz Ho Gaya",
+      "own": "Aap Ke Number",
+      "fromBuyer": "Khareedar Ke Number",
+      "fromAgent": "Agent Ke Number",
+      "value": "<n>5</n> Mein Se <n>{rating}</n>",
+      "commentHint": "Doosra fareeq isay parh sakta hai."
+    },
+    "failure": {
+      "title": "Sauda Band Karein: Maal Nahin Pohancha",
+      "text": "Jo maal bheja gaya, us mein se kuch bhi nahin pohancha. Khareedar ki maang itni miqdaar ke liye dobara khul jaaye gi. Zaaya hone wali fasal dobara farokht ke liye nahin aaye gi. Yeh baad mein badla nahin ja sakta.",
+      "reason": "Maal Kyun Nahin Pohancha?",
+      "reasonHint": "Khareedar isay parh sakta hai.",
+      "submit": "Sauda Band Karein",
+      "done": "Sauda Band Ho Gaya: Maal Nahin Pohancha"
+    },
+    "dealsOf": "Peshkashein Aur Sauday",
+    "steps": {
+      "offer": "Peshkash",
+      "agreement": "Dono Raazi",
+      "delivery": "Tarseel",
+      "completed": "Mukammal"
+    }
+  },
+  "market": {
+    "intro": "Manzoor shuda agenton ki faslein. Kisaan ka naam aur kam se kam qeemat khufia rehti hai.",
+    "forRequirement": "Kis Maang Ke Liye?",
+    "anyRequirement": "Sab Faslein Dikhaayein",
+    "option": "{crop}, {quantity}, {town}",
+    "coverage": "{count, plural, one {<n>#</n> fasal se} other {<n>#</n> faslon se}} <needed></needed> mein se <covered></covered> poori ho sakti hai.",
+    "fit": "Munaasibat",
+    "distance": "Faasla",
+    "empty": "Abhi Koi Fasal Dastiyab Nahin",
+    "emptyText": "Jaise hi koi agent fasal shaaya kare ga, woh yahan nazar aaye gi.",
+    "noFit": "Is Maang Ke Liye Koi Fasal Munasib Nahin",
+    "noFitText": "Agent aap ki maang dekh sakte hain aur peshkash kar sakte hain. Aap sab faslein bhi dekh sakte hain.",
+    "ask": {
+      "title": "Yeh Fasal Maangein",
+      "text": "Jab tak kisaan raazi na ho, maal aap ke liye rakha nahin jaata.",
+      "requirement": "Aap Ki Maang",
+      "send": "Darkhwast Bhejein",
+      "sent": "Darkhwast bhej di gayi. Agent kisaan se poochay ga.",
+      "none": "Yeh fasal maangne ke liye pehle is fasal ki maang shaaya karein.",
+      "existing": "Is fasal ke liye aap ki aik peshkash pehle se chal rahi hai."
+    },
+    "see": "Munasib Faslein Dekhein"
+  },
+  "storage": {
+    "tabs": {
+      "label": "Godaam Ke Safhay",
+      "find": "Godaam Dhoondein",
+      "bookings": "Meri Booking",
+      "facilities": "Mere Godaam",
+      "requests": "Darkhwastein"
+    },
+    "days": "{count, plural, other {<n>#</n> din}}",
+    "period": "<from></from> se <until></until> tak",
+    "capacity": {
+      "title": "Jagah",
+      "total": "Kul",
+      "external": "Doosre Kaamon Mein",
+      "reserved": "Yahan Book Shuda",
+      "free": "Khaali"
+    },
+    "facilities": {
+      "intro": "Aap ke godaam aur har aik mein jagah.",
+      "empty": "Abhi Koi Godaam Nahin",
+      "emptyText": "Apna godaam shaamil karein taake agent jagah maang sakein.",
+      "new": "Godaam Shaamil Karein",
+      "newIntro": "Agent isay tab dekhein ge jab yeh khula ho, un ki fasal rakhta ho aur jagah ho.",
+      "edit": "Godaam Ki Tafseel Badlein",
+      "history": "Darkhwastein Aur Booking",
+      "noHistory": "Abhi yahan kisi ne jagah nahin maangi.",
+      "type": "Godaam Ki Qism",
+      "crops": "Kaun Si Faslein Rakhta Hai",
+      "charge": "Rozaana Ka Kharch",
+      "chargeValue": "<rate></rate> rozaana",
+      "phone": "Phone"
+    },
+    "form": {
+      "place": "Godaam",
+      "space": "Jagah Aur Kharch",
+      "name": "Godaam Ka Naam",
+      "chooseType": "Qism Chunein",
+      "phone": "Phone Number (Zaroori Nahin)",
+      "total": "Kul Jagah, Ton Mein",
+      "external": "Doosre Kaamon Mein Lagi Jagah, Ton Mein",
+      "externalHint": "Woh jagah jo HarvestLink ke bahar ke maal ne li hui hai. Kuch na ho to 0 likhein.",
+      "charge": "Aik Mann Ka Aik Din Ka Kharch, Rupay Mein",
+      "open": "Darkhwaston Ke Liye Khula",
+      "openHint": "Band hone par agent jagah nahin maang sakte. Maujooda booking rehti hai.",
+      "saved": "Godaam Mehfooz Ho Gaya"
+    },
+    "find": {
+      "intro": "Chunein ke kya rakhna hai. Phir sirf woh godaam nazar aayein ge jo yeh fasal rakhte hain aur jin mein jagah hai.",
+      "sales": "Tay Shuda Saudey",
+      "harvests": "Baghair Khareedar Ki Faslein",
+      "empty": "Abhi Rakhne Ko Kuch Nahin",
+      "emptyText": "Aap ke tay shuda saudey aur dastiyab faslein yahan nazar aayein gi.",
+      "another": "Kuch Aur Chunein",
+      "forSale": "{buyer} ke sauday ke liye, maal <date></date> se chahiye.",
+      "from": "Pehla Din",
+      "until": "Aakhri Din",
+      "quantity": "Rakhne Ki Miqdaar",
+      "show": "Godaam Dikhaayein",
+      "allBooked": "Rakhne Ko Kuch Baaqi Nahin",
+      "none": "Is Ke Liye Kisi Godaam Mein Jagah Nahin",
+      "noneText": "Kam miqdaar likh kar dekhein. Yahan sirf woh godaam aate hain jo khule hon, yeh fasal rakhte hon aur jin mein jagah ho.",
+      "order": "Sab se sasta pehle, kiraaya aur godaam ka kharch mila kar.",
+      "transportSale": "Godaam Tak Aur Wahan Se Khareedar Tak Kiraaya",
+      "transportHarvest": "Godaam Tak Kiraaya",
+      "cost": "{days, plural, other {# Din}} Ka Godaam Ka Kharch",
+      "sum": "Kul Kharch",
+      "request": "Jagah Maangein",
+      "requestOf": "Jagah Maangein: {name}",
+      "requested": "Darkhwast bhej di gayi. Maalik ki manzoori tak jagah book nahin hoti.",
+      "allBookedText": "Sab ke liye godaam ya darkhwast pehle se maujood hai."
+    },
+    "bookings": {
+      "intro": {
+        "agent": "Aap ne jo jagah maangi aur us ka kya bana.",
+        "storage_provider": "Darkhwast manzoor karein to jagah fauran book ho jaaye gi, ya inkaar karein."
+      },
+      "empty": "Abhi Koi Darkhwast Nahin",
+      "emptyText": {
+        "agent": "Kisi sauday ya fasal ke liye godaam dhoondein aur jagah maangein.",
+        "storage_provider": "Agenton ki darkhwastein yahan nazar aayein gi."
+      },
+      "facility": "Godaam",
+      "agent": "Kis Ne Maangi",
+      "period": "Din",
+      "cost": "Kharch",
+      "quantity": "Miqdaar",
+      "views": {
+        "all": "Sab",
+        "requested": "Intezaar Mein",
+        "approved": "Manzoor Shuda",
+        "ended": "Khatam"
+      },
+      "which": "{crop}, {name}",
+      "approve": "Manzoor Karein",
+      "approved": "Manzoor ho gaya. Jagah book ho gayi.",
+      "decline": "Inkaar Karein",
+      "declineTitle": "Kya Is Darkhwast Se Inkaar Karna Hai?",
+      "declineText": "Agent ko dobara maangna hoga ya koi aur godaam dhoondna hoga.",
+      "declined": "Inkaar Ho Gaya",
+      "withdraw": "Wapas Lein",
+      "withdrawTitle": "Kya Yeh Darkhwast Wapas Leni Hai?",
+      "withdrawText": "Maalik phir isay manzoor nahin kar sake ga.",
+      "withdrawn": "Darkhwast Wapas Le Li Gayi",
+      "release": "Jagah Khaali Karein",
+      "releaseTitle": "Kya Yeh Jagah Khaali Karni Hai?",
+      "releaseText": "Yeh tab karein jab maal ja chuka ho. Phir yeh jagah kisi aur ko mil sakti hai.",
+      "released": "Jagah Khaali Ho Gayi",
+      "plan": "Tarseel Tay Karein"
+    },
+    "sale": {
+      "title": "Is Sauday Ke Liye Godaam",
+      "text": "Agar maal ko pohanchaane se pehle rakhna ho to godaam book karein."
+    }
+  },
+  "vehicles": {
+    "intro": "Agent aap ki dastiyab gaariyon ko maal de sakte hain.",
+    "empty": "Abhi Koi Gaari Nahin",
+    "emptyText": "Gaari shaamil karein taake agent isay chun sakein.",
+    "new": "Gaari Shaamil Karein",
+    "newIntro": "Agent is ki gunjaaish, shehar aur kiraya dekhein ge.",
+    "edit": "Gaari Ki Tafseel Badlein",
+    "registration": "Registration Number",
+    "type": "Gaari Ki Qism",
+    "types": {
+      "pickup": "Pickup",
+      "mini_truck": "Chhota Truck",
+      "medium_truck": "Darmiyana Truck",
+      "large_truck": "Bara Truck",
+      "trailer": "Trailer"
+    },
+    "capacity": "Gunjaaish",
+    "base": "Gaari Ka Shehar",
+    "rate": "Fi Kilometre Kiraya",
+    "baseCharge": "Har Chakkar Ka Muqarrara Kharch",
+    "refrigerated": "Gaari mein thandak ka intezaam hai",
+    "cooled": "Thandi Gaari",
+    "form": {
+      "vehicle": "Gaari",
+      "price": "Kiraya",
+      "registrationHint": "Jaise number plate par likha hai.",
+      "chooseType": "Qism Chunein",
+      "capacity": "Zyada Se Zyada Wazan, Ton Mein",
+      "rate": "Fi Kilometre Kiraya, Rupay Mein",
+      "baseCharge": "Har Chakkar Ka Muqarrara Kharch, Rupay Mein",
+      "baseChargeHint": "Ladaai aur intezaar ke liye. Agar nahin hai to 0 likhein.",
+      "available": "Maal ke liye dastiyab hai",
+      "availableHint": "Yeh band ho to agent isay nahin chun sakte.",
+      "saved": "Gaari Mehfooz Ho Gayi"
+    }
+  },
+  "shipments": {
+    "load": "Maal Ki Tarseel",
+    "intro": {
+      "agent": "Khet se godaam aur khareedar tak har maal ki tarseel.",
+      "buyer": "Woh maal jo aap ki taraf aa raha hai ya pohanch chuka hai.",
+      "transport_provider": "Aap ki gaariyon ka maal. Agla qadam dekhne ke liye koi ek kholein."
+    },
+    "empty": "Abhi Koi Tarseel Nahin",
+    "emptyText": {
+      "agent": "Koi tay shuda sauda kholein aur \"Tarseel Tay Karein\" dabaayein.",
+      "buyer": "Jab agent tarseel tay karay ga to yahan nazar aaye gi.",
+      "transport_provider": "Jab koi agent aap ki gaari chunay ga to maal yahan nazar aaye ga."
+    },
+    "views": {
+      "all": "Sab",
+      "planned": "Rawana Nahin Hua",
+      "in_transit": "Raaste Mein",
+      "delivered": "Pohanch Gaya",
+      "cancelled": "Mansookh"
+    },
+    "route": "Raasta",
+    "fromTo": "{from} Se {to}",
+    "kind": "Qism",
+    "legs": {
+      "farm_to_buyer": "Khet Se Khareedar Tak",
+      "farm_to_storage": "Khet Se Godaam Tak",
+      "storage_to_buyer": "Godaam Se Khareedar Tak"
+    },
+    "quantity": "Laadi Gayi Miqdaar",
+    "delivered": "Pohanchi Hui Miqdaar",
+    "pickup": "Maal Uthaane Ki Tareekh",
+    "vehicle": "Gaari",
+    "carrier": "Gaari Wala",
+    "phone": "Phone",
+    "openSale": "Sauda Kholein",
+    "sale": {
+      "title": "Is Sauday Ki Tarseel",
+      "agent": "Khareedar tak maal pohanchane ki tarseel tay karein.",
+      "buyer": "Agent ne abhi tarseel tay nahin ki.",
+      "pickup": "Khareedar maal khud uthaaye ga, is liye us tak tarseel ki zaroorat nahin.",
+      "plan": "Tarseel Tay Karein"
+    },
+    "plan": {
+      "title": "Tarseel Tay Karein",
+      "forSale": "{crop}, {buyer} Ke Liye",
+      "forStore": "{crop}, Godaam Ke Liye",
+      "back": "Wapas Jaayein",
+      "nothing": "Tay Karne Ko Kuch Baaqi Nahin",
+      "nothingText": "Saare maal ki tarseel tay hai, ya khareedar khud uthaaye ga.",
+      "left": "Abhi tay karna baaqi: <quantity></quantity>",
+      "split": "Sab se bari gaari <largest></largest> uthaati hai. Maal ko <n>{count}</n> hisson mein bhejein.",
+      "quantity": "Is Tarseel Ki Miqdaar",
+      "pickup": "Maal Uthaane Ki Tareekh",
+      "save": "Yeh Tarseel Tay Karein",
+      "saved": "Tarseel tay ho gayi. Ab gaari chunein."
+    },
+    "assign": {
+      "title": "Gaari Chunein",
+      "text": "Sab se sasti pehle. Kharch is chakkar ka andaaza hai.",
+      "choose": "Chunein",
+      "chooseOf": "{registration} Chunein",
+      "chosen": "Gaari tay ho gayi. Gaari wale ko bata diya gaya.",
+      "small": "Is maal ke liye chhoti hai",
+      "tooSmall": "Jo Gaariyan Chhoti Hain",
+      "split": "Koi khaali gaari itna maal nahin utha sakti. Sab se bari <largest></largest> uthaati hai. Yeh tarseel mansookh karein aur <n>{count}</n> chhoti tarseelein tay karein.",
+      "none": "Us din koi gaari khaali nahin. Baad mein dekhein ya koi aur din tay karein."
+    },
+    "next": {
+      "title": "Agla Qadam",
+      "assigned": "Jab maal lad jaye aur gaari chal paray to yeh dabaayein.",
+      "in_transit": "Pohanchne par maal tolein aur wazan yahan likhein."
+    },
+    "start": {
+      "button": "Safar Shuru Karein",
+      "done": "Maal Rawana Ho Gaya"
+    },
+    "deliver": {
+      "quantity": "Pohanchne Wala Wazan",
+      "note": "Note (Zaroori Nahin)",
+      "noteHint": "Maslan kuch maal kam kyun hai. Agar kuch nahin pohancha to oopar 0 likhein.",
+      "button": "Maal Pohanch Gaya",
+      "done": "Tarseel Mehfooz Ho Gayi"
+    },
+    "reason": {
+      "label": "Wajah",
+      "optional": "Wajah (Zaroori Nahin)",
+      "hint": "Is tarseel se juray sab log isay parh sakte hain."
+    },
+    "decline": {
+      "button": "Yeh Maal Le Jaane Se Inkaar Karein",
+      "title": "Kya aap yeh maal nahin le jaayein ge?",
+      "text": "Agent ko doosri gaari dhoondni ho gi.",
+      "done": "Aap Ne Yeh Maal Le Jaane Se Inkaar Kar Diya"
+    },
+    "swap": {
+      "button": "Doosri Gaari Lein",
+      "title": "Kya doosri gaari leni hai?",
+      "text": "Yeh gaari phir khaali ho jaye gi. Is ke baad doosri chunein.",
+      "done": "Gaari hata di gayi. Doosri chunein."
+    },
+    "cancel": {
+      "button": "Yeh Tarseel Mansookh Karein",
+      "title": "Kya yeh tarseel mansookh karni hai?",
+      "text": "Phir is miqdaar ki tarseel dobara tay ho sakti hai.",
+      "done": "Tarseel Mansookh Ho Gayi"
+    },
+    "history": {
+      "title": "Ab Tak Kya Hua",
+      "planned": "Tarseel Tay Hui",
+      "assigned": "Gaari Tay Hui",
+      "removed": "Gaari Hataayi Gayi",
+      "in_transit": "Safar Shuru Hua",
+      "delivered": "Maal Pohanch Gaya",
+      "cancelled": "Mansookh Hua",
+      "by": "Darj Kiya: <name></name>",
+      "others": {
+        "agent": "Agent ne darj kiya",
+        "carrier": "Gaari wale ne darj kiya",
+        "either": "Agent ya gaari wale ne darj kiya"
+      }
+    },
+    "gone": {
+      "title": "Yeh Maal Ab Aap Ka Nahin Raha",
+      "text": "Is se inkaar hua ya yeh doosri gaari ko de diya gaya.",
+      "back": "Apna Maal Dekhein"
+    }
+  },
+  "network": {
+    "intro": "Woh khet, khareedar, godaam aur gaariyan jo aap dekh sakte hain, aur un ke darmiyan raaste.",
+    "empty": "Abhi Dikhaane Ko Kuch Nahin",
+    "emptyText": "Faslein, maang, godaam aur gaariyan jaise hi aap dekh sakein ge, yahan aa jaayein gi.",
+    "count": "Nazar aa rahe hain: <n>{places}</n> maqaam, <n>{routes}</n> raaste",
+    "limited": "<n>{total}</n> mein se qareeb tareen <n>{shown}</n> nazar aa rahe hain. Aap ke apne sauday pehle hain. Baaqi dekhne ke liye oopar se intekhaab karein.",
+    "show": "Kya Dikhaayein",
+    "mine": "Sirf Mere Sauday",
+    "view": "Network Kaise Dikhaayein",
+    "views": {
+      "scene": "3D Manzar",
+      "list": "Fehrist"
+    },
+    "noWebGl": "Yeh phone ya computer 3D manzar nahin dikha sakta. Yehi maloomaat fehrist mein dekhein.",
+    "places": "Maqaamaat",
+    "kind": "Qism",
+    "name": "Naam",
+    "town": "Shehar",
+    "kinds": {
+      "lot": "Faslein",
+      "requirement": "Khareedaron Ki Maang",
+      "facility": "Godaam",
+      "vehicle": "Gaariyan",
+      "route": "Raaste"
+    },
+    "one": {
+      "lot": "Fasal",
+      "requirement": "Khareedar Ki Maang",
+      "facility": "Godaam",
+      "vehicle": "Gaari",
+      "route": "Raasta"
+    },
+    "amount": {
+      "lot": "Dastiyab",
+      "requirement": "Abhi Chahiye",
+      "facility": "Khaali Jagah",
+      "vehicle": "Zyada Se Zyada Wazan"
+    },
+    "nodeName": "{kind}: {name}, {town}",
+    "routeName": "{from} Se {to}: {crop}",
+    "choose": "Tafseel dekhne ke liye tasveer mein koi nishaan chunein.",
+    "open": "Poori Tafseel Kholein",
+    "picture": "Supply Network 3D Mein",
+    "help": "Tasveer ghumaane ke liye kheinchein. Shehar taqreeban apni asal jagah par hain. Yeh sarkon ka naqsha nahin.",
+    "zoomIn": "Qareeb Karein",
+    "zoomOut": "Door Karein",
+    "reset": "Phir Se Poora Manzar Dikhaayein",
+    "shapes": {
+      "lot": "Fasal: Gol",
+      "requirement": "Khareedar Ki Maang: Dabba",
+      "facility": "Godaam: Jitna Istemaal Mein, Utna Bhara",
+      "vehicle": "Gaari: Tikon"
+    },
+    "lines": {
+      "proposed": "Peshkash",
+      "agreed": "Tay Shuda",
+      "moving": "Raaste Mein",
+      "delivered": "Pohanch Gaya"
+    }
+  },
+  "navGroups": {
+    "trade": "Khareed O Farokht",
+    "logistics": "Godaam Aur Gaariyan",
+    "admin": "Intezaam",
+    "account": "Account"
+  }
+}
