@@ -1,0 +1,18 @@
+# Do not write people's names, phone numbers or emails here.
+
+team_name: Arban Tarban         # for example Coders
+problem: 8                   # problem number, 1 to 8
+principle: His Life, Character and Ideas        # Quaid's principle, for example Discipline
+live_url: https://salaries-stranger-tvs-looking.trycloudflare.com
+
+# Only list features that work. Aim for 4 to 7.
+features:
+  - Historical investigation
+  - Interactive historical map
+  - Historical connections 
+  - Digital evidence archive 
+  - Interactive Timeline 
+  -Knowledge and Reflection Room 
+
+# Tools you used and what for, or "none"
+ai_tools: Gemini for coding,VS copilot
