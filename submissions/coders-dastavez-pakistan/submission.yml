@@ -1,7 +1,7 @@
 team_name: coders
 problem: 3
 principle: Integrity
-live_url:
+live_url: https://codebyzaini.github.io/digital_pakistan_mini_hackathon_web/submissions/coders-dastavez-pakistan/app/Open-Dastavez.html
 features:
   - "Service guides with documents, steps and progress ticks"
   - "Visit planner that combines papers for several services"
