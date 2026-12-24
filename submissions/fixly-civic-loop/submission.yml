@@ -1,0 +1,16 @@
+# Do not write people's names, phone numbers or emails here.
+
+team_name: Fixly
+problem: 6
+principle: Discipline
+live_url:
+
+features:
+  - "Report a civic issue with photos and a map pin; Gemini AI suggests the category, severity and department"
+  - "Duplicate check within 100 m, upvotes, and a Nearby map of open issues"
+  - "Department accounts with a live dashboard and a work page: start, mark solved with a note and photo, reject, or redirect"
+  - "A complaint closes only when the citizen who reported it confirms the repair; unanswered repairs escalate to the admin"
+  - "Admin dashboard, access management (admins and one account per department), activity log, and settings"
+  - "Alerts in the app, optional WhatsApp alerts and optional posting to X (both need the owner's own accounts)"
+
+ai_tools: "Gemini API inside the app for category and severity suggestions. Claude Code was used to help write and test the code."
