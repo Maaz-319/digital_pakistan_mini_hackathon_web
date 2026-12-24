@@ -1,0 +1,32 @@
+{
+  "name": "hisaabhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HisaabHub - financial management and agricultural intelligence platform for Pakistan",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "worker": "node server/research/worker-process.js",
+    "db:migrate": "node db/migrate.js",
+    "db:status": "node db/migrate.js --status",
+    "db:seed-config": "node db/seed-config.js",
+    "geo:import": "node db/import-geography.js",
+    "admin:create": "node scripts/create-admin.js",
+    "research:run": "node scripts/run-research.js",
+    "test": "node --test --test-concurrency=1 tests",
+    "test:unit": "node --test tests/unit",
+    "test:integration": "node --test --test-concurrency=1 tests/integration",
+    "check": "node scripts/check-syntax.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "rss-parser": "^3.13.0"
+  }
+}

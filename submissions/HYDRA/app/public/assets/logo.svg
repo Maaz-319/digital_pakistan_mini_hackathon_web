@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HisaabHub">
+  <defs>
+    <linearGradient id="leaf-left" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1f7a3a"/>
+      <stop offset="0.55" stop-color="#4cbb55"/>
+      <stop offset="1" stop-color="#b7ef7c"/>
+    </linearGradient>
+    <linearGradient id="leaf-right" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#14532d"/>
+      <stop offset="0.55" stop-color="#22a34a"/>
+      <stop offset="1" stop-color="#86efac"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 58V35" fill="none" stroke="#d9f99d" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M32 43C20 43 9.5 35 7 18c14 0 25 8 25 25Z" fill="url(#leaf-left)"/>
+  <path d="M15 25c5 5 11 9 17 12" fill="none" stroke="#f0fdf4" stroke-width="1.9" stroke-linecap="round" opacity="0.7"/>
+  <path d="M32 37C31 22 41 11.5 57 9c-1 16-10 28-25 28Z" fill="url(#leaf-right)"/>
+  <path d="M36 32c5-6 10-10 16-13" fill="none" stroke="#f0fdf4" stroke-width="1.9" stroke-linecap="round" opacity="0.7"/>
+  <path d="M19 55c9-3.5 17-3.5 26 0" fill="none" stroke="#a7e39a" stroke-width="2.6" stroke-linecap="round" opacity="0.75"/>
+</svg>
