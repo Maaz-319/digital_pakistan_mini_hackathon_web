@@ -75,7 +75,7 @@ function eraseProfile(){
 const $=s=>root.querySelector(s)
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const label=g=>T(g.en,g.ur)
-const portable=window.location.protocol==='file:'
+const portable=window.location.protocol==='file:'||window.location.pathname.endsWith('.html')
 const link=(path,title,cls='link')=>`<a href="${portable?'#':''}${esc(path)}" class="${cls}" data-go="${esc(path)}">${title}</a>`
 const ext=(domain,title,tail='')=>/^(?:[a-z0-9-]+\.)+[a-z]{2,}$/i.test(domain)&&domain!=='kp.gov.pk'&&(!tail||/^\/(?!\/)/.test(tail))?`<a class="link" rel="noopener noreferrer" target="_blank" href="https://${esc(domain+tail)}">${esc(title||domain)} ↗</a>`:''
 const btn=(action,title,cls='soft')=>`<button class="${cls}" type="button" data-action="${esc(action)}">${title}</button>`

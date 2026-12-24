@@ -7,6 +7,7 @@ function toolsPage(path){
     case '/complaints': return toolComplaintIndex()
     case '/complaints/track': return toolComplaintTracker()
     case '/scam-check': return toolSafetyPage()
+    case '/fee-check': return feePage()
     case '/suggest': return toolSuggestions()
   }
   const plan=toolPlans.find(t=>'/plan/'+t[0]===path)

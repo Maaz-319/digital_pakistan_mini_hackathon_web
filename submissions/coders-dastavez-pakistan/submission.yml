@@ -1,11 +1,17 @@
+# Do not write people's names, phone numbers or emails here.
+
 team_name: coders
 problem: 3
 principle: Integrity
 live_url: https://codebyzaini.github.io/digital_pakistan_mini_hackathon_web/submissions/coders-dastavez-pakistan/app/Open-Dastavez.html
+
 features:
-  - "Service guides with documents, steps and progress ticks"
-  - "Visit planner that combines papers for several services"
-  - "Complaint letter builder"
-  - "Complaint tracker saved on your own device"
-  - "Full Urdu and English"
-ai_tools: "Claude: helped test the app and draft the README"
+  - "Fee check: compare the amount you were asked to pay with the listed official fee"
+  - "Complaint letter: filled in from the fee check, ready to copy"
+  - "Complaint tracker: record filing date and status on your own device"
+  - "Service guides: documents and steps, with progress ticks"
+  - "Visit planner: combines the papers for several services into one list"
+  - "Full Urdu and English, with right-to-left layout"
+  - "Works offline after the first visit"
+
+ai_tools: "Claude: helped write the fee check page and hosting setup, test the app and draft the README"

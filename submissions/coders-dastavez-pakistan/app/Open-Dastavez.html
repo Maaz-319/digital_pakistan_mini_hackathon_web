@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="theme-color" content="#073e39">
  <title>Dastavez Pakistan · Visit planner and service guides</title>
- <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-oBzrW/7Nnzaq0iM8d853JGCcD2XXYIULSio1ohWAMZQ='; script-src 'sha256-emWlEplGLVijzXfZhq67db3D6nFZeDLutdAOdl6bwjU='"><style>body{margin:0;background:#f6f9f8}
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-oBzrW/7Nnzaq0iM8d853JGCcD2XXYIULSio1ohWAMZQ='; script-src 'sha256-5CS1f+4bhc58gZuUDunG0826Y8Jb6hZpkS9XASbxAT4='"><style>body{margin:0;background:#f6f9f8}
 
 #atlas{--bg:#f6f9f8;--paper:#fff;--ink:#13332e;--muted:#506965;--line:#dbe6e1;--soft:#e3f3eb;--green:#05604e;--brand:#05604e;--gold:#ffd68c;display:block;container-type:inline-size;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere;color-scheme:light}
 
@@ -912,7 +912,7 @@ function eraseProfile(){
 const $=s=>root.querySelector(s)
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const label=g=>T(g.en,g.ur)
-const portable=window.location.protocol==='file:'
+const portable=window.location.protocol==='file:'||window.location.pathname.endsWith('.html')
 const link=(path,title,cls='link')=>`<a href="${portable?'#':''}${esc(path)}" class="${cls}" data-go="${esc(path)}">${title}</a>`
 const ext=(domain,title,tail='')=>/^(?:[a-z0-9-]+\.)+[a-z]{2,}$/i.test(domain)&&domain!=='kp.gov.pk'&&(!tail||/^\/(?!\/)/.test(tail))?`<a class="link" rel="noopener noreferrer" target="_blank" href="https://${esc(domain+tail)}">${esc(title||domain)} ↗</a>`:''
 const btn=(action,title,cls='soft')=>`<button class="${cls}" type="button" data-action="${esc(action)}">${title}</button>`
@@ -1558,7 +1558,7 @@ function home(){
  const [id,tag,title,u,details]=banners[slide]
  return `<div class="hero"><div><small>${localName(tag)}　 /　 0${slide+1} — 03</small><h1>${T(title,u)}</h1><p>${T(details,['پیدائش کے اندراج، ب فارم اور پاسپورٹ کے کاغذات کی مشترکہ فہرست بنائیں۔','معلوم کریں کہ کیا ساتھ لانا ہے اور کسی رشتہ دار کا آنا کب ضروری ہے۔','گاڑی لینے سے پہلے رجسٹریشن، ٹیکس اور منتقلی کا طریقہ دیکھیں۔'][slide])}</p>${btn('kit:'+slide,T('Build my visit　→','میرا دورہ'),'ivory')}</div>${picture({id:artId(id)})}<div class="slides">${btn('prev','‹','circle')}${btn('next','›','circle')}</div></div>`+
  `<form data-main="search" class="filters"><input name="q" type="search" aria-label="${T('Service search','خدمات تلاش کریں')}" placeholder="${T('Search services · CNIC, passport, fard…','خدمات تلاش کریں، مثلاً شناختی کارڈ، پاسپورٹ، فرد…')}" maxlength="100"><button class="primary">${T('Search','تلاش')}</button></form>`+
- `<div class="quick">${[['/visit','Plan a visit'],['/checklists','Personal checklists'],['/schemes/check','Match schemes'],['/scam-check','Check a message']].map(([p,s])=>link(p,localName(s)+' ↗','soft')).join('')}</div>`+
+ `<div class="quick">${link('/fee-check',T('Asked to pay extra? Check the fee','زیادہ رقم مانگی گئی؟ فیس جانچیں')+' ↗','primary')}${[['/visit','Plan a visit'],['/checklists','Personal checklists'],['/schemes/check','Match schemes'],['/scam-check','Check a message']].map(([p,s])=>link(p,localName(s)+' ↗','soft')).join('')}</div>`+
  `<div class="row"><h2>${T('Popular services','اہم خدمات')}</h2>${link('/services',T('All ','تمام ')+G.length+' →')}</div>`+grid([3,0,16,55,50,73,105,63,134].map(i=>guideCard(G[i])).join(''))+
  section(T('Explore by topic','موضوع کے لحاظ سے دیکھیں'),`<div class="actions">${[...new Set(G.map(g=>g.category))].map((c,i)=>btn('cat:'+i,esc(localName(c)))).join('')}</div>`)
 }
@@ -1582,7 +1582,7 @@ function guide(g){
  section(T('Step by step','مرحلہ وار'),tasks(g.steps,g.docs.length)+`<div class="actions">${w?link('/checklists/'+w,T('Personal checklist','ذاتی فہرست'),'primary'):''}${btn('print',T('Print / PDF','پرنٹ یا پی ڈی ایف'))}${btn('uncheck:'+id,T('Reset','صاف کریں'),'quiet')}</div>`)+
  (data.offices.some(r=>r[2].includes(id))?section(T('Where to go','کہاں جائیں'),T('<p>Confirm counter availability before travelling.</p>','<p>جانے سے پہلے متعلقہ کاؤنٹر کی دستیابی کی تصدیق کریں۔</p>')+search('','Filter offices by city')+`<div id="results">${officeItems(g)}</div>`):'')+'</div><div>'+
  section(T('Who this is for','یہ خدمت کس کے لیے ہے؟'),`<p>${esc(g.who||g.en)}</p><p>${esc(g.agency)}</p>${g.hostConfirmed?ext(g.host,T('Visit ','ویب سائٹ ')+g.host):`<p>${T('Check directly with the agency.','براہ راست متعلقہ ادارے سے رابطہ کریں۔')}</p>`}`)+
- section(T('Cost and timing','فیس اور دورانیہ'),`<small>${T('Indicative amount','تخمینی رقم')}</small><h3>${esc(amount(g.fee))}${g.fee&&[50,105].includes(id)?(id===50?T(' per category',' فی قسم'):T(' per document',' فی دستاویز')):''}</h3><small>${T('Processing','کارروائی کا وقت')}</small><h3>${esc(g.time||T('Check current turnaround','متعلقہ دفتر سے دورانیہ معلوم کریں'))}</h3><p>${T('Rates vary by category. Confirm before payment.','فیس قسم کے لحاظ سے مختلف ہو سکتی ہے۔ ادائیگی سے پہلے تصدیق کریں۔')}</p>${g.reference?sourceLink(g.reference,T('Agency reference','ادارے کا حوالہ')):''} ${g.timeSource&&g.timeSource!==g.reference?sourceLink(g.timeSource,T('Time reference','دورانیے کا حوالہ')):''}`)+
+ section(T('Cost and timing','فیس اور دورانیہ'),`<small>${T('Indicative amount','تخمینی رقم')}</small><h3>${esc(amount(g.fee))}${g.fee&&[50,105].includes(id)?(id===50?T(' per category',' فی قسم'):T(' per document',' فی دستاویز')):''}</h3><small>${T('Processing','کارروائی کا وقت')}</small><h3>${esc(g.time||T('Check current turnaround','متعلقہ دفتر سے دورانیہ معلوم کریں'))}</h3>${feeLink(g)}<p>${T('Rates vary by category. Confirm before payment.','فیس قسم کے لحاظ سے مختلف ہو سکتی ہے۔ ادائیگی سے پہلے تصدیق کریں۔')}</p>${g.reference?sourceLink(g.reference,T('Agency reference','ادارے کا حوالہ')):''} ${g.timeSource&&g.timeSource!==g.reference?sourceLink(g.timeSource,T('Time reference','دورانیے کا حوالہ')):''}`)+
  (g.procedure?section(T('Requirements','شرائط'),sourceLink(g.procedure,T('Check the official procedure','سرکاری طریقہ کار دیکھیں'))):'')+
  (g.schemeURL?section(T('Application window','درخواست کا دورانیہ'),'<p>'+schemeWindow(id)+'</p>'+sourceLink(g.schemeURL,T('Check the programme notice','اسکیم کا اعلان دیکھیں'))):'')+
  section(T('Related guides','متعلقہ خدمات'),G.filter(a=>a.category===g.category&&a.id!==id).slice(0,4).map(a=>`<p>${link(a.path,esc(label(a)))}</p>`).join('')+link('/complaints',T('Report a problem →','مسئلہ رپورٹ کریں ←')))+'</div></div>'
@@ -1671,7 +1671,7 @@ const toolIssues = [
   ['medicine', 'Medicine', 'Drug Regulatory Authority of Pakistan', 'dra.gov.pk', 'Provincial drug inspector or DRAP', 'dra.gov.pk', 'Product, batch and pharmacy details']
 ]
 const toolAreas = {punjab:'Punjab', sindh:'Sindh', kp:'Khyber Pakhtunkhwa', ict:'Islamabad', balochistan:'Balochistan', ajk:'Azad Jammu & Kashmir', gb:'Gilgit-Baltistan'}
-const toolPaths = ['/plan','/legal','/schemes','/schemes/check','/complaints','/complaints/track','/scam-check','/suggest',...toolPlans.map(t=>'/plan/'+t[0]),...toolIssues.map(t=>'/complaints/'+t[0])]
+const toolPaths = ['/plan','/legal','/schemes','/schemes/check','/complaints','/complaints/track','/scam-check','/fee-check','/suggest',...toolPlans.map(t=>'/plan/'+t[0]),...toolIssues.map(t=>'/complaints/'+t[0])]
 
 
 // Keep language-neutral IDs in storage and choose the visible text on each render.
@@ -2023,6 +2023,57 @@ root.addEventListener('click',async e=>{
 })
 
 
+// Compare an amount someone asks for with the saved official fee range.
+const feeRange=s=>{
+ const n=(String(s||'').match(/\d[\d,]*/g)||[]).map(v=>Number(v.replaceAll(',','')))
+ return n.length?[n[0],n[n.length-1]]:null
+}
+const feeGuides=()=>G.filter(g=>g.id!==38&&feeRange(g.fee))
+const plainDigits=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,،٬\s]/g,'')
+const money=n=>T('Rs '+n.toLocaleString('en-US'),n.toLocaleString('en-US')+' روپے')
+let feeState={id:'',asked:''}
+function feeLink(g){
+ return feeRange(g.fee)&&g.id!==38?`<p><button type="button" class="primary" data-fee-act="feecheck:${g.id}">${T('Asked to pay more? Check it','زیادہ رقم مانگی گئی؟ جانچ کریں')}</button></p>`:''
+}
+function feeResult(){
+ const g=feeGuides().find(v=>v.id===Number(feeState.id)&&feeState.id!=='')
+ const asked=Number(feeState.asked)
+ if(!g||!/^\d{1,8}$/.test(feeState.asked))return ''
+ const [low,high]=feeRange(g.fee),over=asked-high
+ const facts=`<div class="stats"><div><strong><bdi>${esc(amount(g.fee))}</bdi></strong> ${T('listed fee','درج شدہ فیس')}</div><div><strong><bdi>${esc(money(asked))}</bdi></strong> ${T('you were asked','آپ سے مانگی گئی رقم')}</div>${over>0?`<div><strong><bdi>${esc(money(over))}</bdi></strong> ${T('above the list','درج فیس سے زیادہ')}</div>`:''}</div>`
+ const source=g.reference?sourceLink(g.reference,T('See the agency reference','ادارے کا حوالہ دیکھیں')):''
+ if(over<=0)return section(asked<low?T('Below the listed fee','درج فیس سے کم'):T('Within the listed fee','درج فیس کے مطابق'),facts+`<p>${T('Pay only at the official counter or bank, and keep the receipt.','رقم صرف سرکاری کاؤنٹر یا بینک میں جمع کروائیں اور رسید سنبھال کر رکھیں۔')}</p>`+source)
+ return section(T('Do not pay the extra yet','اضافی رقم ابھی ادا نہ کریں'),facts+
+ `<p>${T('A higher amount is not proof of wrongdoing. The fee may have changed or your case may be a different category. Ask these first:','زیادہ رقم لازماً غلط کام کا ثبوت نہیں۔ فیس بدل سکتی ہے یا آپ کا معاملہ کسی دوسری قسم کا ہو سکتا ہے۔ پہلے یہ پوچھیں:')}</p><ol><li>${T('What is this extra amount for?','یہ اضافی رقم کس چیز کی ہے؟')}</li><li>${T('Where is it written in the official fee list?','سرکاری فیس کی فہرست میں یہ کہاں لکھی ہے؟')}</li><li>${T('Will I get an official receipt for the full amount?','کیا مجھے پوری رقم کی سرکاری رسید ملے گی؟')}</li></ol><div class="actions"><button type="button" class="primary" data-fee-act="feeletter:${g.id}">${T('No receipt? Prepare a complaint','رسید نہیں ملی؟ شکایت تیار کریں')}</button>${source}</div>`)
+}
+function feePage(){
+ return heading(T('Integrity','دیانت داری'),T('Fee check','فیس کی جانچ'),T('Were you asked to pay more than the official fee? Check before you pay.','کیا آپ سے سرکاری فیس سے زیادہ رقم مانگی گئی؟ ادائیگی سے پہلے جانچ لیں۔'))+
+ `<form data-fee="1" class="paper" autocomplete="off"><label>${T('Service','خدمت')} <select required name="id"><option value="">${T('Choose a service…','خدمت منتخب کریں…')}</option>${feeGuides().map(g=>`<option value="${g.id}" ${feeState.id===String(g.id)?'selected':''}>${esc(label(g))}</option>`).join('')}</select></label><label>${T('Amount you were asked to pay (Rs)','مانگی گئی رقم (روپے)')} <input required name="asked" inputmode="numeric" maxlength="12" dir="ltr" value="${esc(feeState.asked)}"></label><button class="primary">${T('Check the fee','فیس جانچیں')}</button><p role="status" id="fee-error"></p></form><div id="fee-result" aria-live="polite">${feeResult()}</div>`+
+ `<p>${T('Only services with a sourced fee are listed. Fees can change, so confirm with the office.','صرف وہ خدمات شامل ہیں جن کی فیس کا حوالہ موجود ہے۔ فیس بدل سکتی ہے، دفتر سے تصدیق کریں۔')}</p>`
+}
+root.addEventListener('submit',e=>{
+ if(!e.target.dataset.fee)return
+ e.preventDefault()
+ const v=Object.fromEntries(new FormData(e.target)),asked=plainDigits(v.asked)
+ const ok=/^\d{1,8}$/.test(asked)
+ feeState={id:v.id,asked:ok?asked:''}
+ root.querySelector('#fee-error').textContent=ok?'':T('Enter the amount in numbers only.','رقم صرف ہندسوں میں لکھیں۔')
+ root.querySelector('#fee-result').innerHTML=feeResult()
+})
+root.addEventListener('click',e=>{
+ const b=e.target.closest('[data-fee-act]')
+ if(!b)return
+ const [op,id]=b.dataset.feeAct.split(':'),g=feeGuides().find(v=>v.id===Number(id))
+ if(!g)return
+ if(op==='feecheck'){feeState={id,asked:''};go('/fee-check');return}
+ const asked=feeState.asked
+ go('/complaints/'+([69,70].includes(g.id)?'police':'government-office'))
+ const story=root.querySelector('[name="story"]'),goal=root.querySelector('[name="goal"]')
+ if(!story||!asked)return
+ story.value=T('Service: ','خدمت: ')+label(g)+'\n'+T('Listed fee: ','درج شدہ فیس: ')+amount(g.fee)+'\n'+T('Amount I was asked to pay: ','مجھ سے مانگی گئی رقم: ')+money(Number(asked))+'\n'+T('Date and office: ','تاریخ اور دفتر: ')
+ goal.value=T('Explain the extra amount in writing and issue an official receipt.','اضافی رقم کی تحریری وضاحت کی جائے اور سرکاری رسید جاری کی جائے۔')
+})
+
 function toolsPage(path){
   switch(path){
     case '/plan': return toolPlanIndex(false)
@@ -2032,6 +2083,7 @@ function toolsPage(path){
     case '/complaints': return toolComplaintIndex()
     case '/complaints/track': return toolComplaintTracker()
     case '/scam-check': return toolSafetyPage()
+    case '/fee-check': return feePage()
     case '/suggest': return toolSuggestions()
   }
   const plan=toolPlans.find(t=>'/plan/'+t[0]===path)
@@ -2053,7 +2105,7 @@ function sanitizeToolState(input={}){
 state.tools=sanitizeToolState(state.tools)
 
 
-const nav=[['/services','Services','خدمات'],['/visit','Visit planner','میرا دورہ'],['/plan','Life events','اہم مراحل'],['/schemes','Schemes','اسکیمیں'],['/checklists','Checklists','فہرستیں'],['/legal','Legal help','قانونی مدد'],['/complaints','Complaints','شکایات'],['/scam-check','Scam check','فراڈ کی جانچ'],['/places','Hospitals & universities','ہسپتال اور جامعات'],['/offices','Service offices','دفاتر'],['/helplines','Helplines','ہیلپ لائن'],['/directory','Official websites','سرکاری ویب سائٹس'],['/suggest','Suggest a service','تجویز'],['/appearance','Appearance & privacy','ترتیبات']]
+const nav=[['/services','Services','خدمات'],['/fee-check','Fee check','فیس کی جانچ'],['/visit','Visit planner','میرا دورہ'],['/plan','Life events','اہم مراحل'],['/schemes','Schemes','اسکیمیں'],['/checklists','Checklists','فہرستیں'],['/legal','Legal help','قانونی مدد'],['/complaints','Complaints','شکایات'],['/scam-check','Scam check','فراڈ کی جانچ'],['/places','Hospitals & universities','ہسپتال اور جامعات'],['/offices','Service offices','دفاتر'],['/helplines','Helplines','ہیلپ لائن'],['/directory','Official websites','سرکاری ویب سائٹس'],['/suggest','Suggest a service','تجویز'],['/appearance','Appearance & privacy','ترتیبات']]
 function navMenu(items){
  return items.map(([p,e,u])=>link(p,esc(T(e,u))+(p==='/visit'&&state.trip.length?' ('+state.trip.length+')':''),'navitem '+(page===p?'active':''))).join('')
 }

@@ -15,7 +15,7 @@ function browser(){
 }
 test('Every approved route renders with actual app data',()=>{
  const {root,api}=browser()
- assert.equal(routes.size,244)
+ assert.equal(routes.size,245)
  assert.equal(api.toolSchemeIds.length,35)
  for(const p of api.toolPaths)assert.ok(routes.has(p),p)
  for(const p of routes){

@@ -38,7 +38,7 @@ const toolIssues = [
   ['medicine', 'Medicine', 'Drug Regulatory Authority of Pakistan', 'dra.gov.pk', 'Provincial drug inspector or DRAP', 'dra.gov.pk', 'Product, batch and pharmacy details']
 ]
 const toolAreas = {punjab:'Punjab', sindh:'Sindh', kp:'Khyber Pakhtunkhwa', ict:'Islamabad', balochistan:'Balochistan', ajk:'Azad Jammu & Kashmir', gb:'Gilgit-Baltistan'}
-const toolPaths = ['/plan','/legal','/schemes','/schemes/check','/complaints','/complaints/track','/scam-check','/suggest',...toolPlans.map(t=>'/plan/'+t[0]),...toolIssues.map(t=>'/complaints/'+t[0])]
+const toolPaths = ['/plan','/legal','/schemes','/schemes/check','/complaints','/complaints/track','/scam-check','/fee-check','/suggest',...toolPlans.map(t=>'/plan/'+t[0]),...toolIssues.map(t=>'/complaints/'+t[0])]
 
 
 // Keep language-neutral IDs in storage and choose the visible text on each render.
