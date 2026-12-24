@@ -1,0 +1,75 @@
+/* Shared school interface */
+.bar{min-height:76px}
+#lang,#studioLang{font:inherit;font-weight:bold;color:var(--ink);padding:6px 16px;min-height:44px;border:1px solid #8eb5a7;border-radius:30px;background:#fffefa;cursor:pointer}
+#menu{display:flex;align-items:stretch;justify-content:center;margin:auto;gap:8px;padding:0 12px 12px;max-width:1160px}
+#menu a{display:flex;flex:1;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--ink);font-size:.96rem;font-weight:bold;padding:10px 6px;border:1px solid transparent;border-radius:15px;text-align:center;min-height:49px}
+#menu svg{flex:none;color:var(--green)}
+#menu a:hover{background:#f7ebd2}
+#menu a[aria-current]{background:var(--ink);color:white;box-shadow:0 3px 0 #0a2a20}
+#menu a[aria-current] svg{color:#ffc058}
+#menu a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b46613;outline-offset:3px}
+main{min-height:calc(100svh - 142px);padding-block:48px}
+#workspace{width:min(92%,1100px);min-height:62vh;margin:0 auto;padding-block:32px 44px}
+#workspace :is(h2,h3,p,h4){margin:0}
+#workspace h2{font-size:clamp(1.75rem,4vw,2.55rem);line-height:1.2;letter-spacing:-.04em}
+#workspace h3{font-size:1.35rem;line-height:1.35;letter-spacing:-.02em}
+#workspace .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,268px),1fr));gap:18px;align-items:stretch}
+#workspace .stack{display:flex;flex-direction:column;align-items:stretch;gap:15px}
+#workspace .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#workspace .card{padding:clamp(18px,2.1vw,28px);border-radius:24px;border:1px solid #dedec9;background:#fffef9;box-shadow:0 5px 0 #eae7d9;min-width:0}
+#workspace .card .card{box-shadow:none;background:#fff9ee}
+#workspace .muted{color:var(--muted);font-size:.95rem}
+#workspace .pill{display:inline-block;align-self:flex-start;padding:5px 13px;border-radius:18px;background:#def3e7;color:var(--dark);font-weight:bold;font-size:.87rem}
+#workspace button{font-size:1rem;min-height:46px;padding:11px 17px;max-width:100%}
+#workspace button[aria-pressed=true],#workspace button[aria-selected=true]{background:var(--green);color:white}
+#workspace button:enabled:not(.primary):hover{border-color:#82bda3;color:var(--dark);background:#e7f7eb}
+#workspace .primary{margin-bottom:4px}
+#workspace label{display:flex;flex-direction:column;gap:5px;font-weight:bold;min-width:0;max-width:100%}
+#workspace :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background:white;min-width:0;width:100%;max-width:100%;border:1.5px solid #a6c0b2;border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);min-height:46px}
+#workspace input[type=checkbox],#workspace input[type=radio]{width:21px;height:21px;accent-color:var(--green)}
+#workspace textarea{resize:vertical}
+#workspace summary{cursor:pointer;font-weight:bold}
+#workspace :is(button,label,span,p){overflow-wrap:anywhere}
+#workspace progress{width:100%;accent-color:var(--green);height:18px}
+#workspace [role=status]:not(:empty){color:#095840;font-weight:bold}
+body[data-route=hub] .grid>.card:nth-child(1){background:#fff0ca;border-color:#eecd7b}
+body[data-route=hub] .grid>.card:nth-child(2){background:#e0f4ea;border-color:#a8d9c4}
+body[data-route=hub] .grid>.card:nth-child(3){background:#e3eff9;border-color:#b9d8e9}
+body[data-route=hub] .grid>.card>h3{display:flex;align-items:center;gap:13px}
+body[data-route=hub] .grid>.card>h3:before{content:"½";display:grid;place-items:center;background:#f6b642;color:var(--ink);border-radius:14px;width:52px;height:52px;font-size:1.65rem;font-weight:bold;flex:none}
+body[data-route=hub] .grid>.card:nth-child(2)>h3:before{content:"Aa";background:#86d4ae;font-size:1.35rem}
+body[data-route=hub] .grid>.card:nth-child(3)>h3:before{content:"⚗︎";background:#a3d4f1;font-family:"Segoe UI Symbol",sans-serif}
+footer{display:flex;align-items:center;justify-content:center;gap:12px 20px;flex-wrap:wrap;padding:20px 5%;border-top:1px solid #d7e0cf;color:var(--muted);font-size:.87rem;background:#f4f5e9}
+footer p{margin:0}
+#packResult:empty{display:none}
+#savePack{min-height:44px;padding:7px 15px;color:var(--dark)}
+:lang(pa){font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:normal!important;line-height:1.75}
+[dir=rtl] #workspace :is(h2,h3),[dir=rtl] #studioTitle,[dir=rtl] h1{line-height:1.58}
+[dir=rtl] body[data-stage=welcome] h1{font-size:clamp(1.85rem,4vw,3.3rem);line-height:1.45}
+[dir=rtl] #brand{font-size:1.23rem}
+@media(max-width:850px){
+ #menu{gap:4px;padding:0 6px 10px}
+ #menu a{flex-direction:column;gap:4px;padding:7px 2px;font-size:.81rem}
+}
+@media(max-width:760px){
+ .bar{min-height:0}
+ #lang,#studioLang{font-size:.92rem;padding:5px 10px}
+ #menu a{font-size:clamp(.69rem,2.8vw,.82rem);line-height:1.24;justify-content:flex-start;min-width:0}
+ #menu a span{max-width:100%;text-wrap:balance}
+ [dir=rtl] #menu a{font-size:.8rem;line-height:1.55}
+ [dir=rtl] #brand{font-size:1.06rem}
+ #menu svg{width:19px;height:19px}
+ #workspace{padding-block:23px 26px}
+ #workspace .grid{gap:14px}
+ #workspace .stack{gap:12px}
+ #workspace .row{gap:8px}
+ #workspace button{padding:10px 13px;font-size:.94rem}
+ main{min-height:0;padding-block:22px 30px}
+ body[data-stage=welcome] .setting{width:min(84%,35svh,330px)}
+ footer{text-align:center}
+}
+@media(max-width:370px){
+ #menu a{font-size:.64rem}
+ [dir=rtl] #menu a{font-size:.72rem}
+ #workspace button{font-size:.88rem;padding-inline:10px}
+}

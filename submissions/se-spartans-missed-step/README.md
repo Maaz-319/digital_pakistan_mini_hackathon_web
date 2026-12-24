@@ -25,5 +25,11 @@ From this submission's **app** directory run `python -m http.server 8000 --bind 
 5. Shade half the strip unaided. Try an incorrect submission to see practice and a different strip. The summary retains the first result.
 6. Wait for offline readiness. Disconnect the network during an attempt, refresh, continue the saved lesson and finish offline.
 
+7. **Learning hub** offers six short topics in maths, English and science. Miss a quiz, return to the hub and follow Revise. Try the separate Matric and FSc physics questions. These are original examples based on [BISE Lahore SSC](https://biselahore.com/model-papers/ssc) and [HSSC](https://biselahore.com/model-papers/hssc) model-paper topics. Only the source links need internet.
+8. **Teacher portal** runs on one shared device. Assign a question to a nickname, switch to Pupil, submit, mark and inspect Progress. Records are visible to all users of that browser. No private information.
+9. **Study planner** saves an exam date and daily subject goals. **Career guide** suggests possible routes by interest. Verify admissions with the institution.
+10. Switch between English, Urdu and Punjabi (Shahmukhi). Try Play together to make a puzzle for another learner. On a roti result replay the pieces, then review My steps at completion.
+
 ## Credits
-Original local SVG artwork and plain HTML, CSS and JavaScript modules. OpenAI Codex assisted development and testing. No runtime AI, remote services or third-party assets. The service worker caches the lesson after first download. One anonymous save per browser and path uses local storage. Reset between pupils. Clearing site data removes progress and offline access. A successful attempt shows performance on this activity only.
+Original local SVG artwork and plain HTML, CSS and JavaScript modules. OpenAI Codex assisted development and testing. No runtime AI, remote services or third-party assets. The service worker caches the lesson after first download. Local storage holds the current learner’s scores, study goals and class records. Reset between pupils. Clearing site data removes progress and offline access. A successful attempt shows performance on this activity only.
+

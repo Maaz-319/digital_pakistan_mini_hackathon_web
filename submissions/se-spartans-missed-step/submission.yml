@@ -3,10 +3,11 @@ problem: 4
 principle: Education as vital to the nation's future
 live_url:
 features:
-  - Switch between Urdu and English without losing a selection
-  - Divide a roti and shade pieces to make half
-  - Compare the combined share against a half-circle
-  - Practise equal amounts or counting based on the attempt
-  - Solve an independent rectangular strip challenge
-  - Resume saved progress offline after the first download
+  - Use English, Urdu or Punjabi offline after the initial download
+  - Shade roti slices, compare areas and replay how pieces fit
+  - Practise missed concepts and solve an independent strip challenge
+  - Study maths, English and science with quizzes and targeted revision
+  - Assign, answer and mark work on one shared device
+  - Schedule study goals and count down to exams
+  - Explore educational pathways by interest
 ai_tools: OpenAI Codex for design, implementation, translation and testing during development only

@@ -6,12 +6,12 @@ export function total(angles, selected) {
 const green = '#075f4d';
 const cream = '#fff7df';
 const degrees = Math.PI / 180;
-const point = (radius, a) => [
+export const point = (radius, a) => [
   +(radius * Math.sin(a * degrees)).toFixed(4),
   +(-radius * Math.cos(a * degrees)).toFixed(4),
 ];
 
-function wedge(r, a, b) {
+export function wedge(r, a, b) {
   if (b === a) return '';
   if (b - a === 360) return `M0,-${r} A${r},${r} 0 1 1 0,${r} A${r},${r} 0 1 1 0,-${r} Z`;
   return `M0,0 L${point(r,a)} A${r},${r} 0 ${b-a>180 ? 1 : 0} 1 ${point(r,b)} Z`;
@@ -90,14 +90,14 @@ const plate = `<defs>
 </g>`;
 
 export function roti(angles, selected, lang) {
-  const ur = lang === 'ur';
+  const ur = lang !== 'en';
   const slices = sectors(angles, (a,b,i) => {
     const on = selected.includes(i);
     const label = ur ? `ٹکڑا ${i+1}، ${b-a} درجے` : `Piece ${i+1}, ${b-a} degrees`;
     const [x,y] = point(111,(a+b)/2);
     return button(i,on,label,`<path class="face" d="${wedge(169,a,b)}" fill="${on?green:'transparent'}" fill-opacity=".85" stroke="${cream}" stroke-width="3.5" stroke-linejoin="round"/>${on?check(x,y,18):''}`);
   });
-  return svg('roti',440,440, ur?'روٹی کے ٹکڑے':'Roti pieces',
+  return svg('roti',440,440, lang==='pa'?'روٹی دے ٹکڑے':ur?'روٹی کے ٹکڑے':'Roti pieces',
     `<g transform="translate(220 216)">${plate}${slices}</g>`,true);
 }
 
@@ -109,8 +109,8 @@ export function mini(angles) {
 
 export function fair(equal,lang) {
   const d = equal ? 180 : 140;
-  const ur = lang === 'ur';
-  const label = ur ? `${d} اور ${360-d} درجے` : `${d} and ${360-d} degrees`;
+  const ur = lang !== 'en';
+  const label = lang==='pa'?`${d} تے ${360-d} درجے`:ur ? `${d} اور ${360-d} درجے` : `${d} and ${360-d} degrees`;
   return svg('fair',120,120,label,`<g transform="translate(60 60)">
     <circle r="55" fill="#f6bb62"/>
     <path d="${wedge(55,0,d)}" fill="${green}" stroke="${cream}" stroke-width="2"/>
@@ -121,9 +121,9 @@ export function fair(equal,lang) {
 // Both discs share a radius and start at twelve o'clock. Consolidating the
 // selection into one continuous arc removes any dependence on piece positions.
 export function compare(degrees,lang) {
-  const ur = lang === 'ur';
-  const names = ur ? ['آپ کا حصہ','آدھا'] : ['Your share','Half'];
-  const label = ur ? `آپ کا حصہ ${degrees} درجے، آدھا 180 درجے` : `Your share ${degrees} degrees, half 180 degrees`;
+  const ur = lang !== 'en';
+  const names = lang==='pa'?['تہاڈا حصہ','ادھا']:ur ? ['آپ کا حصہ','آدھا'] : ['Your share','Half'];
+  const label = lang==='pa'?`تہاڈا حصہ ${degrees} درجے، ادھا 180 درجے`:ur ? `آپ کا حصہ ${degrees} درجے، آدھا 180 درجے` : `Your share ${degrees} degrees, half 180 degrees`;
   const discs = [degrees,180].map((d,i)=>`<g transform="translate(${i?332:108} 105)">
     <circle r="94" cy="4" fill="#d8c8a8"/>
     <circle r="94" fill="#fff5e0" stroke="#ffffff" stroke-width="5"/>
@@ -138,7 +138,7 @@ export function compare(degrees,lang) {
 }
 
 export function strip(n,selected,lang) {
-  const ur = lang === 'ur';
+  const ur = lang !== 'en';
   const rows = n%2 === 0 && n>6 ? 2 : 1;
   const width = 416/(n/rows);
   const height = 184/rows;
@@ -150,7 +150,8 @@ export function strip(n,selected,lang) {
     return button(i,on,label,`<rect class="face" x="${x}" y="${y}" width="${width}" height="${height}" fill="${on?green:'#ffe1a2'}" stroke="#fffaf0" stroke-width="4"/>
       ${on?check(x+width/2,y+height/2):''}`);
   }).join('');
-  return svg('strip',440,240,ur?'پٹی کے برابر حصے':'Equal sections of a strip',
+  return svg('strip',440,240,lang==='pa'?'پٹّی دے برابر حصے':ur?'پٹی کے برابر حصے':'Equal sections of a strip',
     `<rect x="4" y="20" width="432" height="200" rx="12" fill="#fffaf0" stroke="#e6d6b3" stroke-width="2"/>${cells}`,true);
 }
+
 

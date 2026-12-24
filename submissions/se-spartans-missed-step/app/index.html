@@ -8,6 +8,7 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./school.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
@@ -24,8 +25,9 @@
       </div>
       <span id="offline" role="status"></span>
       <button type="button" id="home"></button>
-      <button type="button" id="lang"></button>
+      <select id="lang" aria-label="Language"><option value="en">English</option><option value="ur">اردو</option><option value="pa">پنجابی</option></select>
     </div>
+    <nav id="menu"></nav>
     <progress id="progress" value="0" max="5" aria-labelledby="step"></progress>
   </header>
   <main>
@@ -57,5 +59,8 @@
       <div id="art"></div>
     </div>
   </main>
+  <div role="main" id="workspace" hidden></div>
+  <footer><p id="packInfo"></p><button id="savePack"></button><span id="packResult" role="status"></span></footer>
 </body>
 </html>
+
