@@ -1,0 +1,11 @@
+team_name: Debugging
+problem: 4
+principle: Education for Every Child
+live_url: https://masamqureshi.github.io/illmRaah/
+features:
+  - Download subject packs for offline lessons and quizzes
+  - Study 72 Grade 5 lessons across six subjects
+  - Switch between English, Urdu and Punjabi quiz choices
+  - Keep separate learner profiles and bookmarks on a shared phone
+  - Practise Maths with difficulty adjusted by answer streaks
+ai_tools: OpenAI ChatGPT and Codex for design, implementation, content, debugging, tests and submission preparation
