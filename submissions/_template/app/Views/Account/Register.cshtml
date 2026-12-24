@@ -1,0 +1,31 @@
+@model FixMyArea.Controllers.Signup
+@{ ViewData["Title"] = "Create account"; }
+<link rel="stylesheet" href="~/css/civic-member.css" asp-append-version="true" />
+<div class="cm cm-auth cm-register">
+<partial name="_EntryNav" />
+<section class="panel stack">
+    <div>
+        <h1>Create your account</h1>
+        <p>Start with a citizen account to report issues and follow repairs in Lahore.</p>
+    </div>
+    <form asp-action="Register" method="post" class="stack">
+        <partial name="_Settings" model="Model" />
+        <label>Email <input asp-for="Email" autocomplete="email" required /></label>
+        <p class="muted">Use at least 10 characters, including uppercase and lowercase letters, a number and a symbol.</p>
+        <div class="cm-fields">
+            <label>Password <input asp-for="Password" autocomplete="new-password" required /></label>
+            <label>Confirm password <input asp-for="Confirm" autocomplete="new-password" required /></label>
+        </div>
+        <button type="submit">Create citizen account</button>
+    </form>
+    <p>Represent an NGO? Apply for NGO access from your profile after registration. Government department accounts are pre-assigned.</p>
+    <div class="cm-between cm-foot">
+        Already registered? <a asp-action="Login">Sign in</a>
+    </div>
+</section>
+<nav class="cm-links" aria-label="Explore FixMyArea">
+    <a href="/Explore">Explore issues</a>
+    <a href="/Analytics">City statistics</a>
+    <a href="/Volunteer">Volunteer</a>
+</nav>
+</div>

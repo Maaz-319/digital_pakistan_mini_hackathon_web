@@ -1,0 +1,43 @@
+.hub{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+.hub header,.hub-columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.hub header{grid-template-columns:3fr 1fr 1fr;align-items:end}
+.hub h1{font-size:clamp(36px,3.3vw,52px);font-weight:600}
+.hub header p{margin-top:18px;max-width:70ch;color:var(--muted)}
+.hub header b{display:block;font:600 2rem Alata,"Segoe UI",sans-serif;color:var(--ink)}
+.hub header .panel{padding:20px}
+.hub-search{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px}
+.hub-search input[type=search]{flex:2 1 245px;border-radius:40px}
+.hub-search select{flex:1 1 148px;border-radius:40px}
+.hub-search nav{display:flex;gap:10px;margin-inline-start:auto;overflow:auto;white-space:nowrap}
+.hub-search .badge{padding:10px 14px;box-shadow:var(--shadow-sm);margin:5px}
+.hub-search .badge:first-child{background:var(--ink);color:white}
+.hub .map{height:clamp(400px,49vh,640px);box-shadow:var(--inset);background:var(--paper);display:grid;place-items:center}
+.hub .map.leaflet-container{display:block}
+.hub .card{display:grid;grid-template-columns:clamp(88px,9vw,132px) 1fr;padding:16px;gap:12px}
+.hub .card:not(:has(img)){grid-template-columns:1fr}
+.hub .card-media{height:112px;aspect-ratio:auto;border-radius:12px}
+.hub .card-body,.hub .card-footer{padding:0;gap:7px}
+.hub .card-footer{grid-column:1/-1;text-align:end}
+.hub .card-desc,#legend{font-size:.86rem}
+.lower{grid-template-columns:1fr 1.4fr}
+.hub .compact{display:none}
+@media(max-width:960px){
+ .hub header,.hub-columns{grid-template-columns:1fr 1fr}
+ .hub header>div:first-child{grid-column:1/-1}
+ .hub .card{display:flex}
+ .hub .card-media{height:160px}
+}
+@media(max-width:760px){
+ .hub{gap:18px}
+ .hub header,.hub-search select,.hub #legend,.hub .local-map>.soft{display:none}
+ .hub .compact{display:block;font-size:1.7rem}
+ .hub-columns{grid-template-columns:minmax(0,1fr);gap:20px}
+ .hub-search{padding:0;box-shadow:none;border:0;gap:8px}
+ .hub-search input[type=search]{flex:1 1 145px}
+ .hub-search nav{margin:0}
+ .hub-search .badge{font-size:.8rem;padding:7px 11px}
+ .hub .map{height:146px;font-size:.8rem}
+ .hub .local-map{gap:8px;padding:12px}
+ .hub .local-map h2{font-size:1rem}
+ .hub .card-media{height:196px}
+}

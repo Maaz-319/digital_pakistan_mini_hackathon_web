@@ -1,0 +1,103 @@
+@using FixMyArea.Controllers
+@model List<EventCard>
+@{
+    string mode = ViewBag.Mode;
+    bool manager = mode == "Manager", admin = mode == "Admin";
+    ViewData["Title"] = manager ? "Manage events" : admin ? "Volunteer event moderation" : "Volunteer hub";
+    var query = Context.Request.Query;
+    string[] options = admin ? ["Pending","Approved","Completed","Rejected","Cancelled","Withdrawn"] : ["Upcoming","Completed","Cancelled"];
+}
+<link rel="stylesheet" href="~/css/community-drives.css" asp-append-version="true" />
+<div class="civic-drives">
+<div class="stack">
+<header class="drive-heading"><div>
+    <p class="eyebrow">Community action</p><h1>@(manager || admin ? ViewData["Title"] : "Volunteer Drives & Community Events")</h1>
+    @if (manager)
+    {
+        <p>@Model.Count(x=>x.Event.Status=="Approved" && x.Event.StartsAt>DateTime.UtcNow) upcoming ·
+        @Model.Count(x=>x.Event.Status=="Completed") completed · @Model.Count(x=>x.Event.Status is "Cancelled" or "Withdrawn") cancelled ·
+        @Model.Sum(x=>x.Registered) registrations</p>
+        <a href="/Ngo/Events/Create" class="btn">Create event</a>
+    }
+    else if (admin) { <p>Check safety, location, organizer eligibility and any linked assignment before publishing.</p> }
+    else
+    {
+        <p>Find a local project and reserve your place. All times are UTC.</p>
+        @if (User.IsInRole("NgoRepresentative")) { <a href="/Ngo/Events" class="btn">Manage events</a> }
+    }
+</div>
+    @if (!manager && Model.Count > 0)
+    {
+        <div class="drive-totals" aria-label="Matching events">
+            <div>Events<strong>@Model.Count</strong></div>
+            <div>Registrations<strong>@Model.Sum(c => c.Registered)</strong></div>
+            <div>Upcoming<strong>@Model.Count(c => c.Event.Status == "Approved" && c.Event.StartsAt > DateTime.UtcNow)</strong></div>
+        </div>
+    }
+</header>
+@if (!manager)
+{
+    <form asp-action="@(admin ? "Moderate" : "Index")" method="get" class="panel row">
+        @if (admin)
+        {
+            <label>Organizer<select name="ngo"><option value="">All NGOs</option>
+            @foreach (Organization o in ViewBag.Ngos) { <option value="@o.Id" selected="@(query["ngo"] == o.Id.ToString())">@o.Name</option> }
+            </select></label>
+        }
+        else { <label>Search<input name="q" value="@query["q"]" placeholder="Event or neighborhood" /></label> }
+        <label>Neighborhood<select name="area"><option value="">All neighborhoods</option>
+        @foreach (Area a in ViewBag.Areas) { <option value="@a.Id" selected="@(query["area"] == a.Id.ToString())">@a.Name</option> }
+        </select></label>
+        <label>Date<input type="date" name="date" value="@query["date"]" /></label>
+        <label>Status<select name="status"><option value="">All events</option>
+        @foreach (var s in options) { <option selected="@(query["status"] == s)">@s</option> }
+        </select></label>
+        <button>Apply</button><a href="@Context.Request.Path">Reset</a>
+    </form>
+}
+@if (Model.Count == 0) { <p class="panel">No events to show.</p> }
+<div class="drive-list">
+@foreach (var card in Model)
+{
+    var e = card.Event;
+    <article class="panel stack drive-card">
+        <partial name="_Event" model="card" />
+        @if (e.Status is "Approved" or "Completed" or "Cancelled")
+        { <a class="btn drive-view" href="/Volunteer/Details/@e.Id">View event →</a> }
+        @if (manager)
+        {
+            var people = ((ILookup<int,VolunteerController.Participant>)ViewBag.Participants)[e.Id];
+            <details><summary>Participants (@card.Registered)</summary>
+                @foreach (var person in people) { <p>@person.Name · Registered @person.Registered.ToString("dd MMM yyyy HH:mm") UTC</p> }
+            </details>
+            @if (e.StartsAt > DateTime.UtcNow && e.Status is "Pending" or "Approved" or "Rejected")
+            { <a href="/Ngo/Events/Edit/@e.Id">Edit event</a> }
+            @if (e.Status is "Approved" or "Pending")
+            {
+                <form method="post" asp-action="Update" asp-route-id="@e.Id" class="row">
+                    @if (e.Status=="Approved" && e.EndsAt <= DateTime.UtcNow)
+                    { <button name="decision" value="Completed">Mark completed</button> }
+                    <button name="decision" value="@(e.Status == "Pending" ? "Withdrawn" : "Cancelled")" data-confirm="Cancel this event?">Cancel event</button>
+                </form>
+            }
+        }
+        @if (admin && e.Status is "Pending" or "Approved")
+        {
+            <form method="post" asp-action="Review" asp-route-id="@e.Id" class="stack">
+                <label>Reason for rejection or cancellation<input name="reason" required maxlength="400" /></label>
+                <div class="row">
+                    @if (e.Status == "Pending")
+                    {
+                        <button name="decision" value="Approved" formnovalidate>Approve</button>
+                        <button name="decision" value="Rejected">Reject</button>
+                    }
+                    else { <button name="decision" value="Cancelled">Cancel event</button> }
+                </div>
+            </form>
+        }
+    </article>
+}
+</div>
+@if (manager || admin) { <p class="muted">Completion records the event only. Repairs require separate evidence and verification.</p> }
+</div>
+</div>

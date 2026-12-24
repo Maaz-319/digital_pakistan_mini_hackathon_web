@@ -1,0 +1,37 @@
+@model List<Category>
+@{ ViewData["Title"] = "Categories"; }
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<header class="desk-head"><a asp-action="Dashboard">Administration</a><h1>Complaint categories</h1></header>
+<div class="desk-cards">
+@foreach (var item in Model.Prepend(new Category { Severity = 2 }))
+{
+    <details class="panel @(item.Id == 0 ? "desk-create" : "")">
+        <summary>
+            @if (item.Id == 0)
+            {
+                <strong>Add category</strong>
+            }
+            else
+            {
+                <span class="desk-summary">
+                    <strong>@item.Name</strong>
+                    <span>Severity @item.Severity &middot; @item.Subcategories.Split(',', StringSplitOptions.RemoveEmptyEntries).Length subcategories</span>
+                    <span class="badge">@(item.NgoAllowed ? "NGO claims allowed" : "Department only")</span>
+                    <span class="badge @(item.Active ? "good" : "")">@(item.Active ? "Active" : "Inactive")</span>
+                </span>
+            }
+        </summary>
+        <form asp-action="Categories" method="post" class="stack">
+            <input type="hidden" name="id" value="@item.Id" />
+            <label>Name <input name="name" value="@item.Name" maxlength="150" required /></label>
+            <label>Subcategories, separated by commas <textarea name="subcategories">@item.Subcategories</textarea></label>
+            <label>Default severity (1–4) <input name="severity" type="number" min="1" max="4" value="@item.Severity" required /></label>
+            <label><input type="checkbox" name="ngoAllowed" value="true" checked="@item.NgoAllowed" /> Allow eligible NGOs to claim reports</label>
+            <label><input type="checkbox" name="active" value="true" checked="@item.Active" /> Active</label>
+            <button>@(item.Id == 0 ? "Create" : "Save changes")</button>
+        </form>
+    </details>
+}
+</div>
+</div>

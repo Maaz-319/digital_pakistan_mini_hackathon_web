@@ -1,0 +1,61 @@
+@model List<Complaint>
+@{
+    ViewData["Title"] = "Interventions";
+    List<Intervention> requests = ViewBag.Requests;
+    List<Organization> teams = ViewBag.Orgs;
+    var byReport = requests.ToLookup(r => r.ComplaintId);
+}
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<header class="desk-head"><span class="eyebrow">Administration</span><h1>Interventions</h1>
+<p>Review escalations, deadline extensions and department transfers.</p></header>
+<div class="desk-stats">
+    <div class="panel">Open reports<strong>@Model.Count</strong></div>
+    <div class="panel">Escalated<strong class="urgent">@Model.Count(c => c.Escalated)</strong></div>
+    <div class="panel">Overdue<strong class="warning">@Model.Count(c => c.Overdue)</strong></div>
+</div>
+<div class="desk-cards">
+@foreach (var c in Model)
+{
+    var team = teams.FirstOrDefault(o => o.Id == c.OrganizationId);
+    <details class="panel">
+        <summary>
+            <span class="row between">
+                @c.TrackingId
+                @if (c.Escalated) { <span class="badge urgent">Escalated</span> }
+            </span>
+            <strong>@c.Subcategory</strong>
+            <span>@c.Priority &middot; @c.Status &middot; @byReport[c.Id].Count(x => x.Decision == "") pending</span>
+            <span class="@(c.Overdue ? "warning" : "muted")">@team?.Name &middot; Due @(c.DueAt?.ToString("u") ?? "unspecified")</span>
+        </summary>
+        <a href="/Complaints/Details/@c.Id">View report</a>
+        @foreach (var r in byReport[c.Id].Append(new Intervention { Kind = "Reassignment" }))
+        {
+            @if (r.Id != 0)
+            {
+                <p><strong>@r.Kind</strong> @r.CreatedAt.ToString("u") &middot; @r.Reason @r.ProposedAt?.ToString("u") @r.Decision</p>
+            }
+            @if (r.Decision == "" && c.Status != "AwaitingVerification")
+            {
+                <form method="post" asp-action="Resolve" asp-route-id="@c.Id" class="stack">
+                    @if (r.Id != 0) { <input type="hidden" name="requestId" value="@r.Id" /> }
+                    @if (r.Kind == "Reassignment")
+                    {
+                        <label>Transfer to
+                            <select name="org">
+                                <option value="">Select a team</option>
+                                @foreach (var o in teams.Where(o => o.Id != c.OrganizationId && (o.AreaId == null || o.AreaId == c.AreaId)))
+                                { <option value="@o.Id">@o.Name</option> }
+                            </select>
+                        </label>
+                    }
+                    <label>Public explanation<input name="reason" required maxlength="1000" /></label>
+                    <button name="decision" value="@(r.Kind == "Extension" ? "Extend" : "Reassign")">@(r.Kind == "Extension" ? "Extend deadline" : "Reassign")</button>
+                    @if (r.Id != 0) { <button name="decision" value="Reject">Reject request</button> }
+                </form>
+            }
+        }
+    </details>
+}
+</div>
+</div>

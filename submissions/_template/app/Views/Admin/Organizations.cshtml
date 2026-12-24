@@ -1,0 +1,66 @@
+@model List<Organization>
+@{
+    ViewData["Title"] = "Organizations";
+    Dictionary<int,Area> areas = ViewBag.Areas;
+    List<Profile> members = ViewBag.Members;
+    Dictionary<int,string> totals = ViewBag.Totals;
+    Dictionary<string,string> emails = ViewBag.HeadEmails;
+}
+<div class="stack">
+<header><p class="eyebrow">Administration / Directory</p><h1>Organizations</h1>
+<p class="muted">Create a department sign-in, then assign reports directly or configure automatic routing.</p></header>
+<nav class="row">
+    <a class="badge" asp-action="Organizations">All</a>
+    <a class="badge" asp-action="Organizations" asp-route-ngo="false">Government departments</a>
+    <a class="badge" asp-action="Organizations" asp-route-ngo="true">NGOs</a>
+    <a href="/Admin/OrganizationApplications">Link representatives</a>
+    <a asp-action="RoutingRules">Routing rules →</a>
+</nav>
+@foreach (var item in new[]{new Organization{Active=true},new Organization{Active=true,IsNgo=true}}.Concat(Model))
+{
+    var reps = members.Where(p => p.OrganizationId == item.Id).ToList();
+    var adding = item.Id == 0;
+    <details class="panel">
+        <summary>
+        @if(adding){<strong>＋ Add @(item.IsNgo ? "NGO" : "government organization")</strong>}
+        else {<span><span class="badge">@item.Code</span> <strong>@item.Name</strong> · @(item.IsNgo ? "NGO" : "Department") · @(item.Active ? "Active" : "Suspended") · @totals.GetValueOrDefault(item.Id,"No assigned reports")</span>}
+        </summary>
+        @if (!adding)
+        {
+            @foreach (var p in reps) { <p><a href="/Admin/Users/@p.Id">@p.Name</a> @emails.GetValueOrDefault(p.Id)</p> }
+            @if(!item.IsNgo){
+                foreach(var head in reps.Where(p=>emails.ContainsKey(p.Id)).Select(p=>p.Id).DefaultIfEmpty("")){
+                    if(head.Length==0 && reps.Count>0) continue;
+                    <form asp-action="DepartmentPassword" method="post" class="stack" data-confirm="Set a new department password? Any previous password will stop working.">
+                        <input type="hidden" name="id" value="@item.Id"/>
+                        <input type="hidden" name="officerId" value="@head"/>
+                        <h3>@(head.Length==0 ? "Create department sign-in" : emails[head])</h3>
+                        <partial name="_Officer" model="@(head.Length==0)" />
+                        <div><button>Set password</button></div>
+                    </form>
+                }
+            }
+            <h3>Organization details</h3>
+        }
+        <form class="stack" asp-action="Organizations" method="post">
+            <input type="hidden" name="id" value="@item.Id" />
+            <input type="hidden" name="isNgo" value="@item.IsNgo.ToString()" />
+            <div class="grid">
+                <label>Organization name <input name="name" value="@item.Name" maxlength="150" required /></label>
+                <label>Code <input name="code" value="@item.Code" maxlength="30" required /></label>
+                <label>Service area <select name="areaId">
+                <option value="">All areas</option>
+                @foreach (var a in areas.Values.Where(a => a.Active || a.Id == item.AreaId))
+                { <option value="@a.Id" selected="@(item.AreaId == a.Id)">@a.Name</option> }
+            </select></label>
+            </div>
+            @if (item.IsNgo)
+            { <label><input type="checkbox" name="qualified" value="true" checked="@item.Qualified" /> NGO qualifications verified</label> }
+            else if(adding){<partial name="_Officer" model="true" />}
+            <label><input type="checkbox" name="active" value="true" checked="@item.Active" /> Active</label>
+            <div><button>@(adding ? "Create organization" : "Save changes")</button></div>
+        </form>
+    </details>
+}
+</div>
+

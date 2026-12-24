@@ -1,0 +1,33 @@
+@using FixMyArea.Controllers
+@model EventCard
+@{
+    var e = Model.Event;
+    var info = EventForm.Read(e);
+    ViewData["Title"] = e.Title;
+    ViewData["DriveDetail"] = true;
+    bool joined = ViewBag.Joined;
+}
+<link rel="stylesheet" href="~/css/community-drives.css" asp-append-version="true" />
+<div class="civic-drives">
+<article class="panel stack drive-detail">
+    <a href="/Volunteer">← Volunteer hub</a>
+    <partial name="_Event" model="Model" />
+    @if (info.Latitude != null && info.Longitude != null)
+    {
+        <div class="map" id="venue" data-point="@Json.Serialize(new[]{info.Latitude,info.Longitude})" aria-label="Meeting point" style="height:300px"></div>
+        <script src="~/js/venue.js" asp-append-version="true" defer></script>
+    }
+    @if (e.Status == "Approved" && e.StartsAt > DateTime.UtcNow)
+    {
+        @if (User.IsInRole("Citizen"))
+        {
+            <form asp-action="@(joined ? "Leave" : "Join")" asp-route-id="@e.Id" method="post">
+                <button disabled="@(!joined && Model.Available == 0)">@(joined ? "Leave event" : Model.Available == 0 ? "Event full" : "Confirm and join")</button>
+            </form>
+        }
+        else if (User.Identity?.IsAuthenticated != true && Model.Available > 0)
+        { <a class="btn" href="/Account/Login?returnUrl=/Volunteer/Details/@e.Id">Sign in as a citizen to join</a> }
+    }
+    else { <p>Registration closed.</p> }
+</article>
+</div>

@@ -1,0 +1,22 @@
+@model List<Complaint>
+@{ ViewData["Title"] = "Repairs and disputes"; }
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<header class="desk-head"><span class="eyebrow">Resolution queue</span><h1>Repairs and disputes</h1>
+<p>Compare repair evidence and review citizen objections.</p></header>
+@if (!Model.Any()) { <p class="panel">No pending decisions.</p> }
+<div class="desk-cards">
+@foreach (var c in Model)
+{
+    <article class="panel stack">
+        <div class="row between">
+            <strong>@c.TrackingId</strong>
+            <span class="badge">@FixMyArea.Controllers.ReportFilter.Label(c.Status)</span>
+        </div>
+        <h2>@c.Subcategory</h2>
+        <p>@c.Address</p>
+        <a class="btn" href="/Admin/Resolution/Review/@c.Id">Review repair</a>
+    </article>
+}
+</div>
+</div>

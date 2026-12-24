@@ -1,0 +1,61 @@
+@model FixMyArea.Controllers.LoginForm
+@{
+    ViewData["Title"] = "Sign in";
+    List<Organization> orgs = ViewBag.Organizations ?? new List<Organization>();
+    var departments = orgs.Where(o => !o.IsNgo).ToList();
+    var ngos = orgs.Where(o => o.IsNgo).ToList();
+}
+<link rel="stylesheet" href="~/css/civic-member.css" asp-append-version="true" />
+<div class="cm cm-auth">
+<partial name="_EntryNav" />
+<section class="panel stack">
+    <div>
+        <h1>Welcome back</h1>
+        <p>Sign in to track reports, verify repairs or manage your organization’s work.</p>
+    </div>
+    <form asp-action="Login" method="post" class="stack">
+        <div asp-validation-summary="All" role="alert"></div>
+        <input asp-for="ReturnUrl" type="hidden" />
+        <label asp-for="SelectedRole"></label>
+        <select asp-for="SelectedRole" required>
+            <option value="Citizen">Citizen</option>
+            @if (departments.Count > 0)
+            {
+                <optgroup label="Government departments">
+                    @foreach (var org in departments)
+                    {
+                        <option value="Org:@org.Id">@org.Code · @org.Name</option>
+                    }
+                </optgroup>
+            }
+            @if (ngos.Count > 0)
+            {
+                <optgroup label="NGOs">
+                    @foreach (var org in ngos)
+                    {
+                        <option value="Org:@org.Id">@org.Code · @org.Name</option>
+                    }
+                </optgroup>
+            }
+        </select>
+        <label asp-for="Login"></label><input asp-for="Login" autocomplete="username" required />
+        <label asp-for="Password"></label>
+        <div class="cm-password">
+            <input asp-for="Password" autocomplete="current-password" required />
+            <button type="button" id="toggle-password" aria-controls="Password">Show password</button>
+        </div>
+        <label><input asp-for="Remember" /> Remember me</label>
+        <button type="submit">Sign in</button>
+    </form>
+    <div class="cm-between cm-foot">
+        New to FixMyArea? <a asp-action="Register">Create a citizen account</a>
+    </div>
+</section>
+<nav class="cm-links" aria-label="Explore FixMyArea">
+    <a href="/Explore">Explore issues</a>
+    <a href="/Analytics">City statistics</a>
+    <a href="/Volunteer">Volunteer</a>
+</nav>
+</div>
+
+<script src="~/js/account-login.js" defer></script>

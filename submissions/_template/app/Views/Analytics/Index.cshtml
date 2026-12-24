@@ -1,0 +1,129 @@
+@using FixMyArea.Controllers
+@model ReportFilter
+@{
+    bool print = ViewBag.Print;
+    ViewData["Title"] = print ? "FixMyArea performance report" : "City statistics";
+    var rows = (List<Complaint>)ViewBag.Rows;
+    var stats = Performance.Calculate(rows);
+    var areas = (Dictionary<int,string>)ViewBag.Areas;
+    var categories = (Dictionary<int,Category>)ViewBag.Categories;
+    var orgs = (Dictionary<int,string>)ViewBag.Orgs;
+    var groups = rows.Where(c => c.OrganizationId.HasValue).GroupBy(c => c.OrganizationId!.Value)
+        .Select(g => (Id:g.Key, Stats:Performance.Calculate(g))).OrderByDescending(g => g.Stats.Total).ToList();
+    var query = new Dictionary<string,string?> {
+        ["From"]=Model.From?.ToString("yyyy-MM-dd"), ["To"]=Model.To?.ToString("yyyy-MM-dd"),
+        ["AreaId"]=Model.AreaId?.ToString(), ["CategoryId"]=Model.CategoryId?.ToString(),
+        ["OrganizationId"]=Model.OrganizationId?.ToString(), ["Status"]=Model.Status };
+    string Explore(string field, object value) {
+        var data = new Microsoft.AspNetCore.Routing.RouteValueDictionary(query);
+        data[field] = value;
+        return Url.Action("Index", "Explore", data)!;
+    }
+    var charts = new[] {
+        ("Status", "Status", rows.GroupBy(c=>c.Status).Select(g=>(Key:(object)g.Key, Name:ReportFilter.Label(g.Key), Count:g.Count()))),
+        ("Category", "CategoryId", rows.GroupBy(c=>c.CategoryId).Select(g=>(Key:(object)g.Key, Name:categories[g.Key].Name, Count:g.Count()))),
+        ("Neighborhood", "AreaId", rows.GroupBy(c=>c.AreaId).Select(g=>(Key:(object)g.Key, Name:areas[g.Key], Count:g.Count()))) };
+}
+<link rel="stylesheet" href="~/css/lahore-performance.css" asp-append-version="true" />
+<style>
+.performance meter{display:block;width:100%;height:1rem;accent-color:#103d35}
+.performance .row{justify-content:space-between}
+@@media print {
+    body header,body footer,body nav,body aside,.screen-only{display:none!important}
+    body,main,.performance{background:white!important;color:black!important;margin:0!important;padding:0!important;width:100%!important;max-width:none!important}
+    .performance .panel,.performance tr{break-inside:avoid;box-shadow:none;padding:6pt}
+    .performance table{font-size:9pt;min-width:0;width:100%}
+    .performance td,.performance th{padding:3pt;white-space:normal}
+    .performance *{overflow:visible!important;print-color-adjust:exact}
+}
+</style>
+<div class="performance stack">
+<h1>@(print ? ViewData["Title"] : "Lahore Civic Performance Analytics")</h1>
+@if (!print) { <p>Explore approved reports, verified resolutions and response times across Lahore.</p> }
+@if (print)
+{
+    <p>Generated @DateTime.UtcNow.ToString("dd MMM yyyy HH:mm") UTC · @(query["From"] ?? "Beginning") to @(query["To"] ?? "Today")</p>
+    <p>@areas.GetValueOrDefault(Model.AreaId ?? 0, "All neighborhoods") · @(categories.GetValueOrDefault(Model.CategoryId ?? 0)?.Name ?? "All categories") · @orgs.GetValueOrDefault(Model.OrganizationId ?? 0,"All organizations") · @ReportFilter.Label(Model.Status ?? "All statuses")</p>
+    <div class="screen-only"><button data-print>Print / Save as PDF</button> <a asp-action="Index" asp-all-route-data="query">Return to analytics</a></div>
+}
+else
+{
+    <form method="get" asp-action="Index" class="panel stack screen-only">
+        <div class="grid"><partial name="~/Views/Home/_Filters.cshtml" model="Model" /></div>
+        <div class="row"><button>Apply filters</button><a href="/Analytics">Reset</a>
+        <a class="pulse-print" asp-action="Print" asp-all-route-data="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg> Print report →</a></div>
+    </form>
+}
+<div asp-validation-summary="All"></div>
+@if (stats.Total == 0)
+{
+    <p class="panel">No approved reports match this selection.</p>
+}
+else
+{
+    <div class="grid pulse-kpis">
+        <div class="panel"><small>Total approved reports</small><strong>@stats.Total</strong>
+            <span>@(stats.Total - stats.Resolved) active &middot; <b>@stats.Overdue overdue</b></span></div>
+        <div class="panel"><small>Verified resolution rate</small><strong>@stats.Rate</strong>
+            <span>@stats.Resolved verified resolved</span></div>
+        <div class="panel"><small>Avg. acknowledgment</small><strong>@stats.Response</strong>
+            <span>Assignment to acknowledgment</span></div>
+        <div class="panel"><small>Avg. resolution</small><strong>@stats.Repair</strong>
+            <span>Submission to verified closure</span></div>
+    </div>
+    <a class="screen-only" asp-controller="Explore" asp-action="Index" asp-all-route-data="query">Browse these reports →</a>
+    <div class="grid pulse-charts">
+    @foreach (var (title,field,items) in charts.Skip(1).Concat(charts.Take(1)))
+    {
+        <section class="panel"><h2>@(field == "AreaId" ? "Reports by neighborhood" : field == "CategoryId" ? "Most reported categories" : "Report status")</h2>
+        @foreach (var item in items.OrderByDescending(i=>i.Count))
+        {
+            <div class="row"><a href="@Explore(field,item.Key)">@item.Name</a><strong>@item.Count</strong></div>
+            <meter aria-label="@item.Name" value="@item.Count" max="@stats.Total"></meter>
+        }
+        </section>
+    }
+    </div>
+
+        Dictionary<int,int> scores=ViewBag.Scores;
+        var months=rows.GroupBy(c=>c.CreatedAt.ToString("yyyy-MM")).OrderBy(g=>g.Key);
+
+    <div class="grid">
+    <section class="panel"><h2>Monthly reports</h2>
+    @foreach(var month in months){
+        <p class="pulse-line">@month.Key <meter aria-label="Reported in @month.Key" value="@month.Count()" max="@months.Max(g=>g.Count())"></meter> @month.Count()</p>
+    }</section>
+    <section class="panel"><h2>Citizen satisfaction</h2>
+    @if(scores.Count==0){<p>No ratings yet.</p>}else{
+        <p>@((scores.Sum(x=>x.Key*x.Value)/(double)scores.Values.Sum()).ToString("F1")) / 5</p>
+        @for(int stars=5;stars>0;stars--){
+            <p class="pulse-line">@stars stars <meter aria-label="@stars stars" value="@scores.GetValueOrDefault(stars)" max="@scores.Values.Sum()"></meter> @scores.GetValueOrDefault(stars)</p>
+        }
+    }</section></div>
+    <h2>Organization performance</h2>
+    @if (groups.Count == 0) { <p>No assigned reports.</p> }
+    else
+    {
+        <div class="grid">
+        @foreach (var (id,s) in groups)
+        {
+            <div class="panel"><strong>@orgs[id]</strong>
+                <div>Verified @s.Resolved of @s.Total assigned</div><meter aria-label="Verified" value="@s.Resolved" max="@s.Total"></meter>
+                <div>Overdue @s.Overdue of @s.Total</div><meter aria-label="Overdue" value="@s.Overdue" max="@s.Total" high="0.5" optimum="0"></meter>
+            </div>
+        }
+        </div>
+        <div class="panel pulse-table" style="overflow:auto" role="region" aria-label="Organization performance details" tabindex="0"><table>
+            <thead><tr><th>Organization</th><th>Assigned</th><th>Acknowledged</th><th>Verified</th><th>Rate</th><th>Avg. acknowledgment</th><th>Avg. resolution</th><th>Overdue</th></tr></thead>
+            <tbody>
+            @foreach (var (id,s) in groups)
+            {
+                <tr><td><a href="@Explore("OrganizationId",id)">@orgs[id]</a></td><td>@s.Total</td><td>@s.Acknowledged</td><td>@s.Resolved</td><td>@s.Rate</td><td>@s.Response</td><td>@s.Repair</td><td>@s.Overdue</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+}
+<p class="muted">Dates use submission time in UTC. Only approved reports count. Active excludes verified resolutions. Resolution rate divides verified resolutions by all approved reports in scope. Organization rates use current assignments. Overdue counts flagged reports. Acknowledgment uses approval as the assignment time. Resolution starts at submission and ends at verified closure. Averages exclude missing timestamps. Demonstration data only.</p>
+</div>
+

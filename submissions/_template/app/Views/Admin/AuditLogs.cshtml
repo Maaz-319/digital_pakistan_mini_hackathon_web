@@ -1,0 +1,42 @@
+@model List<AuditLog>
+@{
+    ViewData["Title"] = "Audit log";
+    Dictionary<string,string> names = ViewBag.Names;
+    var query = Context.Request.Query;
+}
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<header class="desk-head"><a asp-action="Dashboard">Administration</a><h1>Audit log</h1></header>
+<form class="panel row" method="get">
+    <label>Actor <input name="actor" value="@query["actor"]" /></label>
+    <label>Action, reason or reference <input name="q" value="@query["q"]" /></label>
+    <label>Date <input type="date" name="date" value="@query["date"]" /></label>
+    <button><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></svg> Filter</button>
+</form>
+@if (!Model.Any()) { <p>No matching entries.</p> }
+else
+{
+<section class="panel desk-ledger">
+<h2>Administrative audit log</h2>
+<div class="desk-entry desk-columns"><span>Log ID</span><span>Actor</span><span>Timestamp</span><span>Action and reason</span></div>
+@foreach (var l in Model)
+{
+    var match = System.Text.RegularExpressions.Regex.Match(l.Action, @"(?i)\b(complaint|application) #(\d+)");
+    <article class="desk-entry">
+            <span class="badge">#@l.Id</span>
+            @if (names.TryGetValue(l.UserId,out var name)) { <a href="/Admin/Users/@l.UserId">@name</a> }
+            else { <span>@l.UserId</span> }
+            <time>@l.CreatedAt.ToString("dd MMM yyyy, HH:mm:ss") UTC</time>
+        <div><p>@l.Action</p>
+        @if (match.Success)
+        {
+            var sectionName = match.Groups[1].Value.ToLowerInvariant() == "complaint" ? "Complaints" : "OrganizationApplications";
+            <a href="/Admin/@sectionName/Review/@match.Groups[2].Value">View record</a>
+        }
+        </div>
+    </article>
+}
+</section>
+}
+<partial name="_Pager" />
+</div>

@@ -1,0 +1,66 @@
+@model List<Complaint>
+@{
+    ViewData["Title"]="Civic hub";
+    var stories = (List<Complaint>)ViewBag.Stories;
+    var events = (List<VolunteerEvent>)ViewBag.Events;
+    var categories = (Dictionary<int,Category>)ViewBag.Categories;
+    var areas = (Dictionary<int,string>)ViewBag.Areas;
+    Dictionary<int,int> departments = ViewBag.Departments;
+    Dictionary<int,string> organizations = ViewBag.Orgs;
+    int total=ViewBag.Total, resolved=ViewBag.Resolved;
+    var pins=Model.Select(c=>new { c.Id,c.TrackingId,c.Latitude,c.Longitude,c.Photo,c.Status,c.CreatedAt,c.Severity,c.SupportCount,Category=categories[c.CategoryId].Name,Area=areas[c.AreaId] });
+}
+<link rel="stylesheet" href="~/css/home.css" asp-append-version="true"/>
+<div class="hub">
+<header>
+<div><h1>Public infrastructure,<br/>verified by citizens.</h1>
+<p>Report neighborhood hazards across Lahore, track department responses and independently verify repairs before cases close.</p></div>
+<div class="panel"><strong>Verified resolved</strong><b>@(total==0?"—":((double)resolved/total).ToString("P1"))</b><small>@resolved of @total reports</small></div>
+<div class="panel"><strong>Overdue reports</strong><b class="text-danger">@ViewBag.Overdue</b><small>of @(total-resolved) active reports</small></div>
+</header>
+<h1 class="compact">Lahore Civic Feed</h1>
+<form action="/Explore" class="panel hub-search" method="get">
+<input type="search" name="Q" aria-label="Search reports" placeholder="Search tracking ID or neighborhood"/>
+<select aria-label="Area" name="AreaId"><option value="">All Lahore areas</option>
+@foreach(var a in areas){<option value="@a.Key">@a.Value</option>}</select>
+<select aria-label="Category" name="CategoryId"><option value="">All categories</option>
+@foreach(var c in categories.Values.Where(c=>c.Active)){<option value="@c.Id">@c.Name</option>}</select>
+<button>Search</button>
+<nav><a class="badge" href="/Explore">All</a><a class="badge priority-critical" href="/Explore?Severity=4">Critical</a><a class="badge" href="/Explore?Status=InProgress">In progress</a><a class="badge" href="/Explore?Status=AwaitingVerification">Verify repair</a></nav>
+</form>
+<div class="hub-columns">
+<section class="panel stack local-map">
+<div class="row between"><h2>Lahore issue map</h2><a href="/Explore?Map=true">Full map ↗</a></div>
+<div id="issue-map" class="map" aria-label="Recent public report locations">Loading map…</div>
+<div class="row" id="legend"></div>
+<script type="application/json" id="pins">@Json.Serialize(pins)</script>
+@if(Model.FirstOrDefault() is Complaint latest){
+<a class="soft" href="/Complaints/Details/@latest.Id">@latest.TrackingId · @categories[latest.CategoryId].Name · @areas[latest.AreaId]</a>}
+</section>
+<section class="stack feed">
+<div class="row between"><h2>Recent reports</h2><a href="/Explore">Public feed →</a></div>
+@if(Model.Count==0){<div class="panel stack"><h3>No approved reports yet</h3><p>Flag a problem on your street, track the repair and help verify the result.</p><a href="/Complaints/Create">Report an issue →</a></div>}
+@foreach(var c in Model){<partial name="_Card" model="c"/>}
+</section>
+</div>
+<div class="hub-columns lower">
+<section class="panel stack"><div class="row between"><h2>Department performance</h2><a href="/Analytics">City statistics</a></div>
+<small>Verified repairs for reports approved in the past 30 days</small>
+@foreach(var d in departments){
+<div><div class="row between"><a href="/Explore?OrganizationId=@d.Key">@organizations[d.Key]</a><strong>@d.Value%</strong></div>
+<progress aria-label="@organizations[d.Key]" value="@d.Value" max="100"></progress></div>
+}
+@if(departments.Count==0){<p>No department reports in this period.</p>}
+<h3>Verified repairs</h3>
+@if(stories.Count==0){<p>Repairs appear here after verification.</p>}
+@foreach(var c in stories){<partial name="_Card" model="c"/>}
+</section>
+<section class="panel stack"><div class="row between"><h2>Volunteer events</h2><a href="/Volunteer">All events →</a></div>
+@if(events.Count==0){<p>No upcoming events yet.</p>}
+@foreach(var e in events){<a class="panel" href="/Volunteer/Details/@e.Id"><strong>@e.Title</strong><br/>@areas[e.AreaId] · @e.StartsAt.ToString("dd MMM HH:mm") UTC</a>}
+</section>
+</div>
+<small>Lahore pilot &middot; @ViewBag.Citizens citizens &middot; @total approved reports</small>
+<aside class="notice-warn"><strong>Immediate danger?</strong> Move to safety and contact local emergency services. Reports here do not dispatch emergency help.</aside>
+</div>
+<script src="~/js/explore.js" asp-append-version="true" defer></script>

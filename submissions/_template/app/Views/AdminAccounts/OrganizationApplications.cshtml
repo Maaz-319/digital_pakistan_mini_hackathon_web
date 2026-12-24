@@ -1,0 +1,40 @@
+@model List<Application>
+@{
+    ViewData["Title"] = "Organization applications";
+    Dictionary<int,string> areas = ViewBag.Areas;
+    Dictionary<string,string> names = ViewBag.Names;
+    var query = Context.Request.Query;
+}
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<header class="desk-head"><span class="eyebrow">Official access</span><h1>Organization applications</h1></header>
+<nav class="desk-tabs" aria-label="Queue filters">
+    @foreach (var state in new[]{"Pending","Approved","Rejected","Suspended"})
+    { <a asp-action="OrganizationApplications" asp-route-status="@state" aria-current="@(ViewBag.Status == state ? "page" : null)">@state</a> }
+</nav>
+<form method="get" class="panel row">
+    <input type="hidden" name="status" value="@ViewBag.Status" />
+    <label>Organization, applicant or specialty <input name="q" value="@query["q"]" /></label>
+    <label>Type <select name="type"><option value="">All</option>
+        @foreach (var t in new[]{"Department","NGO"}) { <option selected="@(query["type"] == t)">@t</option> }
+    </select></label>
+    <label>Service area <select name="area"><option value="">All</option>
+        @foreach (var a in areas) { <option value="@a.Key" selected="@(query["area"] == a.Key.ToString())">@a.Value</option> }
+    </select></label>
+    <label>Submitted <input name="date" type="date" value="@query["date"]" /></label>
+    <button><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></svg> Filter</button>
+</form>
+<h2>@ViewBag.Status · @Model.Count</h2>
+<div class="desk-cards">
+@foreach (var a in Model)
+{
+    <article class="panel stack">
+        <span class="eyebrow">#@a.Id · @a.CreatedAt.ToString("dd MMM yyyy")</span>
+        <h3>@a.Name</h3>
+        <p>@names.GetValueOrDefault(a.UserId) · @(a.Type == "NGO" ? "NGO representative" : "Department officer")</p>
+        <p>@areas.GetValueOrDefault(a.AreaId) · @a.Status</p>
+        <a class="btn" asp-action="Review" asp-route-id="@a.Id">Review application</a>
+    </article>
+}
+</div>
+</div>

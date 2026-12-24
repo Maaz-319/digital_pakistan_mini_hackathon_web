@@ -1,0 +1,205 @@
+@model Complaint
+@{
+    ViewData["Title"] = Model.TrackingId;
+    Organization team = ViewBag.Team;
+    List<Evidence> evidence = ViewBag.Evidence;
+    List<Intervention> requests = ViewBag.Requests;
+    List<ActivityLog> logs = ViewBag.Logs;
+    int verifyCount = ViewBag.VerifyCount ?? 0;
+    int notDoneCount = ViewBag.NotDoneCount ?? 0;
+    int required = ViewBag.RequiredVerifications ?? 3;
+    string statusClass = "badge status-" + Model.Status.ToLowerInvariant();
+    string StatusLabel(string s) => FixMyArea.Controllers.ReportFilter.Label(s);
+}
+<link rel="stylesheet" href="~/css/civic-cases.css" asp-append-version="true" />
+<div class="cc stack">
+    <header class="panel cc-banner">
+        <a class="back-link" href="/Department"><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M20 12H4m6-6-6 6 6 6"/></svg> Back to work queue</a>
+        <div class="cc-head">
+            <div class="stack-sm">
+                <p class="eyebrow">@team.Name · @Model.TrackingId</p>
+                <h1>@(string.IsNullOrWhiteSpace(Model.Subcategory) ? ViewBag.CategoryName : Model.Subcategory)</h1>
+                <div class="chip-row">
+                    <span class="@statusClass">@StatusLabel(Model.Status)</span>
+                    <span class="badge priority-@Model.Priority.ToLowerInvariant()">@Model.Priority priority</span>
+                    <span class="chip">Severity @Model.Severity/4</span>
+                    @if (Model.Overdue) { <span class="badge status-overdue">Overdue</span> }
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a class="btn btn-outline" href="/Complaints/Details/@Model.Id">View public page ↗</a>
+            </div>
+        </div>
+    </header>
+
+    @if (Model.Status == "AwaitingVerification")
+    {
+        <section class="panel verify-box">
+            <div class="verify-head">
+                <div>
+                    <p class="eyebrow">Citizen verification</p>
+                    <h2>Waiting for citizen confirmation</h2>
+                </div>
+                <strong class="verify-score">@verifyCount / @required confirmed</strong>
+            </div>
+            <progress class="verify-progress" value="@verifyCount" max="@required" aria-label="Citizen confirmations"></progress>
+            <p class="muted">
+                Work has been marked completed by your organization. It will be marked <strong>Resolved</strong> once
+                <strong>@required independent citizens</strong> confirm the work is done.
+                @if (notDoneCount > 0)
+                {
+                    <span class="text-danger"> · @notDoneCount reported not done.</span>
+                }
+            </p>
+        </section>
+    }
+    else if (Model.Status == "VerifiedResolved")
+    {
+        <section class="panel verify-box verify-resolved">
+            <h2>Work verified and resolved</h2>
+            <p>@verifyCount / @required citizens confirmed the work is done. Resolved on @Model.ResolvedAt?.ToString("dd MMM yyyy, HH:mm") UTC.</p>
+        </section>
+    }
+
+    <div class="cc-split">
+        <div class="stack">
+            <section class="panel stack">
+                <h2><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M3 6h5l2-3h4l2 3h5v14H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Reported issue</h2>
+                @if (!string.IsNullOrEmpty(Model.Photo))
+                {
+                    <img class="media-lg" src="/Media/@Model.Photo" alt="Before repair" />
+                }
+                <p>@Model.Description</p>
+                <dl class="meta-list">
+                    <div><dt>Area</dt><dd>@ViewBag.AreaName</dd></div>
+                    <div><dt>Address</dt><dd>@(string.IsNullOrWhiteSpace(Model.Address) ? "Not provided" : Model.Address)</dd></div>
+                    <div><dt>Coordinates</dt><dd>@Model.Latitude.ToString("F5"), @Model.Longitude.ToString("F5")</dd></div>
+                    <div><dt>Response due</dt><dd>@(Model.DueAt?.ToString("dd MMM yyyy, HH:mm 'UTC'") ?? "—")</dd></div>
+                    <div><dt>Acknowledged</dt><dd>@(Model.AcknowledgedAt?.ToString("dd MMM yyyy, HH:mm 'UTC'") ?? "Not yet")</dd></div>
+                </dl>
+            </section>
+
+            @if (evidence.Count > 0)
+            {
+                <section class="panel stack">
+                    <h2>Completion submissions</h2>
+                    @foreach (var e in evidence)
+                    {
+                        <article class="sub-card stack-sm">
+                            <div class="row between">
+                                <strong>Submission #@e.Id</strong>
+                                <span class="badge @(e.Rejected ? "status-rejected" : e.Approved ? "status-awaitingverification" : "status-pendingapproval")">
+                                    @(e.Rejected ? "Rejected" : e.Approved ? "Open for citizen verification" : "In review")
+                                </span>
+                            </div>
+                            @if (!string.IsNullOrEmpty(e.Photo))
+                            {
+                                <img class="media-md" src="/Media/@e.Photo" alt="Completed work photo" />
+                            }
+                            <p>@e.Description</p>
+                            <small class="muted">Submitted @e.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC</small>
+                        </article>
+                    }
+                </section>
+            }
+        </div>
+
+        <div class="stack">
+            <section class="panel stack">
+                <h2><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M5 5h14v17H5z M9 3h6v4H9z M9 14l2 2 4-5"/></svg> Work controls</h2>
+                @if (Model.Status is "Reported" or "Acknowledged" or "Reopened")
+                {
+                    <form method="post" asp-action="Update" asp-route-id="@Model.Id" class="inline-form">
+                        <button name="actionType" value="@(Model.Status == "Reported" ? "Acknowledge" : "Start")">
+                            @(Model.Status == "Reported" ? "Acknowledge complaint" : "Start work")
+                        </button>
+                    </form>
+                }
+
+                @if (Model.Status == "InProgress")
+                {
+                    <form method="post" asp-action="Update" asp-route-id="@Model.Id" class="sub-card stack">
+                        <h3>Post progress update</h3>
+                        <label>Public update <textarea name="note" required maxlength="1500" placeholder="Share current progress with citizens..."></textarea></label>
+                        <div><button class="btn-outline" name="actionType" value="Progress">Post update</button></div>
+                    </form>
+                }
+
+                @if (Model.Status is "Reported" or "Acknowledged" or "InProgress" or "Reopened")
+                {
+                    <form method="post" asp-action="Update" asp-route-id="@Model.Id" enctype="multipart/form-data" class="sub-card complete-card stack">
+                        <h3>Mark work completed</h3>
+                        <p class="muted">Let citizens know this work is done so they can verify it. Once @required citizens confirm it is right, the issue is closed. If anyone marks it wrong, it is marked unresolved and both admin and your organization are notified.</p>
+                        <label>What work was completed? <textarea name="note" required maxlength="1500" placeholder="Describe the completed repair or cleanup..."></textarea></label>
+                        <label>After photo (optional JPEG or PNG) <input name="photo" type="file" accept="image/jpeg,image/png" /></label>
+                        <div><button class="btn-success" name="actionType" value="Complete">✓ Mark work completed</button></div>
+                    </form>
+
+                    <details class="sub-card">
+                        <summary>Submit completion with repair photo &amp; map pin</summary>
+                        <form class="stack" method="post" asp-action="Update" asp-route-id="@Model.Id" enctype="multipart/form-data">
+                            <label>What changed? <textarea name="note" required maxlength="1500"></textarea></label>
+                            <label>After photo <input name="photo" type="file" required accept="image/jpeg,image/png" /></label>
+                            <p class="muted">Manually select the repair site within 100 metres of the report.</p>
+                            <div class="map" data-picker data-lat="@Model.Latitude" data-lng="@Model.Longitude"></div>
+                            <div class="form-grid-2">
+                                <label>Latitude <input required name="Latitude" type="number" step="any" /></label>
+                                <label>Longitude <input required name="Longitude" type="number" step="any" /></label>
+                            </div>
+                            <div><button class="btn-success" name="actionType" value="Evidence">Submit repair &amp; mark completed</button></div>
+                        </form>
+                    </details>
+                }
+
+                @if (Model.Status is not ("AwaitingVerification" or "VerifiedResolved"))
+                {
+                    <details class="sub-card">
+                        <summary>Request reassignment or deadline extension</summary>
+                        <form method="post" asp-action="Update" asp-route-id="@Model.Id" class="stack">
+                            <label>Explanation <textarea name="note" required placeholder="Explain why a change is needed..."></textarea></label>
+                            <div class="chip-row">
+                                <button class="btn-outline" name="actionType" value="Reassignment">Request reassignment</button>
+                            </div>
+                            @if (Model.Status == "Reported")
+                            {
+                                <label>New deadline (PKT) <input type="datetime-local" name="until" /></label>
+                                <div><button class="btn-outline" name="actionType" value="Extension">Request extension</button></div>
+                            }
+                        </form>
+                    </details>
+                }
+
+                @if (requests.Count > 0)
+                {
+                    <div class="stack-sm">
+                        <h3>Requests</h3>
+                        @foreach (var r in requests)
+                        {
+                            <p class="sub-card"><strong>@r.Kind</strong> · @r.Reason · <span class="badge">@(r.Decision == "" ? "Pending" : r.Decision)</span></p>
+                        }
+                    </div>
+                }
+            </section>
+
+            <section class="panel stack">
+                <h2><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 2"/></svg> Activity timeline</h2>
+                @if (logs.Count == 0)
+                {
+                    <p class="muted">No activity recorded yet.</p>
+                }
+                else
+                {
+                    <div class="timeline">
+                        @foreach (var l in logs)
+                        {
+                            <div class="timeline-item">
+                                <small class="muted">@l.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC</small>
+                                <p>@l.Message</p>
+                            </div>
+                        }
+                    </div>
+                }
+            </section>
+        </div>
+    </div>
+</div>

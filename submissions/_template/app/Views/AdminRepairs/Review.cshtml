@@ -1,0 +1,78 @@
+@model Complaint
+@{
+    ViewData["Title"] = "Verify repair";
+    List<Interaction> votes = ViewBag.Votes;
+}
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<div class="stack">
+    <header class="desk-head">
+        <a class="back-link" href="/Admin/Resolution">← Resolution queue</a>
+        <p class="eyebrow">@Model.TrackingId · @FixMyArea.Controllers.ReportFilter.Label(Model.Status)</p>
+        <h1>Verify repair</h1>
+    </header>
+    <div class="desk-split">
+        <section class="panel stack">
+            <h2>Before</h2>
+            @if (!string.IsNullOrEmpty(Model.Photo))
+            {
+                <img class="media-lg" src="/Media/@Model.Photo" alt="Before repair" />
+            }
+            <p>@Model.Description</p>
+        </section>
+        <div class="stack">
+            @foreach (Evidence e in ViewBag.Attempts)
+            {
+                var confirms = votes.Count(i => i.EvidenceId == e.Id && i.Kind == "Verify" && i.UserId != Model.ReporterId);
+                var notDone = votes.Count(i => i.EvidenceId == e.Id && i.Kind == "Dispute");
+                <section class="panel stack">
+                    <div class="row between">
+                        <h2>Submission #@e.Id</h2>
+                        <span class="badge @(e.Rejected ? "status-rejected" : e.Approved ? "status-awaitingverification" : "status-pendingapproval")">
+                            @(e.Rejected ? "Rejected" : e.Approved ? "Visible to citizens" : "Pending review")
+                        </span>
+                    </div>
+                    @if (!string.IsNullOrEmpty(e.Photo))
+                    {
+                        <img class="media-md" src="/Media/@e.Photo" alt="After repair" />
+                    }
+                    else
+                    {
+                        <div class="media-placeholder">No completion photo attached</div>
+                    }
+                    <p>@e.Description</p>
+                    <small class="muted">@e.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC · @FixMyArea.Services.CivicService.Distance(Model.Latitude, Model.Longitude, e.Latitude, e.Longitude).ToString("F0") m from report</small>
+                    <div class="chip-row">
+                        <span class="badge status-verifiedresolved">@confirms / @FixMyArea.Services.CivicService.RequiredWorkVerifications confirmed done</span>
+                        @if (notDone > 0) { <span class="badge status-rejected">@notDone reported not done</span> }
+                    </div>
+                    @if (!e.Rejected && Model.Status == "AwaitingVerification")
+                    {
+                        <form method="post" asp-action="Decide" asp-route-id="@Model.Id" class="sub-card stack">
+                            <input type="hidden" name="attempt" value="@e.Id" />
+                            <label>Review notes (required to reject) <textarea name="reason"></textarea></label>
+                            <div class="chip-row">
+                                @if (!e.Approved) { <button class="btn-success" name="decision" value="Approve">Approve for citizen verification</button> }
+                                <button class="btn-danger" name="decision" value="Reject">Reject and reopen</button>
+                            </div>
+                        </form>
+                    }
+                    @foreach (var d in votes.Where(i => i.EvidenceId == e.Id && i.Kind != "Verify" && !i.Handled))
+                    {
+                        <form method="post" asp-action="Decide" asp-route-id="@Model.Id" class="sub-card stack">
+                            <p><strong>@d.Kind:</strong> @d.Text</p>
+                            <input type="hidden" name="attempt" value="@e.Id" />
+                            <input type="hidden" name="dispute" value="@d.Id" />
+                            <label>Decision reason <textarea required name="reason"></textarea></label>
+                            <div class="chip-row">
+                                <button class="btn-danger" name="decision" value="Reopen">Reopen issue</button>
+                                <button class="btn-outline" name="decision" value="Dismiss">Dismiss</button>
+                            </div>
+                        </form>
+                    }
+                </section>
+            }
+        </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,79 @@
+@model Complaint
+@{
+    ViewData["Title"] = Model.TrackingId;
+    Dictionary<int,Area> areas = ViewBag.Areas;
+    Dictionary<int,Category> categories = ViewBag.Categories;
+    Dictionary<int,Organization> orgs = ViewBag.Orgs;
+    var category = categories[Model.CategoryId];
+    var rule = ViewBag.Rule as RoutingRule;
+    var pin = FormattableString.Invariant($"{Model.Latitude}, {Model.Longitude}");
+    var departments = orgs.Values.Where(o => o.Active && !o.IsNgo && (o.AreaId == null || o.AreaId == Model.AreaId)).ToList();
+    var suggested = new[]{rule?.OrganizationId,rule?.BackupId}.Select(id => departments.FirstOrDefault(o => o.Id == id))
+        .FirstOrDefault(o => o != null) ?? departments.FirstOrDefault(o => o.Code == "D12");
+}
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<a asp-action="Complaints">Report moderation</a>
+<header class="desk-head"><span class="eyebrow">@Model.Status · @Model.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC</span>
+    <h1>@Model.TrackingId</h1><p>@category.Name · @Model.Subcategory · Severity @Model.Severity / 4 (default @category.Severity)</p>
+</header>
+<div class="desk-split">
+    <section class="panel stack">
+        <h2>Original report</h2>
+        <p>@Model.Description</p>
+        @if (Model.Photo != "") { <a href="/Media/@Model.Photo"><img src="/Media/@Model.Photo" width="320" style="max-width:100%" alt="Original report photo" /></a> }
+        <h3>Reporter</h3>
+        <a href="/Admin/Users/@Model.ReporterId">@ViewBag.Reporter?.Name · @ViewBag.Email</a>
+        <p>@(Model.Anonymous ? "Anonymous in public" : "Named report") · @(ViewBag.Reporter?.Suspended == true ? "Account suspended" : "Active account")</p>
+        <h3>Location</h3>
+        <p>@areas[Model.AreaId].Name · @Model.Address · @pin</p>
+        <div class="map" id="report-pin" data-pin="@pin" hidden aria-label="Reported location"></div>
+        <script src="~/js/complaint-pin.js" defer></script>
+        <h3>Nearby and previous reports</h3>
+        @if (Model.PreviousComplaintId is int previous) { <a asp-action="Review" asp-route-id="@previous">Previous report #@previous</a> }
+        @foreach (Complaint item in ViewBag.Nearby) { <a asp-action="Review" asp-route-id="@item.Id">@item.TrackingId · @item.Status · @item.Address</a> }
+    </section>
+    <section class="panel stack">
+        @if (Model.Status == "PendingApproval")
+        {
+            <h2>Publish and assign</h2>
+            <p>Suggested for the original category · @(suggested?.Name ?? "Manual assignment")</p>
+            <form class="stack" asp-action="Moderate" asp-route-id="@Model.Id" method="post">
+                <label>Category <select name="categoryId" required>
+                    @foreach (var c in categories.Values.Where(c => c.Active))
+                    { <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Name</option> }
+                </select></label>
+                <label>Subcategory <select name="subcategory">
+                    <option value="">None</option>
+                    @foreach (var c in categories.Values.Where(c => c.Active))
+                    {
+                        <optgroup label="@c.Name">
+                        @foreach (var sub in c.Subcategories.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+                        { <option selected="@(Model.CategoryId == c.Id && Model.Subcategory == sub)">@sub</option> }
+                        </optgroup>
+                    }
+                </select></label>
+                <label>Severity (4 is critical) <input type="number" name="severity" min="1" max="4" value="@Model.Severity" required /></label>
+                <label>Reason for changing severity<input name="reason" maxlength="1000"/></label>
+                <label>Department <select name="organizationId">
+                    <option value="">Route by selected category and area</option>
+                    @foreach (var o in departments) { <option value="@o.Id">@o.Code · @o.Name</option> }
+                </select></label>
+                <button name="decision" value="Approve">Approve and publish</button>
+            </form>
+            <form class="stack" asp-action="Moderate" asp-route-id="@Model.Id" method="post">
+                <label>Private rejection reason <textarea name="reason" required maxlength="1000"></textarea></label>
+                <button name="decision" value="Reject">Reject report</button>
+            </form>
+        }
+        else if (Model.IsPublic)
+        {
+            <p>@(orgs.GetValueOrDefault(Model.OrganizationId ?? 0)?.Name ?? "Unassigned")</p>
+            <a href="/Complaints/Details/@Model.Id">Published report</a>
+        }
+        else { <p>@Model.RejectionReason</p> }
+        <h2>History</h2>
+        @foreach (ActivityLog l in ViewBag.History) { <p>@l.CreatedAt.ToString("g") · @(l.Private ? "Private · " : "")@l.Message</p> }
+    </section>
+</div>
+</div>

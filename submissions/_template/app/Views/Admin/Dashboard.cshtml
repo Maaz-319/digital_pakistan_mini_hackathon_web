@@ -1,0 +1,58 @@
+@model ValueTuple<string,int,string>[]
+@{
+    ViewData["Title"] = "Administration";
+    Dictionary<string,int> statuses = ViewBag.Statuses;
+    var links = new[]{"Complaints","OrganizationApplications","Resolution","Interventions","Users","Categories","Areas","Organizations","RoutingRules","Comments","VolunteerEvents","AuditLogs"};
+}
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<header class="desk-head"><span class="eyebrow">Administration</span><h1>City overview</h1>
+</header>
+<nav class="desk-tabs" aria-label="Administration">
+    @foreach (var link in links) { <a href="/Admin/@link">@System.Text.RegularExpressions.Regex.Replace(link, "([a-z])([A-Z])", "$1 $2")</a> }
+</nav>
+<div class="desk-stats">
+    @foreach (var (label,count,url) in Model)
+    { <a class="panel" href="@url"><span class="muted">@label</span><strong class="@(label == "Critical" ? "urgent" : label == "Overdue" ? "warning" : "")">@count</strong></a> }
+</div>
+<div class="desk-cards desk-overview">
+    <section class="panel stack">
+        <h2>Critical reports</h2>
+        @foreach (Complaint c in ViewBag.Critical) { <a asp-action="Review" asp-route-id="@c.Id">@c.TrackingId · @c.Address</a> }
+        <a href="/Admin/Complaints?severity=4">Review queue →</a>
+    </section>
+    <section class="panel stack">
+        <h2>Applications</h2>
+        @foreach (Application a in ViewBag.Recent) { <a href="/Admin/OrganizationApplications/Review/@a.Id">@a.Name · @a.Status</a> }
+        <a href="/Admin/OrganizationApplications">Pending applications →</a>
+    </section>
+    <section class="panel stack">
+        <h2>Pending evidence</h2>
+        @foreach (Evidence e in ViewBag.Evidence) { <a href="/Admin/Resolution/Review/@e.ComplaintId">Report #@e.ComplaintId · @e.CreatedAt.ToString("dd MMM")</a> }
+        <a href="/Admin/Resolution">Resolution queue →</a>
+    </section>
+    <section class="panel stack">
+        <h2>Escalations</h2>
+        @foreach (Complaint c in ViewBag.Escalations) { <a asp-action="Review" asp-route-id="@c.Id">@c.TrackingId · @c.Status</a> }
+        <a href="/Admin/Interventions">Interventions →</a>
+    </section>
+    <section class="panel stack">
+        <h2>Report status</h2>
+        @foreach (var s in statuses)
+        {
+            <a asp-action="Complaints" asp-route-tab="All" asp-route-status="@s.Key">@s.Key · @s.Value</a>
+            <progress aria-label="@s.Key" value="@s.Value" max="@statuses.Values.Sum()"></progress>
+        }
+    </section>
+    <section class="panel stack">
+        <h2>Verified by department</h2>
+        @foreach (FixMyArea.Controllers.AdminController.DepartmentSummary d in ViewBag.Performance)
+        { <div>@d.Name · @d.Verified / @d.Total</div> }
+    </section>
+    <section class="panel stack">
+        <h2>Audit activity</h2>
+        @foreach (AuditLog l in ViewBag.Logs) { <p>@l.CreatedAt.ToString("dd MMM, HH:mm") · @l.Action</p> }
+        <a asp-action="AuditLogs">Full audit log →</a>
+    </section>
+</div>
+</div>

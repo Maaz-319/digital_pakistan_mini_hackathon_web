@@ -1,0 +1,47 @@
+@model FixMyArea.Controllers.OfficialRequest
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Official access";
+    List<Application> history = ViewBag.History;
+    List<Area> areas = ViewBag.Areas;
+    List<Category> categories = ViewBag.Categories;
+}
+<link rel="stylesheet" href="~/css/civic-member.css" asp-append-version="true" />
+<div class="cm cm-apply stack">
+<header><span class="eyebrow">NGO access</span><h1>Apply as an NGO</h1>
+<p>Applications are reviewed by an administrator. You keep citizen access until approval. Government department accounts are pre-assigned and cannot be requested here.</p></header>
+@foreach (var a in history)
+{
+    <section class="panel stack">
+        <span class="badge">@a.Status</span>
+        <h2>@a.Name · #@a.Id</h2>
+        <p>@a.Type · Submitted @a.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC · @a.Email · @a.Phone</p>
+        @foreach (var line in a.Description.Split('\n')) { <div>@line</div> }
+        @if (a.Document != "") { <a href="/Media/@a.Document">Authorization document</a> }
+        @if (a.Reason != "") { <p>Decision · @a.Reason</p> }
+        @if (a.Status == "Approved") { <a class="btn" href="@(a.Type == "NGO" ? "/Ngo" : "/Department")">Open dashboard</a> }
+    </section>
+}
+@if (User.IsInRole("Citizen") && history.All(x => x.Status == "Rejected"))
+{
+    <form asp-action="Apply" method="post" enctype="multipart/form-data" class="panel stack">
+        <h2>Apply as an NGO representative</h2>
+        <div asp-validation-summary="All" role="alert"></div>
+        <input asp-for="Type" type="hidden" value="NGO" />
+        <div class="cm-fields">
+            <label>Representative name <input asp-for="Representative" required /></label>
+            <label>NGO name <input asp-for="Name" required /></label>
+            <label>Organization type <input value="NGO" readonly disabled /></label>
+            <label>Contact email <input asp-for="Email" required /></label>
+            <label>Phone <input asp-for="Phone" required /></label>
+            <label>Primary service area <select asp-for="AreaId" asp-items='new SelectList(areas,"Id","Name")' required><option value="">Choose area</option></select></label>
+            <label>Additional requested areas <select asp-for="AdditionalAreas" asp-items='new MultiSelectList(areas,"Id","Name")' multiple></select></label>
+            <label>Complaint categories <select asp-for="Categories" asp-items='new MultiSelectList(categories,"Id","Name")' multiple required></select></label>
+        </div>
+        <label>Organization description <textarea asp-for="Description" required></textarea></label>
+        <label>Capabilities and qualifications <textarea asp-for="Capabilities" required></textarea></label>
+        <label class="cm-well">Authorization document (optional JPEG or PNG, up to 8 MB) <input asp-for="Document" accept="image/jpeg,image/png" /></label>
+        <button>Submit for review</button>
+    </form>
+}
+</div>

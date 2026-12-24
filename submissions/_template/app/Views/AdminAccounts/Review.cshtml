@@ -1,0 +1,55 @@
+@model Application
+@{
+    ViewData["Title"] = "Review application";
+    Dictionary<int,string> areas = ViewBag.Areas;
+    Dictionary<int,string> orgs = ViewBag.Orgs;
+}
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<a asp-action="OrganizationApplications">All applications</a>
+<header class="desk-head"><span class="eyebrow">Application #@Model.Id · @Model.Status</span><h1>@Model.Name</h1>
+<p>@Model.Type · @areas.GetValueOrDefault(Model.AreaId) · @Model.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC</p></header>
+<div class="desk-split">
+    <section class="panel stack">
+        <h2>Applicant</h2>
+        <a asp-action="UserDetails" asp-route-id="@Model.UserId">@ViewBag.Person?.Name</a>
+        <p>@Model.Email · @Model.Phone</p>
+        @foreach (var line in Model.Description.Split('\n')) { <div>@line</div> }
+        @if (Model.Document != "") { <a href="/Media/@Model.Document">View authorization document</a> }
+        <h3>Previous applications</h3>
+        @foreach (Application a in ViewBag.Prior)
+        { <a asp-action="Review" asp-route-id="@a.Id">#@a.Id · @a.Name · @a.Status</a> }
+    </section>
+    @if (Model.Status == "Pending")
+    {
+        <form class="panel stack" asp-action="Decide" asp-route-id="@Model.Id" method="post">
+            <h2>Verification</h2>
+            @if (Model.Type == "NGO")
+            {
+                <p>Approval replaces Citizen with NGO representative. Check the applicant’s authority and the full coverage of any linked NGO.</p>
+                <label>Organization on approval
+                    <select name="organizationId">
+                        <option value="">Create @Model.Name for @areas.GetValueOrDefault(Model.AreaId)</option>
+                        @foreach (Organization o in ViewBag.Options)
+                        { <option value="@o.Id">@o.Code · @o.Name · @(o.AreaId == null ? "All areas" : areas.GetValueOrDefault(o.AreaId.Value))</option> }
+                    </select>
+                </label>
+                <label><input type="checkbox" name="qualified" value="true" /> Qualifications verified for a new NGO</label>
+            }
+            else
+            {
+                <p class="flash" role="alert">Government department applications cannot be approved. Each government department already has a single pre-assigned head account.</p>
+            }
+            <label>Reason shared with applicant <textarea name="reason" required maxlength="1000"></textarea></label>
+            <div class="row">
+                @if (Model.Type == "NGO") { <button name="decision" value="Approved">Approve</button> }
+                <button name="decision" value="Rejected">Reject</button>
+            </div>
+        </form>
+    }
+    else
+    {
+        <section class="panel"><h2>@Model.Status</h2><p>@orgs.GetValueOrDefault(Model.OrganizationId ?? 0)</p><p>@Model.Reason</p></section>
+    }
+</div>
+</div>

@@ -1,0 +1,48 @@
+@model List<Complaint>
+@{
+    ViewData["Title"] = "Report moderation";
+    Dictionary<int,Area> areas = ViewBag.Areas;
+    Dictionary<int,Category> categories = ViewBag.Categories;
+    Dictionary<int,Organization> orgs = ViewBag.Orgs;
+    Dictionary<string,string> names = ViewBag.Names;
+    var query = Context.Request.Query;
+}
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<header class="desk-head"><span class="eyebrow">Administration</span><h1>Report moderation</h1></header>
+<nav class="desk-tabs" aria-label="Queue filters">
+    @foreach (var t in new[]{"PendingApproval","Approved","Rejected","Critical","Overdue","All"})
+    { <a asp-action="Complaints" asp-route-tab="@t" aria-current="@(ViewBag.Tab == t ? "page" : null)">@(t == "PendingApproval" ? "Pending approval" : t)</a> }
+</nav>
+<form class="panel row" method="get">
+    <input type="hidden" name="tab" value="@ViewBag.Tab" />
+    <label>Tracking ID or reporter <input name="q" value="@query["q"]" /></label>
+    <label>Category <select name="category"><option value="">All</option>
+        @foreach (var c in categories.Values) { <option value="@c.Id" selected="@(query["category"] == c.Id.ToString())">@c.Name</option> }
+    </select></label>
+    <label>Area <select name="area"><option value="">All</option>
+        @foreach (var a in areas.Values) { <option value="@a.Id" selected="@(query["area"] == a.Id.ToString())">@a.Name</option> }
+    </select></label>
+    <label>Submitted <input type="date" name="date" value="@query["date"]" /></label>
+    <label>Severity <input name="severity" type="number" min="1" max="4" value="@query["severity"]" /></label>
+    <label>Status <input name="status" value="@query["status"]" /></label>
+    <button><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></svg> Filter</button>
+</form>
+@if (!Model.Any()) { <p class="panel">No reports match these filters.</p> }
+@foreach (var c in Model)
+{
+    <article class="panel desk-report">
+        @if (c.Photo != "") { <img src="/Media/@c.Photo" width="96" alt="Report photo" loading="lazy" /> }
+        <div class="desk-copy">
+            <span class="eyebrow">@c.TrackingId &middot; @categories[c.CategoryId].Name</span>
+            <h2>@c.Subcategory</h2>
+            <p class="excerpt">@c.Description</p>
+            <p>@areas[c.AreaId].Name · @names.GetValueOrDefault(c.ReporterId) · @c.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC</p>
+            <span class="muted">@(orgs.GetValueOrDefault(c.OrganizationId ?? 0)?.Name ?? "Unassigned")</span>
+        </div>
+        <span class="badge @(c.Severity == 4 ? "urgent" : c.Overdue ? "warning" : "")">@FixMyArea.Controllers.ReportFilter.Label(c.Status) &middot; @c.Severity / 4</span>
+        <a class="btn" asp-action="Review" asp-route-id="@c.Id">Review</a>
+    </article>
+}
+<partial name="_Pager" />
+</div>

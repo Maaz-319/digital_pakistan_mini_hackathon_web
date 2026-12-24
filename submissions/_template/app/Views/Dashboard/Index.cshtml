@@ -1,0 +1,83 @@
+@model List<Complaint>
+@{
+    ViewData["Title"] = "My dashboard";
+    var events = (List<VolunteerEvent>)ViewBag.Events;
+    Profile me = ViewBag.Me;
+    var area = ((Dictionary<int,string>)ViewBag.Areas).GetValueOrDefault(me.AreaId ?? 0);
+    var counts = (Dictionary<string,int>)ViewBag.Counts;
+    var initials = string.Concat(me.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2).Select(part => System.Globalization.StringInfo.GetNextTextElement(part))).ToUpperInvariant();
+}
+<link rel="stylesheet" href="~/css/civic-member.css" asp-append-version="true" />
+<div class="cm stack">
+<header class="panel cm-between">
+    <div class="cm-person">
+        <span class="cm-avatar" aria-hidden="true">@initials</span>
+        <div><h1>@me.Name</h1><p>@area @(area == null ? "" : " · ") Citizen account</p></div>
+    </div>
+    <div class="cm-metrics">
+        @foreach (var key in new[]{"Submitted","Supported","Following","Resolved"})
+        {
+            <div class="cm-well"><small>@key</small><strong>@counts[key]</strong></div>
+        }
+    </div>
+</header>
+<div class="cm-dashboard">
+    <a class="panel cm-drafts cm-between" href="/Complaints/Drafts">
+        <strong>Saved drafts (<span id="draft-count" data-owner="@me.Id">On device</span>)</strong>
+        <span class="cm-pill">Resume a draft &rarr;</span>
+    </a>
+    <section class="stack cm-activity">
+        <div class="cm-between">
+            <div class="cm-links">
+                <span>@counts["Pending"] pending</span>
+                <span>@counts["Active"] active</span>
+                <span>@counts["Joined events"] joined events</span>
+            </div>
+            <a class="btn" href="/Complaints/Create">Report an issue</a>
+        </div>
+        <nav class="cm-tabs" aria-label="My activity">
+            @foreach (var tab in new[]{"My reports","Supported","Following","Resolved","My events"})
+            {
+                <a aria-current="@(ViewBag.Tab == tab ? "page" : null)" asp-action="Index" asp-route-tab="@tab">@tab</a>
+            }
+        </nav>
+        @if (ViewBag.Tab == "My events")
+        {
+            @if (events.Count == 0) { <p>No registrations yet. <a href="/Volunteer">Find an event</a></p> }
+            @foreach (var e in events)
+            { <a class="panel" href="@(e.Status is "Pending" or "Rejected" or "Withdrawn" ? "/Volunteer" : $"/Volunteer/Details/{e.Id}")">@e.Title · @e.StartsAt.ToString("dd MMM yyyy HH:mm") UTC · @e.Status</a> }
+        }
+        else if (Model.Count == 0) { <p class="panel">No reports here yet. <a href="/Explore">Explore local issues &rarr;</a></p> }
+        else
+        {
+            <div class="stack">@foreach (var c in Model) { <partial name="~/Views/Home/_Card.cshtml" model="c" /> }</div>
+        }
+        
+        @foreach (Complaint c in ViewBag.Rate)
+        {
+            <a class="panel" href="/Complaints/Details/@c.Id">Rate the repair for @c.TrackingId &rarr;</a>
+        }
+    </section>
+    <aside class="stack cm-side">
+        <section class="panel stack">
+            <div class="cm-between"><h2>Neighborhood alerts</h2><span class="badge">@(me.Alerts ? "On" : "Off")</span></div>
+            <a href="/Account/Profile#neighborhood-alerts">Manage alerts &rarr;</a>
+        </section>
+        <section class="panel stack"><h2>Recent updates</h2>
+            @foreach (Notice n in ViewBag.Notices) { <a href="@(Url.IsLocalUrl(n.Url) ? n.Url : "/Notification")">@n.Message</a> }
+            <a href="/Notification">All notifications &rarr;</a>
+        </section>
+        <section class="panel stack"><h2>In your neighborhood</h2>
+            @foreach (Complaint c in ViewBag.Nearby) { <a href="/Complaints/Details/@c.Id">@c.TrackingId · @c.Subcategory</a> }
+            <a href="/Explore?AreaId=@me.AreaId">Explore issues &rarr;</a>
+        </section>
+        <section class="panel stack"><h2>Coming up</h2>
+            @foreach (var e in events.Where(e=>e.Status=="Approved" && e.StartsAt>DateTime.UtcNow).OrderBy(e=>e.StartsAt).Take(3))
+            { <a href="/Volunteer/Details/@e.Id">@e.Title · @e.StartsAt.ToString("dd MMM HH:mm") UTC</a> }
+            <a href="/Volunteer">Volunteer hub &rarr;</a>
+        </section>
+    </aside>
+</div>
+</div>
+<script src="~/js/dashboard-drafts.js" asp-append-version="true" defer></script>

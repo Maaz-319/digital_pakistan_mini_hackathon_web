@@ -1,0 +1,332 @@
+@model Complaint
+@using System.Globalization
+@{
+    ViewData["Title"] = Model.TrackingId;
+    bool owner = ViewBag.Owner, privileged = ViewBag.Privileged;
+    bool assigned = Model.IsPublic && ViewBag.Assigned;
+    var mine = Model.IsPublic ? (List<Interaction>)ViewBag.Mine : new List<Interaction>();
+    bool Has(string kind) => mine.Any(i => i.Kind == kind);
+    bool citizen = User.IsInRole("Citizen");
+    bool closed = Model.Status == "VerifiedResolved";
+    int verifyCount = ViewBag.VerifyCount ?? 0;
+    int notDoneCount = ViewBag.NotDoneCount ?? 0;
+    int required = ViewBag.RequiredVerifications ?? 3;
+    var myWorkVote = ViewBag.MyWorkVote as Interaction;
+    var pin = FormattableString.Invariant($"{Model.Latitude}, {Model.Longitude}");
+    string Stamp(DateTime value) => value.ToString("dd MMM yyyy · HH:mm 'UTC'", CultureInfo.InvariantCulture);
+    string statusLabel = FixMyArea.Controllers.ReportFilter.Label(Model.Status);
+}
+<link rel="stylesheet" href="~/css/civic-cases.css" asp-append-version="true" />
+<article class="cc stack">
+    <header class="panel cc-banner">
+        <div class="cc-head">
+            <div class="stack-sm">
+                <p class="eyebrow">@Model.TrackingId · @ViewBag.Area</p>
+                <h1>@ViewBag.Category @Model.Subcategory</h1>
+                <div class="chip-row">
+                    <span class="badge status-@Model.Status.ToLowerInvariant()">@statusLabel</span>
+                    <span class="badge priority-@Model.Priority.ToLowerInvariant()">@Model.Priority priority</span>
+                    <span class="chip">Severity @Model.Severity/4</span>
+                    @if (Model.Overdue) { <span class="badge status-overdue">Overdue</span> }
+                    @if (Model.ConfirmationCount >= 3) { <span class="badge status-verifiedresolved">Community verified</span> }
+                </div>
+                <p class="muted">Reported by @ViewBag.Reporter · @Stamp(Model.CreatedAt)</p>
+            </div>
+            <div class="hero-actions">
+                <div class="cc-score @(Model.Severity == 4 ? "cc-critical" : "")">
+                    <small>Smart priority score</small>
+                    <strong>@Model.Score.ToString("F1")</strong>
+                </div>
+                @if (owner) { <a class="btn btn-outline" href="/Dashboard">My dashboard</a> }
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="btn btn-outline" href="/Admin/Complaints/Review/@Model.Id">Review report</a>
+                    <a class="btn btn-outline" href="/Admin/Resolution/Review/@Model.Id">Review resolution</a>
+                }
+            </div>
+        </div>
+        @if (Model.IsPublic)
+        {
+            <div class="chip-row" id="share" hidden>
+                <button type="button" class="btn-outline" data-copy><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg> Copy link</button>
+                <button type="button" class="btn-outline" data-share hidden>Share</button>
+                <a class="btn btn-outline" target="_blank" rel="noopener noreferrer" data-whatsapp>WhatsApp</a>
+                <span role="status" class="muted"></span>
+            </div>
+        }
+    </header>
+
+    @if (Model.Status == "PendingApproval")
+    {
+        <p class="panel notice-warn">This report is private while a moderator reviews it. Approval publishes the report and starts routing.</p>
+    }
+    @if (privileged && Model.Status == "Rejected")
+    {
+        <p class="panel notice-danger"><strong>Reason for rejection:</strong> @Model.RejectionReason</p>
+    }
+    @if (Model.Status == "Reopened")
+    {
+        <p class="panel notice-danger"><strong>Marked unresolved:</strong> A citizen reported that the organization's work was not done. Both admin and the assigned organization have been notified to resolve this issue.</p>
+    }
+
+    <div class="cc-split cc-details">
+        <div class="stack">
+            <section class="panel stack">
+                <h2><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M3 6h5l2-3h4l2 3h5v14H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Reported issue</h2>
+                @if (!string.IsNullOrEmpty(Model.Photo))
+                {
+                    <img class="media-lg" src="/Media/@Model.Photo" alt="Original issue" />
+                }
+                <p>@Model.Description</p>
+                @if (ViewBag.Previous is Complaint previous)
+                {
+                    <a asp-action="Details" asp-route-id="@previous.Id">Recurring issue · @previous.TrackingId →</a>
+                }
+            </section>
+            @if (Model.IsPublic)
+            {
+                @if (assigned && (User.IsInRole("DepartmentOfficer") || User.IsInRole("NgoRepresentative")) && Model.Status is "Reported" or "Acknowledged" or "InProgress" or "Reopened")
+                {
+                    <section class="panel complete-card stack">
+                        <div class="row between">
+                            <div>
+                                <p class="eyebrow">Organization action</p>
+                                <h2>Have you finished this work?</h2>
+                            </div>
+                            <a class="btn btn-outline" href="@(User.IsInRole("DepartmentOfficer") ? $"/Department/Complaint/{Model.Id}" : "/Ngo/Opportunities")">Open full workspace</a>
+                        </div>
+                        <p class="muted">Mark this issue as completed once your work is done. Citizens will then confirm whether your work is right or wrong. If @required citizens confirm it is right, the issue is closed. If anyone marks it wrong, it is marked unresolved and both admin and your organization are notified.</p>
+                        <form method="post" asp-controller="Department" asp-action="Update" asp-route-id="@Model.Id" enctype="multipart/form-data" class="stack">
+                            <input type="hidden" name="returnUrl" value="/Complaints/Details/@Model.Id" />
+                            <label>Work completion summary <textarea name="note" required maxlength="1500" placeholder="Describe what work was completed..."></textarea></label>
+                            <label>Completion photo (optional JPEG or PNG) <input name="photo" type="file" accept="image/jpeg,image/png" /></label>
+                            <div><button class="btn-success" name="actionType" value="Complete">✓ Mark work as done</button></div>
+                        </form>
+                    </section>
+                }
+
+                @if (ViewBag.Repair is Evidence repair)
+                {
+                    <section class="panel verify-box stack @(closed ? "verify-resolved" : "")">
+                        <div class="verify-head">
+                            <div>
+                                <p class="eyebrow">Work verification</p>
+                                <h2>@(closed ? "Work verified and resolved" : "Did the organization complete this work?")</h2>
+                            </div>
+                            <strong class="verify-score">@verifyCount / @required confirmed</strong>
+                        </div>
+                        <progress class="verify-progress" value="@verifyCount" max="@required" aria-label="Citizen confirmations of completed work"></progress>
+                        <p class="muted">
+                            @if (closed)
+                            {
+                                <span>@verifyCount citizens confirmed the organization completed the work. This issue is closed.</span>
+                            }
+                            else
+                            {
+                                <span>If <strong>@required independent citizens</strong> mark that the organization is <strong>right</strong>, this issue is closed. If <strong>anyone</strong> marks it <strong>wrong</strong>, it is immediately marked unresolved and both admin and the organization are notified.</span>
+                            }
+                        </p>
+
+                        <div class="compare-grid">
+                            <figure class="sub-card">
+                                @if (!string.IsNullOrEmpty(Model.Photo))
+                                {
+                                    <img class="media-md" src="/Media/@Model.Photo" alt="Before repair" />
+                                }
+                                <figcaption>Before</figcaption>
+                            </figure>
+                            <figure class="sub-card">
+                                @if (!string.IsNullOrEmpty(repair.Photo))
+                                {
+                                    <img class="media-md" src="/Media/@repair.Photo" alt="After repair" />
+                                }
+                                else
+                                {
+                                    <div class="media-placeholder">No completion photo attached</div>
+                                }
+                                <figcaption>Completed update · @Stamp(repair.CreatedAt)</figcaption>
+                            </figure>
+                        </div>
+
+                        <p class="sub-card"><strong>Completion note:</strong> @repair.Description</p>
+
+                        @if (citizen && !assigned && (closed || Model.Status == "AwaitingVerification"))
+                        {
+                            if (closed && mine.Any(i => i.EvidenceId == repair.Id && i.Kind == "Reopen"))
+                            {
+                                <p class="notice-ok">Your reopening request has been recorded for review.</p>
+                            }
+                            else if (!closed && myWorkVote != null)
+                            {
+                                <p class="@(myWorkVote.Kind == "Verify" ? "notice-ok" : "notice-warn")">
+                                    @(myWorkVote.Kind == "Verify"
+                                        ? $"You marked: Organization is right — work is done ({verifyCount}/{required} confirmed)."
+                                        : "You marked: Organization is wrong — work is NOT done. Admin and organization have been notified.")
+                                </p>
+                            }
+                            else
+                            {
+                                if (!closed)
+                                {
+                                    <div class="vote-grid">
+                                        @if (!owner)
+                                        {
+                                            <form asp-action="Interact" asp-route-id="@Model.Id" method="post" class="sub-card stack" data-confirm="Confirm that the organization head is right and the work is done?">
+                                                <input type="hidden" name="evidenceId" value="@repair.Id" />
+                                                <h3>Right — Work is done</h3>
+                                                <p class="muted">Confirm that the organization completed the work. (@(Math.Max(0, required - verifyCount)) more needed to close this issue.)</p>
+                                                <div><button class="btn-success" name="kind" value="Verify">✓ Right, work is done</button></div>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <div class="sub-card stack-sm">
+                                                <h3>Waiting for other citizens</h3>
+                                                <p class="muted">As the original reporter, you cannot count toward the @required independent confirmations. You can still mark it wrong below if the work is not done.</p>
+                                            </div>
+                                        }
+                                        <form asp-action="Interact" asp-route-id="@Model.Id" method="post" class="sub-card stack">
+                                            <input type="hidden" name="evidenceId" value="@repair.Id" />
+                                            <h3>Wrong — Work is NOT done</h3>
+                                            <label>Why is it wrong / incomplete? <textarea name="text" required maxlength="1000" placeholder="Comment on what is still not fixed..."></textarea></label>
+                                            <small class="muted">Submitting marks this issue unresolved and notifies both admin and the organization head.</small>
+                                            <div><button class="btn-danger" name="kind" value="Dispute">✕ Wrong, work is not done</button></div>
+                                        </form>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <form asp-action="Interact" asp-route-id="@Model.Id" method="post" class="sub-card stack">
+                                        <input type="hidden" name="evidenceId" value="@repair.Id" />
+                                        <label>Reason for reopening <textarea name="text" required maxlength="1000" placeholder="Describe why this issue needs to be reopened..."></textarea></label>
+                                        <div><button class="btn-danger" name="kind" value="Reopen">Request reopening</button></div>
+                                    </form>
+                                }
+                            }
+                        }
+                        else if (User.Identity?.IsAuthenticated != true && Model.Status == "AwaitingVerification")
+                        {
+                            <div><a class="btn" href="/Account/Login?returnUrl=/Complaints/Details/@Model.Id">Sign in as a citizen to verify work</a></div>
+                        }
+                    </section>
+                }
+                else if (Model.Status == "AwaitingVerification")
+                {
+                    <p class="panel notice-warn">Work completion is awaiting moderator review.</p>
+                }
+
+                @if (citizen && owner && closed)
+                {
+                    if (mine.FirstOrDefault(i => i.Kind == "Rate") is Interaction review)
+                    {
+                        <p class="panel notice-ok">Your satisfaction rating: <strong>@review.Rating / 5</strong></p>
+                    }
+                    else
+                    {
+                        <form asp-action="Interact" asp-route-id="@Model.Id" method="post" class="panel stack">
+                            <h2>Rate the resolution</h2>
+                            <div class="chip-row">
+                                @for (int n = 1; n <= 5; n++) { <label class="radio-pill"><input type="radio" name="rating" value="@n" required /> @n ★</label> }
+                            </div>
+                            <label>Optional feedback <textarea name="text" maxlength="1000"></textarea></label>
+                            <div><button name="kind" value="Rate">Submit rating</button></div>
+                        </form>
+                    }
+                }
+
+                @foreach (var ev in (List<VolunteerEvent>)ViewBag.Events)
+                {
+                    <a class="panel link-card" href="/Volunteer/Details/@ev.Id"><strong>Volunteer event: @ev.Title</strong> · @Stamp(ev.StartsAt) →</a>
+                }
+
+                <section class="panel stack cc-comments">
+                    <h2>Public comments (@ViewBag.Comments.Count)</h2>
+                    @foreach (var comment in (List<Interaction>)ViewBag.Comments)
+                    {
+                        <div class="sub-card stack-sm"><small class="muted">@Stamp(comment.CreatedAt)</small><p>@comment.Text</p></div>
+                    }
+                    @if (ViewBag.Comments.Count == 0) { <p class="muted">No comments yet.</p> }
+                    @if (citizen || (assigned && (User.IsInRole("DepartmentOfficer") || User.IsInRole("NgoRepresentative"))))
+                    {
+                        <form asp-action="Interact" asp-route-id="@Model.Id" method="post" class="stack">
+                            <label>Public comment <textarea name="text" required maxlength="1000" placeholder="Add a helpful update or question..."></textarea></label>
+                            <div><button name="kind" value="Comment">Post comment</button></div>
+                        </form>
+                    }
+                </section>
+            }
+
+        </div>
+        <div class="stack">
+            @if (Model.IsPublic)
+            {
+                <section class="panel stack cc-community">
+                    <div class="row between">
+                        <h2>Community participation</h2>
+                        <span class="chip">@Model.SupportCount supporters · @Model.ConfirmationCount/3 issue confirmations</span>
+                    </div>
+                    @if (ViewBag.LastObservation is DateTime observed) { <p class="muted">Last reported unresolved @Stamp(observed)</p> }
+                    @if (citizen)
+                    {
+                        <form asp-action="Interact" asp-route-id="@Model.Id" method="post" class="chip-row">
+                            <button class="@(Has("Support") ? "btn-outline" : "")" name="kind" value="Support">@(Has("Support") ? "Remove support" : "Support")</button>
+                            <button class="btn-outline" name="kind" value="Follow"><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4z M10 21h4"/></svg> @(Has("Follow") ? "Unfollow" : "Follow")</button>
+                            @if (!closed && !owner && !assigned && !Has("Confirm"))
+                            {
+                                <button class="btn-outline" name="kind" value="Confirm" data-confirm="Have you personally seen this issue?"><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M4 12l5 5L20 6"/></svg> Confirm issue exists</button>
+                            }
+                        </form>
+                        @if (!closed)
+                        {
+                            <form asp-action="Interact" asp-route-id="@Model.Id" method="post" class="inline-bar">
+                                <input name="text" maxlength="1000" aria-label="Observation" placeholder="Optional note about this unresolved issue" />
+                                <button class="btn-outline" name="kind" value="Observe">Still unresolved</button>
+                            </form>
+                        }
+                    }
+                    else if (assigned)
+                    {
+                        <div><a class="btn" href="@(User.IsInRole("DepartmentOfficer") ? $"/Department/Complaint/{Model.Id}" : "/Ngo/Opportunities")">Open organization workspace</a></div>
+                    }
+                    else if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <div><a class="btn btn-outline" href="/Account/Login?returnUrl=/Complaints/Details/@Model.Id">Sign in to participate</a></div>
+                    }
+                </section>
+
+            }
+            <section class="panel stack">
+                <h2><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 2"/></svg> Activity timeline</h2>
+                <div class="timeline">
+                    @foreach (var entry in (List<ActivityLog>)ViewBag.History)
+                    {
+                        <div class="timeline-item">
+                            <small class="muted">@Stamp(entry.CreatedAt) @(entry.Private ? "· Private" : "")</small>
+                            <p>@entry.Message</p>
+                        </div>
+                    }
+                </div>
+            </section>
+            <section class="panel stack">
+                <h2><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13z M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Location and response</h2>
+                <p>@ViewBag.Area @(string.IsNullOrWhiteSpace(Model.Address) ? "" : "· " + Model.Address)</p>
+                @if (Model.IsPublic)
+                {
+                    <div class="map" id="report-pin" data-pin="@pin" hidden aria-label="Reported location"></div>
+                    <script src="~/js/complaint-pin.js" asp-append-version="true" defer></script>
+                }
+                <a href="https://www.openstreetmap.org/?mlat=@(Model.Latitude.ToString(CultureInfo.InvariantCulture))&amp;mlon=@(Model.Longitude.ToString(CultureInfo.InvariantCulture))" target="_blank" rel="noopener">Open in OpenStreetMap · @pin ↗</a>
+                <dl class="meta-list">
+                    <div><dt>Assigned to</dt><dd>@(ViewBag.Organization ?? "Unassigned")</dd></div>
+                    @if (Model.DueAt is DateTime due) { <div><dt>Response due</dt><dd>@Stamp(due)</dd></div> }
+                    @if (Model.AcknowledgedAt is DateTime ack) { <div><dt>Acknowledged</dt><dd>@Stamp(ack)</dd></div> }
+                    @if (Model.ResolvedAt is DateTime resolved) { <div><dt>Resolved</dt><dd>@Stamp(resolved)</dd></div> }
+                </dl>
+            </section>
+        </div>
+    </div>
+</article>
+@if (owner && TempData["SubmittedDraft"] is string submitted)
+{
+    <script data-submitted="@submitted" data-user="@Model.ReporterId" src="~/js/complaint-drafts.js" asp-append-version="true"></script>
+}

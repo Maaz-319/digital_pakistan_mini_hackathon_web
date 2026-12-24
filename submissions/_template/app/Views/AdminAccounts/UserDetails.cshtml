@@ -1,0 +1,36 @@
+@model FixMyArea.Controllers.AccountRow
+@{
+    ViewData["Title"] = "User activity";
+    var p = Model.Person;
+    Dictionary<int,string> areas = ViewBag.Areas, orgs = ViewBag.Orgs;
+    string action = p.Suspended ? "Restore" : "Suspend";
+}
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<a asp-action="Users">All users</a>
+<header class="desk-head">
+    <span class="eyebrow">@Model.Role · @(p.Suspended ? "Suspended" : "Active")</span>
+    <h1>@p.Name</h1><p>@Model.Email · @p.Phone</p>
+    <p>@areas.GetValueOrDefault(p.AreaId ?? 0) @orgs.GetValueOrDefault(p.OrganizationId ?? 0)</p>
+</header>
+@if (p.Id != User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
+{
+    <form asp-action="SetStatus" asp-route-id="@p.Id" method="post" class="panel stack">
+        <input type="hidden" name="suspend" value="@((!p.Suspended).ToString())" />
+        <label>Reason <input name="reason" maxlength="500" required /></label>
+        <label><input type="checkbox" name="confirm" value="true" required /> Confirm account @(p.Suspended ? "restoration" : "suspension")</label>
+        <button class="@(!p.Suspended ? "danger" : "")">@action account</button>
+    </form>
+}
+<div class="desk-cards desk-overview">
+    <section class="panel stack"><h2>Recent reports</h2>
+        @foreach (Complaint c in ViewBag.Reports) { <a href="/Admin/Complaints/Review/@c.Id">@c.TrackingId · @c.Status</a> }
+    </section>
+    <section class="panel stack"><h2>Recent activity</h2>
+        @foreach (Interaction i in ViewBag.Activity) { <a href="/Admin/Complaints/Review/@i.ComplaintId">@i.CreatedAt.ToString("g") · @i.Kind · #@i.ComplaintId</a> }
+    </section>
+    <section class="panel stack"><h2>Audit history</h2>
+        @foreach (AuditLog l in ViewBag.History) { <p>@l.CreatedAt.ToString("g") · @l.Action</p> }
+    </section>
+</div>
+</div>

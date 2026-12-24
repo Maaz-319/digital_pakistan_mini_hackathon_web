@@ -1,0 +1,8 @@
+@model FixMyArea.Controllers.PersonalSettings
+<div asp-validation-summary="All" role="alert"></div>
+<div class="cm-fields">
+    <label>Full name <input asp-for="Name" autocomplete="name" required /></label>
+    <label>Phone (optional) <input asp-for="Phone" autocomplete="tel" /></label>
+    <label>Neighborhood <select asp-for="AreaId" asp-items="ViewBag.Areas" required><option value="">Select an area</option></select></label>
+</div>
+<label id="neighborhood-alerts"><input asp-for="Alerts" /> Notify me when a report is published in my neighborhood</label>

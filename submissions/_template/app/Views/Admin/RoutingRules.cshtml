@@ -1,0 +1,82 @@
+@model List<RoutingRule>
+@{
+    ViewData["Title"] = "Routing rules";
+    Dictionary<int,Area> areas = ViewBag.Areas;
+    Dictionary<int,Category> categories = ViewBag.Categories;
+    Dictionary<int,Organization> orgs = ViewBag.Orgs;
+}
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<header class="desk-head"><a asp-action="Dashboard">Administration</a><h1>Department routing rules</h1></header>
+<p>Subcategory rules take precedence over category defaults. Area rules take precedence over citywide rules. Unavailable departments fall back to the configured backup, then D12 or manual assignment.</p>
+<div class="desk-stats">
+    <a class="panel" asp-action="Categories">Issue categories<strong>@categories.Count</strong></a>
+    <a class="panel" asp-action="Organizations">Departments<strong>@orgs.Values.Count(o => !o.IsNgo)</strong></a>
+    <div class="panel">NGO-eligible categories<strong>@categories.Values.Count(c => c.NgoAllowed)</strong></div>
+    <div class="panel">Routing rules<strong>@Model.Count</strong></div>
+</div>
+<datalist id="subcategory-list">
+@foreach(var sub in categories.Values.SelectMany(k=>k.Subcategories.Split(',',StringSplitOptions.TrimEntries)).Distinct()){
+<option value="@sub"></option>}
+</datalist>
+@{
+    async Task RuleFields(RoutingRule item)
+    {
+        <form asp-action="RoutingRules" method="post" class="stack">
+            <input type="hidden" name="id" value="@item.Id" />
+            <div class="grid">
+                <label>Category <select name="categoryId" required>
+                    <option value="">Select category</option>
+                    @foreach (var c in categories.Values.Where(c => c.Active || c.Id == item.CategoryId))
+                    { <option value="@c.Id" selected="@(item.CategoryId == c.Id)">@c.Name</option> }
+                </select></label>
+                <label>Subcategory (blank for all)<input list="subcategory-list" name="subcategory" maxlength="160" value="@item.Subcategory"/></label>
+                <label>Service area <select name="areaId">
+                <option value="">All areas</option>
+                @foreach (var a in areas.Values.Where(a => a.Active || a.Id == item.AreaId))
+                { <option value="@a.Id" selected="@(item.AreaId == a.Id)">@a.Name</option> }
+            </select></label>
+                @foreach (var field in new[]{"organizationId","backupId"})
+                {
+                    int? selected = field == "backupId" ? item.BackupId : item.OrganizationId;
+                    <label>@(field == "backupId" ? "Backup" : "Destination")
+                        <select name="@field" required='@(field == "organizationId")'>
+                            <option value="">@(field == "backupId" ? "No backup" : "Choose department")</option>
+                            @foreach (var o in orgs.Values.Where(o => !o.IsNgo && (o.Active || o.Id == selected)))
+                            { <option value="@o.Id" selected="@(o.Id == selected)">@o.Code · @o.Name @(o.Active ? "" : "(suspended)")</option> }
+                        </select>
+                    </label>
+                }
+            </div>
+            <label><input type="checkbox" name="active" value="true" checked="@item.Active" /> Active</label>
+            <button>@(item.Id == 0 ? "Create" : "Save changes")</button>
+        </form>
+    }
+}
+<div class="desk-matrix">
+    <details class="panel desk-create" open>
+        <summary><strong>Add routing rule</strong></summary>
+        @{ await RuleFields(new RoutingRule()); }
+    </details>
+    <section class="panel desk-rules">
+        <h2>Department routing matrix</h2>
+        @if (!Model.Any()) { <p>No routing rules configured.</p> }
+        @foreach (var item in Model)
+        {
+            var category = categories[item.CategoryId];
+            <details>
+                <summary>
+                    <span class="desk-summary">
+                        <span><strong>@category.Name @item.Subcategory</strong><small>#@item.Id &middot; @(areas.GetValueOrDefault(item.AreaId ?? 0)?.Name ?? "All areas")</small></span>
+                        <span><small>Primary</small>@orgs[item.OrganizationId].Code &middot; @orgs[item.OrganizationId].Name</span>
+                        <span><small>Backup</small>@(orgs.GetValueOrDefault(item.BackupId ?? 0)?.Code ?? "None")</span>
+                        <span class="badge @(category.NgoAllowed ? "good" : "")">@(category.NgoAllowed ? "NGO eligible" : "Restricted")</span>
+                        <span class="badge @(item.Active ? "good" : "")">@(item.Active ? "Active" : "Inactive")</span>
+                    </span>
+                </summary>
+                @{ await RuleFields(item); }
+            </details>
+        }
+    </section>
+</div>
+</div>

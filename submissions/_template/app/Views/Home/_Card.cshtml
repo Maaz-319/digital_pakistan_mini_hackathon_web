@@ -1,0 +1,35 @@
+@model Complaint
+@using FixMyArea.Controllers
+@{
+    var category = ((Dictionary<int,Category>)ViewBag.Categories)[Model.CategoryId].Name;
+    var area = ((Dictionary<int,string>)ViewBag.Areas)[Model.AreaId];
+    var orgs = (Dictionary<int,string>)ViewBag.Orgs;
+}
+<article class="panel card">
+    @if (ViewBag.Lite != true && Model.Photo.Length > 0)
+    {
+        <img class="card-media" loading="lazy" src="/Media/@Model.Photo" alt="@category in @area" />
+    }
+    <div class="card-body">
+        <div class="chip-row between">
+            <small class="muted">@Model.TrackingId</small>
+            <span class="badge status-@Model.Status.ToLowerInvariant()">@ReportFilter.Label(Model.Status)</span>
+        </div>
+        <h3><a href="/Complaints/Details/@Model.Id">@category · @area</a></h3>
+        <div class="chip-row">
+            <span class="badge priority-@Model.Priority.ToLowerInvariant()">@Model.Priority</span>
+            <span class="chip">Severity @Model.Severity/4</span>
+            @if (Model.IsPublic && Model.ConfirmationCount >= 3) { <span class="badge status-verifiedresolved">Verified</span> }
+        </div>
+        <p class="card-desc">@(Model.Description.Length > 125 ? Model.Description[..125] + "…" : Model.Description)</p>
+        @if (ViewBag.Personal == true)
+        {
+            <small><strong>@orgs.GetValueOrDefault(Model.OrganizationId ?? 0, "Unassigned")</strong></small>
+            @if (Model.Status == "Rejected") { <p class="text-danger">Reason for rejection — @Model.RejectionReason</p> }
+        }
+        <small class="muted">@Model.CreatedAt.ToString("dd MMM yyyy")@(Model.IsPublic ? $" · {Model.SupportCount} supports · {Model.ConfirmationCount}/3 confirms" : "")</small>
+    </div>
+    <div class="card-footer">
+        <a href="/Complaints/Details/@Model.Id">View details →</a>
+    </div>
+</article>

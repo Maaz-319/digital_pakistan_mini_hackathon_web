@@ -1,0 +1,93 @@
+@using FixMyArea.Controllers
+@model List<Contributor>
+@{
+    ViewData["Title"] = "Contribution leaderboard";
+    var teams = ViewBag.Teams as List<(Organization Team, Performance Stats)>;
+    var myIndex = Model.FindIndex(p => p.Me);
+    int rank = 0;
+}
+<link rel="stylesheet" href="~/css/civic-member.css" asp-append-version="true" />
+<div class="cm stack">
+<header class="cm-between">
+    <h1>@(teams == null ? "Citizen impact" : "Organization") leaderboard</h1>
+    <nav class="cm-tabs" aria-label="Leaderboard">
+        <a aria-current="@(teams == null ? "page" : null)" href="/Leaderboard">Citizens</a>
+        <a aria-current="@(teams != null ? "page" : null)" href="/Leaderboard?organizations=true">Organizations</a>
+    </nav>
+</header>
+@if (teams == null)
+{
+    <p>Earn 5 points for each approved, named report and 2 for confirming another resident's public issue once. Advocate starts at 15 points and Champion at 50.</p>
+    @if (User.IsInRole("Citizen"))
+    {
+        @if (myIndex >= 0)
+        {
+            var me = Model[myIndex];
+            var target = me.Points < 15 ? 15 : 50;
+            <section class="panel stack">
+                <div class="cm-between">
+                    <h2>@me.Name &middot; Your rank #@(myIndex + 1)</h2>
+                    <strong class="badge">@me.Points points</strong>
+                </div>
+                @if (me.Points < target)
+                {
+                    <label>Next badge &middot; @(target == 15 ? "Advocate" : "Champion") (@me.Points / @target)
+                        <progress value="@me.Points" max="@target"></progress>
+                    </label>
+                }
+            </section>
+        }
+        else { <p class="cm-well">You have no ranked contributions yet.</p> }
+    }
+    <div class="cm-podium">
+        @foreach (var p in Model.Take(3))
+        {
+            rank++;
+            <article class="panel cm-winner">
+                <div class="cm-between">
+                    <span class="cm-rank">#@rank</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 6 4 6M17 5h4q0 6-4 6M12 14v6m-5 0h10"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>@p.Name @(p.Me ? "(you)" : "")</h2>
+                    <small>@p.Level &middot; @p.Reports reports &middot; @p.Confirmations confirmations</small>
+                </div>
+                <div class="cm-well cm-between"><span>Civic score</span><strong>@p.Points pts</strong></div>
+            </article>
+        }
+    </div>
+    @if (Model.Count > 3)
+    {
+        <section class="panel cm-board">
+            <h2>Neighborhood contributors</h2>
+            @foreach (var p in Model.Skip(3))
+            {
+                <article class="cm-standing">
+                    <strong>#@(++rank)</strong>
+                    <div><strong>@p.Name @(p.Me ? "(you)" : "")</strong><br/><small>@p.Level</small></div>
+                    <small>@p.Reports reports</small>
+                    <small>@p.Confirmations confirmations</small>
+                    <strong>@p.Points pts</strong>
+                </article>
+            }
+        </section>
+    }
+}
+else
+{
+    <p>Ranked by verified repairs across approved assignments.</p>
+    @foreach (var (o,s) in teams)
+    {
+        <article class="panel cm-between">
+            <div>
+                <h2>#@(++rank) @o.Name <span class="badge">@(o.IsNgo ? "NGO" : "Department")</span></h2>
+                <p>@s.Resolved verified &middot; @s.Total assigned &middot; @s.Rate resolved &middot; @s.Overdue overdue</p>
+            </div>
+            <a class="cm-pill" href="/Analytics?OrganizationId=@o.Id">Performance &rarr;</a>
+        </article>
+    }
+}
+@if (rank == 0) { <p class="cm-well">No ranked contributions yet.</p> }
+</div>

@@ -1,0 +1,60 @@
+@model List<Notice>
+@{ ViewData["Title"] = "Notifications"; }
+<link rel="stylesheet" href="~/css/civic-member.css" asp-append-version="true" />
+<div class="cm stack">
+<header class="cm-between">
+    <div>
+        <h1>Notifications</h1>
+        <p>Follow updates on reports, applications and volunteer events.</p>
+    </div>
+    <form asp-action="ReadAll" asp-route-unread="@ViewBag.Unread" asp-route-type="@ViewBag.Type" method="post">
+        <button class="cm-pill">Mark all read</button>
+    </form>
+</header>
+<div class="cm-split">
+<section class="panel stack cm-inbox">
+    <div class="cm-between"><h2>Recent civic alerts</h2><span class="badge">@ViewBag.Count unread</span></div>
+    <div class="cm-between">
+        <nav class="cm-tabs" aria-label="Read status">
+            <a aria-current="@(!ViewBag.Unread ? "page" : null)" asp-action="Index" asp-route-type="@ViewBag.Type">All</a>
+            <a aria-current="@(ViewBag.Unread ? "page" : null)" asp-action="Index" asp-route-type="@ViewBag.Type" asp-route-unread="true">Unread</a>
+        </nav>
+        <form method="get" class="cm-filter">
+            <input type="hidden" name="unread" value="@ViewBag.Unread.ToString()" />
+            <select name="type" aria-label="Notification type">
+                <option value="">All types</option>
+                @foreach (var type in new[]{"Complaints","Applications","Events"})
+                { <option selected="@(type == ViewBag.Type)">@type</option> }
+            </select>
+            <button>Filter</button>
+        </form>
+    </div>
+    @if (!Model.Any()) { <p class="cm-well">No notifications match this view.</p> }
+    @foreach (var n in Model)
+    {
+        <article class="cm-well cm-notice @(n.Read ? "" : "cm-new")">
+            <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 17h14l-2-4V9a5 5 0 0 0-10 0v4zM10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            </svg>
+            <div>
+                <strong>@(n.Read ? "Read" : "Unread")</strong>
+                <p>@n.Message</p>
+                <time>@n.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC</time>
+            </div>
+            <form asp-action="Read" asp-route-id="@n.Id" asp-route-unread="@ViewBag.Unread" asp-route-type="@ViewBag.Type" method="post" class="cm-links">
+                @if (Url.IsLocalUrl(n.Url)) { <button name="open" value="true">Open record</button> }
+                @if (!n.Read) { <button class="cm-pill">Mark read</button> }
+            </form>
+        </article>
+    }
+</section>
+<aside class="panel stack">
+    <h2>Alert preferences</h2>
+    <div class="cm-well">
+        <strong>Neighborhood alerts</strong>
+        <p>Choose whether to receive notifications for new reports in your neighborhood.</p>
+    </div>
+    <a class="btn" href="/Account/Profile#neighborhood-alerts">Manage alerts in profile</a>
+</aside>
+</div>
+</div>

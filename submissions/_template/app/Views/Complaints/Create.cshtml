@@ -1,0 +1,96 @@
+@model FixMyArea.Controllers.ReportInput
+@inject FixMyArea.Services.CivicService Civic
+@{ ViewData["Title"] = "Report an issue"; }
+<link rel="stylesheet" href="~/css/civic-cases.css" asp-append-version="true" />
+<div class="cc stack">
+    <header class="cc-head">
+        <div><p class="eyebrow">Citizen reporting</p>
+        <h1>Report a public infrastructure issue</h1>
+        </div>
+        <a asp-action="Drafts" class="btn btn-outline"><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M2 5h8l2 3h10v12H2z"/></svg> Saved drafts</a>
+    </header>
+    <form id="report" class="cc-split" asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="stack">
+            <div asp-validation-summary="All" role="alert"></div>
+            <input asp-for="DraftId" type="hidden" />
+            <input asp-for="PreviousComplaintId" type="hidden" />
+            <progress id="progress" max="4" value="1" aria-label="Reporting step"></progress>
+            <section class="panel stack" data-step>
+                <p class="eyebrow">Step 1 of 4</p>
+                <h2><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M3 6h5l2-3h4l2 3h5v14H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Add a photo</h2>
+                <label class="cc-upload">Take or upload a photo<input asp-for="Photo" type="file" accept="image/jpeg,image/png" required /></label>
+                <small>JPEG or PNG · up to 8 MB and 24 megapixels. Photos are compressed automatically.</small>
+                <img id="preview" hidden alt="Selected issue" style="max-width:100%;max-height:20rem" />
+                <button type="button" class="btn-outline" id="remove">Remove photo</button>
+            </section>
+            <section class="panel stack" data-step>
+                <p class="eyebrow">Step 2 of 4</p>
+                <h2><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13z M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Pin the location</h2>
+                <label>Area<select asp-for="AreaId" required>
+                    <option value="">Choose an area</option>
+                    @foreach (var area in (List<Area>)ViewBag.Areas) { <option value="@area.Id">@area.Name</option> }
+                </select></label>
+                <p>Select the location manually on the map or enter coordinates.</p>
+                <div class="map" data-picker></div>
+                <div class="grid">
+                    <label>Latitude<input asp-for="Latitude" type="number" min="-90" max="90" step="any" required /></label>
+                    <label>Longitude<input asp-for="Longitude" type="number" min="-180" max="180" step="any" required /></label>
+                </div>
+                <label>Address or landmark (optional)<input asp-for="Address" maxlength="250" /></label>
+            </section>
+            <section class="panel stack" data-step>
+                <p class="eyebrow">Step 3 of 4</p>
+                <h2><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M4 4h16v16H4z M8 9h8M8 14h5"/></svg> Describe the issue</h2>
+                <div class="grid">
+                    <label>Category<select asp-for="CategoryId" required>
+                        <option value="">Choose a category</option>
+                        @foreach (var category in (List<Category>)ViewBag.Categories)
+                        {
+                            <option value="@category.Id" data-subs="@category.Subcategories" data-severity="@category.Severity">@category.Name</option>
+                        }
+                    </select></label>
+                    <label>Subcategory<select asp-for="Subcategory" data-current="@Model.Subcategory"></select></label>
+                </div>
+                <label><input asp-for="Hazard" /> Is anyone in immediate danger?</label>
+                <p id="severity" role="alert"></p>
+                <label>Description<textarea asp-for="Description" required maxlength="2000" rows="5" placeholder="What is wrong and who is affected?"></textarea></label>
+                <label><input asp-for="Anonymous" /> Hide my name from the public</label>
+            </section>
+            <section class="panel stack" data-step>
+                <p class="eyebrow">Step 4 of 4</p>
+                <h2><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M4 12l5 5L20 6"/></svg> Review your report</h2>
+                <img id="reviewPhoto" alt="Report preview" style="max-width:100%;max-height:18rem" />
+                <p id="summary"></p>
+                <p id="description"></p>
+                <h3><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13z M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Similar reports within 100 m</h3>
+                <div id="nearby" class="stack" aria-live="polite"></div>
+                <p id="linked"></p>
+                <p>If this is a different issue, continue with your submission. A moderator will review it before publication.</p>
+            </section>
+        </div>
+        <div class="stack">
+            <section class="panel stack">
+                <h2>Report checklist</h2>
+                <ol class="cc-steps">
+                    <li>Issue photo</li>
+                    <li>Location and landmark</li>
+                    <li>Category and description</li>
+                    <li>Review and check nearby reports</li>
+                </ol>
+                <p id="connection" role="status"></p>
+            </section>
+            <section class="cc-warning">
+                <h3><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M12 2 2 21h20z M12 9v5m0 3v.2"/></svg> Emergency guidance</h3>
+                <p>Stay clear of hazards. If anyone is in immediate danger, contact emergency services. FixMyArea cannot dispatch help.</p>
+            </section>
+            <div class="cc-buttons">
+                <button type="button" class="btn-outline" id="back">Back</button>
+                <button type="button" class="btn-outline" id="save">Save draft</button>
+                <button type="button" id="next">Next <svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> </button>
+                <button type="submit" id="send"><svg aria-hidden="true" viewBox="0 0 24 24" class="cc-icon"><path d="M4 12l5 5L20 6"/></svg> Submit report</button>
+            </div>
+            <p id="feedback" role="status"></p>
+        </div>
+    </form>
+</div>
+<script src="~/js/complaint-drafts.js" asp-append-version="true" data-user="@Civic.UserId" data-resume="@(ViewContext.ModelState.IsValid ? "yes" : "no")" defer></script>

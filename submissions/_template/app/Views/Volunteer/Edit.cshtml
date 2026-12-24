@@ -1,0 +1,44 @@
+@using FixMyArea.Controllers
+@model EventForm
+@{
+    int? id = ViewBag.EventId;
+    ViewData["Title"] = id == null ? "Create event" : "Edit event";
+}
+<link rel="stylesheet" href="~/css/community-drives.css" asp-append-version="true" />
+<div class="civic-drives">
+<h1>@ViewData["Title"]</h1>
+<p>Only safe, authorized activities are permitted. Exclude hazardous infrastructure work, electrical repairs and enforcement. Changes require admin review.</p>
+<form class="panel stack" action="@(id.HasValue?"/Ngo/Events/Edit/"+id:"/Ngo/Events/Create")" asp-antiforgery="true" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="All" role="alert"></div>
+    <h2>Event details</h2>
+    <label>Title<input asp-for="Title" required maxlength="120" /></label>
+    <label>Optional cover photo (JPEG or PNG, up to 8 MB)<input asp-for="Cover" type="file" accept="image/jpeg,image/png" /></label>
+    <label>Activity<select asp-for="Activity" required><option value="">Choose an activity</option>
+        @foreach (var activity in EventForm.Activities) { <option value="@activity">@activity</option> }
+    </select></label>
+    <label>Description<textarea asp-for="Description" required rows="4"></textarea></label>
+    <h2>Meeting point</h2>
+    <div class="grid">
+        <label>Neighborhood<select asp-for="AreaId" required><option value="">Choose a neighborhood</option>
+            @foreach (Area area in ViewBag.Areas) { <option value="@area.Id">@area.Name</option> }
+        </select></label>
+        <label>Linked assignment<select asp-for="ComplaintId"><option value="">No linked complaint</option>
+            @foreach (Complaint c in ViewBag.Issues) { <option value="@c.Id">@c.TrackingId · @c.Subcategory · @c.Address</option> }
+        </select></label>
+    </div>
+    <label>Meeting point<input asp-for="Location" required /></label>
+    <div class="map" data-picker aria-label="Pin the meeting point"></div>
+    <div class="grid">
+        <label>Latitude<input asp-for="Latitude" type="number" step="any" required /></label>
+        <label>Longitude<input asp-for="Longitude" type="number" step="any" required /></label>
+    </div>
+    <h2>Schedule and safety</h2>
+    <div class="grid">
+        <label>Starts (UTC)<input asp-for="StartsAt" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" required /></label>
+        <label>Ends (UTC)<input asp-for="EndsAt" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" required /></label>
+        <label>Capacity<input asp-for="Capacity" min="1" required /></label>
+    </div>
+    <label>Safety instructions and required equipment<textarea asp-for="Safety" required rows="4"></textarea></label>
+    <div class="row"><button>Submit for review</button><a href="/Ngo/Events">Cancel</a></div>
+</form>
+</div>

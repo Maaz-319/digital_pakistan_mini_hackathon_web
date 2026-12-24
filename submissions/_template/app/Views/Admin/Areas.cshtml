@@ -1,0 +1,46 @@
+@model List<Area>
+@{
+    ViewData["Title"] = "Service areas";
+    Dictionary<int,int> reports = ViewBag.Reports;
+    Dictionary<int,Organization> orgs = ViewBag.Orgs;
+    List<RoutingRule> rules = ViewBag.Rules;
+}
+<link rel="stylesheet" href="~/css/civic-admin-desk.css" asp-append-version="true" />
+<div class="admin-desk">
+<header class="desk-head"><a asp-action="Dashboard">Administration</a><h1>Service areas</h1></header>
+<div class="desk-cards">
+@foreach (var item in Model.Prepend(new Area()))
+{
+    <details class="panel @(item.Id == 0 ? "desk-create" : "")">
+        <summary>
+            @if (item.Id == 0)
+            {
+                <strong>Add area</strong>
+            }
+            else
+            {
+                <span class="desk-summary">
+                    <strong>@item.Name</strong>
+                    <span>@reports.GetValueOrDefault(item.Id) reports</span>
+                    <span class="badge @(item.Active ? "good" : "")">@(item.Active ? "Active" : "Inactive")</span>
+                </span>
+            }
+        </summary>
+        @if (item.Id != 0)
+        {
+            <p>Serving organizations · @string.Join(", ", orgs.Values.Where(o => o.Active && (o.AreaId == item.Id || o.AreaId == null)).Select(o => o.Name))</p>
+            <div class="row">
+                <a asp-action="Complaints" asp-route-tab="All" asp-route-area="@item.Id">Inspect reports</a>
+                <a asp-action="RoutingRules">@rules.Count(r => r.AreaId == item.Id || r.AreaId == null) applicable rules</a>
+            </div>
+        }
+        <form asp-action="Areas" method="post" class="row">
+            <input type="hidden" name="id" value="@item.Id" />
+            <label>Area name <input name="name" maxlength="150" value="@item.Name" required /></label>
+            <label><input type="checkbox" name="active" value="true" checked="@item.Active" /> Active</label>
+            <button>@(item.Id == 0 ? "Create" : "Save changes")</button>
+        </form>
+    </details>
+}
+</div>
+</div>

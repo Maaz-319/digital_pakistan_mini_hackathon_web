@@ -1,0 +1,41 @@
+@using FixMyArea.Controllers
+@model EventCard
+@{
+    var e = Model.Event;
+    var info = EventForm.Read(e);
+}
+@if (((HashSet<int>)ViewBag.Covers).Contains(e.Id))
+{
+    <img src="/Media/Volunteer/@e.Id" alt="" loading="lazy" class="drive-cover" />
+}
+<div class="row drive-meta"><span class="badge" data-state="@Model.Display">@Model.Display</span> <strong>@Model.Organizer</strong></div>
+@if (ViewData["DriveDetail"] is true) { <h1>@e.Title</h1> } else { <h2>@e.Title</h2> }
+@if (info.Activity.Length > 0) { <span class="drive-activity">@info.Activity</span> }
+<p style="white-space:pre-line">@info.Description</p>
+<div class="drive-facts">
+    <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>
+        <span>@e.StartsAt.ToString("dd MMM yyyy HH:mm") &ndash; @e.EndsAt.ToString("dd MMM yyyy HH:mm") UTC</span>
+    </div>
+    <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>@Model.Area &middot; @info.Location</span>
+    </div>
+</div>
+<div class="drive-capacity">
+    <div class="row"><strong>@Model.Registered of @e.Capacity registered</strong><span>@Model.Available spaces left</span></div>
+    <progress aria-label="Registrations" value="@Model.Registered" max="@e.Capacity"></progress>
+</div>
+@if (Model.Tracking != null)
+{
+    <a href="/Complaints/Details/@e.ComplaintId">@Model.Tracking · @ReportFilter.Label(Model.State!) →</a>
+}
+@if (ViewBag.Mode != "Public")
+{
+    <h3>Safety &amp; equipment</h3><p style="white-space:pre-line">@e.Safety</p>
+    @if (info.Latitude != null && info.Longitude != null)
+    {
+        var coords = FormattableString.Invariant($"{info.Latitude}/{info.Longitude}");
+        <a href="https://www.openstreetmap.org/#map=17/@coords">View meeting point ↗</a>
+    }
+}

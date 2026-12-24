@@ -1,0 +1,52 @@
+@model FixMyArea.Controllers.PersonalSettings
+@{ ViewData["Title"] = "Profile and settings"; }
+<link rel="stylesheet" href="~/css/civic-member.css" asp-append-version="true" />
+<div class="cm stack">
+<header class="panel cm-between"><div>
+    <span class="eyebrow">@ViewBag.Role</span>
+    <h1>@Model.Name</h1>
+    <p>@ViewBag.Email</p>
+    </div><form asp-action="Logout" method="post"><button>Sign out</button></form>
+</header>
+<div class="cm-split">
+    <form enctype="multipart/form-data" asp-action="Profile" method="post" class="panel stack">
+        <h2>Personal settings</h2>
+        @if(!string.IsNullOrEmpty((string)ViewBag.Avatar)){
+            <img class="cm-avatar" width="112" alt="Your profile" src="/Media/@ViewBag.Avatar"/>
+            <label><input type="checkbox" name="removeAvatar" value="true"/> Remove photo</label>
+        }
+        <label>Private profile photo<input type="file" name="avatar" accept="image/jpeg,image/png"/></label>
+        <partial name="_Settings" model="Model" />
+        <button>Save changes</button>
+    </form>
+    <section class="panel stack">
+        <h2>Official access</h2>
+        @if (ViewBag.Organization is Organization org)
+        {
+            <h3>@org.Name</h3>
+            <p>@org.Code · @(org.IsNgo ? "NGO" : "Government department") · @(org.Active ? "Active" : "Suspended")</p>
+            <p>Service area · @ViewBag.ServiceArea</p>
+        }
+        @if (ViewBag.Application is Application a)
+        {
+            <p>@a.Name <span class="badge">@a.Status</span></p>
+            <p>@a.Reason</p>
+        }
+        @if (User.IsInRole("Citizen") || (User.IsInRole("NgoRepresentative") && ViewBag.Application != null))
+        {
+            <a href="/Organization/Apply">@(ViewBag.Application == null ? "Apply for NGO access" : "View application")</a>
+        }
+        else if (User.IsInRole("Admin")) { <a href="/Admin/Dashboard">Administration dashboard</a> }
+    </section>
+</div>
+<form asp-action="ChangePassword" method="post" class="panel stack">
+    <h2>Change password</h2>
+    <p class="muted">Use at least 10 characters, including uppercase and lowercase letters, a number and a symbol.</p>
+    <div class="cm-fields">
+        <label>Current password <input type="password" name="currentPassword" autocomplete="current-password" required /></label>
+        <label>New password <input type="password" name="newPassword" autocomplete="new-password" required /></label>
+        <label>Confirm new password <input type="password" name="confirm" autocomplete="new-password" required /></label>
+    </div>
+    <button>Update password</button>
+</form>
+</div>

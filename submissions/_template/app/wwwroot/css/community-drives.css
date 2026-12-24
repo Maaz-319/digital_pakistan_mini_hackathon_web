@@ -1,0 +1,62 @@
+.civic-drives {
+    container: drives / inline-size;
+    --lift: var(--shadow,6px 7px 15px #c4d2df,-6px -6px 14px white);
+    --well: var(--inset,inset 3px 3px 6px #c4d2df,inset -3px -3px 6px white);
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 20px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.civic-drives :is(.panel,.stack,.grid,label,select,input,textarea,form) { min-width: 0; max-width: 100%; }
+.civic-drives > .stack { gap: 26px; }
+.civic-drives .panel, .civic-drives .drive-totals > div {
+    background: var(--paper);
+    padding: clamp(16px,2cqi,26px);
+    box-shadow: var(--lift);
+    border: 0;
+    margin: 0;
+    border-radius: 22px;
+}
+.civic-drives :is(h1,h2,h3,p) { margin: 0; }
+.civic-drives h1 { font-size: clamp(1.6rem,3cqi,2.5rem); letter-spacing: -.03em; }
+.civic-drives h2 { font-size: 1.24rem; }
+.civic-drives .drive-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 22px; }
+.civic-drives .drive-heading > div:first-child { display: grid; justify-items: start; gap: 8px; flex: 1 1 420px; }
+.civic-drives .drive-totals { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.civic-drives .drive-totals > div { display: flex; flex-direction: column-reverse; font-weight: 600; font-size: .82rem; padding: 16px; border-radius: 16px; }
+.civic-drives .drive-totals strong { font-size: 1.7rem; color: var(--ink); }
+.civic-drives .drive-totals div:nth-child(2) strong { color: var(--sky,#006399); }
+.civic-drives .drive-totals div:last-child strong { color: #006d41; }
+.civic-drives form.panel.row { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
+.civic-drives form.row label { flex: 1 1 155px; }
+.civic-drives form.row label:has(input[name=q]) { flex-grow: 2; }
+.civic-drives :is(.drive-list,.grid) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: 24px; align-items: start; }
+.civic-drives .drive-cover { width: 100%; height: auto; max-height: 340px; aspect-ratio: 2.4; object-fit: cover; border-radius: 16px; }
+.civic-drives .drive-card { gap: 14px; }
+.civic-drives :is(.drive-meta,.drive-capacity .row) { justify-content: space-between; font-size: .86rem; }
+.civic-drives .drive-activity { width: fit-content; color: #00517e; background: #cde7fa; font-size: .8rem; padding: 4px 10px; border-radius: 24px; font-weight: 650; }
+.civic-drives [data-state=Upcoming] { color: #005c37; background: #b9f2d5; }
+.civic-drives :is([data-state=Cancelled],[data-state=Rejected],button[value=Rejected],button[value=Cancelled],button[value=Withdrawn]) { color: #981616; background: #ffdad6; border: 0; }
+.civic-drives .drive-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 10px; }
+.civic-drives .drive-facts > div { display: flex; align-items: center; gap: 10px; font-size: .88rem; box-shadow: var(--well); border-radius: 12px; padding: 13px; }
+.civic-drives .drive-facts svg { width: 20px; height: 20px; flex: none; stroke: var(--sky,#006399); fill: none; stroke-width: 1.8; }
+.civic-drives progress { display: block; width: 100%; height: 10px; margin-top: 10px; accent-color: #006d41; }
+.civic-drives progress::-webkit-progress-bar { background: #dce6ef; box-shadow: var(--well); border-radius: 20px; }
+.civic-drives progress::-webkit-progress-value { background: #006d41; border-radius: 20px; }
+.civic-drives :is(.btn,button) { border-radius: 32px; min-height: 44px; }
+.civic-drives .drive-view { align-self: end; }
+.civic-drives .drive-detail { width: min(100%,960px); justify-self: center; }
+.civic-drives .drive-detail button { width: 100%; }
+@container drives (min-width: 1050px) {
+    .civic-drives .drive-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .civic-drives .drive-card:first-child:has(.drive-cover) { grid-column: span 2; }
+    .civic-drives .drive-card:only-child { grid-column: 1/-1; }
+}
+@container drives (max-width: 680px) {
+    .civic-drives .drive-totals { width: 100%; gap: 8px; padding: 10px; box-shadow: var(--lift); border-radius: 18px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .civic-drives .drive-totals > div { padding: 10px 6px; box-shadow: var(--well); font-size: .75rem; border-radius: 10px; }
+    .civic-drives .drive-view { align-self: stretch; text-align: center; }
+    .civic-drives .drive-cover { aspect-ratio: 1.85; }
+    .civic-drives form.row button { flex-grow: 1; }
+}

@@ -1,0 +1,64 @@
+@model FixMyArea.Controllers.ExploreFilter
+@{
+    ViewData["Title"] = "Explore issues";
+    int pageNo = ViewBag.PageNumber, pages = ViewBag.Pages;
+    var query = Context.Request.Query.ToDictionary(x => x.Key, x => x.Value.FirstOrDefault() ?? "", StringComparer.OrdinalIgnoreCase);
+    query.Remove("p");
+    query.Remove("Map");
+    bool map = Model.Map && !Model.Lite;
+    var categories = ((Dictionary<int,Category>)ViewBag.Categories).Values;
+}
+<div class="stack">
+<header><p class="eyebrow">Public reports</p><h1>Explore issues</h1></header>
+<form asp-action="Index" method="get" class="panel stack" id="explore">
+    <label>Search reports <input asp-for="Q" type="search" placeholder="Tracking ID, description or neighborhood" /></label>
+    <div class="grid">
+        <partial name="~/Views/Home/_Filters.cshtml" model="Model" />
+        <label>Subcategory
+            <select asp-for="Subcategory"><option value="">All subcategories</option>
+            @foreach (var sub in categories.SelectMany(c => c.Subcategories.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)).Distinct())
+            { <option>@sub</option> }
+            </select>
+        </label>
+        <label>Severity <select asp-for="Severity"><option value="">All severities</option>
+            <option value="1">Low</option><option value="2">Medium</option><option value="3">High</option><option value="4">Critical</option>
+        </select></label>
+    </div>
+    <div class="row">
+        <label><input asp-for="Verified" /> Community verified</label>
+        <label><input asp-for="Lite" /> Low bandwidth (text only)</label>
+        <input type="hidden" name="Map" value="@(map ? "true" : "false")" />
+        <button>Apply filters</button><a href="/Explore">Reset</a><span role="status" id="loading"></span>
+    </div>
+</form>
+<div class="row">
+    <strong>@ViewBag.Count results</strong>
+    <a asp-action="Index" asp-all-route-data="query" aria-current="@(!map ? "page" : null)">List</a>
+    @if (!Model.Lite) { <a asp-action="Index" asp-all-route-data="query" asp-route-Map="true" aria-current="@(map ? "page" : null)">Map</a> }
+</div>
+@if (ViewBag.Count == 0)
+{
+    <p class="panel">No reports match these filters. <a href="/Explore">Show all reports</a></p>
+}
+else if (map)
+{
+    <label><input type="checkbox" id="ages"/> Color by age of open reports</label>
+<p id="age-key" hidden>Green · under 7 days / Orange · 7–29 days / Red · 30+ days / Grey · resolved</p>
+<div id="issue-map" class="map" style="height:55vh;min-height:320px" aria-label="Issue locations">Loading map…</div>
+    <div id="legend" class="row"></div>
+    <script type="application/json" id="pins">@Json.Serialize((object)ViewBag.Pins)</script>
+}
+else
+{
+    <div class="grid">
+        @foreach (Complaint c in ViewBag.Items) { <partial name="~/Views/Home/_Card.cshtml" model="c" /> }
+    </div>
+    <nav class="row" aria-label="Results">
+        @if (pageNo > 1) { <a asp-action="Index" asp-all-route-data="query" asp-route-p="@(pageNo-1)">Previous</a> }
+        <span>Page @pageNo of @pages</span>
+        @if (pageNo < pages) { <a asp-action="Index" asp-all-route-data="query" asp-route-p="@(pageNo+1)">Next</a> }
+    </nav>
+}
+</div>
+<script src="~/js/explore.js" asp-append-version="true" defer></script>
+

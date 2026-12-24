@@ -1,0 +1,12 @@
+@model bool
+@if(Model){
+<div class="grid">
+<label>Department head <input required name="headName" maxlength="100" autocomplete="off"/></label>
+<label>Sign-in email <input required name="email" type="email" maxlength="254" autocomplete="off"/></label>
+</div>
+}
+<div class="grid">
+<label>New password <input required name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password"/></label>
+<label>Confirm password <input required name="confirm" type="password" minlength="10" maxlength="128" autocomplete="new-password"/></label>
+</div>
+<small>Use 10–128 characters with uppercase, lowercase, a number and a symbol.</small>

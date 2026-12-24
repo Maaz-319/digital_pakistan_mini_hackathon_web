@@ -1,0 +1,25 @@
+@model FixMyArea.Controllers.ReportFilter
+@using FixMyArea.Controllers
+<label>Neighborhood
+    <select asp-for="AreaId"><option value="">All neighborhoods</option>
+    @foreach (var a in (Dictionary<int,string>)ViewBag.Areas) { <option value="@a.Key">@a.Value</option> }
+    </select>
+</label>
+<label>Category
+    <select asp-for="CategoryId"><option value="">All categories</option>
+    @foreach (var c in ((Dictionary<int,Category>)ViewBag.Categories).Values) { <option value="@c.Id" data-sub="@c.Subcategories">@c.Name</option> }
+    </select>
+</label>
+<label>Status
+    <select asp-for="Status"><option value="">All statuses</option>
+    @foreach (var s in new[]{"Reported","Acknowledged","InProgress","AwaitingVerification","VerifiedResolved","Reopened"})
+    { <option value="@s">@ReportFilter.Label(s)</option> }
+    </select>
+</label>
+<label>Organization
+    <select asp-for="OrganizationId"><option value="">All organizations</option>
+    @foreach (var o in (Dictionary<int,string>)ViewBag.Orgs) { <option value="@o.Key">@o.Value</option> }
+    </select>
+</label>
+<label>From <input type="date" asp-for="From" asp-format="{0:yyyy-MM-dd}" /></label>
+<label>Through <input type="date" asp-for="To" asp-format="{0:yyyy-MM-dd}" /></label>

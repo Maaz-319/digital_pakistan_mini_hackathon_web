@@ -1,0 +1,10 @@
+@{
+    int current = ViewBag.Page;
+    string Link(int number) => Context.Request.Path + QueryString.Create(Context.Request.Query
+        .Where(k => !string.Equals(k.Key, "page", StringComparison.OrdinalIgnoreCase))).Add("page", number.ToString());
+}
+<nav class="row" aria-label="Pagination">
+    @if (current > 1) { <a href="@Link(current-1)">Previous</a> }
+    <span>Page @current</span>
+    @if (ViewBag.More) { <a href="@Link(current+1)">Next</a> }
+</nav>
