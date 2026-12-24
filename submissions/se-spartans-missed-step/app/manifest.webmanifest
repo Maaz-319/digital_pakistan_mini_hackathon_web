@@ -1,0 +1,16 @@
+{
+  "name": "Missed Step",
+  "short_name": "Missed Step",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#086c56",
+  "background_color": "#fff9ee",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
