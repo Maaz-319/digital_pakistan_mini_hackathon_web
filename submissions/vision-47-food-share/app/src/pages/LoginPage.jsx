@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import AuthFeedback from "../components/auth/AuthFeedback.jsx";
 import AuthPageLayout from "../components/auth/AuthPageLayout.jsx";
 import FormField from "../components/auth/FormField.jsx";
@@ -10,6 +11,8 @@ const inputClassName =
   "w-full rounded-xl border border-[#dce3da] bg-white px-4 py-3 text-sm text-[#233b2d] outline-none transition placeholder:text-[#9aa49a] focus:border-[#66814d] focus:ring-4 focus:ring-[#66814d]/10";
 
 export default function LoginPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [values, setValues] = useState({ email: "", password: "" });
   const [fieldErrors, setFieldErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
@@ -32,10 +35,17 @@ export default function LoginPage() {
       return;
     }
 
-    await run(
+    const user = await run(
       () => signInWithEmail(values),
-      "You’re signed in. Role-based dashboard access will be added with the protected app workflows.",
+      "You’re signed in. Loading your role-based dashboard…",
     );
+
+    if (user) {
+      navigate("/auth/redirect", {
+        replace: true,
+        state: { from: location.state?.from },
+      });
+    }
   }
 
   return (

@@ -4,6 +4,7 @@ import {
   throwIfSupabaseError,
 } from "./supabaseServiceHelpers.js";
 import { isUuid } from "../utils/storageValidation.js";
+import { validatePrivatePickupDetails } from "../utils/donationValidation.js";
 
 function assertDonationId(donationId) {
   if (!isUuid(donationId)) {
@@ -11,36 +12,27 @@ function assertDonationId(donationId) {
   }
 }
 
-function validatePrivateDetails(details) {
-  if (!details || typeof details !== "object" || Array.isArray(details)) {
-    throw new Error("Pickup details must be provided.");
-  }
-
-  if (
-    typeof details.pickupAddress !== "string" ||
-    details.pickupAddress.trim().length < 5 ||
-    details.pickupAddress.trim().length > 500
-  ) {
-    throw new Error("Pickup address must be between 5 and 500 characters.");
-  }
-
-  if (
-    details.pickupInstructions != null &&
-    (typeof details.pickupInstructions !== "string" ||
-      details.pickupInstructions.length > 1000)
-  ) {
-    throw new Error("Pickup instructions must be 1000 characters or fewer.");
+function throwValidationErrors(errors) {
+  if (Object.keys(errors).length > 0) {
+    throw new Error(
+      `Pickup details are invalid: ${Object.values(errors).join(" ")}`,
+    );
   }
 }
 
-export async function getPrivatePickupDetails(donationId) {
+export async function getPrivatePickupDetails(
+  donationId,
+  supabase,
+) {
   assertDonationId(donationId);
+  const client = supabase ?? getSupabaseClient();
 
-  const supabase = getSupabaseClient();
-  await requireAuthenticatedUser(supabase, "Load private pickup details");
-  const { data, error } = await supabase
+  await requireAuthenticatedUser(client, "Load private pickup details");
+  const { data, error } = await client
     .from("donation_private_details")
-    .select("donation_id, pickup_address, pickup_instructions, updated_at")
+    .select(
+      "donation_id, pickup_address, pickup_instructions, pickup_latitude, pickup_longitude, updated_at",
+    )
     .eq("donation_id", donationId)
     .maybeSingle();
 
@@ -48,23 +40,31 @@ export async function getPrivatePickupDetails(donationId) {
   return data;
 }
 
-export async function savePrivatePickupDetails(donationId, details) {
+export async function savePrivatePickupDetails(
+  donationId,
+  details,
+  supabase,
+) {
   assertDonationId(donationId);
-  validatePrivateDetails(details);
+  throwValidationErrors(validatePrivatePickupDetails(details));
 
-  const supabase = getSupabaseClient();
-  await requireAuthenticatedUser(supabase, "Save private pickup details");
-  const { data, error } = await supabase
+  const client = supabase ?? getSupabaseClient();
+  await requireAuthenticatedUser(client, "Save private pickup details");
+  const { data, error } = await client
     .from("donation_private_details")
     .upsert(
       {
         donation_id: donationId,
         pickup_address: details.pickupAddress.trim(),
         pickup_instructions: details.pickupInstructions?.trim() ?? "",
+        pickup_latitude: Number(details.latitude),
+        pickup_longitude: Number(details.longitude),
       },
       { onConflict: "donation_id" },
     )
-    .select("donation_id, pickup_address, pickup_instructions, updated_at")
+    .select(
+      "donation_id, pickup_address, pickup_instructions, pickup_latitude, pickup_longitude, updated_at",
+    )
     .single();
 
   throwIfSupabaseError(error, "Could not save private pickup details");

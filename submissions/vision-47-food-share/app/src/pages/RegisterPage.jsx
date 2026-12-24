@@ -60,10 +60,7 @@ export default function RegisterPage() {
 
     const registered = await run(
       () => registerWithEmail(values),
-      ({ confirmationRequired, email }) =>
-        confirmationRequired
-          ? `Account created. Check ${email || values.email} for a confirmation link before signing in.`
-          : "Your account is ready. You can now sign in.",
+      "If an account can be created for this address, check your inbox for any next steps. If you already have an account, please sign in.",
     );
 
     if (registered) {

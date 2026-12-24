@@ -4,8 +4,16 @@ export function throwIfSupabaseError(error, operation) {
   }
 
   const detail =
-    error instanceof Error ? error.message : "The Supabase request failed.";
-  const serviceError = new Error(`${operation}: ${detail}`);
+    error instanceof Error
+      ? error.message
+      : typeof error.message === "string"
+        ? error.message
+        : "The Supabase request failed.";
+  const code =
+    error instanceof Error || typeof error.code !== "string"
+      ? ""
+      : ` (${error.code})`;
+  const serviceError = new Error(`${operation}: ${detail}${code}`);
   serviceError.cause = error;
   throw serviceError;
 }

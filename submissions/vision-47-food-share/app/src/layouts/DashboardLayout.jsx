@@ -1,12 +1,16 @@
 import { NavLink, Outlet } from "react-router-dom";
+import SignOutButton from "../components/auth/SignOutButton.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const dashboardLinks = [
-  { to: "/donor/dashboard", label: "Donor dashboard" },
-  { to: "/receiver/dashboard", label: "Receiver dashboard" },
-  { to: "/admin/dashboard", label: "Admin dashboard" },
+  { role: "donor", to: "/donor/dashboard", label: "Donor dashboard" },
+  { role: "receiver", to: "/receiver/dashboard", label: "Receiver dashboard" },
+  { role: "admin", to: "/admin/dashboard", label: "Admin dashboard" },
 ];
 
 export default function DashboardLayout() {
+  const { profile, roles, user } = useAuth();
+
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="border-b border-slate-200 bg-white">
@@ -17,36 +21,39 @@ export default function DashboardLayout() {
           >
             FoodShare Pakistan
           </NavLink>
-          <nav aria-label="Dashboard navigation" className="flex flex-wrap gap-4">
-            {dashboardLinks.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={({ isActive }) =>
-                  `text-sm font-medium ${
-                    isActive ? "text-brand-700" : "text-slate-600"
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
+          <nav
+            aria-label="Dashboard navigation"
+            className="flex flex-wrap items-center gap-4"
+          >
+            {dashboardLinks
+              .filter((link) => roles.includes(link.role))
+              .map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `text-sm font-medium ${
+                      isActive ? "text-brand-700" : "text-slate-600"
+                    }`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              ))}
             <NavLink
               to="/profile"
               className="text-sm font-medium text-slate-600 hover:text-brand-700"
             >
               Profile
             </NavLink>
+            <span className="hidden text-sm text-slate-500 lg:inline">
+              {profile?.full_name ?? user?.email}
+            </span>
+            <SignOutButton className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60" />
           </nav>
         </div>
       </header>
       <main>
-        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
-          <p className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
-            Preview navigation only. Authentication and role checks are not
-            connected yet.
-          </p>
-        </div>
         <Outlet />
       </main>
     </div>

@@ -13,7 +13,11 @@ import {
 const BUCKET_NAME = "donation-images";
 const SIGNED_URL_EXPIRY_SECONDS = 300;
 
-export async function uploadDonationImage(file, donationId) {
+export async function uploadDonationImage(
+  file,
+  donationId,
+  supabase,
+) {
   if (!isUuid(donationId)) {
     throw new Error("A valid donation ID is required for the image upload.");
   }
@@ -28,10 +32,10 @@ export async function uploadDonationImage(file, donationId) {
   }
 
   const extension = getDonationImageExtension(file.type);
-  const supabase = getSupabaseClient();
-  const user = await requireAuthenticatedUser(supabase, "Upload a donation image");
+  const client = supabase ?? getSupabaseClient();
+  const user = await requireAuthenticatedUser(client, "Upload a donation image");
   const path = `${user.id}/${donationId}/${globalThis.crypto.randomUUID()}.${extension}`;
-  const { data, error } = await supabase.storage
+  const { data, error } = await client.storage
     .from(BUCKET_NAME)
     .upload(path, file, {
       cacheControl: "3600",
@@ -43,13 +47,16 @@ export async function uploadDonationImage(file, donationId) {
   return data.path;
 }
 
-export async function createDonationImageUrl(path) {
+export async function createDonationImageUrl(
+  path,
+  supabase,
+) {
   if (!isDonationImagePath(path)) {
     throw new Error("The donation image path is invalid.");
   }
 
-  const supabase = getSupabaseClient();
-  const { data, error } = await supabase.storage
+  const client = supabase ?? getSupabaseClient();
+  const { data, error } = await client.storage
     .from(BUCKET_NAME)
     .createSignedUrl(path, SIGNED_URL_EXPIRY_SECONDS);
 
@@ -57,17 +64,20 @@ export async function createDonationImageUrl(path) {
   return data.signedUrl;
 }
 
-export async function deleteDonationImage(path) {
+export async function deleteDonationImage(
+  path,
+  supabase,
+) {
   if (!isDonationImagePath(path)) {
     throw new Error("The donation image path is invalid.");
   }
 
-  const supabase = getSupabaseClient();
-  const user = await requireAuthenticatedUser(supabase, "Delete a donation image");
+  const client = supabase ?? getSupabaseClient();
+  const user = await requireAuthenticatedUser(client, "Delete a donation image");
   if (path.split("/")[0] !== user.id) {
     throw new Error("You can only delete images uploaded from your own account.");
   }
 
-  const { error } = await supabase.storage.from(BUCKET_NAME).remove([path]);
+  const { error } = await client.storage.from(BUCKET_NAME).remove([path]);
   throwIfSupabaseError(error, "Could not delete the donation image");
 }

@@ -520,7 +520,7 @@ grant insert (donation_id, receiver_id, requested_quantity, message)
 grant select on table public.donation_private_details to authenticated;
 grant insert (donation_id, pickup_address, pickup_instructions)
   on table public.donation_private_details to authenticated;
-grant update (pickup_address, pickup_instructions)
+grant update (donation_id, pickup_address, pickup_instructions)
   on table public.donation_private_details to authenticated;
 
 grant select on table public.donation_events to authenticated;

@@ -1,7 +1,17 @@
-import { getSupabaseClient } from "../lib/supabaseClient.js";
+import {
+  createSupabaseSignupClient,
+  getSupabaseClient,
+} from "../lib/supabaseClient.js";
 
-export async function signInWithEmail({ email, password }) {
-  const supabase = getSupabaseClient();
+const DUPLICATE_SIGNUP_ERROR_CODES = new Set([
+  "email_exists",
+  "user_already_exists",
+]);
+
+export async function signInWithEmail(
+  { email, password },
+  supabase = getSupabaseClient(),
+) {
   const { data, error } = await supabase.auth.signInWithPassword({
     email: email.trim(),
     password,
@@ -18,6 +28,13 @@ export async function signInWithEmail({ email, password }) {
   return data.user;
 }
 
+export async function signOutWithEmail(supabase = getSupabaseClient()) {
+  const { error } = await supabase.auth.signOut({ scope: "local" });
+  if (error) {
+    throw error;
+  }
+}
+
 export async function registerWithEmail({
   fullName,
   email,
@@ -25,13 +42,13 @@ export async function registerWithEmail({
   phoneNumber,
   accountRole,
   city,
-}) {
+}, supabase) {
   if (!["donor", "receiver"].includes(accountRole)) {
     throw new Error("Public registration is available for Donors and Receivers only.");
   }
 
-  const supabase = getSupabaseClient();
-  const { data, error } = await supabase.auth.signUp({
+  const client = supabase ?? createSupabaseSignupClient();
+  const { data, error } = await client.auth.signUp({
     email: email.trim(),
     password,
     options: {
@@ -45,17 +62,48 @@ export async function registerWithEmail({
   });
 
   if (error) {
+    if (DUPLICATE_SIGNUP_ERROR_CODES.has(error.code)) {
+      return { submitted: true };
+    }
+
     throw error;
   }
 
-  if (!data.user || data.user.identities?.length === 0) {
-    throw new Error(
-      "We couldn't create this account. If you already have an account, try signing in.",
-    );
+  if (!data.user) {
+    throw new Error("We couldn't process this registration. Please try again.");
+  }
+
+  return { submitted: true };
+}
+
+export async function loadUserAccount(userId, supabase = getSupabaseClient()) {
+  const [profileResult, rolesResult] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("id, full_name, phone_number, city, preferred_language")
+      .eq("id", userId)
+      .maybeSingle(),
+    supabase.from("user_roles").select("role").eq("user_id", userId),
+  ]);
+
+  if (profileResult.error) {
+    throw profileResult.error;
+  }
+
+  if (rolesResult.error) {
+    throw rolesResult.error;
+  }
+
+  if (!profileResult.data) {
+    throw new Error("Your account profile is missing. Please contact support.");
+  }
+
+  if (!Array.isArray(rolesResult.data)) {
+    throw new Error("Your account roles could not be loaded. Please try again.");
   }
 
   return {
-    confirmationRequired: !data.session,
-    email: data.user.email,
+    profile: profileResult.data,
+    roles: rolesResult.data.map(({ role }) => role),
   };
 }

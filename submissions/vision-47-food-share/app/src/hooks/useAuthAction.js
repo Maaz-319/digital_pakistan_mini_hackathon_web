@@ -17,7 +17,7 @@ export default function useAuthAction() {
           ? successMessage(result)
           : successMessage,
       );
-      return true;
+      return result;
     } catch (actionError) {
       setError(
         actionError instanceof Error

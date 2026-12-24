@@ -5,6 +5,8 @@ const donationCategories = new Set([
   "pantry_staples",
   "other",
 ]);
+const MAX_QUANTITY = 9999999999.99;
+const MAX_ALLERGENS = 20;
 
 function isValidDate(value) {
   return typeof value === "string" && Number.isFinite(Date.parse(value));
@@ -39,8 +41,14 @@ export function validateDonationInput(values) {
   }
 
   const quantity = numericValue(values.quantity);
-  if (!Number.isFinite(quantity) || quantity <= 0) {
-    errors.quantity = "Quantity must be greater than zero.";
+  if (
+    !Number.isFinite(quantity) ||
+    quantity <= 0 ||
+    quantity > MAX_QUANTITY
+  ) {
+    errors.quantity = "Enter a quantity greater than zero within the allowed range.";
+  } else if (Number(quantity.toFixed(2)) !== quantity) {
+    errors.quantity = "Quantity can have no more than two decimal places.";
   }
 
   if (
@@ -69,6 +77,14 @@ export function validateDonationInput(values) {
     Date.parse(values.preparedAt) > Date.parse(values.expiresAt)
   ) {
     errors.preparedAt = "Preparation time must be before the expiry time.";
+  }
+
+  if (isValidDate(values.preparedAt) && Date.parse(values.preparedAt) > Date.now()) {
+    errors.preparedAt = "Preparation time cannot be in the future.";
+  }
+
+  if (isValidDate(values.expiresAt) && Date.parse(values.expiresAt) <= Date.now()) {
+    errors.expiresAt = "Food expiry must be in the future.";
   }
 
   if (
@@ -104,9 +120,35 @@ export function validateDonationInput(values) {
   if (
     values.allergens != null &&
     (!Array.isArray(values.allergens) ||
-      values.allergens.some((allergen) => typeof allergen !== "string"))
+      values.allergens.length > MAX_ALLERGENS ||
+      values.allergens.some(
+        (allergen) =>
+          typeof allergen !== "string" ||
+          allergen.trim().length < 1 ||
+          allergen.trim().length > 100,
+      ))
   ) {
-    errors.allergens = "Allergens must be provided as a list of text values.";
+    errors.allergens =
+      "Enter up to 20 allergens, each between 1 and 100 characters.";
+  }
+
+  if (
+    typeof values.storageConditions !== "string" ||
+    values.storageConditions.trim().length < 3 ||
+    values.storageConditions.trim().length > 500
+  ) {
+    errors.storageConditions =
+      "Describe storage conditions in 3 to 500 characters.";
+  }
+
+  if (values.allergensDeclared !== true) {
+    errors.allergensDeclared =
+      "Confirm that all known allergens have been declared, including none if applicable.";
+  }
+
+  if (values.foodSafetyConfirmed !== true) {
+    errors.foodSafetyConfirmed =
+      "Confirm that the food has been handled and stored safely.";
   }
 
   const hasLatitude = values.latitude != null && values.latitude !== "";
@@ -126,6 +168,50 @@ export function validateDonationInput(values) {
       longitude > 180)
   ) {
     errors.location = "Enter valid latitude and longitude coordinates.";
+  }
+
+  return errors;
+}
+
+export function validatePrivatePickupDetails(values) {
+  const errors = {};
+
+  if (!values || typeof values !== "object" || Array.isArray(values)) {
+    return { pickupAddress: "Pickup details must be provided." };
+  }
+
+  if (
+    typeof values.pickupAddress !== "string" ||
+    values.pickupAddress.trim().length < 5 ||
+    values.pickupAddress.trim().length > 500
+  ) {
+    errors.pickupAddress = "Pickup address must be between 5 and 500 characters.";
+  }
+
+  if (
+    values.pickupInstructions != null &&
+    (typeof values.pickupInstructions !== "string" ||
+      values.pickupInstructions.length > 1000)
+  ) {
+    errors.pickupInstructions =
+      "Pickup instructions must be 1000 characters or fewer.";
+  }
+
+  const hasLatitude = values.latitude != null && values.latitude !== "";
+  const hasLongitude = values.longitude != null && values.longitude !== "";
+  const latitude = numericValue(values.latitude);
+  const longitude = numericValue(values.longitude);
+  if (
+    !hasLatitude ||
+    !hasLongitude ||
+    !Number.isFinite(latitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    !Number.isFinite(longitude) ||
+    longitude < -180 ||
+    longitude > 180
+  ) {
+    errors.location = "Select a valid private pickup point on the map.";
   }
 
   return errors;

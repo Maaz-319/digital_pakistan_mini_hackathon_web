@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext.jsx";
+import { getDashboardPath } from "../../utils/authAccess.js";
 import Icon from "../common/Icon.jsx";
+import SignOutButton from "../auth/SignOutButton.jsx";
 
 const navigationLinks = [
   { href: "/#how-it-works", label: "How it works" },
@@ -10,6 +13,7 @@ const navigationLinks = [
 
 export default function PrimaryNavigation() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { loading, user, roles } = useAuth();
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#e8e9df] bg-[#fbfaf6]/95 backdrop-blur">
@@ -55,13 +59,46 @@ export default function PrimaryNavigation() {
               {link.label}
             </a>
           ))}
-          <Link
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1f4937] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#163829]"
-            onClick={() => setMenuOpen(false)}
-            to="/register"
-          >
-            Get involved <Icon name="arrow" className="h-4 w-4" />
-          </Link>
+          {!loading &&
+            (user ? (
+              <>
+                <Link
+                  className="text-sm font-semibold text-[#526258] transition hover:text-[#193a2d]"
+                  onClick={() => setMenuOpen(false)}
+                  to={getDashboardPath(roles)}
+                >
+                  My dashboard
+                </Link>
+                <Link
+                  className="text-sm font-semibold text-[#526258] transition hover:text-[#193a2d]"
+                  onClick={() => setMenuOpen(false)}
+                  to="/profile"
+                >
+                  Profile
+                </Link>
+                <SignOutButton
+                  className="inline-flex items-center justify-center rounded-full border border-[#dce2d6] px-5 py-3 text-sm font-semibold text-[#193a2d] transition hover:bg-[#f2f5ef] disabled:opacity-60"
+                  onSignedOut={() => setMenuOpen(false)}
+                />
+              </>
+            ) : (
+              <>
+                <Link
+                  className="text-sm font-semibold text-[#526258] transition hover:text-[#193a2d]"
+                  onClick={() => setMenuOpen(false)}
+                  to="/login"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1f4937] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#163829]"
+                  onClick={() => setMenuOpen(false)}
+                  to="/register"
+                >
+                  Get involved <Icon name="arrow" className="h-4 w-4" />
+                </Link>
+              </>
+            ))}
         </div>
       </nav>
     </header>
