@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/node.tsbuildinfo",
+    "target": "es2023", "lib": ["ES2023", "DOM"], "module": "nodenext", "moduleResolution": "nodenext",
+    "types": ["node"], "skipLibCheck": true, "allowImportingTsExtensions": true, "verbatimModuleSyntax": true,
+    "noEmit": true, "strict": true, "erasableSyntaxOnly": true, "resolveJsonModule": true,
+    "noUnusedLocals": true, "noUnusedParameters": true
+  },
+  "include": ["server", "scripts", "vite.config.ts", "playwright.config.ts", "vitest.config.ts"]
+}

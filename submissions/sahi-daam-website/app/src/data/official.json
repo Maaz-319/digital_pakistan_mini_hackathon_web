@@ -1,0 +1,666 @@
+[
+ {
+  "notice": {
+   "id": "lhr-veg-2026-12-23",
+   "origin": "official",
+   "district": "lahore",
+   "retrievedAt": "2026-12-23",
+   "verification": "row-checked",
+   "title": [
+    "Retail price list for vegetables",
+    "پرچون نرخ نامہ برائے سبزی"
+   ],
+   "authority": [
+    "Market Committee Lahore, countersigned for the Deputy Commissioner",
+    "مارکیٹ کمیٹی لاہور، نمائندہ ڈپٹی کمشنر کے دستخط کے ساتھ"
+   ],
+   "pageUrl": "https://lahore.punjab.gov.pk/vegetables-rate-list",
+   "sourceUrl": "https://lahore.punjab.gov.pk/system/files?file=WhatsApp%20Image%202026-12-23%20at%207.26.40%20AM.jpeg",
+   "copy": "/notices/lahore-vegetables-2026-12-23.webp",
+   "issueDate": "2026-12-23",
+   "cadence": "daily"
+  },
+  "rows": [
+   {
+    "product": "potato",
+    "variant": "potato-new",
+    "printed": "آلو نیا کچا چھلکا",
+    "unit": "kg",
+    "first": 4000,
+    "second": 3700
+   },
+   {
+    "product": "potato",
+    "variant": "potato-sugarfree",
+    "printed": "آلو شوگر فری",
+    "unit": "kg",
+    "first": null,
+    "second": null
+   },
+   {
+    "product": "ginger",
+    "variant": "ginger-thai",
+    "printed": "ادرک تھائی لینڈ",
+    "unit": "kg",
+    "first": 37000,
+    "second": 35500
+   },
+   {
+    "product": "ginger",
+    "variant": "ginger-china",
+    "printed": "ادرک چائینہ",
+    "unit": "kg",
+    "first": 33500,
+    "second": 32000
+   },
+   {
+    "product": "arvi",
+    "variant": "arvi",
+    "printed": "اروی",
+    "unit": "kg",
+    "first": 14000,
+    "second": 13400
+   },
+   {
+    "product": "brinjal",
+    "variant": "brinjal",
+    "printed": "بینگن",
+    "unit": "kg",
+    "first": 7000,
+    "second": 6600
+   },
+   {
+    "product": "cabbage",
+    "variant": "cabbage",
+    "printed": "بند گوبھی",
+    "unit": "kg",
+    "first": 8000,
+    "second": 7600
+   },
+   {
+    "product": "okra",
+    "variant": "okra",
+    "printed": "بھنڈی",
+    "unit": "kg",
+    "first": 22000,
+    "second": 21000
+   },
+   {
+    "product": "onion",
+    "variant": "onion",
+    "printed": "پیاز",
+    "unit": "kg",
+    "first": 8000,
+    "second": 7500
+   },
+   {
+    "product": "spinach",
+    "variant": "spinach-farm",
+    "printed": "پالک فارمی",
+    "unit": "kg",
+    "first": 4000,
+    "second": 3800
+   },
+   {
+    "product": "spinach",
+    "variant": "spinach-desi",
+    "printed": "پالک دیسی",
+    "unit": "kg",
+    "first": null,
+    "second": null
+   },
+   {
+    "product": "cauliflower",
+    "variant": "cauliflower",
+    "printed": "پھول گوبھی",
+    "unit": "kg",
+    "first": 4200,
+    "second": 4000
+   },
+   {
+    "product": "tomato",
+    "variant": "tomato-1",
+    "printed": "ٹماٹر اول",
+    "unit": "kg",
+    "first": 8000,
+    "second": 7300
+   },
+   {
+    "product": "tomato",
+    "variant": "tomato-2",
+    "printed": "ٹماٹر دوم",
+    "unit": "kg",
+    "first": 6000,
+    "second": 5500
+   },
+   {
+    "product": "saag",
+    "variant": "saag",
+    "printed": "ساگ",
+    "unit": "kg",
+    "first": 6000,
+    "second": 5700
+   },
+   {
+    "product": "chilli",
+    "variant": "chilli",
+    "printed": "سبز مرچ",
+    "unit": "kg",
+    "first": 14000,
+    "second": 13300
+   },
+   {
+    "product": "capsicum",
+    "variant": "capsicum",
+    "printed": "شملہ مرچ",
+    "unit": "kg",
+    "first": 17000,
+    "second": 16200
+   },
+   {
+    "product": "turnip",
+    "variant": "turnip",
+    "printed": "شلجم",
+    "unit": "kg",
+    "first": 6000,
+    "second": 5700
+   },
+   {
+    "product": "karela",
+    "variant": "karela",
+    "printed": "کریلا",
+    "unit": "kg",
+    "first": 16000,
+    "second": 15200
+   },
+   {
+    "product": "cucumber",
+    "variant": "cucumber",
+    "printed": "کھیرا فارمی",
+    "unit": "kg",
+    "first": 8000,
+    "second": 7600
+   },
+   {
+    "product": "lauki",
+    "variant": "lauki",
+    "printed": "گھیا کدو",
+    "unit": "kg",
+    "first": 13000,
+    "second": 12400
+   },
+   {
+    "product": "carrot",
+    "variant": "carrot-china",
+    "printed": "گاجر چائینہ",
+    "unit": "kg",
+    "first": 23000,
+    "second": 21900
+   },
+   {
+    "product": "carrot",
+    "variant": "carrot-desi",
+    "printed": "گاجر دیسی",
+    "unit": "kg",
+    "first": 6000,
+    "second": 5700
+   },
+   {
+    "product": "garlic",
+    "variant": "garlic-desi",
+    "printed": "لہسن دیسی",
+    "unit": "kg",
+    "first": 24000,
+    "second": 23000
+   },
+   {
+    "product": "garlic",
+    "variant": "garlic-harnai",
+    "printed": "لہسن ہرنائی",
+    "unit": "kg",
+    "first": 36500,
+    "second": 35000
+   },
+   {
+    "product": "garlic",
+    "variant": "garlic-china",
+    "printed": "لہسن چائینہ",
+    "unit": "kg",
+    "first": 42000,
+    "second": 40000
+   },
+   {
+    "product": "lemon",
+    "variant": "lemon",
+    "printed": "لیموں چائینہ",
+    "unit": "kg",
+    "first": 5000,
+    "second": 4700
+   },
+   {
+    "product": "methi",
+    "variant": "methi",
+    "printed": "میتھی",
+    "unit": "kg",
+    "first": 7000,
+    "second": 6700
+   },
+   {
+    "product": "peas",
+    "variant": "peas",
+    "printed": "مٹر",
+    "unit": "kg",
+    "first": 16000,
+    "second": 15200
+   },
+   {
+    "product": "radish",
+    "variant": "radish",
+    "printed": "مولی",
+    "unit": "kg",
+    "first": 3000,
+    "second": 2800
+   }
+  ]
+ },
+ {
+  "notice": {
+   "id": "lhr-fruit-2026-12-23",
+   "origin": "official",
+   "district": "lahore",
+   "retrievedAt": "2026-12-23",
+   "verification": "row-checked",
+   "title": [
+    "Retail price list for fruit",
+    "پرچون نرخ نامہ برائے پھل"
+   ],
+   "authority": [
+    "Market Committee Lahore, countersigned for the Deputy Commissioner",
+    "مارکیٹ کمیٹی لاہور، نمائندہ ڈپٹی کمشنر کے دستخط کے ساتھ"
+   ],
+   "pageUrl": "https://lahore.punjab.gov.pk/fruits-rate-list",
+   "sourceUrl": "https://lahore.punjab.gov.pk/system/files?file=WhatsApp%20Image%202026-12-23%20at%207.26.41%20AM%20%281%29.jpeg",
+   "copy": "/notices/lahore-fruit-2026-12-23.webp",
+   "issueDate": "2026-12-23",
+   "cadence": "daily"
+  },
+  "rows": [
+   {
+    "product": "grapes",
+    "variant": "grapes-black",
+    "printed": "انگور کالا",
+    "unit": "kg",
+    "first": 29500,
+    "second": 28200
+   },
+   {
+    "product": "grapes",
+    "variant": "grapes-white",
+    "printed": "انگور سفید موٹا",
+    "unit": "kg",
+    "first": 20000,
+    "second": 19100
+   },
+   {
+    "product": "grapes",
+    "variant": "grapes-gola",
+    "printed": "انگور گولہ",
+    "unit": "kg",
+    "first": 26000,
+    "second": 24800
+   },
+   {
+    "product": "grapes",
+    "variant": "grapes-sundar",
+    "printed": "انگور سندر خانی",
+    "unit": "kg",
+    "first": 63000,
+    "second": 60000
+   },
+   {
+    "product": "grapes",
+    "variant": "grapes-toffee",
+    "printed": "انگور ٹافی",
+    "unit": "kg",
+    "first": 38000,
+    "second": 36200
+   },
+   {
+    "product": "guava",
+    "variant": "guava",
+    "printed": "امرود",
+    "unit": "kg",
+    "first": 20000,
+    "second": 19000
+   },
+   {
+    "product": "pomegranate",
+    "variant": "pomegranate-kandahari",
+    "printed": "انار قندھاری",
+    "unit": "kg",
+    "first": 95000,
+    "second": 90700
+   },
+   {
+    "product": "pomegranate",
+    "variant": "pomegranate-danedar",
+    "printed": "انار دانے دار",
+    "unit": "kg",
+    "first": 109000,
+    "second": 104000
+   },
+   {
+    "product": "papaya",
+    "variant": "papaya",
+    "printed": "پپیتا",
+    "unit": "kg",
+    "first": 29000,
+    "second": 27700
+   },
+   {
+    "product": "chikoo",
+    "variant": "chikoo",
+    "printed": "چیکو",
+    "unit": "kg",
+    "first": 24000,
+    "second": 22900
+   },
+   {
+    "product": "melon",
+    "variant": "melon",
+    "printed": "خربوزہ",
+    "unit": "kg",
+    "first": 17000,
+    "second": 16200
+   },
+   {
+    "product": "apple",
+    "variant": "apple-irani",
+    "printed": "سیب ایرانی",
+    "unit": "kg",
+    "first": 40000,
+    "second": 37200
+   },
+   {
+    "product": "apple",
+    "variant": "apple-white",
+    "printed": "سیب سفید نیا",
+    "unit": "kg",
+    "first": 26500,
+    "second": 24700
+   },
+   {
+    "product": "apple",
+    "variant": "apple-kala-plain",
+    "printed": "سیب کالا کولو میدانی",
+    "unit": "kg",
+    "first": 23000,
+    "second": 21500
+   },
+   {
+    "product": "apple",
+    "variant": "apple-kala-special",
+    "printed": "سیب کالا کولو پہاڑی سپیشل",
+    "unit": "kg",
+    "first": 42500,
+    "second": 39600
+   },
+   {
+    "product": "apple",
+    "variant": "apple-kala-hill",
+    "printed": "سیب کالا کولو پہاڑی",
+    "unit": "kg",
+    "first": 30000,
+    "second": 27900
+   },
+   {
+    "product": "sweet-potato",
+    "variant": "sweet-potato",
+    "printed": "شکر قندی",
+    "unit": "kg",
+    "first": 10000,
+    "second": 9500
+   },
+   {
+    "product": "fruiter",
+    "variant": "fruiter-special",
+    "printed": "فروٹر درجن سپیشل",
+    "unit": "dozen",
+    "first": 19000,
+    "second": 18200
+   },
+   {
+    "product": "fruiter",
+    "variant": "fruiter",
+    "printed": "فروٹر درجن",
+    "unit": "dozen",
+    "first": 15000,
+    "second": 14400
+   },
+   {
+    "product": "banana",
+    "variant": "banana-1",
+    "printed": "کیلا درجن اول",
+    "unit": "dozen",
+    "first": 16000,
+    "second": 14400
+   },
+   {
+    "product": "banana",
+    "variant": "banana-2",
+    "printed": "کیلا درجن دوم",
+    "unit": "dozen",
+    "first": 11000,
+    "second": 10000
+   },
+   {
+    "product": "dates",
+    "variant": "dates-iraqi",
+    "printed": "کھجور عراقی",
+    "unit": "kg",
+    "first": 36000,
+    "second": 34100
+   },
+   {
+    "product": "dates",
+    "variant": "dates-irani",
+    "printed": "کھجور ایرانی",
+    "unit": "kg",
+    "first": 43500,
+    "second": 41500
+   },
+   {
+    "product": "dates",
+    "variant": "dates-aseel",
+    "printed": "کھجور اصیل",
+    "unit": "kg",
+    "first": 33000,
+    "second": 31400
+   },
+   {
+    "product": "kinnow",
+    "variant": "kinnow-1",
+    "printed": "کنو اول درجن",
+    "unit": "dozen",
+    "first": 29000,
+    "second": 27700
+   },
+   {
+    "product": "kinnow",
+    "variant": "kinnow-2",
+    "printed": "کنو دوم درجن",
+    "unit": "dozen",
+    "first": 15000,
+    "second": 14300
+   },
+   {
+    "product": "grapefruit",
+    "variant": "grapefruit",
+    "printed": "گریپ فروٹ فی عدد",
+    "unit": "piece",
+    "first": 3000,
+    "second": 2900
+   },
+   {
+    "product": "musambi",
+    "variant": "musambi",
+    "printed": "مسمی درجن",
+    "unit": "dozen",
+    "first": 16500,
+    "second": 15700
+   },
+   {
+    "product": "malta",
+    "variant": "malta",
+    "printed": "مالٹا شکری درجن",
+    "unit": "dozen",
+    "first": 15000,
+    "second": 14300
+   },
+   {
+    "product": "pear",
+    "variant": "pear-china",
+    "printed": "ناشپاتی چائینہ",
+    "unit": "kg",
+    "first": 40000,
+    "second": 38200
+   },
+   {
+    "product": "coconut",
+    "variant": "coconut",
+    "printed": "ناریل فی عدد",
+    "unit": "piece",
+    "first": 48500,
+    "second": 46500
+   }
+  ]
+ },
+ {
+  "notice": {
+   "id": "lhr-dc-2026-08-03",
+   "origin": "official",
+   "district": "lahore",
+   "retrievedAt": "2026-12-23",
+   "verification": "row-checked",
+   "title": [
+    "Deputy Commissioner notification, essential items",
+    "ڈپٹی کمشنر نوٹیفکیشن، اشیائے ضروریہ"
+   ],
+   "authority": [
+    "Deputy Commissioner / Controller General of Prices, Lahore",
+    "ڈپٹی کمشنر / کنٹرولر جنرل پرائسز لاہور"
+   ],
+   "pageUrl": "https://lahore.punjab.gov.pk/commodities-rate-list",
+   "sourceUrl": "https://lahore.punjab.gov.pk/system/files?file=essential%20comm%2003.08.2026.jpeg",
+   "copy": "/notices/lahore-dc-2026-08-03.webp",
+   "issueDate": "2026-08-03",
+   "cadence": "until-revised"
+  },
+  "rows": [
+   {
+    "product": "flour",
+    "variant": "flour-bag",
+    "printed": "آٹا تھیلا (سرکاری سبز تھیلا)",
+    "unit": "kg",
+    "first": null,
+    "single": null
+   },
+   {
+    "product": "rice",
+    "variant": "rice",
+    "printed": "چاول باسمتی سپر (نیا)",
+    "unit": "kg",
+    "first": null,
+    "single": 31000
+   },
+   {
+    "product": "daal-chana",
+    "variant": "daal-chana-fine",
+    "printed": "دال چنا (باریک)",
+    "unit": "kg",
+    "first": null,
+    "single": 21000
+   },
+   {
+    "product": "daal-chana",
+    "variant": "daal-chana-special",
+    "printed": "دال چنا (سپیشل)",
+    "unit": "kg",
+    "first": null,
+    "single": 22000
+   },
+   {
+    "product": "daal-masoor",
+    "variant": "daal-masoor",
+    "printed": "دال مسور (موٹی) امپورٹڈ",
+    "unit": "kg",
+    "first": null,
+    "single": 21000
+   },
+   {
+    "product": "daal-mash",
+    "variant": "daal-mash-washed",
+    "printed": "دال ماش دھلی (امپورٹڈ)",
+    "unit": "kg",
+    "first": null,
+    "single": 41000
+   },
+   {
+    "product": "daal-mash",
+    "variant": "daal-mash-skin",
+    "printed": "دال ماش چھلکے والی (امپورٹڈ)",
+    "unit": "kg",
+    "first": null,
+    "single": 36000
+   },
+   {
+    "product": "daal-moong",
+    "variant": "daal-moong",
+    "printed": "مونگ دال (چھلکے والی)",
+    "unit": "kg",
+    "first": null,
+    "single": 28000
+   },
+   {
+    "product": "chana-black",
+    "variant": "chana-black-large",
+    "printed": "کالا چنا (موٹا) لوکل",
+    "unit": "kg",
+    "first": null,
+    "single": 22000
+   },
+   {
+    "product": "chana-black",
+    "variant": "chana-black-fine",
+    "printed": "کالا چنا (باریک) لوکل",
+    "unit": "kg",
+    "first": null,
+    "single": 20000
+   },
+   {
+    "product": "chana-white",
+    "variant": "chana-white",
+    "printed": "سفید چنا امپورٹڈ (موٹا)",
+    "unit": "kg",
+    "first": null,
+    "single": 24000
+   },
+   {
+    "product": "besan",
+    "variant": "besan",
+    "printed": "بیسن",
+    "unit": "kg",
+    "first": null,
+    "single": 21000
+   },
+   {
+    "product": "milk",
+    "variant": "milk",
+    "printed": "دودھ",
+    "unit": "l",
+    "first": null,
+    "single": 17000
+   }
+  ]
+ }
+]

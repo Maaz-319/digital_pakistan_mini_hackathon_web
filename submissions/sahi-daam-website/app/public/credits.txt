@@ -1,0 +1,62 @@
+SAHI DAAM: SOURCES AND CREDITS
+
+HISTORIC MATERIAL
+Quotation: Muhammad Ali Jinnah, address to the first Constituent Assembly of Pakistan, 11 August 1947.
+  Checked against the National Assembly of Pakistan's copy: https://www.na.gov.pk/uploads/1470830141_324.pdf#page=6
+  The Urdu text beside it is our own translation.
+Portrait: Muhammad Ali Jinnah in 1945, photographer unknown.
+  https://commons.wikimedia.org/wiki/File:Jinnah1945c.jpg  Public domain.
+  Cropped, resized and toned in sunset colours. The face is unaltered. It was not taken at the speech.
+
+Speaking picture, shown while the voice message plays: an illustration supplied by the team, not a photograph.
+
+OFFICIAL PRICES
+Lahore vegetable and fruit retail lists of 23 December 2026, and the Deputy Commissioner notification of 3 August 2026.
+  https://lahore.punjab.gov.pk/market_rates
+  Copied by hand from the notice images and checked row by row. Not a partnership or an endorsement.
+
+STORAGE ADVICE
+FoodKeeper data, USDA Food Safety and Inspection Service, Cornell University and the Food Marketing Institute (2015 edition).
+  https://www.foodsafety.gov/keep-food-safe/foodkeeper-app
+
+SHOPS AND MAP
+OpenStreetMap contributors, Open Database Licence. https://www.openstreetmap.org/copyright
+
+PAGE BACKGROUNDS (Wikimedia Commons)
+Cropped, darkened and toned by us, and shared under the same licence as the original.
+  Home        Badshahi Mosque at sunset     Fassifarooq       CC BY-SA 4.0   https://commons.wikimedia.org/wiki/File:Badshahi_Mosque,_Lahore_VI.jpg
+  Shops       The road into Lahore          Fassifarooq       CC BY-SA 4.0   https://commons.wikimedia.org/wiki/File:Badshahi_Mosque,_Lahore_VII.jpg
+  Basket      Fort Food Street at night     Muhammad Ashar    CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Night_View_of_Lahore_Fort_Food_Street.JPG
+  Receipts    Badshahi Mosque main hall     Ahmad Tahir       CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Badshahi_mosque_Main_hall_view.JPG
+  Groceries   Spices in Bahawalpur          Zahra Syed        CC BY-SA 2.0   https://commons.wikimedia.org/wiki/File:Spices,_Pakistan_Bahawalpur.jpg
+  Vegetables  Vegetable shelves             calliope          CC BY 2.0      https://commons.wikimedia.org/wiki/File:Veggies.jpg
+  Fruit       Market stall in France        FrogsLegs71       CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Fruits_for_sale_in_a_market_in_France.jpg
+
+PRODUCE PHOTOS (Wikimedia Commons)
+Resized by us. The pictures on the Prices page were also cut out from their background and are shared under the same licence as the original.
+  Tomatoes         Softeis              CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+  Apple            Abhijit Tembhekar    CC BY 2.0      https://commons.wikimedia.org/wiki/File:Red_Apple.jpg
+  Onion            Colin                CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Red_Onion_on_White.JPG
+  Bananas          Augustus Binu        CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Bananas_white_background_DS.jpg
+  Single banana    Evan-Amos            CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Banana-Single.jpg
+  Decayed apple    Kulmalukko           CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Rotten_apple.jpg
+  Potatoes         Scott Bauer, USDA    Public domain  https://commons.wikimedia.org/wiki/File:Patates.jpg
+  Flour            Veganbaking.net      CC BY-SA 2.0   https://commons.wikimedia.org/wiki/File:All-Purpose_Flour_(4107895947).jpg
+  Glass of milk    Stefan Kühn          CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Milk_glass.jpg
+Licence texts:
+  https://creativecommons.org/licenses/by/2.0/       https://creativecommons.org/licenses/by-sa/2.0/
+  https://creativecommons.org/licenses/by-sa/3.0/      https://creativecommons.org/licenses/by-sa/4.0/
+The "Subah Tea" labels are drawings we made for the demonstration. The brand does not exist.
+
+RECOGNITION (all of it runs on the shopper's own device)
+  TinyCLIP ViT-8M/16        MIT          https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M
+  Tesseract.js and data     Apache 2.0   https://github.com/naptha/tesseract.js
+  zxing-wasm                MIT          https://github.com/Sec-ant/zxing-wasm
+  ONNX Runtime Web          MIT          https://onnxruntime.ai
+
+FONTS (SIL Open Font Licence 1.1)
+  Newsreader, Bricolage Grotesque, Manrope, Noto Naskh Arabic, Noto Nastaliq Urdu
+
+SOFTWARE
+  React, Vite, Motion, liquid-glass-react, zod (MIT); idb (ISC); Leaflet (BSD 2-Clause);
+  Anthropic SDK (Apache 2.0); GSAP (GSAP standard "no charge" licence, https://gsap.com/standard-license)

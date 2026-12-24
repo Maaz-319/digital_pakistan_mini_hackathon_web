@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.local
+.cache
+.taste-skill
+.impeccable
+test-results
+playwright-report
+*.tsbuildinfo
+.vercel
+
+# Large originals and private working notes stay on this computer
+assets-src
+MASTER_PROMPT.txt

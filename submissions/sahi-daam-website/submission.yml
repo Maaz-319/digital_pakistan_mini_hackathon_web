@@ -1,0 +1,17 @@
+# Do not write people's names, phone numbers or emails here.
+
+team_name: Sahi Daam
+problem: 7
+principle: Honesty in trade and protection of the common citizen
+live_url:
+
+features:
+  - Compare a shop's price with the dated Lahore list for the exact weight of your bag
+  - Price slip in Urdu and English to show the shopkeeper, with the date and source of the rate
+  - Photo check on the device that names five common fruits and vegetables and shows visible marks
+  - Shopping helper in Urdu, English and Roman Urdu that runs on the device without a web API
+  - Nearby shops from your live location, with directions in Google Maps
+  - Basket, monthly budget and receipts, with a clear warning when a price is above the list
+  - Report prepared for PERA, which the shopper checks and sends
+
+ai_tools: "Claude Code, for writing code, design, tests and text. Inside the app, a small image model (TinyCLIP) runs on the device for the photo check."
