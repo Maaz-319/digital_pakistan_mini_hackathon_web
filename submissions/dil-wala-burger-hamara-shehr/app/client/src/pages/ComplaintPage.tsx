@@ -265,7 +265,7 @@ function Place({ c }: { c: Detail }) {
         <h2 className="feature">{t('Location and handling')}</h2>
         <dl className="mt-2.5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[0.8125rem] [&_dt]:text-muted">
           <dt>{t('Area')}</dt><dd>{c.area ? f.name(c.area) : t('Outside the mapped areas')}</dd>
-          {city && <><dt>{t('City')}</dt><dd><Link to={`/cities/${city.key}`} className="link">{f.name(city)}</Link></dd></>}
+          {city && <><dt>{t('City')}</dt><dd><Link to={`/explore?city=${city.key}`} className="link">{f.name(city)}</Link></dd></>}
           <dt>{t('Coordinates')}</dt><dd dir="ltr" className="tnum rtl:text-end">{c.lat.toFixed(5)}, {c.lng.toFixed(5)}</dd>
           <dt>{t('Source')}</dt><dd>{c.locationSource === 'GPS' ? (c.accuracyM !== null ? t('GPS, accurate to about {n} m', { n: f.n(Math.round(c.accuracyM)) }) : t('GPS')) : c.locationSource === 'MANUAL' ? t('Set by hand on the map') : t('Demonstration location')}</dd>
           <dt>{t('Department')}</dt><dd>{t(c.department.name)}</dd>

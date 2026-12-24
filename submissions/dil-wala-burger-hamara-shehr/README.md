@@ -11,7 +11,7 @@ We wrote the principle into the rules of the system:
 - **Officers do not judge their own work.** Only a citizen can turn a repair into *Resolved*. After 7 days without an answer it is labelled *Unconfirmed*.
 - **Work has a deadline.** 24 hours to 30 days, depending on priority. Overdue work is public.
 - **Nobody can quietly erase history.** Every step is linked to the one before it, and each complaint page shows whether the record is unbroken.
-- **Citizens have duties too.** You cannot confirm your own report, and points come only after others confirm it.
+- **Citizens have duties too.** You cannot confirm your own report, and an administrator reviews reports flagged as false.
 
 ## The Problem
 
@@ -30,15 +30,17 @@ Hamara Shehr is a citizen-powered civic responsibility platform that allows peop
 
 ## Key Features
 
-- Report a problem with a photo, automatic GPS location and a tracking ID
-- Public map and list with search and filters
-- Neighbours confirm reports, and three confirmations start a deadline
-- Priority score with its reasons shown, and safety hazards first
-- Officers accept, assign, update and submit a repair with a photo
-- Citizens confirm or reject the repair, and disputes go to an administrator
-- Public statistics, department performance and Civic Health Scores
-- Reports saved offline and sent when the internet returns
-- English and Urdu with right-to-left layout
+These are the seven features of our proposal. All of them work in the demo.
+
+1. **Report with photo and pin.** Choose a category, add a photo, let GPS or a pin set the place, and get a tracking ID.
+2. **Area and urgency map.** Colours show where problems gather and how serious they are, with search and filters.
+3. **Neighbour verification.** Three neighbours confirm a report. Anyone who doubts it can flag it as false.
+4. **Priority and deadline.** Severity, impact, verification and age decide the order, and the reasons are shown. Late work is marked for everyone.
+5. **Officer dashboard.** The department accepts, assigns a team, posts updates and uploads a photo of the repair.
+6. **Citizen confirmation.** Only a citizen can mark a repair *Resolved*, or reject it with new evidence.
+7. **Urdu and English.** One button switches the language, with a right-to-left layout for Urdu.
+
+Three things support them: a **public history** that shows if anyone changed it, **offline reports** that are sent when the internet returns, and **live statistics** for each city and department.
 
 The site starts with 119 fictional reports in 12 cities, each marked *Demo record*, so there is something to explore at once. Everything you add joins the same live figures. No government department is connected, and phone numbers are not verified. The full list of limits is in [app/README.md](app/README.md#what-is-simulated-or-limited).
 
@@ -62,15 +64,15 @@ Every demo account uses the password `HamaraDemo2026`, and the sign-in page has 
 | --- | --- | --- |
 | Citizen who reports | Ayesha Nadeem | `citizen@demo.example` |
 | Citizens who confirm | Bilal Ahmed, Sana Aslam, Hamza Raza | `citizen2@demo.example`, `citizen3@demo.example`, `citizen4@demo.example` |
+| Officer, Lighting | Imtiaz Hussain | `officer.lighting@demo.example` |
 | Officer, Sanitation | Naveed Aslam | `officer@demo.example` |
-| Officer, Roads | Shazia Anwar | `officer.roads@demo.example` |
 | Administrator | Farhan Qureshi | `admin@demo.example` |
 
-1. Sign in as **Ayesha Nadeem**. Report a *Garbage and sanitation* problem with a photo and allow location access. You get a tracking ID, and the report appears on the Civic Grid.
+1. Sign in as **Ayesha Nadeem**. Report a broken streetlight under *Street lighting*, with a photo, and allow location access. You get a tracking ID, and the report appears on the Civic Grid.
 2. Sign in as **Bilal**, **Sana** and **Hamza** in turn and confirm the report. The priority rises and the deadline starts.
-3. Sign in as **Naveed Aslam**. Accept the report, assign a team, add an update and submit the repair with a photo.
+3. Sign in as **Imtiaz Hussain**. Accept the report, assign a team, add an update and submit the repair with a photo.
 4. Back as Ayesha, open the notification and choose **Yes, it is fixed**. The report becomes *Resolved*, and the dashboards and Civic Impact page update.
-5. Sign in as **Farhan Qureshi** to settle disputes and manage officers, departments and areas.
+5. Sign in as **Farhan Qureshi** to settle disputes and manage officers and areas.
 
 You can also create your own account with **Get Started**. Made-up emails such as `one@test.example` work, because no email is sent.
 

@@ -65,7 +65,7 @@ test('forged, unsigned and changed sessions are treated as signed out', async ()
 });
 
 test('every staff address refuses visitors, citizens and the wrong role', async () => {
-  for (const p of ['overview', 'system', 'users', 'departments', 'areas', 'audit', 'disputes', 'flags', 'duplicates', 'complaints']) {
+  for (const p of ['overview', 'system', 'users', 'departments', 'areas', 'area-requests', 'audit', 'disputes', 'flags', 'duplicates', 'complaints']) {
     assert.equal((await send(`/api/admin/${p}`)).status, 401, p);
     assert.equal((await send(`/api/admin/${p}`, citizen)).status, 403, p);
     assert.equal((await send(`/api/admin/${p}`, officer)).status, 403, p);
@@ -101,6 +101,17 @@ test('text that looks like SQL or HTML stays text', async () => {
   const read = await send(`/api/complaints/${made.ref}`);
   assert.match(read.headers.get('content-type')!, /application\/json/);
   assert.equal((await read.json()).title, title, 'returned as data. The page shows it as text');
+});
+
+test('the same officer form sent twice at once makes one account and no server error', async () => {
+  const body = { name: 'Test Officer', email: 'twice@test.example', password: 'abcdefg1', departmentId: 1 };
+  const codes = (await Promise.all([1, 2, 3].map(() => send('/api/admin/officers', admin, 'POST', body)))).map((r) => r.status).sort();
+  assert.deepEqual(codes, [201, 409, 409]);
+});
+
+test('a site with the published demo password answers only this computer', () => {
+  assert.equal(config.demoMode, true);
+  assert.equal(config.host, '127.0.0.1');
 });
 
 test('files that are not photos are refused and nothing is left behind', async () => {

@@ -11,7 +11,7 @@ import { AreaPicker, homeBody, type Home } from '../components/AreaPicker.tsx';
 const DEMO = [
   ['Ayesha Nadeem', 'Citizen', 'Reports problems', 'citizen@demo.example'], ['Bilal Ahmed', 'Citizen', 'Confirms reports', 'citizen2@demo.example'],
   ['Sana Aslam', 'Citizen', 'Confirms reports', 'citizen3@demo.example'], ['Hamza Raza', 'Citizen', 'Confirms reports', 'citizen4@demo.example'],
-  ['Naveed Aslam', 'Officer', 'Sanitation department', 'officer@demo.example'], ['Shazia Anwar', 'Officer', 'Roads department', 'officer.roads@demo.example'],
+  ['Naveed Aslam', 'Officer', 'Sanitation department', 'officer@demo.example'], ['Imtiaz Hussain', 'Officer', 'Lighting department', 'officer.lighting@demo.example'],
   ['Farhan Qureshi', 'Administrator', 'Reviews disputes', 'admin@demo.example'],
 ];
 /** Public demo password, also printed in the README. It protects nothing real. */

@@ -11,20 +11,18 @@ import Landing from './pages/Landing.tsx';
 
 /** Pages load on demand, and the likely next ones are fetched quietly while the browser is idle. */
 const load = {
-  Explore: () => import('./pages/Explore.tsx'), ComplaintPage: () => import('./pages/ComplaintPage.tsx'), Impact: () => import('./pages/Impact.tsx'), Cities: () => import('./pages/Cities.tsx'), CityPage: () => import('./pages/CityPage.tsx'),
+  Explore: () => import('./pages/Explore.tsx'), ComplaintPage: () => import('./pages/ComplaintPage.tsx'), Impact: () => import('./pages/Impact.tsx'),
   Report: () => import('./pages/Report.tsx'), Dashboard: () => import('./pages/citizen/Dashboard.tsx'), MyReports: () => import('./pages/citizen/MyReports.tsx'),
   OfficerHome: () => import('./pages/officer/OfficerHome.tsx'), OfficerQueue: () => import('./pages/officer/OfficerQueue.tsx'),
   AdminHome: () => import('./pages/admin/AdminHome.tsx'), AdminComplaints: () => import('./pages/admin/AdminComplaints.tsx'), AdminReview: () => import('./pages/admin/AdminReview.tsx'),
 };
 const LIKELY: Record<Role | 'VISITOR', (keyof typeof load)[]> = {
-  VISITOR: ['Explore', 'Cities', 'Impact'], CITIZEN: ['Dashboard', 'Explore', 'Report', 'MyReports', 'ComplaintPage'],
+  VISITOR: ['Explore', 'Impact'], CITIZEN: ['Dashboard', 'Explore', 'Report', 'MyReports', 'ComplaintPage'],
   OFFICER: ['OfficerHome', 'OfficerQueue', 'ComplaintPage', 'Explore'], ADMIN: ['AdminHome', 'AdminComplaints', 'AdminReview', 'ComplaintPage'],
 };
 const Explore = lazy(load.Explore);
 const ComplaintPage = lazy(load.ComplaintPage);
 const Impact = lazy(load.Impact);
-const Cities = lazy(load.Cities);
-const CityPage = lazy(load.CityPage);
 const Report = lazy(load.Report);
 const Dashboard = lazy(load.Dashboard);
 const MyReports = lazy(load.MyReports);
@@ -33,18 +31,13 @@ const OfficerQueue = lazy(load.OfficerQueue);
 const AdminHome = lazy(load.AdminHome);
 const AdminComplaints = lazy(load.AdminComplaints);
 const AdminReview = lazy(load.AdminReview);
-const Awareness = lazy(() => import('./pages/Awareness.tsx'));
 const Auth = lazy(() => import('./pages/Auth.tsx'));
 const Tutorial = lazy(() => import('./pages/Tutorial.tsx'));
 const Settings = lazy(() => import('./pages/Settings.tsx'));
-const Contributions = lazy(() => import('./pages/citizen/Contributions.tsx'));
 const Notifications = lazy(() => import('./pages/Notifications.tsx'));
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers.tsx'));
-const AdminDepartments = lazy(() => import('./pages/admin/AdminDepartments.tsx'));
-const AdminCategories = lazy(() => import('./pages/admin/AdminDepartments.tsx').then((m) => ({ default: m.AdminCategories })));
 const AdminAreas = lazy(() => import('./pages/admin/AdminAreas.tsx'));
 const AdminAudit = lazy(() => import('./pages/admin/AdminAudit.tsx'));
-const AdminSystem = lazy(() => import('./pages/admin/AdminSystem.tsx'));
 const NotFound = lazy(() => import('./pages/NotFound.tsx'));
 
 const Waiting = () => <div className="container-page py-28"><LoadingRows rows={5} /></div>;
@@ -142,11 +135,7 @@ export function App() {
         <Route element={<SharedLayout />}>
           <Route path="explore" element={<Explore />} />
           <Route path="complaints/:ref" element={<ComplaintPage />} />
-          <Route path="cities" element={<Cities />} />
-          <Route path="cities/:slug" element={<CityPage />} />
           <Route path="impact" element={<Impact />} />
-          <Route path="awareness" element={<Awareness />} />
-          <Route path="awareness/:slug" element={<Awareness />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route element={<Private />}>
@@ -158,7 +147,6 @@ export function App() {
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="report" element={<Report />} />
           <Route path="my-reports" element={<MyReports />} />
-          <Route path="contributions" element={<Contributions />} />
         </Route>
         <Route path="officer" element={<Private role="OFFICER" />}>
           <Route index element={<OfficerHome />} />
@@ -173,11 +161,8 @@ export function App() {
           <Route path="complaints" element={<AdminComplaints />} />
           <Route path="users" element={<AdminUsers />} />
           <Route path="officers" element={<AdminUsers officers />} />
-          <Route path="departments" element={<AdminDepartments />} />
-          <Route path="categories" element={<AdminCategories />} />
           <Route path="areas" element={<AdminAreas />} />
           <Route path="audit" element={<AdminAudit />} />
-          <Route path="system" element={<AdminSystem />} />
         </Route>
       </Routes>
     </>

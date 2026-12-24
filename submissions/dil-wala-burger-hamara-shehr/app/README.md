@@ -69,7 +69,7 @@ Use a normal window for the citizen and a private window for the others. The sig
 5. **Do the work.** Sign in as the officer. Open the report, then **Accept**, **Assign team** and **Add update**.
 6. **Submit the repair.** Choose **Submit repair**. It is refused without a photo. With one, the report becomes *Awaiting confirmation*. The officer has no button to close it.
 7. **Confirm.** Go back to the first citizen. A notification asks them to check the repair. **Yes, it is fixed** closes it as *Resolved*.
-8. **See the effect.** The dashboards, contribution points, city page and Civic Impact page all update.
+8. **See the effect.** The dashboards, the map and the Civic Impact page all update.
 9. **Explore the heatmap.** On the Civic Grid, switch between **Density**, **Reports**, **Combined** and **List**, filter by category or period, and select any warm area to see its totals, average repair time and Civic Health Score. Turn on **Weigh by urgency** to let serious reports count for more.
 
 Also worth trying:
@@ -88,7 +88,7 @@ Our principle is **discipline, duty and public service**. We wrote it into the r
 | Officers do not judge their own work | Only a citizen can turn a repair into *Resolved*. After 7 days without an answer it is labelled *Unconfirmed*, and never counted as confirmed |
 | Work has a deadline | Critical 24 hours, High 3 days, Normal 7 days, Low 30 days. Overdue work is public |
 | Nobody can quietly erase history | Each step stores a fingerprint of the step before it. The database refuses edits and deletions, and every complaint page shows whether its chain is unbroken |
-| Citizens report honestly | You cannot confirm your own report, and points come only after other people confirm it |
+| Citizens report honestly | You cannot confirm your own report, and an administrator reviews reports flagged as false |
 
 ## Features
 
@@ -100,15 +100,14 @@ All of these work in this version.
 - Offline saving with automatic sending later, without creating duplicates
 - If the address was not ready when a report was sent, the server looks it up afterwards
 - Warning when a similar report exists within 30 metres
-- Dashboard, report history, notifications, contribution points and account settings
-- English and Urdu, including seven guides in the Awareness Centre
+- Dashboard, report history, notifications and account settings
+- English and Urdu, with a right-to-left layout
 
 **Everyone, without an account**
 - Civic Grid: a density map with contour lines, grouped pins, both together, or a sortable list. Filter by city, area, category, status, priority and period. Reports can be weighed by urgency, neighbourhood circles can be outlined, and selecting an area shows its own figures
 - A short tutorial for each role. It opens after the first sign-in, can be skipped, and stays in the menu
-- A page for each of 12 cities, with its own map, trends, neighbourhoods, health score and landmark photos
 - Full public history of every complaint
-- Civic Impact: daily, weekly or monthly trends, categories, priorities, repair times against deadlines, departments, verification and Civic Health Scores. Every chart also opens as a table
+- Civic Impact, for all of Pakistan or one city: daily, weekly or monthly trends, categories, priorities, repair times against deadlines, departments, verification and Civic Health Scores. Every chart also opens as a table
 
 **Officers**
 - Queue for their own department, sorted by priority, with safety hazards first
@@ -116,9 +115,9 @@ All of these work in this version.
 
 **Administrators**
 - Decide disputed repairs, false-report flags and possible duplicates
-- Manage users, officers, departments, field teams, categories and areas. Suspending an account, retiring a team or hiding a category asks for confirmation first
+- Manage users, officers and areas. Suspending an account asks for confirmation first
 - Answer citizens whose area is not listed: add it in one step, point them to a listed area, or decline with a reason. The citizen gets a notification, and earlier reports inside a new area join it
-- Search the audit log and see the rules and settings in use. The System page is read-only
+- Search the audit log
 
 ## Test it
 
@@ -145,7 +144,7 @@ To check the interface by hand, follow the [walkthrough](#five-minute-walkthroug
 - **Priority.** Seriousness and the number of people affected are chosen by the reporter. Hazards are found by category options and keywords, so some will be missed.
 - **GPS needs a secure page.** Browsers allow it on `localhost` or HTTPS only. Opening the site from a phone through `http://192.168…` will not give a location.
 - **Offline.** An open page can save a report without internet. The site itself does not load without internet.
-- **Public administrator password.** The password above is published, so anyone can sign in as the administrator. It works only while `DEMO_MODE` is on. Set `DEMO_MODE=false`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` before real people use the site.
+- **Public administrator password.** The password above is published, so anyone who can open the site can sign in as the administrator. For that reason a demo site can be opened only on the computer it runs on, unless you set `LISTEN_HOST`. The account works only while `DEMO_MODE` is on. Set `DEMO_MODE=false`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` before real people use the site.
 - **Photo privacy.** Location data hidden inside photos is removed in the browser. The server does not remove it again if someone bypasses the website.
 - **Notifications** appear inside the app only. There is no SMS, email or push.
 - **Staff pages** are in English only. Text written by users is not translated.
@@ -173,7 +172,7 @@ app/
 
 **Civic Health Score** starts at 100 and loses up to 30 points for unresolved complaints per 1,000 residents, 25 for average seriousness, and 15 each for residents affected, unresolved share and age of open complaints. Areas with fewer than 10 active users show *Insufficient Data*.
 
-**Security.** Passwords are hashed with bcrypt. Sessions use HTTP-only cookies. Every role check happens on the server, and officers can only act on their own department's complaints. Uploads are checked by their real file content and limited to 3 images of 5 MB. Sign-in and submissions are rate-limited.
+**Security.** Passwords are hashed with bcrypt. Sessions use HTTP-only cookies. Every role check happens on the server, and officers can only act on their own department's complaints. Uploads are checked by their real file content and limited to 3 images of 5 MB. Sign-in and submissions are rate-limited. A demo site answers only the computer it runs on.
 
 ### Settings
 
@@ -182,6 +181,7 @@ No settings are needed to run it locally. To change something, copy `.env.exampl
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PORT` | `4000` | Server port |
+| `LISTEN_HOST` | this computer only | `0.0.0.0` lets other devices and hosting providers reach the site. With `DEMO_MODE=false` that is the default |
 | `JWT_SECRET` | created on first start | Signs sessions. At least 32 characters |
 | `COOKIE_SECURE` | `false` | Set to `true` behind HTTPS |
 | `TRUST_PROXY` | `0` | Number of reverse proxies in front of the app |
@@ -193,7 +193,7 @@ No settings are needed to run it locally. To change something, copy `.env.exampl
 
 ### Putting it online
 
-It needs a host that runs Node.js and keeps files on disk, because the database and photos are stored there. Static hosting alone will not work. Run `npm install`, `npm run build` and `npm start`, and set `COOKIE_SECURE=true`, `TRUST_PROXY=1` and your own `JWT_SECRET`.
+It needs a host that runs Node.js and keeps files on disk, because the database and photos are stored there. Static hosting alone will not work. Run `npm install`, `npm run build` and `npm start`, and set `LISTEN_HOST=0.0.0.0`, `COOKIE_SECURE=true`, `TRUST_PROXY=1` and your own `JWT_SECRET`.
 
 ## Colours
 

@@ -1,6 +1,5 @@
-import { ArrowUpRight, ChevronRight, Flame, Layers, List, LocateFixed, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ChevronRight, Flame, Layers, List, LocateFixed, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 import { cityByKey } from '../../../shared/cities.ts';
 import { BAND_LABEL, CLOSED, GROUP_LABEL, PRIORITY_LABEL, RESOLVED, distanceM, type Priority, type StatusGroup } from '../../../shared/rules.ts';
 import { CategoryIcon } from '../components/CategoryIcon.tsx';
@@ -190,7 +189,6 @@ export default function Explore() {
           </li>
         ))}
       </ul>
-      {place && <Link to={`/cities/${place.key}`} className="link mt-3 inline-flex items-center gap-1 text-sm">{t('Open the {city} page', { city: f.name(place) })}<ArrowUpRight size={15} className="rtl:-scale-x-100" aria-hidden /></Link>}
     </section>
   );
 

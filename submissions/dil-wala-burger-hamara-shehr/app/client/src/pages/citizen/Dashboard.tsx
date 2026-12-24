@@ -18,7 +18,7 @@ import { useSession } from '../../lib/session.tsx';
 const CivicMap = lazy(() => import('../../components/CivicMap.tsx'));
 
 type Counts = Record<StatusGroup | 'all', number>;
-interface Data { counts: Counts; points: number; area: AreaHealth | null; awaitingYou: Complaint[]; needsConfirmation: Complaint[]; activity: { id: number; type: string; note: string; createdAt: number; ref: string; title: string }[] }
+interface Data { counts: Counts; area: AreaHealth | null; awaitingYou: Complaint[]; needsConfirmation: Complaint[]; activity: { id: number; type: string; note: string; createdAt: number; ref: string; title: string }[] }
 const ACTIVITY: Record<string, string> = {
   SUBMITTED: 'Submitted', CONFIRMED_BY_CITIZEN: 'A neighbour confirmed it', COMMUNITY_VERIFIED: 'Community verified', ACCEPTED: 'Accepted by the department', ASSIGNED: 'Assigned to a field team', WORK_STARTED: 'Work started', PROGRESS_NOTE: 'Progress update',
   RESOLUTION_SUBMITTED: 'Repair submitted with photo', FIX_CONFIRMED: 'Repair confirmed', FIX_REJECTED: 'Repair disputed', REOPENED: 'Complaint reopened', REJECTED: 'Rejected', WINDOW_EXPIRED: 'Closed as unconfirmed', DEADLINE_CHANGED: 'Deadline changed', SAFETY_ESCALATION: 'Sent to the department as a safety hazard',
@@ -106,7 +106,7 @@ export default function Dashboard() {
                 <ol className="flex flex-1 flex-col divide-y divide-line border-t border-line">{d.activity.slice(0, 5).map((e) => <li key={e.id} className="flex-1"><Link to={`/complaints/${e.ref}`} className="grid h-full grid-cols-[1fr_auto] content-center gap-x-4 px-4 py-2.5 text-[0.8125rem] transition-colors hover:bg-hover sm:px-5"><span className="font-semibold">{t(ACTIVITY[e.type] ?? 'Update')}</span><span className="text-muted">{f.ago(e.createdAt)}</span><span dir="auto" className="col-span-2 truncate text-fg/75">{e.title}</span></Link></li>)}</ol>
               ) : <p className="px-4 pb-4 text-sm text-muted sm:px-5">{t('Nothing yet')}</p>}
             </Tile>
-            <Tile at="12 12 7" rows={2} pad={false} className="isolate min-h-[22rem] overflow-hidden" label={t('Preview of the Civic Grid')}>
+            <Tile at="12 12 7" pad={false} className="isolate min-h-[22rem] overflow-hidden" label={t('Preview of the Civic Grid')}>
               <div className="flex items-center justify-between gap-4 border-b border-line py-2.5 ps-4 pe-2.5 sm:ps-5"><h2 className="feature">{spot ? f.name(spot) : f.name(city!)}</h2><LinkButton to={city ? `/explore?city=${city.key}` : '/explore'} size="sm">{t('Open map')}</LinkButton></div>
               <div className="relative flex-1">
                 <WhenVisible className="absolute inset-0" fallback={<Skeleton className="size-full" />}><Suspense fallback={<Skeleton className="size-full" />}>
@@ -117,10 +117,6 @@ export default function Dashboard() {
             {d.area ? <HealthPanel at="12 12 5" place={{ ...d.area, name: f.name(d.area) }} /> : (
               <Tile at="12 12 5" className="justify-between gap-5"><div><h2 className="feature">{t('Civic Health Score')}</h2><p className="mt-1 text-sm text-muted">{own ? (own.status === 'OPEN' ? t('{area} is not on the list yet. The administrator has your request, and a score can follow once it is added.', { area: own.name }) : t('{area} was not added to the list, so it has no score.', { area: own.name })) : t('You have not chosen a home area yet. Choose one to follow its score here.')}</p></div><div className="flex flex-wrap gap-2.5"><LinkButton to="/settings">{own ? t('Change home area') : t('Choose home area')}</LinkButton><LinkButton to="/impact" variant="secondary">{t('Compare scores')}</LinkButton></div></Tile>
             )}
-            <Tile at="12 12 5" tone="corn" to="/contributions" className="flex-row! items-center justify-between gap-5">
-              <span className="min-w-0"><span className="block font-semibold">{t('Contribution points')}</span><span className="mt-0.5 block text-[0.8125rem] text-muted">{t('Earned when neighbours or the department agree with you.')}</span></span>
-              <span className="figure-lg"><Counter value={d.points} /></span>
-            </Tile>
             <Tile at="12" pad={false} className="overflow-hidden" label={t('Can you confirm these?')}>
               <div className="px-4 py-3.5 sm:px-5"><h2 className="feature">{t('Can you confirm these?')}</h2><p className="mt-0.5 text-[0.8125rem] text-muted">{t('Reports by other citizens that need a second pair of eyes.')}</p></div>
               {d.needsConfirmation.length ? <ul className="border-t border-line">{d.needsConfirmation.map((c) => <ReportRow key={c.ref} c={c} />)}</ul> : <Empty icon={CheckCheck} title={t('Nothing needs you right now')} />}

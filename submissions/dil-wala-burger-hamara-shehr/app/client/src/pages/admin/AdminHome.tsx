@@ -8,23 +8,18 @@ import { Async, Bento, BentoLoading, DemoNote, LinkButton, PageHead, StatTile, T
 import { qs, useApi, type Analytics } from '../../lib/api.ts';
 import { useFormat } from '../../lib/i18n.tsx';
 import { periodRange } from '../../lib/place.ts';
-import { useSession } from '../../lib/session.tsx';
 import { AuditList, type AuditRow } from './AdminAudit.tsx';
 
 interface Data { users: number; officers: number; disputes: number; flags: number; duplicates: number; areaRequests: number; recent: AuditRow[] }
 
 export default function AdminHome() {
   const f = useFormat();
-  const { meta } = useSession();
   const { get, patch } = useFilters();
   const { from, to } = periodRange(get);
   const o = useApi<Data>('/admin/overview', 60_000);
   const q = useApi<Analytics>(`/analytics${qs({ city: get('city'), areaId: get('areaId'), from, to })}`, 60_000);
   const keep = qs({ city: get('city'), areaId: get('areaId'), period: get('period'), from: get('from'), to: get('to') }).slice(1);
   const list = (extra = '') => `/admin/complaints?${[keep, extra].filter(Boolean).join('&')}`;
-  const manage = [
-    ['Departments', 'departments', meta?.departments.length], ['Categories', 'categories', meta?.categories.length], ['Cities and areas', 'areas', meta?.areas.length], ['Audit log', 'audit', null], ['System', 'system', null],
-  ] as const;
   return (
     <>
       <PageHead title="Administration" action={<LinkButton to="/impact" variant="secondary">Open analytics</LinkButton>}>Decisions that need you, and what has happened across the platform.</PageHead>
@@ -66,13 +61,9 @@ export default function AdminHome() {
               <HealthFigure at="12 12 5" title="Civic Health by city" sub="Current scores. They do not change with the period." items={cityRows(a.cities, f.name, (c) => `${c.unresolved} open of ${c.total}`)} />
               <PriorityFigure at="12 12 4" levels={a.priorities} />
               <DepartmentTable at="12 12 8" departments={a.departments} />
-              <Tile at="12 12 8" pad={false} className="overflow-hidden">
+              <Tile at="12" pad={false} className="overflow-hidden">
                 <div className="px-4 pt-4 sm:px-5"><TileHead title="Latest activity" sub="Across the whole platform" action={<Link to="/admin/audit" className="link inline-flex items-center gap-1 text-sm">Audit log<ArrowRight size={15} aria-hidden /></Link>} /></div>
                 <AuditList items={o.data?.recent ?? []} />
-              </Tile>
-              <Tile at="12 12 4" tone="deep" pad={false} className="overflow-hidden">
-                <h2 className="feature px-4 py-3.5 sm:px-5">Set up the platform</h2>
-                <ul className="flex flex-1 flex-col">{manage.map(([l, to, n]) => <li key={to} className="flex-1 border-t border-line"><Link to={`/admin/${to}`} className="flex h-full min-h-11 items-center justify-between gap-4 px-4 text-sm font-semibold transition-colors hover:bg-hover sm:px-5">{l}{n ? <span className="tabular">{n}</span> : <ArrowRight size={15} aria-hidden />}</Link></li>)}</ul>
               </Tile>
             </Bento>
             <DemoNote demo={a.demoRecords} total={a.totals.total} />

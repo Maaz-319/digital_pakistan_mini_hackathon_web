@@ -1,6 +1,6 @@
 import {
-  Award, BarChart3, Bell, BookOpen, Building2, ClipboardList, Copy, FileText, Flag, GraduationCap, HardHat, Home, Landmark, LayoutDashboard, LogOut, Map as MapIcon, MapPinned, Menu, PanelLeft,
-  PanelLeftClose, PanelTopClose, Plus, Scale, ScrollText, Settings, Shapes, SlidersHorizontal, Users, X,
+  BarChart3, Bell, ClipboardList, Copy, FileText, Flag, GraduationCap, HardHat, Home, LayoutDashboard, LogOut, Map as MapIcon, MapPinned, Menu, PanelLeft,
+  PanelLeftClose, PanelTopClose, Plus, Scale, ScrollText, Settings, Users, X,
 } from 'lucide-react';
 import { Fragment, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
@@ -19,10 +19,7 @@ const NAV: Record<Role, Item[]> = {
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, main: true },
     { to: '/explore', label: 'Civic Grid', icon: MapIcon, main: true },
     { to: '/my-reports', label: 'My reports', icon: FileText, main: true },
-    { to: '/contributions', label: 'Contributions', icon: Award },
-    { to: '/cities', label: 'Cities', icon: Landmark, group: 'Your city' },
     { to: '/impact', label: 'Civic Impact', icon: BarChart3 },
-    { to: '/awareness', label: 'Awareness Centre', icon: BookOpen },
     { to: '/tutorial', label: 'Tutorial', icon: GraduationCap, group: 'Account' },
     { to: '/settings', label: 'Settings', icon: Settings },
   ],
@@ -31,7 +28,6 @@ const NAV: Record<Role, Item[]> = {
     { to: '/officer/complaints', label: 'Complaints', icon: ClipboardList, main: true },
     { to: '/explore', label: 'Civic Grid', icon: MapIcon, main: true },
     { to: '/impact', label: 'Performance', icon: BarChart3, main: true },
-    { to: '/cities', label: 'Cities', icon: Landmark },
     { to: '/tutorial', label: 'Tutorial', icon: GraduationCap, group: 'Account' },
     { to: '/settings', label: 'Settings', icon: Settings },
   ],
@@ -43,14 +39,10 @@ const NAV: Record<Role, Item[]> = {
     { to: '/admin/duplicates', label: 'Duplicates', icon: Copy },
     { to: '/explore', label: 'Civic Grid', icon: MapIcon, main: true, group: 'City' },
     { to: '/impact', label: 'Analytics', icon: BarChart3 },
-    { to: '/cities', label: 'Cities', icon: Landmark },
     { to: '/admin/users', label: 'Users', icon: Users, group: 'Manage' },
     { to: '/admin/officers', label: 'Officers', icon: HardHat },
-    { to: '/admin/departments', label: 'Departments', icon: Building2 },
-    { to: '/admin/categories', label: 'Categories', icon: Shapes },
     { to: '/admin/areas', label: 'Areas', icon: MapPinned },
     { to: '/admin/audit', label: 'Audit log', icon: ScrollText },
-    { to: '/admin/system', label: 'System', icon: SlidersHorizontal },
     { to: '/tutorial', label: 'Tutorial', icon: GraduationCap },
   ],
 };

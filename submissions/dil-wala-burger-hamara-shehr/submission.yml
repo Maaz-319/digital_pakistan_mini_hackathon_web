@@ -7,13 +7,13 @@ live_url:                       # your website link, if you have one. If not, le
 
 # Only list features that work. Aim for 4 to 7.
 features:
-  - Report a problem with a photo, automatic GPS location and a tracking ID
-  - Public map and list with search and filters
-  - Neighbours confirm reports, and three confirmations start a deadline
-  - Officers must upload a repair photo, and only a citizen can mark it Resolved
-  - Tamper-evident public history for every complaint
-  - Reports saved offline and sent when the internet returns
-  - English and Urdu with right-to-left layout
+  - Report with photo and pin, and get a tracking ID
+  - Area and urgency map with search and filters
+  - Neighbour verification, where three confirmations verify a report
+  - Priority and deadline, with the reasons for the score shown
+  - Officer dashboard to update the status and upload a repair photo
+  - Citizen confirmation, or rejection with new evidence
+  - Urdu and English, with right-to-left layout
 
 # Tools you used and what for, or "none"
 ai_tools: Claude Code, for planning, writing and testing the code

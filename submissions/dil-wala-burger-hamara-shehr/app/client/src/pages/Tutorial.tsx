@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Building2, Camera, Check, Copy, Flag, Hammer, HardHat, Hourglass, Languages, Link2, MapPin, MapPinned, Scale, ScanEye, ScrollText, SunMoon, ThumbsDown, ThumbsUp, UserRound, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Camera, Check, Copy, Flag, Hammer, HardHat, Hourglass, Languages, Link2, MapPin, MapPinned, Scale, ScanEye, ScrollText, SunMoon, ThumbsDown, ThumbsUp, UserRound, Users } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { HEAT_LEGEND } from '../components/heat.ts';
@@ -38,7 +38,7 @@ function Shown({ what }: { what: Preview }) {
     case 'priority': return <ul className="grid justify-items-start gap-3">{([['CRITICAL', 91], ['HIGH', 66], ['NORMAL', 43], ['LOW', 18]] as const).map(([l, n]) => <li key={l}><PriorityBadge level={l} score={n} /></li>)}</ul>;
     case 'flow': return blocks([['wait', Hourglass, 'Waiting for review'], ['active', Hammer, 'Being worked on'], ['wait', ScanEye, 'Citizens checking'], ['good', Check, 'Closed']]);
     case 'review': return list([[Scale, 'Disputed repairs'], [Flag, 'False-report flags'], [Copy, 'Possible duplicates']]);
-    case 'people': return list([[Users, 'Users'], [HardHat, 'Officers'], [Building2, 'Departments'], [MapPinned, 'Areas']]);
+    case 'people': return list([[Users, 'Users'], [HardHat, 'Officers'], [MapPinned, 'Areas']]);
     case 'record': return list([[ScrollText, 'Audit log'], [Link2, 'Linked, unbroken entries']]);
   }
 }

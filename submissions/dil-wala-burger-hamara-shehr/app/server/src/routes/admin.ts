@@ -108,7 +108,8 @@ admin.post('/officers', async (req, res) => {
   if (get('SELECT 1 FROM users WHERE email = ?', b.email)) throw conflict('An account with this email already exists.');
   const now = Date.now();
   const hash = await bcrypt.hash(b.password, 10);
-  insert('users', { name: b.name, email: b.email, password_hash: hash, role: 'OFFICER', department_id: b.departmentId, created_at: now, last_active_at: now });
+  // The same form sent twice can pass the check above together, because hashing takes a moment.
+  try { insert('users', { name: b.name, email: b.email, password_hash: hash, role: 'OFFICER', department_id: b.departmentId, created_at: now, last_active_at: now }); } catch (e) { unique(e, 'An account with this email already exists.'); }
   log(req.user!.id, 'OFFICER_CREATED', `${b.name} (${b.email})`);
   res.status(201).json({ ok: true });
 });

@@ -28,6 +28,8 @@ function secret(): string {
 
 export const config = {
   port: Number(env.PORT || 4000),
+  /** The demo administrator's password is published, so a demo site answers only this computer unless LISTEN_HOST says otherwise. */
+  host: env.LISTEN_HOST || (env.DEMO_MODE !== 'false' ? '127.0.0.1' : undefined),
   isProd: env.NODE_ENV === 'production',
   secureCookie: env.COOKIE_SECURE === 'true',
   trustProxy: Number(env.TRUST_PROXY || 0),

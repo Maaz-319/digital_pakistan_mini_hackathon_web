@@ -12,7 +12,6 @@ import { Pick } from '../components/ListFilters.tsx';
 import { CityBars } from '../components/CityBars.tsx';
 import { ResolvedCard } from '../components/ResolvedCard.tsx';
 import { BandLabel, Bento, Counter, DemoNote, LinkButton, Reveal, Segmented, Skeleton, StatusCell, Tile, WhenVisible, cx } from '../components/ui.tsx';
-import { ARTICLES } from '../content/awareness.ts';
 import { STORIES } from '../content/photos.ts';
 import { useApi, type Analytics, type Complaint, type MapItem, type Paged } from '../lib/api.ts';
 import { useFormat, useI18n } from '../lib/i18n.tsx';
@@ -127,7 +126,7 @@ export default function Landing() {
         <Bento>
           <Tile at="12 12 5" tone="pine" as="div" className="justify-between gap-8 sm:p-7!">
             <h2 id="duty-h" className="headline">{t('Discipline is built into the rules')}</h2>
-            <div className="grid gap-3"><p>{t('We chose the Quaid’s principle of discipline, duty and public service. So we asked what a complaint system would look like if nobody could quietly skip their duty.')}</p><p className="text-sm text-muted">{t('Citizens have duties too: you cannot confirm your own report, and points come only after others verify it.')}</p></div>
+            <div className="grid gap-3"><p>{t('We chose the Quaid’s principle of discipline, duty and public service. So we asked what a complaint system would look like if nobody could quietly skip their duty.')}</p><p className="text-sm text-muted">{t('Citizens have duties too: you cannot confirm your own report, and false reports are reviewed by an administrator.')}</p></div>
           </Tile>
           <Tile at="12 12 7" pad={false} as="div" className="overflow-hidden">
             <ul className="grid flex-1 gap-px bg-line">
@@ -214,7 +213,7 @@ export default function Landing() {
             <div>
               {cityStats && <dl className="grid grid-cols-3 gap-3 border-t border-line pt-4 [&_dt]:mt-1 [&_dt]:text-xs [&_dt]:text-muted"><div><dd className="figure">{cityStats.total}</dd><dt>{t('Reports')}</dt></div><div><dd className="figure">{cityStats.resolved}</dd><dt>{t('Resolved')}</dt></div><div><dd className="figure">{cityStats.health.state === 'OK' ? cityStats.health.score : '—'}</dd><dt>{cityStats.health.state === 'OK' ? t('Civic Health') : t('Insufficient Data')}</dt></div></dl>}
               {cityStats?.health.state === 'OK' && <p className="mt-3"><BandLabel band={cityStats.health.band} /></p>}
-              <Go to={`/cities/${show}`} className="mt-5">{t('Open city page')}</Go>
+              <Go to={`/explore?city=${show}`} className="mt-5">{t('Open map')}</Go>
             </div>
           </Tile>
         </Bento>
@@ -243,7 +242,7 @@ export default function Landing() {
         <Bento>
           <Tile at="12 12 4" tone="corn" className="justify-between gap-7">
             <div className="flex items-end gap-1.5" aria-hidden>{[1, 2, 3].map((n) => <Reveal key={n} delay={n * 130} className="flex-1"><span className={cx('flex items-end justify-between rounded-[14px] p-2.5 text-base leading-none font-bold', n === 3 ? 'bg-good text-inkblack' : 'on-pine bg-pine')} style={{ height: `${n * 1.6 + 1.6}rem` }}>{n}{n === 3 && <BadgeCheck size={18} />}</span></Reveal>)}</div>
-            <div><h2 className="headline">{t('Three neighbours, not one loud voice')}</h2><p className="mt-2 text-sm text-muted">{t('You cannot confirm your own report. Three other people have to agree before it counts as verified, and points come only after that.')}</p></div>
+            <div><h2 className="headline">{t('Three neighbours, not one loud voice')}</h2><p className="mt-2 text-sm text-muted">{t('You cannot confirm your own report. Three other people have to agree before it counts as verified.')}</p></div>
           </Tile>
           <Tile at="12 12 8" className="gap-5">
             <h2 className="headline">{t('One number for how a neighbourhood is doing')}</h2>
@@ -274,22 +273,7 @@ export default function Landing() {
         </section>
       )}
 
-      {/* 13. Awareness */}
-      <section className={section} aria-labelledby="learn-h">
-        <Bento>
-          <Tile at="12 12 4" tone="deep" as="div" className="justify-between gap-8">
-            <div><h2 id="learn-h" className="headline">{t('Awareness Centre')}</h2><p className="amaranth-regular-italic mt-3 text-lg leading-snug">{t('One complaint is easy to ignore. The same complaint, confirmed by neighbours and tracked in public, is not.')}</p></div>
-            <Go to="/awareness">{t('Read all seven guides')}</Go>
-          </Tile>
-          <Tile at="12 12 8" pad={false} as="div" className="overflow-hidden">
-            <ul className="grid flex-1 gap-px bg-line sm:grid-cols-2">{ARTICLES.slice(0, 6).map((a) => (
-              <li key={a.slug} className="bg-surface"><Link to={`/awareness/${a.slug}`} className="flex h-full items-start gap-3.5 p-4 transition-colors hover:bg-hover sm:px-5"><CategoryIcon k={a.icon} size={20} className="mt-0.5 shrink-0" /><span className="min-w-0 flex-1"><span className="block text-[0.9375rem] leading-snug font-semibold">{a[lang].title}</span><span className="mt-0.5 block text-[0.8125rem] text-muted">{a[lang].summary}</span></span></Link></li>
-            ))}</ul>
-          </Tile>
-        </Bento>
-      </section>
-
-      {/* 14. Final call */}
+      {/* 13. Final call */}
       <section className={section} aria-labelledby="join-h">
         <Bento>
           <Tile at="12 6 7" pad={false} as="div" className="min-h-56 overflow-hidden sm:min-h-72"><CityPhoto id="islamabad-faisal" sizes="(min-width: 1024px) 55vw, 100vw" className="absolute! inset-0" /></Tile>

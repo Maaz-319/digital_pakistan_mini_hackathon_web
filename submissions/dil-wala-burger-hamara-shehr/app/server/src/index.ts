@@ -1,11 +1,25 @@
 import './start.ts';
 import { existsSync } from 'node:fs';
+import { connect } from 'node:net';
 import { resolve } from 'node:path';
 import { createApp } from './app.ts';
 import { ROOT, config } from './config.ts';
 import { get } from './db.ts';
 import { ensureAdmin, seed, seedClean, seedReference, topUpCities } from './seed.ts';
 import { sweepUnconfirmed } from './services/complaints.ts';
+
+const portInUse = () => {
+  console.error(`Port ${config.port} is already in use. Stop the other program first (Ctrl+C in its window), or set PORT to another number.`);
+  process.exit(1);
+};
+/** Windows lets two programs share a port when they listen on different addresses, and the browser could then open the older one. */
+const answers = (host: string) =>
+  new Promise<boolean>((done) => {
+    const s = connect({ port: config.port, host, timeout: 400 });
+    const end = (used: boolean) => { s.destroy(); done(used); };
+    s.once('connect', () => end(true)).once('error', () => end(false)).once('timeout', () => end(false));
+  });
+if ((await Promise.all(['127.0.0.1', '::1'].map(answers))).includes(true)) portInUse();
 
 if (!get('SELECT 1 FROM departments')) {
   if (config.sampleData) {
@@ -32,11 +46,12 @@ ensureAdmin();
 sweepUnconfirmed();
 setInterval(sweepUnconfirmed, 10 * 60_000).unref();
 
-const server = createApp().listen(config.port, () => {
+const server = createApp().listen({ port: config.port, host: config.host }, () => {
   const built = existsSync(resolve(ROOT, 'dist/index.html'));
   console.log(`Hamara Shehr ${built ? '' : 'API '}is running at http://localhost:${config.port}`);
 });
 server.on('error', (e: NodeJS.ErrnoException) => {
-  console.error(e.code === 'EADDRINUSE' ? `Port ${config.port} is already in use. Set PORT to another number.` : e);
+  if (e.code === 'EADDRINUSE') portInUse();
+  console.error(e);
   process.exit(1);
 });

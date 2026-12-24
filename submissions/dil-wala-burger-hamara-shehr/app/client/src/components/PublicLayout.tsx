@@ -11,10 +11,8 @@ import { LinkButton, cx, useLeaveGhost } from './ui.tsx';
 
 const LINKS = [
   { to: '/explore', label: 'Civic Grid' },
-  { to: '/cities', label: 'Cities' },
   { to: '/#how-it-works', label: 'How It Works' },
   { to: '/impact', label: 'Civic Impact' },
-  { to: '/awareness', label: 'Awareness Centre' },
 ];
 
 function MobileMenu({ children, className }: { children: ReactNode; className: string }) {
@@ -92,9 +90,9 @@ function Footer() {
           </div>
           <p className="max-w-xs text-xs text-muted">{t('This is a prototype, so there is no public help desk yet.')}</p>
         </div>
-        {col('Platform', tr([['/explore', 'Civic Grid'], ['/cities', 'Cities'], ['/impact', 'Civic Impact'], ['/report', 'Report an Issue']]))}
-        {col('Learn', tr([['/#how-it-works', 'How It Works'], ['/awareness', 'Awareness Centre'], ['/login', 'Sign In']]))}
-        {col('Cities', CITIES.map((c) => [`/cities/${c.key}`, f.name(c)]), true)}
+        {col('Platform', tr([['/explore', 'Civic Grid'], ['/impact', 'Civic Impact'], ['/report', 'Report an Issue']]))}
+        {col('Learn', tr([['/#how-it-works', 'How It Works'], ['/login', 'Sign In']]))}
+        {col('Cities', CITIES.map((c) => [`/explore?city=${c.key}`, f.name(c)]), true)}
       </div>
       <div className="container-page flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-line py-4 text-xs text-muted">
         <p>{t('Built by team Dil Wala Burger for the Digital Pakistan Mini Hackathon 2026.')}</p>
