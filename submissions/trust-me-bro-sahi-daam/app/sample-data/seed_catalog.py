@@ -8,8 +8,7 @@ import sqlite3
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parent
-APP = PROJECT / "app"
+APP = HERE.parent
 DATABASE = HERE / "sahi_daam_demo.sqlite3"
 
 PRODUCTS = [
@@ -166,7 +165,7 @@ VENDORS.extend(
             "owner": "Shahid",
             "area": "Samanabad",
             "rating": 4.3,
-            "reviews": 39,
+            "reviews": 9,
             "sample_distance_km": 2.4,
             "delivery": 0,
             "bio": "Local produce, grains, and everyday household supplies.",
@@ -190,7 +189,7 @@ VENDORS.extend(
             "owner": "Salman",
             "area": "Muslim Town",
             "rating": 4.2,
-            "reviews": 34,
+            "reviews": 7,
             "sample_distance_km": 3.1,
             "delivery": 0,
             "bio": "A convenient local source for fresh and packaged groceries.",
@@ -238,7 +237,7 @@ VENDORS.extend(
             "owner": "Waqas",
             "area": "Allama Iqbal Town",
             "rating": 4.1,
-            "reviews": 28,
+            "reviews": 5,
             "sample_distance_km": 4.2,
             "delivery": 0,
             "bio": "Everyday grocery items and household cooking essentials.",
@@ -262,7 +261,7 @@ VENDORS.extend(
             "owner": "Imran",
             "area": "Gulshan-e-Ravi",
             "rating": 4.4,
-            "reviews": 53,
+            "reviews": 6,
             "sample_distance_km": 5.1,
             "delivery": 0,
             "bio": "Seasonal produce and pantry basics for everyday meals.",
@@ -310,7 +309,7 @@ VENDORS.extend(
             "owner": "Tariq",
             "area": "Johar Town Phase 2",
             "rating": 4.5,
-            "reviews": 67,
+            "reviews": 8,
             "sample_distance_km": 6.6,
             "delivery": 1,
             "bio": "Fresh groceries and daily staples for neighborhood kitchens.",
@@ -322,7 +321,7 @@ VENDORS.extend(
             "owner": "Mariam",
             "area": "Raiwind Road",
             "rating": 4.2,
-            "reviews": 32,
+            "reviews": 4,
             "sample_distance_km": 7.1,
             "delivery": 0,
             "bio": "A local grocery selection covering produce and packaged goods.",
@@ -346,7 +345,7 @@ VENDORS.extend(
             "owner": "Rabia",
             "area": "Barkat Market",
             "rating": 4.8,
-            "reviews": 156,
+            "reviews": 5,
             "sample_distance_km": 8.0,
             "delivery": 1,
             "bio": "Fresh produce, dairy, and pantry essentials for local homes.",
@@ -382,7 +381,7 @@ VENDORS.extend(
             "owner": "Javed",
             "area": "Bedian Road",
             "rating": 4.1,
-            "reviews": 24,
+            "reviews": 3,
             "sample_distance_km": 9.7,
             "delivery": 0,
             "bio": "A local source for grains, produce, and kitchen essentials.",

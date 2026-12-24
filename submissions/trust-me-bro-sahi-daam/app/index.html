@@ -16,7 +16,7 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="Sahi Daam home" data-page-link="bazaar">
+        <a class="brand" href="#" aria-label="Sahi Daam home" data-i18n-aria-label="Sahi Daam home" data-page-link="bazaar">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 8h16l-1.6 11H5.6L4 8Z"/><path d="M8 8a4 4 0 0 1 8 0M8 12v3m4-3v3m4-3v3"/></svg>
           </span>
@@ -25,13 +25,13 @@
             <span lang="ur" dir="rtl">صحیح دام</span>
           </span>
         </a>
-        <nav class="desktop-nav" aria-label="Main navigation">
-          <button class="nav-button active" type="button" data-page-link="bazaar" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Bazaar</span></button>
-          <button class="nav-button" type="button" data-page-link="rates"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>DC rates</span></button>
-          <button class="nav-button" type="button" data-page-link="vendor"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1 10H5L4 10Zm-1 0 2-6h14l2 6"/></svg><span>For shops</span></button>
-          <button class="nav-button" type="button" data-page-link="account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>About</span></button>
+        <nav class="desktop-nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+          <button class="nav-button active" type="button" data-page-link="bazaar" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9h-6v-6H9v6H3z"/></svg><span data-i18n="Bazaar">Bazaar</span></button>
+          <button class="nav-button" type="button" data-page-link="rates"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span data-i18n="DC rates">DC rates</span></button>
+          <button class="nav-button" type="button" data-page-link="vendor"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1 10H5L4 10Zm-1 0 2-6h14l2 6"/></svg><span data-i18n="For shops">For shops</span></button>
+          <button class="nav-button" type="button" data-page-link="account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span data-i18n="About">About</span></button>
         </nav>
-        <div class="topbar-note">A fairer way to shop</div>
+        <button class="topbar-language-toggle" type="button" data-language-toggle aria-label="Switch to Urdu">اردو</button>
       </header>
 
       <main>
@@ -40,55 +40,55 @@
           <section class="search-panel" aria-labelledby="searchTitle">
             <div class="search-heading">
               <div>
-                <span class="section-kicker">LAHORE GROCERY PRICE CHECK</span>
-                <h1 id="pageTitle">Find groceries at fair prices.</h1>
-                <p class="muted" id="searchTitle">Compare grocery prices across local sellers.</p>
+                <span class="section-kicker" data-i18n="LAHORE GROCERY PRICE CHECK">LAHORE GROCERY PRICE CHECK</span>
+                <h1 id="pageTitle" data-i18n="Find groceries at fair prices.">Find groceries at fair prices.</h1>
+                <p class="muted" id="searchTitle" data-i18n="Compare grocery prices across local sellers.">Compare grocery prices across local sellers.</p>
               </div>
             </div>
             <div class="search-row">
               <form class="search-form" id="searchForm" role="search">
-                <label class="sr-only" for="productSearch">Search groceries, shops, owners, or neighborhoods</label>
+                <label class="sr-only" for="productSearch" data-i18n="Search groceries, shops, owners, or neighborhoods">Search groceries, shops, owners, or neighborhoods</label>
                 <svg class="search-icon icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg>
-                <input id="productSearch" name="product" list="catalogSuggestions" placeholder="Search groceries, shops, owners, or areas..." autocomplete="off" />
+                <input id="productSearch" name="product" list="catalogSuggestions" placeholder="Search groceries, shops, owners, or areas..." data-i18n-placeholder="Search groceries, shops, owners, or areas..." autocomplete="off" />
                 <datalist id="catalogSuggestions"></datalist>
-                <button class="button button-dark" id="searchButton" type="submit" disabled>Search</button>
+                <button class="button button-dark" id="searchButton" type="submit" disabled data-i18n="Search">Search</button>
               </form>
               <div class="filter-control" id="filterControl">
                 <button class="filter-button" id="filterButton" type="button" aria-expanded="false" aria-controls="filterMenu">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5L4 5Z"/></svg>
-                  <span>Filters</span>
+                  <span data-i18n="Filters">Filters</span>
                 </button>
                 <div class="filter-menu" id="filterMenu" role="region" aria-labelledby="filterTitle" hidden>
                   <div class="filter-menu-header">
-                    <strong id="filterTitle">Filter and prioritize</strong>
-                    <button class="filter-close" id="filterClose" type="button" aria-label="Close filters">
+                    <strong id="filterTitle" data-i18n="Filter and prioritize">Filter and prioritize</strong>
+                    <button class="filter-close" id="filterClose" type="button" aria-label="Close filters" data-i18n-aria-label="Close filters">
                       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
                     </button>
                   </div>
                   <label class="filter-delivery">
                     <input id="homeDeliveryFilter" type="checkbox" />
-                    <span>Home delivery only</span>
+                    <span data-i18n="Home delivery only">Home delivery only</span>
                   </label>
                   <fieldset class="filter-priorities">
-                    <legend>Prioritize</legend>
+                    <legend data-i18n="Prioritize">Prioritize</legend>
                     <label>
                       <input type="radio" name="shopPriority" value="closest" checked />
-                      <span><strong>Closest match</strong><small>Nearest shop by sample distance</small></span>
+                      <span><strong data-i18n="Closest match">Closest match</strong><small data-i18n="Nearest shop by sample distance">Nearest shop by sample distance</small></span>
                     </label>
                     <label>
                       <input id="cheapestPriority" type="radio" name="shopPriority" value="cheapest" disabled />
-                      <span><strong>Cheapest price</strong><small>Lowest price for the searched grocery</small></span>
+                      <span><strong data-i18n="Cheapest price">Cheapest price</strong><small data-i18n="Lowest price for the searched grocery">Lowest price for the searched grocery</small></span>
                     </label>
                     <label>
                       <input type="radio" name="shopPriority" value="best-rated" />
-                      <span><strong>Best rated</strong><small>Rating first, then review count</small></span>
+                      <span><strong data-i18n="Best rated">Best rated</strong><small data-i18n="Rating first, then review count">Rating first, then review count</small></span>
                     </label>
                   </fieldset>
                 </div>
               </div>
             </div>
             <div class="search-tools">
-              <div class="quick-picks"><span>Popular</span><div id="quickPicks" class="chip-list"></div></div>
+              <div class="quick-picks"><span data-i18n="Popular">Popular</span><div id="quickPicks" class="chip-list"></div></div>
             </div>
           </section>
 
@@ -97,12 +97,12 @@
               <section class="results-section" aria-labelledby="shopsTitle">
                 <div class="section-heading">
                   <div>
-                    <span class="section-kicker">GOOD SHOPS, FAIR DEALS</span>
-                    <h2 id="shopsTitle">Suggested vendors</h2>
+                    <span class="section-kicker" data-i18n="GOOD SHOPS, FAIR DEALS">GOOD SHOPS, FAIR DEALS</span>
+                    <h2 id="shopsTitle" data-i18n="Suggested vendors">Suggested vendors</h2>
                   </div>
                   <span class="sort-label" id="rankingLabel" hidden>Closest match</span>
                 </div>
-                <p class="result-caption" id="resultCaption" aria-live="polite">A few local shops to explore.</p>
+                <p class="result-caption" id="resultCaption" aria-live="polite" data-i18n="A few local shops to explore.">A few local shops to explore.</p>
                 <div class="shop-list" id="shopList" aria-live="polite" aria-busy="true"></div>
               </section>
             </div>
@@ -113,100 +113,100 @@
         <section class="page secondary-page shop-profile-page" id="shopPage" aria-labelledby="shopProfileName" hidden>
           <button class="back-button" type="button" data-page-link="bazaar">
             <img class="icon-image" src="assets/icons/arrow-left.svg" alt="" />
-            Back to shops
+            <span data-i18n="Back to shops">Back to shops</span>
           </button>
           <div id="shopProfileDetails"></div>
         </section>
 
         <section class="page secondary-page" id="ratesPage" aria-labelledby="ratesPageTitle" hidden>
           <div class="subpage-heading">
-            <span class="section-kicker">LAHORE · GROCERY PRICE CHECK</span>
-            <h1 id="ratesPageTitle">DC rate board</h1>
-            <p>Compare a market quote with the reference rate, then open the Punjab price-monitoring portal if it looks high.</p>
+            <span class="section-kicker" data-i18n="LAHORE · GROCERY PRICE CHECK">LAHORE · GROCERY PRICE CHECK</span>
+            <h1 id="ratesPageTitle" data-i18n="DC rate board">DC rate board</h1>
+            <p data-i18n="Compare a market quote with the reference rate, then open the Punjab price-monitoring portal if it looks high.">Compare a market quote with the reference rate, then open the Punjab price-monitoring portal if it looks high.</p>
           </div>
           <section class="dc-check-hero" aria-labelledby="dcCheckTitle">
             <div class="dc-check-heading">
               <span class="rate-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.7-1.6-1-3-1-1.6 0-2.7.7-2.7 1.8 0 2.8 5.4 1.2 5.4 4.1 0 1.1-1.2 2-3 2-1.2 0-2.3-.4-3-1.1M12 6v12"/></svg></span>
-              <div><h2 id="dcCheckTitle">Check a market price</h2><p>Enter the grocery and the price quoted by the seller.</p></div>
+              <div><h2 id="dcCheckTitle" data-i18n="Check a market price">Check a market price</h2><p data-i18n="Enter the grocery and the price quoted by the seller.">Enter the grocery and the price quoted by the seller.</p></div>
             </div>
             <form class="dc-price-form" id="dcPriceForm">
-              <label>Product name
-                <input id="dcProductName" name="product" list="commonProductOptions" autocomplete="off" required placeholder="e.g. Tomato" />
+              <label><span data-i18n="Product name">Product name</span>
+                <input id="dcProductName" name="product" list="commonProductOptions" autocomplete="off" required placeholder="e.g. Tomato" data-i18n-placeholder="e.g. Tomato" />
               </label>
-              <label>Market price (Rs)
-                <input id="dcMarketPrice" name="price" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="Enter quoted price" />
+              <label><span data-i18n="Market price (Rs)">Market price (Rs)</span>
+                <input id="dcMarketPrice" name="price" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="Enter quoted price" data-i18n-placeholder="Enter quoted price" />
               </label>
-              <button class="button button-dark" type="submit">Check price</button>
+              <button class="button button-dark" type="submit" data-i18n="Check price">Check price</button>
             </form>
             <datalist id="commonProductOptions"></datalist>
             <div class="dc-check-result" id="dcCheckResult" aria-live="polite"></div>
             <a class="button button-outline report-button" id="reportVendorButton" href="https://qeemat.punjab.gov.pk/" target="_blank" rel="noopener noreferrer" hidden>
-              Report this price to Punjab
+              <span data-i18n="Report this price to Punjab">Report this price to Punjab</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m-11 5L20 4M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
             </a>
-            <p class="report-note">Opens the official Punjab Qeemat portal in a new tab. Sign-in is required; Sahi Daam does not prefill or submit a report.</p>
+            <p class="report-note" data-i18n="Opens the official Punjab Qeemat portal in a new tab. Sign-in is required; Sahi Daam does not prefill or submit a report.">Opens the official Punjab Qeemat portal in a new tab. Sign-in is required; Sahi Daam does not prefill or submit a report.</p>
           </section>
           <div class="rate-page-card">
-            <div class="table-heading"><div><span class="rate-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><strong>Common grocery reference rates</strong></div></div>
+            <div class="table-heading"><div><span class="rate-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><strong data-i18n="Common grocery reference rates">Common grocery reference rates</strong></div></div>
             <p class="rate-date" id="rateDate"></p>
-            <p class="rate-disclaimer">Figures are illustrative, not verified government prices. <a href="https://qeemat.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">Check Punjab Qeemat</a></p>
+            <p class="rate-disclaimer"><span data-i18n="Figures are illustrative, not verified government prices.">Figures are illustrative, not verified government prices.</span> <a href="https://qeemat.punjab.gov.pk/" target="_blank" rel="noopener noreferrer" data-i18n="Check Punjab Qeemat">Check Punjab Qeemat</a></p>
             <div class="rate-table" id="fullRateList"></div>
           </div>
-          <div class="honesty-note"><p><strong>Our promise: be clear about the source.</strong><br />A real service should show the date and source of every official rate update.</p></div>
+          <div class="honesty-note"><p><strong data-i18n="Our promise: be clear about the source.">Our promise: be clear about the source.</strong><br /><span data-i18n="A real service should show the date and source of every official rate update.">A real service should show the date and source of every official rate update.</span></p></div>
         </section>
 
         <section class="page secondary-page" id="vendorPage" aria-labelledby="vendorPageTitle" hidden>
           <div class="subpage-heading">
-            <span class="section-kicker">FOR LOCAL GROCERS</span>
-            <h1 id="vendorPageTitle">Put your shop on the map.</h1>
-            <p>Create your shop profile and list prices customers can compare.</p>
+            <span class="section-kicker" data-i18n="FOR LOCAL GROCERS">FOR LOCAL GROCERS</span>
+            <h1 id="vendorPageTitle" data-i18n="Put your shop on the map.">Put your shop on the map.</h1>
+            <p data-i18n="Create your shop profile and list prices customers can compare.">Create your shop profile and list prices customers can compare.</p>
           </div>
           <div class="setup-layout">
             <form class="form-card" id="vendorForm">
-              <div class="form-card-heading"><span class="rate-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1 10H5L4 10Zm-1 0 2-6h14l2 6M8 14h8"/></svg></span><div><h2>Your shop profile</h2><p>Saved only on this device.</p></div></div>
-              <label>Shop name<input name="shopName" required maxlength="50" placeholder="e.g. Rehmat General Store" /></label>
+              <div class="form-card-heading"><span class="rate-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1 10H5L4 10Zm-1 0 2-6h14l2 6M8 14h8"/></svg></span><div><h2 data-i18n="Your shop profile">Your shop profile</h2><p data-i18n="Saved only on this device.">Saved only on this device.</p></div></div>
+              <label><span data-i18n="Shop name">Shop name</span><input name="shopName" required maxlength="50" placeholder="e.g. Rehmat General Store" data-i18n-placeholder="e.g. Rehmat General Store" /></label>
               <div class="form-row">
-                <label>Your name<input name="ownerName" required maxlength="50" placeholder="Shop owner" /></label>
-                <label>Neighbourhood<input name="area" required maxlength="40" placeholder="e.g. Anarkali" /></label>
+                <label><span data-i18n="Your name">Your name</span><input name="ownerName" required maxlength="50" placeholder="Shop owner" data-i18n-placeholder="Shop owner" /></label>
+                <label><span data-i18n="Neighbourhood">Neighbourhood</span><input name="area" required maxlength="40" placeholder="e.g. Anarkali" data-i18n-placeholder="e.g. Anarkali" /></label>
               </div>
-              <label>Contact number<input name="phone" type="tel" required maxlength="20" placeholder="03XX-XXXXXXX" autocomplete="tel" /></label>
-              <label class="checkbox-label"><input name="delivery" type="checkbox" /> We offer home delivery</label>
-              <button class="button button-dark full-button" type="submit">Save shop profile</button>
+              <label><span data-i18n="Contact number">Contact number</span><input name="phone" type="tel" required maxlength="20" placeholder="03XX-XXXXXXX" autocomplete="tel" /></label>
+              <label class="checkbox-label"><input name="delivery" type="checkbox" /> <span data-i18n="We offer home delivery">We offer home delivery</span></label>
+              <button class="button button-dark full-button" type="submit" data-i18n="Save shop profile">Save shop profile</button>
               <p class="form-message" id="vendorMessage" aria-live="polite"></p>
             </form>
             <form class="form-card listing-form" id="listingForm">
-              <div class="form-card-heading"><span class="rate-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h2>Add a grocery price</h2><p>Compare your price with the reference rate.</p></div></div>
-              <label>Grocery<select name="product" id="vendorProduct"></select></label>
-              <label>Your price<input name="price" type="number" min="1" step="0.5" required placeholder="e.g. 120" /></label>
-              <button class="button button-outline full-button" type="submit">Add price</button>
+              <div class="form-card-heading"><span class="rate-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h2 data-i18n="Add a grocery price">Add a grocery price</h2><p data-i18n="Compare your price with the reference rate.">Compare your price with the reference rate.</p></div></div>
+              <label><span data-i18n="Grocery">Grocery</span><select name="product" id="vendorProduct"></select></label>
+              <label><span data-i18n="Your price">Your price</span><input name="price" type="number" min="1" step="0.5" required placeholder="e.g. 120" data-i18n-placeholder="e.g. 120" /></label>
+              <button class="button button-outline full-button" type="submit" data-i18n="Add price">Add price</button>
               <p class="form-message" id="listingMessage" aria-live="polite"></p>
               <div id="vendorListings" class="vendor-listings"></div>
             </form>
           </div>
-          <p class="privacy-note"><span aria-hidden="true">ⓘ</span> Your profile stays on this device. Secure accounts and online ordering are not connected.</p>
+          <p class="privacy-note"><span aria-hidden="true">ⓘ</span> <span data-i18n="Your profile stays on this device. Secure accounts and online ordering are not connected.">Your profile stays on this device. Secure accounts and online ordering are not connected.</span></p>
         </section>
 
         <section class="page secondary-page" id="accountPage" aria-labelledby="accountPageTitle" hidden>
           <div class="subpage-heading">
-            <span class="section-kicker">YOUR SAHI DAAM</span>
-            <h1 id="accountPageTitle">Shopping with confidence starts here.</h1>
-            <p>Browse shops and compare prices without creating an account.</p>
+            <span class="section-kicker" data-i18n="YOUR SAHI DAAM">YOUR SAHI DAAM</span>
+            <h1 id="accountPageTitle" data-i18n="Shopping with confidence starts here.">Shopping with confidence starts here.</h1>
+            <p data-i18n="Browse shops and compare prices without creating an account.">Browse shops and compare prices without creating an account.</p>
           </div>
           <div class="account-card">
             <span class="account-illustration" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9h16l-1.5 11h-13L4 9Zm4 0 4-6 4 6M8 13v3m4-3v3m4-3v3"/></svg></span>
-            <div><h2>No sign-in needed</h2><p>Search groceries and open shop profiles. Account registration and delivery ordering are not available yet.</p><button class="button button-dark" type="button" data-page-link="bazaar">Explore the bazaar</button></div>
+            <div><h2 data-i18n="No sign-in needed">No sign-in needed</h2><p data-i18n="Search groceries and open shop profiles. Account registration and delivery ordering are not available yet.">Search groceries and open shop profiles. Account registration and delivery ordering are not available yet.</p><button class="button button-dark" type="button" data-page-link="bazaar" data-i18n="Explore the bazaar">Explore the bazaar</button></div>
           </div>
         </section>
       </main>
 
-      <footer class="footer"><span>© Sahi Daam · Built on the principle of honesty.</span><span>Seller listings, ratings and distances are illustrative; rates are not official.</span></footer>
+      <footer class="footer"><span data-i18n="© Sahi Daam · Built on the principle of honesty.">© Sahi Daam · Built on the principle of honesty.</span><span data-i18n="Seller listings, ratings and distances are illustrative; rates are not official.">Seller listings, ratings and distances are illustrative; rates are not official.</span></footer>
     </div>
 
-    <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="nav-button active" type="button" data-page-link="bazaar" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Bazaar</span></button>
-      <button class="nav-button" type="button" data-page-link="rates"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>DC rates</span></button>
-      <button class="nav-button" type="button" data-page-link="vendor"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1 10H5L4 10Zm-1 0 2-6h14l2 6"/></svg><span>For shops</span></button>
-      <button class="nav-button" type="button" data-page-link="account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>About</span></button>
+    <nav class="bottom-nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <button class="nav-button active" type="button" data-page-link="bazaar" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9h-6v-6H9v6H3z"/></svg><span data-i18n="Bazaar">Bazaar</span></button>
+      <button class="nav-button" type="button" data-page-link="rates"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span data-i18n="DC rates">DC rates</span></button>
+      <button class="nav-button" type="button" data-page-link="vendor"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1 10H5L4 10Zm-1 0 2-6h14l2 6"/></svg><span data-i18n="For shops">For shops</span></button>
+      <button class="nav-button" type="button" data-page-link="account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span data-i18n="About">About</span></button>
     </nav>
 
     <dialog class="role-dialog" id="roleDialog" aria-labelledby="roleDialogTitle">
@@ -214,20 +214,21 @@
         <span class="role-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 8h16l-1.6 11H5.6L4 8Z"/><path d="M8 8a4 4 0 0 1 8 0M8 12v3m4-3v3m4-3v3"/></svg>
         </span>
-        <p class="section-kicker">WELCOME TO SAHI DAAM</p>
-        <h2 id="roleDialogTitle">How would you like to continue?</h2>
-        <p>Choose how you would like to explore Sahi Daam.</p>
+        <button class="role-language-toggle" type="button" data-language-toggle aria-label="Switch to Urdu">اردو</button>
+        <p class="section-kicker" data-i18n="WELCOME TO SAHI DAAM">WELCOME TO SAHI DAAM</p>
+        <h2 id="roleDialogTitle" data-i18n="How would you like to continue?">How would you like to continue?</h2>
+        <p data-i18n="Choose how you would like to explore Sahi Daam.">Choose how you would like to explore Sahi Daam.</p>
         <button class="role-option" type="button" data-role="customer">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.5 11h-13L4 9Zm4 0 4-6 4 6M8 13v3m4-3v3m4-3v3"/></svg>
-          <span><strong>Continue as customer</strong><small>Compare groceries and nearby shop prices</small></span>
+          <span><strong data-i18n="Continue as customer">Continue as customer</strong><small data-i18n="Compare groceries and nearby shop prices">Compare groceries and nearby shop prices</small></span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </button>
         <button class="role-option" type="button" data-role="vendor">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1 10H5L4 10Zm-1 0 2-6h14l2 6M8 14h8"/></svg>
-          <span><strong>Continue as vendor</strong><small>Set up your local shop profile</small></span>
+          <span><strong data-i18n="Continue as vendor">Continue as vendor</strong><small data-i18n="Set up your local shop profile">Set up your local shop profile</small></span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </button>
-        <p class="role-disclaimer">This selection does not create an account or sign you in.</p>
+        <p class="role-disclaimer" data-i18n="This selection does not create an account or sign you in.">This selection does not create an account or sign you in.</p>
       </div>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

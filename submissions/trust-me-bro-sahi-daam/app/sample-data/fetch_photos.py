@@ -12,8 +12,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parent
-APP = PROJECT / "app"
+APP = HERE.parent
 SOURCES_FILE = HERE / "photo-sources.json"
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 

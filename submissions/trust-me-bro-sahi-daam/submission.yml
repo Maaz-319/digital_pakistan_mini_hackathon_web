@@ -9,11 +9,11 @@ live_url:                       # your website link, if you have one. If not, le
 features:
   - Search 20 groceries and 30 seller profiles by product, shop name, owner, or neighborhood
   - Check a market quote against a sample reference and open the Punjab Qeemat portal for a high price
-  - Browse dynamic seller cards ranked by illustrative distance and rating, with animated loading states
+  - Browse dynamic seller cards ranked by illustrative distance and rating
   - Filter sellers who offer online delivery
   - Create a demo shop profile and add grocery prices saved in this browser
   - Use the dedicated DC rates page for price checks and the clearly labelled sample grocery rate board
-  - Browse real grocery, vendor profile and banner photos from a separate SQLite sample catalog
+  - Bilingual translation (urdu, english) 
 
 # Tools you used and what for, or "none"
 ai_tools: Copilot SDK in VS Code for implementation assistance

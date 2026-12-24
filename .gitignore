@@ -8,6 +8,7 @@ build/
 .vercel/
 .netlify/
 __pycache__/
+submissions/trust-me-bro-sahi-daam/app/user-data/
 venv/
 .venv/
 .DS_Store
