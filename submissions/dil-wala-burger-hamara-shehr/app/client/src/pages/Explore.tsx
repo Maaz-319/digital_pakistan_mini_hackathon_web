@@ -24,7 +24,7 @@ const round = (n: number) => Math.round(n * 10) / 10;
 
 const CloseButton = ({ onClose }: { onClose: () => void }) => {
   const { t } = useI18n();
-  return <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute end-2 top-2 z-10 grid size-8 place-items-center rounded-[3px] border border-line-strong bg-canvas text-fg transition-colors hover:bg-mark hover:text-on-mark"><X size={16} /></button>;
+  return <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute end-2 top-2 z-10 grid size-8 place-items-center rounded-full bg-canvas text-fg neu-sm active:neu-in-sm"><X size={16} /></button>;
 };
 
 /** The marker card. It uses the record already on the map, so it appears at once. */
@@ -32,7 +32,7 @@ function ReportCard({ c, onClose }: { c: MapItem; onClose: () => void }) {
   const { t } = useI18n();
   const f = useFormat();
   return (
-    <aside aria-label={t('Report details')} className="anim-pop tile min-h-0 overflow-hidden border-line-strong! shadow-float">
+    <aside aria-label={t('Report details')} className="anim-pop tile min-h-0 overflow-hidden shadow-float!">
       <CloseButton onClose={onClose} />
       {c.photo && <img src={c.photo} alt="" className="h-28 w-full shrink-0 object-cover max-lg:h-20 [@media(max-height:850px)]:h-20" />}
       <div className="min-h-0 flex-1 overflow-y-auto p-4 [scrollbar-width:thin]">
@@ -72,7 +72,7 @@ function SpotCard({ spot, items, onClose, onPick }: { spot: Spot & { name?: stri
     [t('High priority, open'), inside.filter(urgent).length, 'high'], [t('Average repair time'), days.length ? t('{n} days', { n: round(days.reduce((a, b) => a + b, 0) / days.length) }) : '—'],
   ];
   return (
-    <aside aria-label={t('Selected area')} className="anim-pop tile min-h-0 border-line-strong! shadow-float">
+    <aside aria-label={t('Selected area')} className="anim-pop tile min-h-0 shadow-float!">
       <CloseButton onClose={onClose} />
       <div className="min-h-0 overflow-y-auto p-4 [scrollbar-width:thin]">
         <h2 className="feature pe-9">{spot.name ?? (area ? t('Around {area}', { area: f.name(area) }) : t('Selected area'))}</h2>
@@ -98,7 +98,7 @@ function SpotCard({ spot, items, onClose, onPick }: { spot: Spot & { name?: stri
 }
 
 function Check({ on, onChange, children }: { on: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
-  return <label className="flex min-h-8 items-center gap-2.5 text-[0.8125rem] font-medium"><input type="checkbox" checked={on} onChange={(e) => onChange(e.target.checked)} className="size-4 shrink-0 accent-mark" />{children}</label>;
+  return <label className="flex min-h-8 items-center gap-2.5 text-[0.8125rem] font-medium"><input type="checkbox" checked={on} onChange={(e) => onChange(e.target.checked)} className="check" />{children}</label>;
 }
 
 export default function Explore() {
@@ -154,7 +154,7 @@ export default function Explore() {
     <section aria-label={t('Summary')}>
       <h2 className="feature">{place ? f.name(place) : t('All cities')}</h2>
       <p className="settle mt-0.5 text-[0.8125rem] text-muted" aria-live="polite" data-busy={q.loading}>{q.data ? t('{n} reports shown', { n: items.length }) : t('Loading')}{demo > 0 && ` · ${t('{n} are fictional demonstration records', { n: demo })}`}</p>
-      <dl className="mt-3 grid grid-cols-4 gap-px overflow-hidden rounded-[4px] border border-line bg-line lg:grid-cols-2">{figures.map(([l, n, c]) => <div key={l} className="flex flex-col-reverse justify-end bg-canvas px-3 py-2"><dd className={cx('figure-sm', c && n > 0 && textOf[c])}>{n}</dd><dt className="mb-1 text-xs leading-tight text-muted">{l}</dt></div>)}</dl>
+      <dl className="mt-3 grid grid-cols-4 gap-px overflow-hidden rounded-[14px] bg-line neu-sm lg:grid-cols-2">{figures.map(([l, n, c]) => <div key={l} className="flex flex-col-reverse justify-end bg-canvas px-3 py-2"><dd className={cx('figure-sm', c && n > 0 && textOf[c])}>{n}</dd><dt className="mb-1 text-xs leading-tight text-muted">{l}</dt></div>)}</dl>
     </section>
   );
   const filters = (
@@ -183,9 +183,9 @@ export default function Explore() {
       <ul className="-mx-2 mt-1">
         {busiest.map(({ a, open: n }) => (
           <li key={a.id}>
-            <button type="button" onClick={() => { openRef(''); setSpot({ lat: a.lat, lng: a.lng, radiusM: a.radiusM, name: f.name(a) }); }} className="w-full rounded-[3px] px-2 py-1.5 text-start transition-colors hover:bg-hover">
+            <button type="button" onClick={() => { openRef(''); setSpot({ lat: a.lat, lng: a.lng, radiusM: a.radiusM, name: f.name(a) }); }} className="w-full rounded-[10px] px-2 py-1.5 text-start transition-colors hover:bg-hover">
               <span className="flex items-center justify-between gap-3 text-[0.8125rem]"><span className="font-medium">{f.name(a)}</span><span className="tabular flex items-center gap-1 font-semibold">{n}<ChevronRight size={15} className="rtl:rotate-180" aria-hidden /></span></span>
-              <span className="mt-1 block h-1.5 rounded-[1px] bg-fg/12"><span className="block h-full rounded-[1px] bg-active transition-[width] duration-500" style={{ width: `${(n / worst) * 100}%` }} /></span>
+              <span className="mt-1 block h-1.5 rounded-full bg-fg/12"><span className="block h-full rounded-full bg-active transition-[width] duration-500" style={{ width: `${(n / worst) * 100}%` }} /></span>
             </button>
           </li>
         ))}
@@ -195,16 +195,16 @@ export default function Explore() {
   );
 
   const map = (
-    <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-[5px] border border-line">
+    <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] on-page">
     <div className="relative isolate min-h-0 flex-1 overflow-hidden">
-      <CivicMap items={items} mode={view as MapMode} urgent={weigh} areas={rings ? areas : undefined} selected={selected} onSelect={pick} onSpot={(s) => { openRef(''); setSpot(s); }} spot={spot} here={here} focus={place ? { lat: place.lat, lng: place.lng, zoom: 12 } : { lat: 30.6, lng: 70.4, zoom: 5 }} fitKey={`${city}|${get('areaId')}`} className="size-full" label={t('Map of reports')} />
+      <CivicMap items={items} mode={view as MapMode} urgent={weigh} areas={rings ? areas : undefined} selected={selected} onSelect={pick} onSpot={(s) => { openRef(''); setSpot(s); }} spot={spot} here={here} focus={place ? { lat: place.lat, lng: place.lng, zoom: 12 } : { lat: 30.4, lng: 69.6, zoom: innerWidth > 1000 ? 6 : 5 }} fitKey={`${city}|${get('areaId')}`} className="size-full" label={t('Map of reports')} />
       <div className="absolute start-3 top-3 z-[500] flex flex-wrap items-center gap-2 lg:start-4 lg:top-4">
         {wide && modes}
-        <button type="button" onClick={locate} className="inline-flex min-h-9.5 items-center gap-1.5 rounded-[4px] border border-line-strong bg-canvas px-3 text-[0.8125rem] font-semibold text-fg shadow-float transition-colors hover:bg-hover"><LocateFixed size={15} aria-hidden />{geo.state === 'locating' ? t('Finding you…') : t('My location')}</button>
+        <button type="button" onClick={locate} className="inline-flex min-h-9.5 items-center gap-1.5 rounded-[14px] bg-canvas px-3.5 text-[0.8125rem] font-semibold text-fg shadow-float transition-colors hover:bg-hover"><LocateFixed size={15} aria-hidden />{geo.state === 'locating' ? t('Finding you…') : t('My location')}</button>
       </div>
-      {geo.state === 'error' && <div className="absolute start-3 top-16 z-[500] w-[min(24rem,calc(100%-1.5rem))] rounded-[4px] bg-canvas shadow-float lg:start-4 lg:top-18"><Notice tone="warn">{t(GEO_ERROR[geo.reason])}</Notice></div>}
+      {geo.state === 'error' && <div className="absolute start-3 top-16 z-[500] w-[min(24rem,calc(100%-1.5rem))] rounded-[14px] bg-canvas shadow-float lg:start-4 lg:top-18"><Notice tone="warn">{t(GEO_ERROR[geo.reason])}</Notice></div>}
       {!q.data && <div role="status" className="absolute inset-0 z-[450] grid place-content-center bg-canvas/75"><Skeleton className="h-2 w-40" /><span className="mt-3 text-center text-sm">{t('Loading reports…')}</span></div>}
-      {q.data && !items.length && <div className="absolute inset-x-3 top-1/4 z-[450] mx-auto w-fit rounded-[5px] border border-line-strong bg-canvas shadow-float"><Empty icon={Search} title={t('No reports match')}>{t('Try fewer filters or a different search.')}</Empty></div>}
+      {q.data && !items.length && <div className="absolute inset-x-3 top-1/4 z-[450] mx-auto w-fit rounded-[20px] bg-canvas shadow-float">{extra || get('q') || get('areaId') ? <Empty icon={Search} title={t('No reports match')}>{t('Try fewer filters or a different search.')}</Empty> : <Empty icon={MapPin} title={t('No reports yet')} action={<LinkButton to="/report" size="sm">{t('Report an Issue')}</LinkButton>}>{t('Be the first to report a problem in your city.')}</Empty>}</div>}
       {/* The details open over the map, beside the place they describe. */}
       {card && <div className={cx('absolute z-[600] flex flex-col', wide ? 'end-3 top-3 max-h-[calc(100%-6.5rem)] w-[20rem]' : 'inset-x-2 bottom-2 max-h-[80%]')}>{card}</div>}
     </div>
@@ -224,7 +224,7 @@ export default function Explore() {
 
   if (wide)
     return (
-      <div className={cx('grid grid-cols-[17.5rem_minmax(0,1fr)] gap-3 p-3 xl:grid-cols-[19rem_minmax(0,1fr)]', user ? 'h-[calc(100svh-3.5rem)] min-h-[38rem]' : 'h-[calc(100svh-4rem)] min-h-[38rem]')}>
+      <div className={cx('grid grid-cols-[17.5rem_minmax(0,1fr)] gap-5 p-4 xl:grid-cols-[19rem_minmax(0,1fr)]', user ? 'h-[calc(100svh-3.5rem)] min-h-[38rem]' : 'h-[calc(100svh-4rem)] min-h-[38rem]')}>
         <aside aria-label={t('Map controls')} className="tile gap-4 overflow-y-auto p-4 [scrollbar-color:#3b4f50_transparent] [scrollbar-width:thin]">
           <h1 className="sr-only">{t('Civic Grid')}</h1>
           {summary}{filters}{layers}{ranking}
@@ -237,10 +237,10 @@ export default function Explore() {
       <h1 className="headline">{t('Civic Grid')}</h1>
       {modes}
       <div className="flex flex-wrap gap-2 [&>label]:grow"><PlacePick get={read} patch={choosePlace} onCity={save} /></div>
-      <div className="flex gap-2 [&>:first-child]:min-w-0 [&>:first-child]:flex-1"><SearchBox value={get('q')} onChange={(v) => patch({ q: v })} label={t('Search by place, words or ID')} /><Button variant="secondary" size="sm" className="min-h-10!" icon={SlidersHorizontal} aria-expanded={more} onClick={() => setMore(!more)}>{t('Filters')}{extra > 0 && <span className="tabular grid size-5 place-items-center rounded-[3px] bg-mark text-xs text-on-mark">{extra}</span>}</Button></div>
+      <div className="flex gap-2 [&>:first-child]:min-w-0 [&>:first-child]:flex-1"><SearchBox value={get('q')} onChange={(v) => patch({ q: v })} label={t('Search by place, words or ID')} /><Button variant="secondary" size="sm" className="min-h-10!" icon={SlidersHorizontal} aria-expanded={more} onClick={() => setMore(!more)}>{t('Filters')}{extra > 0 && <span className="tabular grid size-5 place-items-center rounded-[10px] bg-mark text-xs text-on-mark">{extra}</span>}</Button></div>
       {more && <div className="anim-fade grid gap-2 sm:grid-cols-2"><StatusPicks get={get} patch={patch} /><PeriodPick get={get} patch={patch} /><div className="sm:col-span-2"><ResetFilters on={FILTERS.some((k) => get(k))} onClick={() => patch(Object.fromEntries(FILTERS.map((k) => [k, ''])))} /></div></div>}
       <div className={view === 'list' ? '' : 'h-[max(26rem,64svh)]'}>{body}</div>
-      <div className="grid gap-5 rounded-[5px] border border-line bg-surface p-4 sm:p-5 md:grid-cols-2"><div className="grid content-start gap-4">{summary}{ranking}</div><div className="grid content-start gap-4">{layers}{legend}</div></div>
+      <div className="grid gap-5 rounded-[20px] on-page bg-surface p-4 sm:p-5 md:grid-cols-2"><div className="grid content-start gap-4">{summary}{ranking}</div><div className="grid content-start gap-4">{layers}{legend}</div></div>
     </div>
   );
 }

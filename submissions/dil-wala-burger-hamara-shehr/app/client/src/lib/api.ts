@@ -96,10 +96,13 @@ export function useApi<T = any>(path: string | null, every = 0) {
 import type { HealthResult, Priority, PriorityResult, Role, Status, StatusGroup } from '../../../shared/rules.ts';
 
 export interface Named { id: number; name: string; nameUr?: string }
-export interface User { id: number; name: string; email: string; role: Role; isDemo: boolean; tutorialDone: boolean; createdAt: number; department: Named | null; area: Named | null }
+export interface User { id: number; name: string; email: string; role: Role; isDemo: boolean; tutorialDone: boolean; createdAt: number; department: Named | null; area: Named | null;
+  /** A home area that is not on the list, as this person described it. */
+  ownArea: { name: string; lat: number; lng: number; status: 'OPEN' | 'DECLINED'; note: string } | null;
+}
 export interface Category { id: number; key: string; label: string; labelUr: string; departmentId: number }
 export interface AreaInfo extends Named { lat: number; lng: number; radiusM: number; city: string | null }
-export interface Meta { demoMode: boolean; categories: Category[]; departments: Named[]; areas: AreaInfo[] }
+export interface Meta { demoMode: boolean; samples: boolean; categories: Category[]; departments: Named[]; areas: AreaInfo[] }
 export interface MapItem {
   id: number; ref: string; title: string; category: { id: number; key: string; label: string; labelUr: string }; area: Named | null; city: string | null;
   lat: number; lng: number; address: string; status: Status; hazard: string | null; confirmations: number; communityVerified: boolean;

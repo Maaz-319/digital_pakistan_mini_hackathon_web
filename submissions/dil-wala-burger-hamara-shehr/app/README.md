@@ -4,7 +4,7 @@
 
 A public record of civic problems in your city. Citizens report a problem with a photo and GPS location, neighbours confirm it, the responsible department repairs it, and a citizen, not the department, decides whether it is really fixed.
 
-Prototype for the Digital Pakistan Mini Hackathon 2026, Problem 6. It is an independent student project. It is not connected to any government body, and all sample data is fictional.
+Prototype for the Digital Pakistan Mini Hackathon 2026, Problem 6. It is an independent student project. It is not connected to any government body, and it starts without any reports.
 
 - [Run it](#run-it)
 - [Five-minute walkthrough](#five-minute-walkthrough)
@@ -24,9 +24,9 @@ npm install
 npm run demo
 ```
 
-Open **http://localhost:4000**. The first start creates the database and 119 fictional complaints: 35 in Lahore and 84 across eleven other cities.
+Open **http://localhost:4000**. The first start creates the database and fills it with 119 fictional reports in 12 cities, ready-made accounts and officers. Every one is marked *Demo record*.
 
-If you ran an earlier version, your existing demo database is kept. The next start adds the reports for the other cities once.
+If the site was started empty before, the samples are added beside the accounts and reports already there.
 
 Map pictures, street addresses and the Amaranth heading font need an internet connection. Without one, headings use the bundled interface font and everything else works.
 
@@ -34,31 +34,39 @@ Map pictures, street addresses and the Amaranth heading font need an internet co
 | --- | --- |
 | `npm run demo` | Builds the site and serves it with the API on port 4000 |
 | `npm run dev` | Development mode with live reload at http://localhost:5173 |
-| `npm run seed` | Deletes the local database and uploads, then recreates the demo data. Stop the server first |
-| `npm test` | Rule, complaint-lifecycle and security tests, on a temporary database |
+| `npm run seed` | Deletes the local database and starts again. Stop the server first |
+| `npm test` | Rule, complaint-lifecycle, security and clean-start tests, on a temporary database |
 | `npm run typecheck` | TypeScript check |
 
 ### Demo accounts
 
-Every demo account uses the password `HamaraDemo2026`. The sign-in page has one-tap buttons for the first four citizens, the Sanitation officer and the administrator. These accounts exist only in the demo data.
+Every demo account uses the password `HamaraDemo2026`. The names are invented.
 
-| Role | Email |
-| --- | --- |
-| Citizen (reporter) | `citizen@demo.example` |
-| Citizens (neighbours) | `citizen2@demo.example`, `citizen3@demo.example`, `citizen4@demo.example` |
-| Officer, Sanitation | `officer@demo.example` |
-| Officers, other departments | `officer.roads@`, `officer.lighting@`, `officer.sewerage@`, `officer.water@`, `officer.property@` (all `demo.example`) |
-| Administrator | `admin@demo.example` |
+| Role | Name | Email |
+| --- | --- | --- |
+| Citizen (reporter) | Ayesha Nadeem | `citizen@demo.example` |
+| Citizens (neighbours) | Bilal Ahmed, Sana Aslam, Hamza Raza | `citizen2@demo.example`, `citizen3@demo.example`, `citizen4@demo.example` |
+| Officer, Sanitation | Naveed Aslam | `officer@demo.example` |
+| Officer, Roads | Shazia Anwar | `officer.roads@demo.example` |
+| Officer, Lighting | Imtiaz Hussain | `officer.lighting@demo.example` |
+| Officer, Sewerage | Tahir Saeed | `officer.sewerage@demo.example` |
+| Officer, Water | Rubina Saeed | `officer.water@demo.example` |
+| Officer, Public Property | Kashif Rehman | `officer.property@demo.example` |
+| Administrator | Farhan Qureshi | `admin@demo.example` |
+
+### Starting empty
+
+For a site with only the administrator, copy `.env.example` to `.env`, set `SAMPLE_DATA=false` and start again. A database that holds sample reports is then moved to `data/archive-<date>/` with its photos, not deleted.
 
 ## Five-minute walkthrough
 
-Use a normal window for the citizen and a private window for the others.
+Use a normal window for the citizen and a private window for the others. The sign-in page has a one-tap button for each [demo account](#demo-accounts).
 
-1. **Report.** Sign in as `citizen@demo.example` and choose **Report an Issue**. Choose *Garbage and sanitation*, write a title and description, and add a photo. Allow location access: the coordinates, accuracy and address fill in by themselves. Choose how serious it is, check the summary and submit. You get a tracking ID such as `HS-1120`.
+1. **Report.** Sign in as the first citizen and choose **Report an Issue**. Choose *Garbage and sanitation*, write a title and description, and add a photo. Allow location access: the coordinates, accuracy and address fill in by themselves. Choose how serious it is, check the summary and submit. You get a tracking ID such as `HS-1001`.
 2. **Find it.** Choose **See it on the map**. The report is on the Civic Grid with its photo, location and status.
-3. **Verify.** In the private window, sign in as `citizen2@demo.example`, open the same report and choose **Yes, I confirm it**. The count moves to 1/3. The reporter cannot confirm their own report.
-4. **Watch the priority.** The score rises, and the page shows the points from each factor. Confirm as `citizen3` and `citizen4` too, and the report becomes *Community verified* and gets a deadline.
-5. **Do the work.** Sign in as `officer@demo.example`. Open the report, then **Accept**, **Assign team** and **Add update**.
+3. **Verify.** In the private window, sign in as the second citizen, open the same report and choose **Yes, I confirm it**. The count moves to 1/3. The reporter cannot confirm their own report.
+4. **Watch the priority.** The score rises, and the page shows the points from each factor. Confirm as the third and fourth citizen too, and the report becomes *Community verified* and gets a deadline.
+5. **Do the work.** Sign in as the officer. Open the report, then **Accept**, **Assign team** and **Add update**.
 6. **Submit the repair.** Choose **Submit repair**. It is refused without a photo. With one, the report becomes *Awaiting confirmation*. The officer has no button to close it.
 7. **Confirm.** Go back to the first citizen. A notification asks them to check the repair. **Yes, it is fixed** closes it as *Resolved*.
 8. **See the effect.** The dashboards, contribution points, city page and Civic Impact page all update.
@@ -109,6 +117,7 @@ All of these work in this version.
 **Administrators**
 - Decide disputed repairs, false-report flags and possible duplicates
 - Manage users, officers, departments, field teams, categories and areas. Suspending an account, retiring a team or hiding a category asks for confirmation first
+- Answer citizens whose area is not listed: add it in one step, point them to a listed area, or decline with a reason. The citizen gets a notification, and earlier reports inside a new area join it
 - Search the audit log and see the rules and settings in use. The System page is read-only
 
 ## Test it
@@ -125,17 +134,18 @@ To check the interface by hand, follow the [walkthrough](#five-minute-walkthroug
 
 ## What is simulated or limited
 
-- **Demo data.** The 119 starting complaints, their people and their timings are fictional and marked *Demo record*. Their pictures are illustrations. Statistics are calculated live from the database, so at first they describe only this demo data.
+- **Sample data.** The reports, people and officers a new site starts with are invented, and the reports are marked *Demo record*. Their photos are real pictures of the same kind of problem, taken somewhere else. The page of each report says so. Statistics are calculated live from the database, samples included.
 - **Government.** No department receives these reports. Department and field-team names are examples.
 - **Identity.** One confirmation per account is enforced. Phone numbers and emails are not verified, so one person could open several accounts. New accounts are limited to 15 an hour from one connection, which slows this down but does not prevent it. A real launch needs SMS verification.
 - **Location.** The server cannot prove that a phone's GPS reading is genuine.
 - **Heatmap.** It shows where reports are, not where problems are. A place without reports may only have fewer users. Colours follow fixed counts, so a quiet city stays pale. How far apart reports can be and still count as close depends on the zoom level.
-- **City scores.** A city needs 10 active users for a score, so several cities show *Insufficient Data*.
-- **Areas.** Each area is a circle, not an official boundary. Each uses a placeholder of 50,000 residents, labelled as such in the app. An administrator can enter real figures.
+- **City scores.** A city needs 10 active users for a score, and a resident figure for every one of its areas.
+- **Areas.** Each area is a circle, not an official boundary. No resident figures are included, so an administrator has to enter real ones before a score can appear. The sample data uses a placeholder of 50,000, labelled as such.
+- **Unlisted areas.** A citizen whose area is not in the list names it and marks it on the map while creating the account. It works as their home area at once: the map opens there and reports within 3 km come first. The pin is saved to about 100 metres, and only that citizen and the administrator can see it. Reports are accepted anywhere in Pakistan, listed area or not.
 - **Priority.** Seriousness and the number of people affected are chosen by the reporter. Hazards are found by category options and keywords, so some will be missed.
 - **GPS needs a secure page.** Browsers allow it on `localhost` or HTTPS only. Opening the site from a phone through `http://192.168…` will not give a location.
 - **Offline.** An open page can save a report without internet. The site itself does not load without internet.
-- **Demo accounts.** Their password is public, also for the administrator. They work only while `DEMO_MODE` is on. Set `DEMO_MODE=false`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` before real people use the site.
+- **Public administrator password.** The password above is published, so anyone can sign in as the administrator. It works only while `DEMO_MODE` is on. Set `DEMO_MODE=false`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` before real people use the site.
 - **Photo privacy.** Location data hidden inside photos is removed in the browser. The server does not remove it again if someone bypasses the website.
 - **Notifications** appear inside the app only. There is no SMS, email or push.
 - **Staff pages** are in English only. Text written by users is not translated.
@@ -175,7 +185,8 @@ No settings are needed to run it locally. To change something, copy `.env.exampl
 | `JWT_SECRET` | created on first start | Signs sessions. At least 32 characters |
 | `COOKIE_SECURE` | `false` | Set to `true` behind HTTPS |
 | `TRUST_PROXY` | `0` | Number of reverse proxies in front of the app |
-| `DEMO_MODE` | `true` | Creates demo data and shows demo sign-in buttons |
+| `DEMO_MODE` | `true` | Public demo accounts with one-tap sign-in. Set to `false` before real people use the site |
+| `SAMPLE_DATA` | `true` | Fictional reports and accounts. `false` starts with only the administrator |
 | `DATA_DIR` | `data` | Database and uploads folder |
 | `GEOCODER_URL`, `GEOCODER_USER_AGENT` | OpenStreetMap Nominatim | Address lookup |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | empty | First administrator when `DEMO_MODE=false` |
@@ -185,6 +196,8 @@ No settings are needed to run it locally. To change something, copy `.env.exampl
 It needs a host that runs Node.js and keeps files on disk, because the database and photos are stored there. Static hosting alone will not work. Run `npm install`, `npm run build` and `npm start`, and set `COOKIE_SECURE=true`, `TRUST_PROXY=1` and your own `JWT_SECRET`.
 
 ## Colours
+
+The design is soft UI (neumorphism): tiles, buttons and fields share the colour of the page and are raised from it or pressed into it by light and shadow. A teal and a warm glow behind the page act as ambient light. They stand still for people who prefer reduced motion, and people who prefer more contrast get outlines.
 
 The site opens in a light theme. The sun and moon button in the header, or **Appearance** in Settings, switches to a dark one, and the choice stays on the device.
 
@@ -203,4 +216,4 @@ The tokens are in `client/src/styles/index.css`, and `client/src/lib/conditions.
 
 ## Credits
 
-Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Addresses by Nominatim. Icons by Lucide. Fonts: Amaranth (from Google Fonts), Geist and Noto Nastaliq Urdu. City photographs are from Wikimedia Commons under open licences. Each photographer, licence and source is listed in [PHOTO-CREDITS.md](PHOTO-CREDITS.md). The demo complaint pictures were drawn for this project. Built with help from Claude Code.
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Addresses by Nominatim. Icons by Lucide. Fonts: Amaranth (from Google Fonts), Geist and Noto Nastaliq Urdu. City photographs are from Wikimedia Commons under open licences. Each photographer, licence and source is listed in [PHOTO-CREDITS.md](PHOTO-CREDITS.md). Photos in the sample reports are public domain or CC0, listed in the same file. Built with help from Claude Code.

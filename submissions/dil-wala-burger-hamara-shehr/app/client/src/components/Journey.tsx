@@ -23,21 +23,21 @@ export function Journey({ at, stages = [], status, onPick }: { at: number; stage
           const s = stages[i] ?? {};
           const now = n === at;
           const done = !onPick && n < at;
-          const node = now ? (onPick ? 'bg-mark text-on-mark' : `${markOf[cond]} text-inkblack`) : done ? (s.skipped ? 'border border-dashed border-idle text-muted' : 'bg-good text-inkblack') : 'border border-line-strong text-muted';
+          const node = now ? (onPick ? 'bg-mark text-on-mark neu-sm' : `${markOf[cond]} text-inkblack neu-sm`) : done ? (s.skipped ? 'bg-raised text-muted neu-in-sm' : 'bg-good text-inkblack neu-sm') : 'bg-raised text-muted neu-in-sm';
           const body = (
             <>
               <span className="flex flex-col items-center self-stretch @3xl:flex-row" aria-hidden>
-                <span className={cx('tabular grid size-8 shrink-0 place-items-center rounded-[4px] text-[0.8125rem] font-bold transition-colors duration-300', node)}>{done && !s.skipped ? <Check size={16} strokeWidth={3} /> : pad2(n)}</span>
-                {n < 6 && <span className={cx('min-h-3 w-0.5 flex-1 @3xl:h-0.5 @3xl:min-h-0 @3xl:w-auto', done ? 'bg-good/70' : 'bg-line-strong')} />}
+                <span className={cx('tabular grid size-9 shrink-0 place-items-center rounded-full text-[0.8125rem] font-bold transition-colors duration-300', node)}>{done && !s.skipped ? <Check size={16} strokeWidth={3} /> : pad2(n)}</span>
+                {n < 6 && <span className={cx('min-h-3 w-1.5 flex-1 @3xl:h-1.5 @3xl:min-h-0 @3xl:w-auto', done ? 'bg-good/70' : 'bg-raised neu-in-sm')} />}
               </span>
-              <span className={cx('mb-3 block min-w-0 rounded-[4px] border px-3 py-2 @3xl:me-2 @3xl:mt-2.5 @3xl:mb-0 @3xl:flex-1', n === 6 && '@3xl:me-0', now ? (onPick ? 'border-transparent on-pine bg-pine' : blockOf[cond]) : 'border-transparent @3xl:px-0')}>
+              <span className={cx('mb-3 block min-w-0 rounded-[14px] px-3.5 py-2.5 @3xl:me-3 @3xl:mt-2.5 @3xl:mb-0 @3xl:flex-1', n === 6 && '@3xl:me-0', now ? (onPick ? 'on-pine on-page-sm bg-pine' : `${blockOf[cond]} neu-in-sm`) : '@3xl:px-0')}>
                 <span className={cx('block text-sm leading-snug font-semibold', !now && !done && 'text-muted')}>{s.skipped ? t('Not needed') : t(s.title ?? label)}</span>
                 {s.when && <span className="mt-0.5 block text-xs text-muted">{s.when}</span>}
                 {now && s.text && <span className="anim-fade mt-1 block max-w-[44ch] text-[0.8125rem] leading-snug opacity-90">{s.text}</span>}
               </span>
             </>
           );
-          const cls = 'grid h-full w-full min-w-0 grid-cols-[2rem_1fr] gap-x-3 text-start @3xl:flex @3xl:flex-col @3xl:gap-0';
+          const cls = 'grid h-full w-full min-w-0 grid-cols-[2.25rem_1fr] gap-x-3 text-start @3xl:flex @3xl:flex-col @3xl:gap-0';
           return (
             <li key={label} aria-current={now ? 'step' : undefined} className={cx('min-w-0 transition-[flex-grow] duration-400 ease-[var(--ease-calm)] @3xl:basis-0', now ? '@3xl:grow-[2]' : '@3xl:grow')}>
               {onPick ? <button type="button" aria-expanded={now} onClick={() => onPick(n)} className={cx(cls, 'group')}>{body}</button> : <div className={cls}>{body}</div>}

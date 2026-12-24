@@ -23,7 +23,7 @@ export function ReportRow({ c, showDue }: { c: Complaint; showDue?: boolean }) {
   return (
     <li className="@container border-t border-line first:border-t-0">
       <Link to={`/complaints/${c.ref}`} className="flex items-start gap-3.5 px-4 py-3 transition-colors hover:bg-tint @2xl:items-center sm:px-5">
-        {c.photo && <img src={c.photo} alt="" loading="lazy" className="h-14 w-18 shrink-0 rounded-[3px] object-cover" />}
+        {c.photo && <img src={c.photo.replace(/^(\/demo\/.+)\.webp$/, '$1-sm.webp')} alt="" loading="lazy" className="h-14 w-18 shrink-0 rounded-[10px] object-cover" />}
         <div className="min-w-0 flex-1">
           <p dir="auto" className="line-clamp-2 text-[0.9375rem] leading-snug font-semibold">{c.title}</p>
           <p className="mt-0.5 text-[0.8125rem] text-muted">

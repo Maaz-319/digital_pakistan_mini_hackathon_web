@@ -7,7 +7,7 @@ export function HeatLegend({ brief, urgent }: { brief?: boolean; urgent?: boolea
   return (
     <div>
       <p className="text-[0.8125rem] font-semibold">{urgent ? t('How much urgent work sits close together') : t('How many reports sit close together')}</p>
-      <div dir="ltr" className="mt-2 flex h-3.5 overflow-hidden rounded-[2px]" aria-hidden>{HEAT_LEGEND.map((l) => <span key={l.color} className="flex-1" style={{ background: l.color }} />)}</div>
+      <div dir="ltr" className="mt-2 flex h-3.5 overflow-hidden rounded-full" aria-hidden>{HEAT_LEGEND.map((l) => <span key={l.color} className="flex-1" style={{ background: l.color }} />)}</div>
       <ol dir="ltr" className="mt-1.5 grid grid-cols-5 text-center text-xs leading-tight text-muted">{urgent ? <><li className="col-span-2 text-start">{t('Less urgent')}</li><li className="col-span-3 text-end">{t('More urgent')}</li></> : ['1', '2', '3', '4–5', '6+'].map((n, i) => <li key={n} title={t(HEAT_LEGEND[i].label)}><span className="sr-only">{t(HEAT_LEGEND[i].label)}</span><span aria-hidden className="tnum">{n}</span></li>)}</ol>
       {!brief && <p className="mt-2 text-xs text-muted">{urgent ? t('Each report is weighed by its priority score, so one critical report counts more than two small ones.') : t('The palest tone is a single report. The darkest is six or more in nearly the same place. Contour lines mark each step, and zooming in separates them.')}</p>}
     </div>

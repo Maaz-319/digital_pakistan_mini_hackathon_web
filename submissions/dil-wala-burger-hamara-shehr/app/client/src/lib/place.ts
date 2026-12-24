@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { cityByKey } from '../../../shared/cities.ts';
+import { cityByKey, cityFor } from '../../../shared/cities.ts';
 import { useSession } from './session.tsx';
 
 const KEY = 'hs-city';
@@ -7,7 +7,8 @@ const KEY = 'hs-city';
 export function useSavedCity() {
   const { user, meta } = useSession();
   const [picked, setPicked] = useState(() => localStorage.getItem(KEY));
-  const home = meta?.areas.find((a) => a.id === user?.area?.id)?.city ?? null;
+  const own = user?.ownArea;
+  const home = own ? cityFor(own.lat, own.lng)?.key ?? null : meta?.areas.find((a) => a.id === user?.area?.id)?.city ?? null;
   const save = useCallback((key: string) => {
     localStorage.setItem(KEY, key);
     setPicked(key);

@@ -45,9 +45,10 @@ function Photos({ c }: { c: Detail }) {
       </div>
       {before.length + after.length + other.length > 2 || other.length > 0 ? (
         <ul className="flex flex-wrap gap-3 border-t border-line p-4">
-          {[...before.slice(1), ...after.slice(1), ...other].map((e) => <li key={e.id}><button type="button" onClick={() => setOpen(e.url)} className="text-start"><img src={e.url} alt="" className="h-16 w-22 rounded-[3px] object-cover" /><span className="mt-1 block max-w-24 text-xs leading-tight text-muted">{t(label[e.kind])}</span></button></li>)}
+          {[...before.slice(1), ...after.slice(1), ...other].map((e) => <li key={e.id}><button type="button" onClick={() => setOpen(e.url)} className="text-start"><img src={e.url} alt="" className="h-16 w-22 rounded-[10px] object-cover" /><span className="mt-1 block max-w-24 text-xs leading-tight text-muted">{t(label[e.kind])}</span></button></li>)}
         </ul>
       ) : null}
+      {c.isDemo && <p className="border-t border-line px-4 py-2.5 text-xs text-muted">{t('Demo record: these are real photos of this kind of problem, but not of this place.')}</p>}
       {open && <Modal title={t('Photo')} onClose={() => setOpen(null)} wide><img src={open} alt="" className="max-h-[70vh] w-full object-contain" /></Modal>}
     </>
   );
@@ -59,19 +60,19 @@ function PriorityCard({ c }: { c: Detail }) {
   const { t } = useI18n();
   const p = c.priority;
   return (
-    <Tile at="12 12 4" className={cx('justify-between gap-4', p.level === 'CRITICAL' && !CLOSED.includes(c.status) && 'border-crit!')}>
+    <Tile at="12 12 4" className={cx('justify-between gap-4', p.level === 'CRITICAL' && !CLOSED.includes(c.status) && 'ring-2 ring-crit/70')}>
       <div className="flex items-start justify-between gap-3"><h2 className="feature">{t('Priority')}</h2><PriorityBadge level={p.level} /></div>
       <div>
         <p className="figure-lg" dir="ltr">{p.score}<span className="text-sm font-normal tracking-normal text-muted"> / 100</span></p>
-        {p.override && <p className="mt-2.5 rounded-[4px] border border-crit/55 bg-crit/14 px-3 py-2 text-[0.8125rem]">{t('Raised to Critical because it is a safety hazard, whatever the score.')}</p>}
+        {p.override && <p className="mt-2.5 rounded-[14px] bg-crit/14 px-3 py-2 text-[0.8125rem]">{t('Raised to Critical because it is a safety hazard, whatever the score.')}</p>}
       </div>
       {/* The factors laid end to end, so the bar is the score itself. */}
       <div>
-        <div className="flex h-2.5 gap-[2px] overflow-hidden rounded-[2px] bg-fg/14" aria-hidden>{p.factors.map((x, i) => x.points > 0 && <span key={x.key} className="anim-grow h-full" style={{ width: `${x.points}%`, background: PARTS[i % 5] }} />)}</div>
+        <div className="flex h-2.5 gap-[2px] overflow-hidden rounded-full bg-fg/14" aria-hidden>{p.factors.map((x, i) => x.points > 0 && <span key={x.key} className="anim-grow h-full" style={{ width: `${x.points}%`, background: PARTS[i % 5] }} />)}</div>
         <ul className="mt-2">
           {p.factors.map((x, i) => (
             <li key={x.key} className="grid grid-cols-[0.5rem_1fr_auto] items-start gap-x-2.5 border-t border-line py-1.5 text-[0.8125rem] first:border-t-0">
-              <span className="mt-1 h-3 w-1.5 rounded-[1px]" style={{ background: PARTS[i % 5] }} aria-hidden />
+              <span className="mt-1 h-3 w-1.5 rounded-full" style={{ background: PARTS[i % 5] }} aria-hidden />
               <span><span className="font-semibold">{t(x.label)}</span> <span dir="ltr" className="text-muted">({Math.round(x.weight * 100)}%)</span><span className="block text-xs text-muted">{x.key === 'verification' ? t('{n} of 3 confirmations', { n: c.confirmations }) : x.key === 'age' ? t('{n} days', { n: parseInt(x.detail) }) : t(x.detail)}</span></span>
               <span dir="ltr" className="tabular font-semibold">+{x.points}</span>
             </li>
@@ -167,7 +168,7 @@ function Ledger({ c }: { c: Detail }) {
     <Tile at="12 12 8" pad={false}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-5">
         <h2 className="feature">{t('Public record')}</h2>
-        <span className={cx('inline-flex items-center gap-2 rounded-[4px] border px-2.5 py-1 text-[0.8125rem] font-semibold', c.ledger.intact ? 'border-good/45 bg-good/12 text-good-ink' : 'border-crit/55 bg-crit/14 text-crit-ink')}>{c.ledger.intact ? <Link2 size={16} aria-hidden /> : <Link2Off size={16} aria-hidden />}{c.ledger.intact ? t('Unbroken: {n} linked entries', { n: c.ledger.entries }) : t('Broken: an entry was changed or removed')}</span>
+        <span className={cx('inline-flex items-center gap-2 rounded-[14px] px-3 py-1.5 text-[0.8125rem] font-semibold neu-sm', c.ledger.intact ? 'bg-good/12 text-good-ink' : 'bg-crit/14 text-crit-ink')}>{c.ledger.intact ? <Link2 size={16} aria-hidden /> : <Link2Off size={16} aria-hidden />}{c.ledger.intact ? t('Unbroken: {n} linked entries', { n: c.ledger.entries }) : t('Broken: an entry was changed or removed')}</span>
       </div>
       <ol>
         {events.map((e, i) => (
@@ -214,7 +215,7 @@ export default function ComplaintPage() {
             <h1 dir="auto" className="headline mt-2.5 max-w-[40ch]">{c.title}</h1>
             <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-muted"><CategoryIcon k={c.category.key} size={17} /><span>{f.name(c.category)}</span><span aria-hidden>·</span><span dir="auto">{c.address || t('Address not available')}</span><span aria-hidden>·</span><span>{t('Reported {when} by {who}', { when: f.ago(c.createdAt), who: `\u2068${c.reporter}\u2069` })}</span></p>
           </header>
-          <div className="grid gap-3">
+          <div className="grid gap-6">
             {c.hazard && !CLOSED.includes(c.status) && <EmergencyNotice />}
             {c.status === 'REJECTED' && <Notice tone="danger" title={t('This report was rejected')}><bdi>{c.rejectReason}</bdi></Notice>}
             {c.status === 'RESOLVED_UNCONFIRMED' && <Notice tone="info" title={t('Resolved — Unconfirmed')}>{t('The department says this is fixed, but no citizen has confirmed it.')}</Notice>}
@@ -244,7 +245,7 @@ function Verified({ c }: { c: Detail }) {
     <Tile at="12 12 4" tone="deep">
       <h2 className="feature">{t('Community verification')}</h2>
       <p className="mt-3 flex items-baseline gap-2.5"><bdi dir="ltr" className="figure">{c.confirmations}<span className="text-sm font-normal tracking-normal text-muted"> / {VERIFICATIONS_NEEDED}</span></bdi><span className={cx('text-[0.8125rem] font-semibold', c.communityVerified ? 'text-good-ink' : 'text-wait-ink')}>{c.communityVerified ? t('Verified') : t('confirmations so far')}</span></p>
-      <div className="mt-3 grid grid-cols-3 gap-1.5" aria-hidden>{Array.from({ length: VERIFICATIONS_NEEDED }, (_, i) => <span key={i} className={cx('grid h-8 place-items-center rounded-[3px]', i < c.confirmations ? 'bg-good text-inkblack' : 'border border-dashed border-line-strong')}>{i < c.confirmations && <Check size={16} strokeWidth={3} />}</span>)}</div>
+      <div className="mt-3 grid grid-cols-3 gap-1.5" aria-hidden>{Array.from({ length: VERIFICATIONS_NEEDED }, (_, i) => <span key={i} className={cx('grid h-8 place-items-center rounded-[10px]', i < c.confirmations ? 'bg-good text-inkblack neu-sm' : 'bg-raised neu-in-sm')}>{i < c.confirmations && <Check size={16} strokeWidth={3} />}</span>)}</div>
       {c.verifications.length ? (
         <ul className="mt-3 text-[0.8125rem]">{c.verifications.slice(-5).map((v) => <li key={v.id} className="border-t border-line py-2"><p className="flex justify-between gap-3"><bdi className="font-semibold">{v.name}</bdi> <span className="text-muted">{f.ago(v.createdAt)}</span></p>{v.note && <p dir="auto" className="mt-0.5 text-fg/80">{v.note}</p>}</li>)}</ul>
       ) : <p className="mt-3 text-sm text-muted">{t('Nobody has confirmed it yet.')}</p>}

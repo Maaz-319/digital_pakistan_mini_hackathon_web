@@ -1,7 +1,7 @@
-import { AlertTriangle, Bell, CheckCheck, CheckCircle2, HardHat, PackageCheck, RotateCcw, Send, ShieldCheck, XCircle } from 'lucide-react';
+import { AlertTriangle, Bell, CheckCheck, CheckCircle2, HardHat, MapPinned, PackageCheck, RotateCcw, Send, ShieldCheck, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useNoteText, type Note } from '../components/AppShell.tsx';
+import { noteLink, useNoteText, type Note } from '../components/AppShell.tsx';
 import { Async, Button, Empty, PageHead, Segmented, cx } from '../components/ui.tsx';
 import { post, useApi } from '../lib/api.ts';
 import { markOf, textOf, type Cond } from '../lib/conditions.ts';
@@ -13,6 +13,7 @@ import { useSession } from '../lib/session.tsx';
 const ICON: Record<string, [typeof Bell, Cond]> = {
   SUBMITTED: [Send, 'wait'], CONFIRMATION: [CheckCheck, 'good'], VERIFIED: [ShieldCheck, 'good'], ACCEPTED: [CheckCircle2, 'active'], ASSIGNED: [HardHat, 'active'], STATUS: [HardHat, 'active'],
   RESOLUTION: [PackageCheck, 'wait'], CONFIRMED: [CheckCircle2, 'good'], REJECTED: [XCircle, 'crit'], REOPENED: [RotateCcw, 'crit'], DISPUTED: [AlertTriangle, 'wait'],
+  AREA_ADDED: [MapPinned, 'good'], AREA_LINKED: [MapPinned, 'good'], AREA_DECLINED: [MapPinned, 'wait'],
 };
 
 export default function Notifications() {
@@ -33,7 +34,7 @@ export default function Notifications() {
           return (
             <>
               <Segmented label={t('Show')} value={only} onChange={setOnly} items={[{ key: 'all', label: t('All') }, { key: 'new', label: t('{n} unread', { n: d.unread }) }]} className="mb-3" />
-              <div className="grid gap-3">
+              <div className="grid gap-6">
                 {groups.length ? groups.map(([title, list]) => (
                   <section key={title} className="tile overflow-hidden">
                     <h2 className="border-b border-line px-4 py-2.5 text-[0.8125rem] text-muted sm:px-5">{t(title)}</h2>
@@ -41,10 +42,10 @@ export default function Notifications() {
                       const [I, cond] = ICON[n.type] ?? [Bell, 'idle'];
                       return (
                         <li key={n.id} className="border-t border-line first:border-0">
-                          <Link to={n.ref ? `/complaints/${n.ref}` : '/notifications'} onClick={() => post('/notifications/read', { id: n.id }).then(refreshUnread)} className={cx('flex items-start gap-3.5 px-4 py-3 transition-colors hover:bg-hover sm:px-5', !n.readAt && 'bg-tint')}>
-                            <span className={cx('grid size-8 shrink-0 place-items-center rounded-[4px]', n.readAt ? 'bg-fg/10' : `${markOf[cond]} text-inkblack`)}><I size={16} className={n.readAt ? textOf[cond] : undefined} aria-hidden /></span>
+                          <Link to={noteLink(n)} onClick={() => post('/notifications/read', { id: n.id }).then(refreshUnread)} className={cx('flex items-start gap-3.5 px-4 py-3 transition-colors hover:bg-hover sm:px-5', !n.readAt && 'bg-tint')}>
+                            <span className={cx('grid size-8 shrink-0 place-items-center rounded-[14px]', n.readAt ? 'bg-fg/10' : `${markOf[cond]} text-inkblack`)}><I size={16} className={n.readAt ? textOf[cond] : undefined} aria-hidden /></span>
                             <span className="min-w-0 flex-1"><span className={cx('block text-sm', !n.readAt && 'font-semibold')}>{text(n)}</span><span className="text-xs text-muted">{f.ago(n.createdAt)}</span></span>
-                            {!n.readAt && <span className="self-center rounded-[3px] bg-mark px-1.5 py-0.5 text-xs font-semibold text-on-mark">{t('New')}</span>}
+                            {!n.readAt && <span className="self-center rounded-[10px] bg-mark px-1.5 py-0.5 text-xs font-semibold text-on-mark">{t('New')}</span>}
                           </Link>
                         </li>
                       );

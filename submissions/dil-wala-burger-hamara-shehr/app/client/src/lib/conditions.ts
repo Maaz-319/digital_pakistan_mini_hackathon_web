@@ -16,9 +16,9 @@ export const BRAND = { ink: '#0C1618', pine: '#004643', cornsilk: '#FAF4D3' };
 
 export const markOf: Record<Cond, string> = { good: 'bg-good', active: 'bg-active', wait: 'bg-wait', high: 'bg-high', crit: 'bg-crit', idle: 'bg-idle' };
 export const textOf: Record<Cond, string> = { good: 'text-good-ink', active: 'text-active-ink', wait: 'text-wait-ink', high: 'text-high-ink', crit: 'text-crit-ink', idle: 'text-idle-ink' };
-/** A tinted block with a matching border. */
+/** A tinted block. */
 export const blockOf: Record<Cond, string> = {
-  good: 'bg-good/12 border-good/45', active: 'bg-active/12 border-active/45', wait: 'bg-wait/12 border-wait/45', high: 'bg-high/12 border-high/45', crit: 'bg-crit/14 border-crit/55', idle: 'bg-idle/12 border-idle/40',
+  good: 'bg-good/12', active: 'bg-active/12', wait: 'bg-wait/12', high: 'bg-high/12', crit: 'bg-crit/14', idle: 'bg-idle/12',
 };
 
 export const statusCond: Record<Status, Cond> = {

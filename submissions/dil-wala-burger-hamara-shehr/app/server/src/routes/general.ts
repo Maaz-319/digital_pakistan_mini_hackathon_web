@@ -1,11 +1,12 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { cityByKey, cityFor } from '../../../shared/cities.ts';
-import { CLOSED, DAY, RESOLVED, type Status } from '../../../shared/rules.ts';
+import { CLOSED, DAY, RESOLVED, distanceM, type Status } from '../../../shared/rules.ts';
 import { config } from '../config.ts';
 import { all, get, run } from '../db.ts';
 import { requireAuth, requireRole } from '../lib/auth.ts';
 import { geoLimit, parse } from '../lib/http.ts';
+import { ownArea } from '../services/areas.ts';
 import { areaFor, ref } from '../services/complaints.ts';
 import { reverseGeocode } from '../services/geocode.ts';
 import { analytics, cityScores, groupCounts, healthScores } from '../services/stats.ts';
@@ -16,6 +17,7 @@ export const general = Router();
 general.get('/meta', (_req, res) => {
   res.json({
     demoMode: config.demoMode,
+    samples: config.demoMode && Boolean(get("SELECT 1 FROM users WHERE email = 'citizen@demo.example' AND is_demo = 1")),
     categories: all('SELECT id, key, label, label_ur labelUr, department_id departmentId FROM categories WHERE active = 1 ORDER BY id'),
     departments: all('SELECT id, name FROM departments WHERE active = 1 ORDER BY name'),
     areas: all('SELECT id, name, name_ur nameUr, lat, lng, radius_m radiusM FROM areas ORDER BY name').map((a) => ({ ...a, city: cityFor(a.lat, a.lng)?.key ?? null })),
@@ -76,6 +78,9 @@ general.get('/contributions', requireRole('CITIZEN'), (req, res) => {
 
 general.get('/dashboard/citizen', requireRole('CITIZEN'), (req, res) => {
   const u = req.user!;
+  const own = ownArea(u);
+  // The citizen's own area, or 3 km around the place they marked when it is not on the list.
+  const close = (c: { area: { id: number } | null; lat: number; lng: number }) => Number(own ? distanceM(own.lat, own.lng, c.lat, c.lng) <= 3000 : Boolean(u.area_id) && c.area?.id === u.area_id);
   const nearby = search(parseFilters({}), ["c.status = 'PENDING'", 'c.reporter_id <> ?', 'c.id NOT IN (SELECT complaint_id FROM verifications WHERE user_id = ?)', 'c.id NOT IN (SELECT complaint_id FROM flags WHERE user_id = ?)'], [u.id, u.id, u.id]);
   res.json({
     counts: groupCounts('reporter_id = ?', u.id),
@@ -86,8 +91,8 @@ general.get('/dashboard/citizen', requireRole('CITIZEN'), (req, res) => {
       '(c.reporter_id = ? OR EXISTS (SELECT 1 FROM verifications v WHERE v.complaint_id = c.id AND v.user_id = ?))',
       'NOT EXISTS (SELECT 1 FROM resolution_votes r WHERE r.complaint_id = c.id AND r.round = c.resolution_round AND r.user_id = ?)',
     ], [u.id, u.id, u.id]),
-    // Reports from the citizen's own area first.
-    needsConfirmation: nearby.sort((a, b) => Number(b.area?.id === u.area_id) - Number(a.area?.id === u.area_id)).slice(0, 4),
+    // Reports near home first.
+    needsConfirmation: nearby.sort((a, b) => close(b) - close(a)).slice(0, 4),
     activity: all(`SELECT e.id, e.type, e.note, e.to_status "to", e.created_at createdAt, c.id cid, c.title FROM events e JOIN complaints c ON c.id = e.complaint_id
       WHERE c.reporter_id = ? AND e.type <> 'FLAGGED' ORDER BY e.created_at DESC, e.id DESC LIMIT 7`, u.id).map(({ cid, ...e }) => ({ ...e, ref: ref(cid) })),
   });

@@ -79,6 +79,12 @@ CREATE TABLE IF NOT EXISTS notifications (
   type TEXT NOT NULL, body TEXT NOT NULL, read_at INTEGER, created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_n_user ON notifications(user_id, created_at);
+-- Home areas that are not on the list. One per person; lat and lng are rounded to about 100 metres before they get here.
+CREATE TABLE IF NOT EXISTS area_requests (
+  id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL UNIQUE REFERENCES users(id), name TEXT NOT NULL, lat REAL NOT NULL, lng REAL NOT NULL,
+  status TEXT NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN','ADDED','LINKED','DECLINED')), note TEXT NOT NULL DEFAULT '',
+  decided_by INTEGER REFERENCES users(id), created_at INTEGER NOT NULL, decided_at INTEGER
+);
 CREATE TABLE IF NOT EXISTS geocode_cache (key TEXT PRIMARY KEY, address TEXT NOT NULL, created_at INTEGER NOT NULL);
 
 -- The public ledger. Each entry carries the hash of the entry before it.

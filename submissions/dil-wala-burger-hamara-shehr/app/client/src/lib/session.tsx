@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Role } from '../../../shared/rules.ts';
 import { api, forgetResponses, post, type Meta, type User } from './api.ts';
 
@@ -33,10 +33,20 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [reloadMeta]);
 
   const id = user?.id;
+  const areaNote = useRef(0);
   const refreshUnread = useCallback(() => {
-    if (id) api<{ unread: number }>('/notifications').then((r) => setUnread(r.unread)).catch(() => {});
+    if (id) api<{ unread: number; items: { id: number; type: string; readAt: number | null }[] }>('/notifications').then((r) => {
+      setUnread(r.unread);
+      // The administrator answered about this person's home area, so the account and the list of areas changed.
+      const n = r.items.find((x) => !x.readAt && x.type.startsWith('AREA_'))?.id ?? 0;
+      if (n > areaNote.current) {
+        areaNote.current = n;
+        reloadMeta();
+        api<{ user: User | null }>('/auth/me').then((m) => m.user?.id === id && setUserState(m.user)).catch(() => {});
+      }
+    }).catch(() => {});
     else setUnread(0);
-  }, [id]);
+  }, [id, reloadMeta]);
   useEffect(() => {
     refreshUnread();
     if (!id) return;

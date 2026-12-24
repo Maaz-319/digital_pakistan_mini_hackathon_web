@@ -50,7 +50,7 @@ export function Pick({ label, value, onChange, options, all, icon: I, className 
     <label className={cx('relative block', className)}>
       <span className="sr-only">{label}</span>
       {I && <I size={16} className={`pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 ${value ? 'text-cornsilk' : 'text-accent'}`} aria-hidden />}
-      <select className={cx('field min-h-10! min-w-34 max-w-full py-1.5! text-sm! font-medium', I && 'ps-9!', value && 'border-fg! on-pine bg-pine!')} value={value} onChange={(e) => onChange(e.target.value)}>
+      <select className={cx('field min-h-10! min-w-34 max-w-full py-1.5! text-sm! font-medium', I && 'ps-9!', value && 'on-pine on-page-sm bg-pine!')} value={value} onChange={(e) => onChange(e.target.value)}>
         <option value="">{all ?? t('All')}</option>
         {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
       </select>
@@ -106,7 +106,7 @@ export function MoreFilters({ on, children }: { on: number; children: ReactNode 
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="inline-flex min-h-10 items-center gap-2 rounded-[3px] border border-line-strong px-3 text-sm font-semibold sm:hidden"><SlidersHorizontal size={16} aria-hidden />{t('Filters')}{on > 0 && <span className="tnum grid size-5 place-items-center rounded-[3px] bg-mark text-xs text-on-mark">{on}</span>}</button>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="inline-flex min-h-10 items-center gap-2 rounded-[10px] px-3.5 text-sm font-semibold neu-sm active:neu-in-sm sm:hidden"><SlidersHorizontal size={16} aria-hidden />{t('Filters')}{on > 0 && <span className="tnum grid size-5 place-items-center rounded-[10px] bg-mark text-xs text-on-mark">{on}</span>}</button>
       <div className={cx('flex-wrap gap-2.5 max-sm:w-full sm:contents', open ? 'flex anim-fade' : 'hidden', '[&>label]:max-sm:grow')}>{children}</div>
     </>
   );
@@ -114,5 +114,5 @@ export function MoreFilters({ on, children }: { on: number; children: ReactNode 
 export function ResetFilters({ on, onClick }: { on: boolean; onClick: () => void }) {
   const { t } = useI18n();
   if (!on) return null;
-  return <button type="button" onClick={onClick} className="anim-fade inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] px-2.5 text-sm font-semibold text-muted hover:bg-fg/5 hover:text-fg"><RotateCcw size={15} aria-hidden />{t('Reset filters')}</button>;
+  return <button type="button" onClick={onClick} className="anim-fade inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] px-2.5 text-sm font-semibold text-muted hover:text-fg hover:neu-sm"><RotateCcw size={15} aria-hidden />{t('Reset filters')}</button>;
 }

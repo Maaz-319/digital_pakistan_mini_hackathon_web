@@ -33,7 +33,7 @@ export default function CityPage() {
   return (
     <div className={user ? '' : 'container-page'}>
       <Link to="/cities" className="link mb-4 inline-flex items-center gap-2 text-sm"><ArrowLeft size={16} className="rtl:rotate-180" aria-hidden />{t('All cities')}</Link>
-      <Bento className="mb-3">
+      <Bento className="mb-6">
         <Tile at="12 12 5" tone="pine" as="div" className="justify-between gap-6 sm:p-6!">
           <div>
             <p className="text-[0.8125rem] font-semibold text-muted">{lang === 'ur' ? city.provinceUr : city.province}</p>
@@ -46,14 +46,14 @@ export default function CityPage() {
           <div className="flex flex-wrap gap-2.5">{!staff && <LinkButton to="/report" icon={Camera}>{t('Report an Issue')}</LinkButton>}<LinkButton to={`/explore?city=${city.key}`} variant="secondary" icon={MapPin}>{t('Open on the Civic Grid')}</LinkButton></div>
         </Tile>
         {/* The pictures keep to themselves: nothing is written on them. */}
-        <div className="grid gap-2.5 sm:gap-3" style={{ '--s': 12, '--m': 12, '--l': 7 } as React.CSSProperties}>
+        <div className="grid gap-4 sm:gap-5" style={{ '--s': 12, '--m': 12, '--l': 7 } as React.CSSProperties}>
           <div className={cx('tile pin-corner overflow-hidden', others.length ? 'min-h-56 sm:min-h-64' : 'min-h-64 sm:min-h-80')}><CityPhoto id={main} eager className="absolute! inset-0" /></div>
-          {others.length > 0 && <div className="grid auto-cols-fr grid-flow-col gap-2.5 sm:gap-3">{others.map((id) => <div key={id} className="tile min-h-28 overflow-hidden sm:min-h-36"><CityPhoto id={id} small className="absolute! inset-0" /></div>)}</div>}
+          {others.length > 0 && <div className="grid auto-cols-fr grid-flow-col gap-4 sm:gap-5">{others.map((id) => <div key={id} className="tile min-h-28 overflow-hidden sm:min-h-36"><CityPhoto id={id} small className="absolute! inset-0" /></div>)}</div>}
         </div>
       </Bento>
       <Async q={q} loading={<BentoLoading />}>
         {(a) => (
-          <div className="grid gap-3">
+          <div className="grid gap-6">
             <DemoNote demo={a.demoRecords} total={a.totals.total} />
             <Bento>
               {a.city && <HealthPanel at="12 12 4" place={{ name, ...a.city, populationSource: t('Sum of the mapped areas') }} />}

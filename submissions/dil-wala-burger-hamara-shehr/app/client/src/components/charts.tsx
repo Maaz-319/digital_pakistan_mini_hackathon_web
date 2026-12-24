@@ -38,7 +38,7 @@ export function Figure({ title, sub, legend, children, head, rows, at, tile = {}
         <div className="min-w-0 flex-1 basis-56"><h2 className="feature">{title}</h2>{sub && <p className="mt-0.5 max-w-[52ch] text-[0.8125rem] text-muted">{sub}</p>}</div>
         <div className="flex items-center gap-2">
           {control}
-          {!empty && <button type="button" aria-pressed={table} aria-label={`${t('Table')}: ${title}`} title={t('Table')} onClick={() => setTable(!table)} className={cx('grid size-9 shrink-0 place-items-center rounded-[3px] border border-line-strong transition-colors', table ? 'bg-mark text-on-mark' : 'hover:bg-fg/8')}><Table2 size={16} aria-hidden /></button>}
+          {!empty && <button type="button" aria-pressed={table} aria-label={`${t('Table')}: ${title}`} title={t('Table')} onClick={() => setTable(!table)} className={cx('grid size-9 shrink-0 place-items-center rounded-[10px] transition-shadow', table ? 'bg-raised text-accent neu-in-sm' : 'neu-sm hover:text-accent')}><Table2 size={16} aria-hidden /></button>}
         </div>
       </div>
       {empty ? <div className="grid flex-1 place-content-center"><Empty icon={Table2} title={t('No reports in this selection')}>{t('Choose a longer period or a different place.')}</Empty></div> : (
@@ -51,13 +51,13 @@ export function Figure({ title, sub, legend, children, head, rows, at, tile = {}
   );
 }
 const Key = ({ color, line, dash }: { color: string; line?: boolean; dash?: boolean }) =>
-  dash ? <span className="h-3 w-0 border-s-2 border-dashed" style={{ borderColor: color }} aria-hidden /> : <span className={cx(line ? 'h-[3px] w-4' : 'h-3 w-4 rounded-[2px]', !line && color === C.late && 'hatch')} style={{ background: color }} aria-hidden />;
+  dash ? <span className="h-3 w-0 border-s-2 border-dashed" style={{ borderColor: color }} aria-hidden /> : <span className={cx(line ? 'h-[3px] w-4' : 'h-3 w-4 rounded-full', !line && color === C.late && 'hatch')} style={{ background: color }} aria-hidden />;
 
 type TipRow = { label: string; value: ReactNode; color?: string; line?: boolean };
 const TipBox = ({ title, rows }: { title: string; rows: TipRow[] }) => (
-  <div className="min-w-40 rounded-[4px] border border-line-strong bg-canvas px-3 py-2 text-[0.8125rem] text-fg shadow-float">
+  <div className="min-w-40 rounded-[14px] bg-canvas px-3 py-2 text-[0.8125rem] text-fg shadow-float">
     <p className="mb-1 font-semibold">{title}</p>
-    {rows.map((r) => <p key={r.label} className="flex items-center gap-2 leading-6">{r.color && <span className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: r.color }} aria-hidden />}<span className="text-muted">{r.label}</span><span className="tnum ms-auto ps-4 font-semibold">{r.value}</span></p>)}
+    {rows.map((r) => <p key={r.label} className="flex items-center gap-2 leading-6">{r.color && <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: r.color }} aria-hidden />}<span className="text-muted">{r.label}</span><span className="tnum ms-auto ps-4 font-semibold">{r.value}</span></p>)}
   </div>
 );
 /** Pointer and keyboard tooltip for the charts drawn as plain HTML and SVG. */
@@ -99,14 +99,14 @@ function HBars({ rows, max, unit = '', ticks = true, wide }: { rows: Row[]; max?
               <span className="relative block h-7">
                 {ticks && [0, 0.5, 1].map((k) => <span key={k} className="absolute inset-y-0 w-px bg-line" style={{ insetInlineStart: `${k * 100}%` }} aria-hidden />)}
                 <span className="anim-grow absolute inset-y-1 start-0 flex w-full gap-[2px]">
-                  {r.segs.filter((s) => s.value > 0).map((s) => <span key={s.key} className={cx('h-full rounded-[2px] transition-[width] duration-500 ease-[var(--ease-calm)]', s.color === C.late && 'hatch')} style={{ width: `${(s.value / top) * 100}%`, backgroundColor: s.color }} />)}
+                  {r.segs.filter((s) => s.value > 0).map((s) => <span key={s.key} className={cx('h-full rounded-full transition-[width] duration-500 ease-[var(--ease-calm)]', s.color === C.late && 'hatch')} style={{ width: `${(s.value / top) * 100}%`, backgroundColor: s.color }} />)}
                 </span>
                 {r.mark && <span className="absolute inset-y-0 w-0 border-s-2 border-dashed border-fg" style={{ insetInlineStart: `${Math.min(100, (r.mark.value / top) * 100)}%` }} aria-hidden />}
               </span>
               <span className="tabular text-end text-base font-semibold">{r.end}</span>
             </>
           );
-          const cls = cx('grid h-full w-full items-center gap-3 px-1.5 py-1 transition-colors hover:bg-fg/8', cols, r.on && 'on-pine rounded-[3px] bg-pine! ');
+          const cls = cx('grid h-full w-full items-center gap-3 px-1.5 py-1 transition-colors hover:bg-fg/8', cols, r.on && 'on-pine rounded-[10px] bg-pine! ');
           const say = `${r.name}: ${r.segs.map((s) => `${s.label} ${s.value}${unit}`).join(', ')}${r.mark ? `, ${r.mark.label} ${r.mark.text}` : ''}`;
           return <li key={r.key}>{r.onPick ? <button type="button" aria-pressed={r.on} onClick={r.onPick} {...tip} aria-label={say} className={cls}>{inner}</button> : <div tabIndex={0} role="img" {...tip} aria-label={say} className={cls}>{inner}</div>}</li>;
         })}
@@ -219,7 +219,7 @@ export function CategoryFigure({ categories, at, picked, onPick, height = 260 }:
             return (
               <div key={p.key} tabIndex={0} role={onPick ? 'button' : 'img'} aria-pressed={onPick ? picked === p.key : undefined} onClick={() => onPick?.(p.key)} onKeyDown={keys(p.key)} aria-label={`${f.name(p)}: ${p.count}, ${pct(p.count)}`}
                 {...bind(f.name(p), [{ label: t('Reports'), value: p.count }, { label: t('Share'), value: pct(p.count) }, { label: t('Unresolved'), value: p.open }])}
-                className={cx('absolute flex flex-col justify-between overflow-hidden rounded-[3px] p-2 outline-offset-[-4px] transition-[inset,width,height,opacity] duration-500 ease-[var(--ease-calm)] hover:opacity-90', SHADE[i % SHADE.length], onPick && 'cursor-pointer', picked && picked !== p.key && 'opacity-45')}
+                className={cx('absolute flex flex-col justify-between overflow-hidden rounded-[10px] p-2 outline-offset-[-4px] transition-[inset,width,height,opacity] duration-500 ease-[var(--ease-calm)] hover:opacity-90', SHADE[i % SHADE.length], onPick && 'cursor-pointer', picked && picked !== p.key && 'opacity-45')}
                 style={{ insetInlineStart: b.x, top: b.y, width: Math.max(1, b.w - 3), height: Math.max(1, b.h - 3) }}>
                 {!tiny(b) && <><span className={cx('leading-tight font-semibold', big ? 'text-sm' : 'text-xs')}>{f.name(p)}</span><span className={cx('leading-none font-semibold tracking-[-0.03em]', big ? 'text-[1.75rem]' : 'text-lg')}>{p.count}</span></>}
               </div>

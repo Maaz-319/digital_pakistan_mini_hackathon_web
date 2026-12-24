@@ -302,6 +302,55 @@ test('people can edit their profile and change their password', async () => {
   assert.equal((await new Client().call('PATCH', '/auth/me', { name: 'Nobody' })).status, 401);
 });
 
+test('a home area that is not on the list works at once, and the administrator decides', async () => {
+  const join = async (n: string, newArea: object, extra = {}) => { const c = new Client(); const r = await c.post('/auth/register', { name: `Person ${n}`, email: `area-${n}@test.example`, password: 'abcd12345', newArea, ...extra }); return { c, r }; };
+  const missing = await join('none', { name: 'Chak 14' });
+  assert.equal(missing.r.status, 400);
+  assert.ok(missing.r.body.fields['newArea.lat'], 'a pin is asked for, never guessed');
+  assert.equal((await join('london', { name: 'Soho', lat: 51.5, lng: -0.13 })).r.status, 400, 'outside Pakistan');
+  assert.equal(get("SELECT COUNT(*) n FROM users WHERE email LIKE 'area-%'")!.n, 0, 'a refused sign-up leaves no account');
+
+  const a = await join('a', { name: '  Kot  Radha ', lat: 31.171239, lng: 74.101231 }, { areaId: 1 });
+  assert.equal(a.r.status, 201);
+  assert.equal(a.r.body.user.area, null);
+  assert.deepEqual(a.r.body.user.ownArea, { name: 'Kot Radha', lat: 31.171, lng: 74.101, status: 'OPEN', note: '' });
+  const b = await join('b', { name: 'kot radha', lat: 31.175, lng: 74.105 });
+  const far = await join('far', { name: 'Kot Radha', lat: 30.2, lng: 71.5 });
+  const reported = (await a.c.post('/complaints', report({ lat: 31.1712, lng: 74.1012 }))).body.ref;
+  assert.equal((await b.c.get(`/complaints/${reported}`)).body.area, null, 'a report outside every listed area is accepted');
+  assert.equal((await b.c.get('/dashboard/citizen')).body.needsConfirmation[0].ref, reported, 'and neighbours who marked that place see it first');
+
+  assert.equal((await a.c.get('/admin/area-requests')).status, 403);
+  const open = (await admin.get('/admin/area-requests')).body.items;
+  assert.equal(open.length, 3);
+  assert.equal((await admin.get('/admin/overview')).body.areaRequests, 3);
+  assert.deepEqual([open[0].name, open[0].inside, open[0].reports], ['Kot Radha', null, 1]);
+  assert.ok(!JSON.stringify(open).includes('@'), 'no email address is shown');
+  assert.equal((await admin.post('/admin/areas', { requestId: open[0].id, name: 'Kot Radha Kishan', lat: 31.171, lng: 74.101, radiusM: 1500 })).status, 201);
+  for (const x of [a, b]) {
+    const me = (await x.c.get('/auth/me')).body.user;
+    assert.deepEqual([me.area.name, me.ownArea], ['Kot Radha Kishan', null], 'both people who asked get it');
+    assert.equal((await x.c.get('/notifications')).body.items.filter((n: any) => n.type === 'AREA_ADDED').length, 1);
+  }
+  assert.equal((await b.c.get(`/complaints/${reported}`)).body.area.name, 'Kot Radha Kishan', 'earlier reports there join the area');
+  assert.equal((await far.c.get('/auth/me')).body.user.ownArea.status, 'OPEN', 'the same name in another city waits for its own answer');
+
+  const left = (await admin.get('/admin/area-requests')).body.items;
+  assert.equal(left.length, 1);
+  assert.equal((await admin.post(`/admin/area-requests/${left[0].id}`, { areaId: null, note: 'no' })).status, 400, 'a refusal needs a reason');
+  assert.equal((await admin.post(`/admin/area-requests/${left[0].id}`, { areaId: null, note: 'This is the name of a shop, not an area.' })).status, 200);
+  assert.equal((await admin.post(`/admin/area-requests/${left[0].id}`, { areaId: 1, note: '' })).status, 404, 'a request is answered once');
+  const mine = (await far.c.get('/auth/me')).body.user.ownArea;
+  assert.deepEqual([mine.status, mine.note], ['DECLINED', 'This is the name of a shop, not an area.']);
+  await far.c.call('PATCH', '/auth/me', { name: 'Renamed Person', newArea: { name: mine.name, lat: mine.lat, lng: mine.lng } });
+  assert.equal((await far.c.get('/auth/me')).body.user.ownArea.status, 'DECLINED', 'changing only the name does not ask again');
+  await far.c.call('PATCH', '/auth/me', { name: 'Renamed Person', newArea: { name: 'Basti Malook', lat: 30.2, lng: 71.5 } });
+  const again = (await admin.get('/admin/area-requests')).body.items;
+  const listed = get("SELECT id FROM areas WHERE name = 'Gulberg'")!.id;
+  assert.equal((await admin.post(`/admin/area-requests/${again[0].id}`, { areaId: listed })).status, 200);
+  assert.equal((await far.c.get('/auth/me')).body.user.area.name, 'Gulberg');
+});
+
 test('system details are for administrators only', async () => {
   assert.equal((await ayesha.get('/admin/system')).status, 403);
   const s = await admin.get('/admin/system');

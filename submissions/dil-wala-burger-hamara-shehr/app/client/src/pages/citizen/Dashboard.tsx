@@ -39,8 +39,11 @@ export default function Dashboard() {
   const q = useApi<Data>('/dashboard/citizen', 60_000);
   const mine = useApi<Paged<Complaint>>('/complaints/mine?pageSize=4');
   const area = meta?.areas.find((a) => a.id === user?.area?.id);
-  const city = cityByKey(home ?? saved ?? 'lahore')!;
-  const map = useApi<{ items: MapItem[] }>(meta && `/complaints/map?city=${city.key}`);
+  const own = user?.ownArea;
+  const spot = area ?? own;
+  // An area far from the twelve cities has no city, so its map shows every report instead of another city's.
+  const city = own && !home ? null : cityByKey(home ?? saved ?? 'lahore')!;
+  const map = useApi<{ items: MapItem[] }>(meta && `/complaints/map${city ? `?city=${city.key}` : ''}`);
   const [waiting, setWaiting] = useState(0);
   const { reload } = q;
   const { reload: reloadMine } = mine;
@@ -55,7 +58,7 @@ export default function Dashboard() {
   const live = mine.data?.items.find((c) => !CLOSED.includes(c.status));
   return (
     <>
-      {waiting > 0 && <div className="mb-3 flex items-center gap-3 rounded-[4px] border border-wait/45 bg-wait/12 px-4 py-2.5 text-sm font-medium"><CloudOff size={18} aria-hidden /><span>{t('{n} saved reports are waiting for a connection.', { n: waiting })}</span></div>}
+      {waiting > 0 && <div className="mb-3 flex items-center gap-3 rounded-[14px] bg-wait/14 neu-sm px-4 py-2.5 text-sm font-medium"><CloudOff size={18} aria-hidden /><span>{t('{n} saved reports are waiting for a connection.', { n: waiting })}</span></div>}
       <Async q={q} loading={<><h1 className="sr-only">{t('Dashboard')}</h1><LoadingRows rows={6} /></>}>
         {(d) => (
           <Bento>
@@ -65,9 +68,9 @@ export default function Dashboard() {
                 <p className="flex items-baseline gap-2.5"><span className="figure-lg"><Counter value={d.counts.all} /></span><span className="text-[0.8125rem] font-semibold">{t('reported by you')}</span></p>
               </div>
               <div>
-                <div className="flex h-2.5 gap-[2px] overflow-hidden rounded-[2px] bg-inkblack/40" aria-hidden>{STATES.map(([g, c]) => d.counts[g] > 0 && <span key={g} className={cx('anim-grow h-full', markOf[c])} style={{ flex: d.counts[g] }} />)}</div>
+                <div className="flex h-2.5 gap-[2px] overflow-hidden rounded-full bg-inkblack/40" aria-hidden>{STATES.map(([g, c]) => d.counts[g] > 0 && <span key={g} className={cx('anim-grow h-full', markOf[c])} style={{ flex: d.counts[g] }} />)}</div>
                 <ul className="mt-2.5 grid grid-cols-2 gap-1.5 min-[375px]:grid-cols-3 sm:grid-cols-5 sm:pe-6">
-                  {STATES.map(([g, c]) => { const I = GROUP_ICON[g]; return <li key={g}><Link to={`/my-reports?group=${g}`} className="block h-full rounded-[4px] bg-inkblack/30 px-2.5 py-2.5 transition-colors hover:bg-inkblack/55"><span className="figure-sm block">{d.counts[g]}</span><span className={cx('mt-1 flex items-center gap-1.5 text-xs font-medium', textOf[c])}><I size={13} className="shrink-0" aria-hidden />{t(GROUP_LABEL[g])}</span></Link></li>; })}
+                  {STATES.map(([g, c]) => { const I = GROUP_ICON[g]; return <li key={g}><Link to={`/my-reports?group=${g}`} className="block h-full rounded-[14px] bg-inkblack/30 px-2.5 py-2.5 transition-colors hover:bg-inkblack/55"><span className="figure-sm block">{d.counts[g]}</span><span className={cx('mt-1 flex items-center gap-1.5 text-xs font-medium', textOf[c])}><I size={13} className="shrink-0" aria-hidden />{t(GROUP_LABEL[g])}</span></Link></li>; })}
                 </ul>
               </div>
             </Tile>
@@ -88,7 +91,7 @@ export default function Dashboard() {
               </Tile>
             )}
             {d.awaitingYou.length > 0 && (
-              <Tile at="12" pad={false} className="overflow-hidden border-wait/55!" label={t('Please check these repairs')}>
+              <Tile at="12" pad={false} className="overflow-hidden" label={t('Please check these repairs')}>
                 <div className="flex items-center gap-2.5 border-b border-line bg-wait/12 px-4 py-3 sm:px-5"><ScanEye size={18} className="text-wait-ink" aria-hidden /><h2 className="feature">{t('Please check these repairs')}</h2></div>
                 <ul>{d.awaitingYou.map((c) => <ReportRow key={c.ref} c={c} />)}</ul>
               </Tile>
@@ -104,15 +107,15 @@ export default function Dashboard() {
               ) : <p className="px-4 pb-4 text-sm text-muted sm:px-5">{t('Nothing yet')}</p>}
             </Tile>
             <Tile at="12 12 7" rows={2} pad={false} className="isolate min-h-[22rem] overflow-hidden" label={t('Preview of the Civic Grid')}>
-              <div className="flex items-center justify-between gap-4 border-b border-line py-2.5 ps-4 pe-2.5 sm:ps-5"><h2 className="feature">{area ? f.name(area) : f.name(city)}</h2><LinkButton to={`/explore?city=${city.key}`} size="sm">{t('Open map')}</LinkButton></div>
+              <div className="flex items-center justify-between gap-4 border-b border-line py-2.5 ps-4 pe-2.5 sm:ps-5"><h2 className="feature">{spot ? f.name(spot) : f.name(city!)}</h2><LinkButton to={city ? `/explore?city=${city.key}` : '/explore'} size="sm">{t('Open map')}</LinkButton></div>
               <div className="relative flex-1">
                 <WhenVisible className="absolute inset-0" fallback={<Skeleton className="size-full" />}><Suspense fallback={<Skeleton className="size-full" />}>
-                  {meta && <CivicMap items={map.data?.items ?? []} mode="both" wheel={false} hold={Boolean(area)} fitKey={`${city.key}${area?.id ?? ''}`} focus={area ? { lat: area.lat, lng: area.lng, zoom: 13 } : { ...city, zoom: 12 }} onSelect={(r) => nav(`/complaints/${r}`)} className="size-full" label={t('Preview of the Civic Grid')} />}
+                  {meta && <CivicMap items={map.data?.items ?? []} mode="both" wheel={false} hold={Boolean(spot)} fitKey={`${city?.key}${area?.id ?? own?.name ?? ''}`} focus={spot ? { lat: spot.lat, lng: spot.lng, zoom: 13 } : { ...city!, zoom: 12 }} onSelect={(r) => nav(`/complaints/${r}`)} className="size-full" label={t('Preview of the Civic Grid')} />}
                 </Suspense></WhenVisible>
               </div>
             </Tile>
             {d.area ? <HealthPanel at="12 12 5" place={{ ...d.area, name: f.name(d.area) }} /> : (
-              <Tile at="12 12 5" className="justify-between gap-5"><div><h2 className="feature">{t('Civic Health Score')}</h2><p className="mt-1 text-sm text-muted">{t('You have not chosen a home area yet. Choose one to follow its score here.')}</p></div><div className="flex flex-wrap gap-2.5"><LinkButton to="/settings">{t('Choose home area')}</LinkButton><LinkButton to="/impact" variant="secondary">{t('Compare scores')}</LinkButton></div></Tile>
+              <Tile at="12 12 5" className="justify-between gap-5"><div><h2 className="feature">{t('Civic Health Score')}</h2><p className="mt-1 text-sm text-muted">{own ? (own.status === 'OPEN' ? t('{area} is not on the list yet. The administrator has your request, and a score can follow once it is added.', { area: own.name }) : t('{area} was not added to the list, so it has no score.', { area: own.name })) : t('You have not chosen a home area yet. Choose one to follow its score here.')}</p></div><div className="flex flex-wrap gap-2.5"><LinkButton to="/settings">{own ? t('Change home area') : t('Choose home area')}</LinkButton><LinkButton to="/impact" variant="secondary">{t('Compare scores')}</LinkButton></div></Tile>
             )}
             <Tile at="12 12 5" tone="corn" to="/contributions" className="flex-row! items-center justify-between gap-5">
               <span className="min-w-0"><span className="block font-semibold">{t('Contribution points')}</span><span className="mt-0.5 block text-[0.8125rem] text-muted">{t('Earned when neighbours or the department agree with you.')}</span></span>

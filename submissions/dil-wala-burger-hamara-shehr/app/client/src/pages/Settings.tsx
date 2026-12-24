@@ -1,6 +1,6 @@
 import { LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
-import { CITIES } from '../../../shared/cities.ts';
+import { useEffect, useState, type FormEvent } from 'react';
+import { AreaPicker, homeBody, sameHome, type Home } from '../components/AreaPicker.tsx';
 import { Bento, Button, DemoTag, Field, Modal, Notice, PageHead, Segmented, Tile, TileHead, useToast } from '../components/ui.tsx';
 import { ApiError, api, post, type User } from '../lib/api.ts';
 import { useFormat, useI18n, type Lang } from '../lib/i18n.tsx';
@@ -9,20 +9,6 @@ import { useSession } from '../lib/session.tsx';
 
 const ROLE = { CITIZEN: 'Citizen', OFFICER: 'Officer', ADMIN: 'Administrator' };
 
-export function AreaSelect({ value, onChange, props }: { value: string; onChange: (v: string) => void; props: object }) {
-  const { t } = useI18n();
-  const f = useFormat();
-  const { meta } = useSession();
-  const rest = (meta?.areas ?? []).filter((a) => !a.city);
-  return (
-    <select {...props} value={value} onChange={(e) => onChange(e.target.value)}>
-      <option value="">{t('Choose an area')}</option>
-      {CITIES.map((c) => { const mine = (meta?.areas ?? []).filter((a) => a.city === c.key); return mine.length > 0 && <optgroup key={c.key} label={f.name(c)}>{mine.map((a) => <option key={a.id} value={a.id}>{f.name(a)}</option>)}</optgroup>; })}
-      {rest.map((a) => <option key={a.id} value={a.id}>{f.name(a)}</option>)}
-    </select>
-  );
-}
-
 export default function Settings() {
   const theme = useTheme();
   const { t, lang, setLang, forced } = useI18n();
@@ -30,7 +16,11 @@ export default function Settings() {
   const toast = useToast();
   const { user, setUser } = useSession();
   const [name, setName] = useState(user!.name);
-  const [area, setArea] = useState(String(user!.area?.id ?? ''));
+  const own = user!.ownArea;
+  const savedHome: Home = { areaId: String(user!.area?.id ?? ''), own: own && { name: own.name, lat: own.lat, lng: own.lng } };
+  const [home, setHome] = useState(savedHome);
+  // The administrator may answer while this page is open.
+  useEffect(() => setHome(savedHome), [user!.area?.id, own?.name, own?.lat, own?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
   const [pw, setPw] = useState({ current: '', next: '' });
   const [err, setErr] = useState<{ form: 'profile' | 'password'; e: ApiError } | null>(null);
   const [busy, setBusy] = useState('');
@@ -43,7 +33,7 @@ export default function Settings() {
     try { await fn(); } catch (x) { setErr({ form, e: x as ApiError }); } finally { setBusy(''); }
   };
   const saveProfile = (ev: FormEvent) => { ev.preventDefault(); run('profile', async () => {
-    const r = await api<{ user: User }>('/auth/me', { method: 'PATCH', body: { name, ...(citizen ? { areaId: area ? Number(area) : null } : {}) } });
+    const r = await api<{ user: User }>('/auth/me', { method: 'PATCH', body: { name, ...(citizen ? homeBody(home) : {}) } });
     setUser(r.user);
     toast(t('Profile saved.'));
   }); };
@@ -63,8 +53,10 @@ export default function Settings() {
           <form onSubmit={saveProfile} noValidate className="grid gap-3.5">
             {p && !Object.keys(p.fields).length && <Notice tone="danger" title={t(p.message)} />}
             <Field label={t('Full name')} error={p?.fields.name}>{(x) => <input {...x} autoComplete="name" value={name} onChange={(ev) => setName(ev.target.value)} />}</Field>
-            {citizen && <Field label={t('Home area')} optional error={p?.fields.areaId} hint={t('Used to show reports near you first.')}>{(x) => <AreaSelect props={x} value={area} onChange={setArea} />}</Field>}
-            <div><Button type="submit" busy={busy === 'profile'} disabled={name.trim() === user!.name && area === String(user!.area?.id ?? '')}>{t('Save changes')}</Button></div>
+            {citizen && <AreaPicker value={home} onChange={setHome} errors={p?.fields ?? {}} />}
+            {own?.status === 'OPEN' && <Notice tone="info">{t('The administrator has your request to add {area}. You can use it as your home area now.', { area: own.name })}</Notice>}
+            {own?.status === 'DECLINED' && <Notice tone="warn" title={t('{area} was not added to the list', { area: own.name })}><p dir="auto">{own.note}</p><p className="mt-1">{t('It still shows you reports near the place you marked.')}</p></Notice>}
+            <div><Button type="submit" busy={busy === 'profile'} disabled={name.trim() === user!.name && sameHome(home, savedHome)}>{t('Save changes')}</Button></div>
           </form>
         </Tile>
         <Tile at="12 12 5" tone="pine" className="pin-corner">

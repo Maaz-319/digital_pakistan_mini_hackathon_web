@@ -1,11 +1,12 @@
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import { z } from 'zod';
-import { get, insert, run, type Row } from '../db.ts';
+import { get, insert, run, tx, type Row } from '../db.ts';
 import { config } from '../config.ts';
 import { endSession, requireAuth, startSession } from '../lib/auth.ts';
 import { HttpError, bad, conflict } from '../lib/errors.ts';
 import { authLimit, id, parse, signupLimit, text, writeLimit } from '../lib/http.ts';
+import { checkNewArea, dropRequest, newArea, ownArea, requestArea } from '../services/areas.ts';
 
 export const auth = Router();
 
@@ -17,20 +18,26 @@ export const publicUser = (u: Row) => ({
   id: u.id, name: u.name, email: u.email, role: u.role, isDemo: Boolean(u.is_demo), tutorialDone: Boolean(u.tutorial_at), createdAt: u.created_at,
   department: u.department_id ? get('SELECT id, name FROM departments WHERE id = ?', u.department_id) : null,
   area: u.area_id ? get('SELECT id, name, name_ur nameUr FROM areas WHERE id = ?', u.area_id) : null,
+  ownArea: ownArea(u),
 });
 
 // Compared when the account does not exist, so response time does not reveal which emails are registered.
 const DUMMY = bcrypt.hashSync('no-such-account', 10);
 
 auth.post('/register', authLimit, signupLimit, async (req, res) => {
-  const b = parse(z.object({ name: text(2, 80, 'Name'), email, password, areaId: id('Home area').optional() }), req.body);
+  const b = parse(z.object({ name: text(2, 80, 'Name'), email, password, areaId: id('Home area').optional(), newArea: newArea.optional() }), req.body);
   if (b.areaId && !get('SELECT 1 FROM areas WHERE id = ?', b.areaId)) throw bad('Choose a home area.', { areaId: 'Choose a home area.' });
+  const own = b.newArea && checkNewArea(b.newArea);
   if (get('SELECT 1 FROM users WHERE email = ?', b.email)) throw conflict('An account with this email already exists. Try signing in.');
   const now = Date.now();
   const hash = await bcrypt.hash(b.password, 10);
   let uid: number;
   try {
-    uid = insert('users', { name: b.name, email: b.email, password_hash: hash, role: 'CITIZEN', area_id: b.areaId ?? null, created_at: now, last_active_at: now });
+    uid = tx(() => {
+      const n = insert('users', { name: b.name, email: b.email, password_hash: hash, role: 'CITIZEN', area_id: own ? null : b.areaId ?? null, created_at: now, last_active_at: now });
+      if (own) requestArea(n, own, now);
+      return n;
+    });
   } catch {
     throw conflict('An account with this email already exists. Try signing in.');
   }
@@ -62,11 +69,16 @@ auth.get('/me', (req, res) => {
 });
 
 auth.patch('/me', requireAuth, writeLimit, (req, res) => {
-  const b = parse(z.object({ name: text(2, 80, 'Name'), areaId: id('Home area').nullable().optional() }), req.body);
+  const b = parse(z.object({ name: text(2, 80, 'Name'), areaId: id('Home area').nullable().optional(), newArea: newArea.optional() }), req.body);
   if (b.areaId && !get('SELECT 1 FROM areas WHERE id = ?', b.areaId)) throw bad('Choose a home area.', { areaId: 'Choose a home area.' });
+  const own = b.newArea && checkNewArea(b.newArea);
   // Only citizens have a home area: it decides which nearby reports they see first.
-  const area = req.user!.role === 'CITIZEN' && b.areaId !== undefined ? b.areaId : req.user!.area_id;
-  run('UPDATE users SET name = ?, area_id = ? WHERE id = ?', b.name, area, req.user!.id);
+  const change = req.user!.role === 'CITIZEN' && (own || b.areaId !== undefined);
+  tx(() => {
+    run('UPDATE users SET name = ?, area_id = ? WHERE id = ?', b.name, change ? (own ? null : b.areaId ?? null) : req.user!.area_id, req.user!.id);
+    if (change && own) requestArea(req.user!.id, own);
+    else if (change) dropRequest(req.user!.id);
+  });
   res.json({ user: publicUser(get('SELECT * FROM users WHERE id = ?', req.user!.id)!) });
 });
 

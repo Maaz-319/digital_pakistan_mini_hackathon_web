@@ -38,7 +38,8 @@ export default function Landing() {
   const stats = useApi<Analytics>('/analytics');
   const map = useApi<{ items: MapItem[] }>(`/complaints/map?city=${show}`);
   const fixed = useApi<Paged<Complaint>>('/complaints?group=resolved&sort=closed&pageSize=3');
-  const latest = useApi<Paged<Complaint>>('/complaints?sort=newest&pageSize=1').data?.items[0];
+  const newest = useApi<Paged<Complaint>>('/complaints?sort=newest&pageSize=1');
+  const latest = newest.data?.items[0];
   const s = stats.data?.totals;
   const city = cityByKey(show)!;
   const cityStats = stats.data?.cities.find((c) => c.key === show);
@@ -74,9 +75,9 @@ export default function Landing() {
           <Tile at="12 6 5" rows={2} pad={false} as="div" className="pin-corner min-h-64 overflow-hidden sm:min-h-80">
             <CityPhoto id="lahore-badshahi" eager sizes="(min-width: 1024px) 42vw, 100vw" className="absolute! inset-0" />
           </Tile>
-          <Tile at="12 6 4" to={latest ? `/complaints/${latest.ref}` : '/explore'} className="justify-between gap-4">
+          <Tile at="12 6 4" to={latest ? `/complaints/${latest.ref}` : newest.data ? '/report' : '/explore'} className="justify-between gap-4">
             <span className="flex items-start justify-between gap-3 text-[0.8125rem] font-semibold text-muted">{t('Latest report')}<ArrowUpRight size={16} className="shrink-0 rtl:-scale-x-100" aria-hidden /></span>
-            {latest ? <span><span dir="auto" className="line-clamp-2 text-base leading-snug font-semibold">{latest.title}</span><span className="mt-1 mb-3.5 block text-[0.8125rem] text-muted">{latest.city ? f.name(cityByKey(latest.city)) : ''} · {f.ago(latest.createdAt)}{latest.isDemo && ` · ${t('Demo record')}`}</span><StatusCell status={latest.status} /></span> : <Skeleton className="h-20" />}
+            {latest ? <span><span dir="auto" className="line-clamp-2 text-base leading-snug font-semibold">{latest.title}</span><span className="mt-1 mb-3.5 block text-[0.8125rem] text-muted">{latest.city ? f.name(cityByKey(latest.city)) : ''} · {f.ago(latest.createdAt)}{latest.isDemo && ` · ${t('Demo record')}`}</span><StatusCell status={latest.status} /></span> : newest.data ? <span><span className="block text-base leading-snug font-semibold">{t('No reports yet')}</span><span className="mt-1 block text-[0.8125rem] text-muted">{t('Be the first to report a problem in your city.')}</span></span> : <Skeleton className="h-20" />}
           </Tile>
           <Tile at="12 12 3" tone="corn" as="div" className="justify-between gap-4">
             <p className="text-[0.8125rem] font-semibold">{t('Total reports')}</p>
@@ -86,7 +87,7 @@ export default function Landing() {
       </section>
 
       {/* 2. Civic impact */}
-      <section className="container-page pt-2.5 sm:pt-3" aria-labelledby="impact-h">
+      <section className="container-page pt-4.5 sm:pt-6" aria-labelledby="impact-h">
         <h2 id="impact-h" className="sr-only">{t('Civic impact so far')}</h2>
         <Tile as="div" pad={false} className="overflow-hidden">
           <dl className="grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
@@ -94,12 +95,12 @@ export default function Landing() {
               <div key={l} className="flex flex-col gap-2 bg-surface p-4 sm:px-5">
                 <dt className="flex items-start gap-2 text-[0.8125rem] leading-snug font-semibold text-muted"><I size={16} className={cx('mt-px shrink-0', c && 'text-good-ink')} aria-hidden />{t(l)}</dt>
                 <dd className="figure mt-auto">{s ? (v === null || v === undefined ? '—' : <Counter value={v} decimals={i === 3 ? 1 : 0} />) : '…'}</dd>
-                {i < 3 ? <dd className="my-1 h-1.5 overflow-hidden rounded-[1px] bg-fg/12" aria-hidden><span className="block h-full bg-good transition-[width] duration-700" style={{ width: s ? `${((v ?? 0) / Math.max(1, s.total)) * 100}%` : 0 }} /></dd> : <dd className="text-xs text-muted">{t('from report to repair')}</dd>}
+                {i < 3 ? <dd className="my-1 h-2.5 rounded-full bg-raised p-[2px] neu-in-sm" aria-hidden><span className="block h-full rounded-full bg-good transition-[width] duration-700" style={{ width: s ? `${((v ?? 0) / Math.max(1, s.total)) * 100}%` : 0 }} /></dd> : <dd className="text-xs text-muted">{t('from report to repair')}</dd>}
               </div>
             ))}
           </dl>
         </Tile>
-        {stats.data && <div className="mt-2.5"><DemoNote demo={stats.data.demoRecords} total={stats.data.totals.total} /></div>}
+        {stats.data && <div className="mt-5"><DemoNote demo={stats.data.demoRecords} total={stats.data.totals.total} /></div>}
       </section>
 
       {/* 3. How it works */}
@@ -107,15 +108,15 @@ export default function Landing() {
         <Intro title={t('A complaint is not finished until citizens say it is')}>{t('Most problems are either never reported, or reported and forgotten. Every report here follows the same path in public.')}</Intro>
         <Bento>
           <Tile at="12 6 5" pad={false} className="overflow-hidden">
-            <img src="/demo/garbage-before.svg" alt={t('Illustration of a garbage pile on a street')} loading="lazy" className="h-44 w-full object-cover sm:h-52" />
+            <img src="/home/report.jpg" alt={t('Rubbish left on a street')} loading="lazy" className="h-44 w-full object-cover sm:h-52" />
             <Step n={1} title={t('Report')}>{t('Submit a civic problem with a photo. Your phone adds the location by itself.')}</Step>
           </Tile>
           <Tile at="12 6 3" tone="pine" pad={false} className="justify-between">
-            <div className="grid flex-1 grid-cols-3 items-end gap-1.5 p-4 pb-0 sm:p-5 sm:pb-0" aria-hidden>{[1, 2, 3].map((n) => <Reveal key={n} delay={n * 140}><span className="grid place-items-center gap-1 rounded-[4px] border border-good/50 bg-inkblack/35 py-3.5 text-[0.8125rem] font-semibold"><BadgeCheck size={20} className="text-good" />{n}/{VERIFICATIONS_NEEDED}</span></Reveal>)}</div>
+            <div className="grid flex-1 grid-cols-3 items-end gap-1.5 p-4 pb-0 sm:p-5 sm:pb-0" aria-hidden>{[1, 2, 3].map((n) => <Reveal key={n} delay={n * 140}><span className="grid place-items-center gap-1 rounded-[14px] py-3.5 neu-sm text-[0.8125rem] font-semibold"><BadgeCheck size={20} className="text-good" />{n}/{VERIFICATIONS_NEEDED}</span></Reveal>)}</div>
             <Step n={2} title={t('Verify')}>{t('Neighbours confirm that the problem is real. Three confirmations start the deadline.')}</Step>
           </Tile>
           <Tile at="12 12 4" pad={false} className="overflow-hidden">
-            <img src="/demo/garbage-after.svg" alt={t('Illustration of the same street after cleaning')} loading="lazy" className="h-44 w-full object-cover sm:h-52" />
+            <img src="/home/resolve.jpg" alt={t('A clean road')} loading="lazy" className="h-44 w-full object-cover sm:h-52" />
             <Step n={3} title={t('Resolve')}>{t('The department uploads proof of the repair. The complaint closes when a citizen confirms it.')}</Step>
           </Tile>
         </Bento>
@@ -167,7 +168,7 @@ export default function Landing() {
       </section>
 
       {/* 6. The cities compared, and the busiest areas of the chosen one */}
-      <section className="container-page pt-2.5 sm:pt-3" aria-labelledby="density-h">
+      <section className="container-page pt-4.5 sm:pt-6" aria-labelledby="density-h">
         <Bento>
           <Tile at="12 12 7" as="div" className="gap-4">
             <div><h2 id="density-h" className="feature">{t('Reports in twelve cities')}</h2><p className="mt-0.5 text-[0.8125rem] text-muted">{t('How many were made and how many are resolved. Select a city to change the map above.')}</p></div>
@@ -180,7 +181,7 @@ export default function Landing() {
                 {map.data ? busiest.map((b, i) => (
                   <li key={b.area.id}><Link to={`/explore?city=${show}&areaId=${b.area.id}`} className="group grid grid-cols-[1.25rem_1fr_auto] items-center gap-3 border-t border-line py-2">
                     <span className="tabular text-xs text-muted">{i + 1}</span>
-                    <span className="min-w-0"><span className="text-sm font-semibold group-hover:underline">{f.name(b.area)}</span><span className="mt-1 flex h-1.5 gap-px" style={{ width: `${Math.max(12, (b.n / busiest[0].n) * 100)}%` }} aria-hidden><span className="rounded-[1px] bg-active" style={{ flex: b.open }} /><span className="rounded-[1px] bg-good" style={{ flex: b.n - b.open }} /></span></span>
+                    <span className="min-w-0"><span className="text-sm font-semibold group-hover:underline">{f.name(b.area)}</span><span className="mt-1 flex h-1.5 gap-px" style={{ width: `${Math.max(12, (b.n / busiest[0].n) * 100)}%` }} aria-hidden><span className="rounded-full bg-active" style={{ flex: b.open }} /><span className="rounded-full bg-good" style={{ flex: b.n - b.open }} /></span></span>
                     <span className="flex items-baseline gap-2 text-end"><span className="text-xs text-muted">{t('{n} open', { n: b.open })}</span><span className="figure-sm w-6">{b.n}</span></span>
                   </Link></li>
                 )) : [0, 1, 2, 3].map((i) => <li key={i} className="py-1.5"><Skeleton className="h-9" /></li>)}
@@ -222,7 +223,7 @@ export default function Landing() {
       {/* 8. Categories */}
       <section className={section} aria-labelledby="cat-h">
         <Intro id="cat-h" title={t('What can be reported')}>{t('Each category goes straight to the department that is responsible for it.')}</Intro>
-        <ul className="grid gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
+        <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {(meta?.categories ?? []).slice(0, 8).map((c, i, all) => {
             const x = count(c.key);
             // A last tile alone on its row takes the whole row.
@@ -241,7 +242,7 @@ export default function Landing() {
       <section className={section}>
         <Bento>
           <Tile at="12 12 4" tone="corn" className="justify-between gap-7">
-            <div className="flex items-end gap-1.5" aria-hidden>{[1, 2, 3].map((n) => <Reveal key={n} delay={n * 130} className="flex-1"><span className={cx('flex items-end justify-between rounded-[4px] p-2.5 text-base leading-none font-bold', n === 3 ? 'bg-good text-inkblack' : 'on-pine bg-pine')} style={{ height: `${n * 1.6 + 1.6}rem` }}>{n}{n === 3 && <BadgeCheck size={18} />}</span></Reveal>)}</div>
+            <div className="flex items-end gap-1.5" aria-hidden>{[1, 2, 3].map((n) => <Reveal key={n} delay={n * 130} className="flex-1"><span className={cx('flex items-end justify-between rounded-[14px] p-2.5 text-base leading-none font-bold', n === 3 ? 'bg-good text-inkblack' : 'on-pine bg-pine')} style={{ height: `${n * 1.6 + 1.6}rem` }}>{n}{n === 3 && <BadgeCheck size={18} />}</span></Reveal>)}</div>
             <div><h2 className="headline">{t('Three neighbours, not one loud voice')}</h2><p className="mt-2 text-sm text-muted">{t('You cannot confirm your own report. Three other people have to agree before it counts as verified, and points come only after that.')}</p></div>
           </Tile>
           <Tile at="12 12 8" className="gap-5">
@@ -304,4 +305,4 @@ export default function Landing() {
 
 const section = 'container-page pt-12 sm:pt-16';
 const Intro = ({ title, id, children }: { title: string; id?: string; children: ReactNode }) => <Reveal className="mb-4 grid gap-x-10 gap-y-1.5 sm:mb-5 lg:grid-cols-[1.4fr_1fr] lg:items-end"><h2 id={id} className="headline max-w-[34ch]">{title}</h2><p className="max-w-[60ch] text-sm text-muted">{children}</p></Reveal>;
-const Step = ({ n, title, children }: { n: number; title: string; children: ReactNode }) => <div className="flex gap-3.5 p-4 sm:p-5"><span className="grid size-8 shrink-0 place-items-center rounded-[4px] bg-mark text-sm font-bold text-on-mark" aria-hidden>{n}</span><div className="min-w-0"><h3 className="feature">{title}</h3><p className="mt-1 text-sm text-muted">{children}</p></div></div>;
+const Step = ({ n, title, children }: { n: number; title: string; children: ReactNode }) => <div className="flex gap-3.5 p-4 sm:p-5"><span className="grid size-8 shrink-0 place-items-center rounded-[14px] bg-mark text-sm font-bold text-on-mark" aria-hidden>{n}</span><div className="min-w-0"><h3 className="feature">{title}</h3><p className="mt-1 text-sm text-muted">{children}</p></div></div>;

@@ -33,7 +33,7 @@ const uuid = () => {
 export function EmergencyNotice() {
   const { t } = useI18n();
   return (
-    <Notice tone="danger" title={t('Is anyone in danger right now? Call Rescue 1122 first.')} action={<a href="tel:1122" className="inline-flex min-h-9 items-center rounded-[3px] bg-crit px-3.5 text-[0.8125rem] font-semibold text-inkblack">{t('Call 1122')}</a>}>
+    <Notice tone="danger" title={t('Is anyone in danger right now? Call Rescue 1122 first.')} action={<a href="tel:1122" className="inline-flex min-h-9 items-center rounded-[10px] bg-crit px-3.5 text-[0.8125rem] font-semibold text-inkblack">{t('Call 1122')}</a>}>
       {t('This website does not send emergency help. Keep people away and never touch an electric wire.')}
     </Notice>
   );
@@ -41,7 +41,7 @@ export function EmergencyNotice() {
 
 function Choice({ name, on, onPick, title, hint }: { name: string; on: boolean; onPick: () => void; title: string; hint?: string }) {
   return (
-    <label className={cx('flex min-h-12 items-center gap-3 rounded-[4px] border px-3.5 py-2 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-fg', on ? 'border-fg on-pine bg-pine' : 'border-line-strong hover:border-fg hover:bg-fg/6')}>
+    <label className={cx('flex min-h-12 items-center gap-3 rounded-[14px] px-3.5 py-2 transition-[box-shadow,background-color] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-fg', on ? 'on-pine bg-pine shadow-[inset_3px_3px_8px_rgb(0_22_21/0.7),inset_-3px_-3px_8px_rgb(96_178_166/0.25)]' : 'neu-sm hover:bg-hover')}>
       <input type="radio" name={name} checked={on} onChange={onPick} className="size-4 shrink-0 accent-mark" />
       <span><span className="block text-sm font-semibold">{title}</span>{hint && <span className={cx('text-[0.8125rem]', on ? 'opacity-85' : 'text-muted')}>{hint}</span>}</span>
     </label>
@@ -61,8 +61,10 @@ export default function Report() {
   const [photos, setPhotos] = useState<File[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [manual, setManual] = useState<{ lat: number; lng: number } | null>(null);
+  // Without GPS the map opens near home, but there is no location until the person marks one.
+  const [start, setStart] = useState<{ lat: number; lng: number; zoom: number } | null>(null);
   const [address, setAddress] = useState<string | null | undefined>(undefined);
-  const [areaName, setAreaName] = useState<{ name: string; nameUr: string } | null>(null);
+  const [areaName, setAreaName] = useState<{ name: string; nameUr: string } | null | undefined>(undefined);
   const [nearby, setNearby] = useState<Nearby[]>([]);
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState('');
@@ -84,6 +86,7 @@ export default function Report() {
     if (!place) return;
     const c = new AbortController();
     setAddress(undefined);
+    setAreaName(undefined);
     api(`/geocode/reverse${qs({ lat: place.lat, lng: place.lng, lang })}`, { signal: c.signal })
       .then((r) => { setAddress(r.address); setAreaName(r.area); })
       .catch((e) => e.name !== 'AbortError' && setAddress(null));
@@ -126,7 +129,7 @@ export default function Report() {
   };
   const next = () => { if (check(step)) go(step + 1); };
 
-  const reset = () => { setD(EMPTY); setPhotos([]); setManual(null); setDone(null); setKey(uuid()); setFormError(''); go(0); locate(); };
+  const reset = () => { setD(EMPTY); setPhotos([]); setManual(null); setStart(null); setDone(null); setKey(uuid()); setFormError(''); go(0); locate(); };
 
   const submit = async () => {
     for (const s of [0, 1, 2, 3, 4]) if (!check(s)) return go(s);
@@ -174,10 +177,10 @@ export default function Report() {
             <p className="mt-5 text-[0.8125rem] font-semibold text-muted">{t('Tracking ID')}</p>
             <p className="mt-1 flex items-center gap-2">
               <span dir="ltr" data-testid="tracking-id" className="figure-lg">{done.ref}</span>
-              <button type="button" aria-label={t('Copy tracking ID')} onClick={() => navigator.clipboard?.writeText(done.ref!).then(() => toast(t('Tracking ID copied')))} className="grid size-9 place-items-center rounded-[3px] hover:bg-fg/10"><Copy size={18} /></button>
+              <button type="button" aria-label={t('Copy tracking ID')} onClick={() => navigator.clipboard?.writeText(done.ref!).then(() => toast(t('Tracking ID copied')))} className="grid size-9 place-items-center rounded-[10px] hover:bg-fg/10"><Copy size={18} /></button>
             </p>
             <p className="mt-3 max-w-lg text-sm text-muted">{d.hazard ? t('This is a safety hazard, so it went straight to the department with a 24 hour target.') : t('It is on the Civic Grid now. Share the ID with neighbours: three confirmations start the department’s deadline.')}</p>
-            {d.hazard && <div className="mt-4 max-w-2xl rounded-[4px] bg-inkblack/70"><EmergencyNotice /></div>}
+            {d.hazard && <div className="mt-4 max-w-2xl rounded-[14px] bg-inkblack/70"><EmergencyNotice /></div>}
             <div className="mt-6 flex flex-wrap gap-2.5">
               <LinkButton to={`/explore?id=${done.ref}`} icon={MapPin}>{t('See it on the map')}</LinkButton>
               <LinkButton to={`/complaints/${done.ref}`} variant="secondary">{t('Open report')}</LinkButton>
@@ -211,13 +214,13 @@ export default function Report() {
     <div ref={top} tabIndex={-1} className="outline-none">
       <PageHead title={t('Report an Issue')} />
       {formError && <div className="mb-4"><Notice tone="danger" title={t(formError)} /></div>}
-      <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <section className="tile overflow-hidden" aria-labelledby="step-title">
       <ol className="grid grid-cols-6 gap-px border-b border-line bg-line" aria-label={t('Steps')}>
         {STEPS.map((s, i) => (
           <li key={s} aria-current={i === step ? 'step' : undefined}>
-            <button type="button" disabled={i >= step} onClick={() => go(i)} aria-label={t(s)} className={cx('flex h-full min-h-11 w-full items-center gap-2 px-2 py-2 text-start transition-colors duration-300 max-lg:justify-center lg:px-3', i === step ? 'on-pine bg-pine' : i < step ? 'bg-surface hover:bg-raised' : 'bg-surface text-muted')}>
-              <span className={cx('tabular grid size-6 shrink-0 place-items-center rounded-[3px] text-xs font-bold', i === step ? 'bg-mark text-on-mark' : i < step ? 'bg-good text-inkblack' : 'border border-line-strong')}>{i < step ? <Check size={14} strokeWidth={3} aria-hidden /> : i + 1}</span><span className="hidden min-w-0 text-xs leading-tight font-semibold lg:block" aria-hidden>{t(s)}</span>
+            <button type="button" disabled={i >= step} onClick={() => go(i)} aria-label={t(s)} className={cx('flex h-full min-h-11 w-full items-center gap-2 px-2 py-2 text-start transition-colors duration-300 max-lg:justify-center lg:px-3', i === step ? 'bg-raised text-accent neu-in-sm' : i < step ? 'bg-surface hover:bg-raised' : 'bg-surface text-muted')}>
+              <span className={cx('tabular grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold', i === step ? 'bg-mark text-on-mark' : i < step ? 'bg-good text-inkblack' : 'bg-raised neu-in-sm')}>{i < step ? <Check size={14} strokeWidth={3} aria-hidden /> : i + 1}</span><span className="hidden min-w-0 text-xs leading-tight font-semibold lg:block" aria-hidden>{t(s)}</span>
             </button>
           </li>
         ))}
@@ -229,9 +232,9 @@ export default function Report() {
       {step === 0 && (
         <fieldset key="0" className="anim-page">
           <legend className="sr-only">{t('Category')}</legend>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4">
             {(meta?.categories ?? []).map((c) => (
-              <label key={c.id} className={cx('flex min-h-14 items-center gap-3 rounded-[4px] border px-3.5 py-3 text-sm leading-tight font-semibold transition-colors duration-200 max-sm:last:odd:col-span-2 sm:min-h-22 sm:flex-col sm:items-start sm:justify-between sm:last:[&:nth-child(3n+1)]:col-span-3 sm:last:[&:nth-child(3n+1)]:min-h-0 sm:last:[&:nth-child(3n+1)]:flex-row sm:last:[&:nth-child(3n+1)]:items-center sm:last:[&:nth-child(3n+1)]:justify-start has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-fg', d.categoryId === c.id ? 'border-fg on-pine bg-pine' : 'border-line-strong hover:border-fg hover:bg-fg/6')}>
+              <label key={c.id} className={cx('flex min-h-14 items-center gap-3 rounded-[14px] px-3.5 py-3 text-sm leading-tight font-semibold transition-[box-shadow,background-color] duration-200 max-sm:last:odd:col-span-2 sm:min-h-22 sm:flex-col sm:items-start sm:justify-between sm:last:[&:nth-child(3n+1)]:col-span-3 sm:last:[&:nth-child(3n+1)]:min-h-0 sm:last:[&:nth-child(3n+1)]:flex-row sm:last:[&:nth-child(3n+1)]:items-center sm:last:[&:nth-child(3n+1)]:justify-start has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-fg', d.categoryId === c.id ? 'on-pine bg-pine shadow-[inset_3px_3px_8px_rgb(0_22_21/0.7),inset_-3px_-3px_8px_rgb(96_178_166/0.25)]' : 'neu-sm hover:bg-hover')}>
                 <input type="radio" name="category" className="sr-only" checked={d.categoryId === c.id} onChange={() => { set({ categoryId: c.id }); setErrors({}); }} />
                 <CategoryIcon k={c.key} size={34} className="shrink-0" /><span>{f.name(c)}</span>
               </label>
@@ -259,17 +262,24 @@ export default function Report() {
         <div key="3" className="anim-page grid gap-5" aria-live="polite">
           {geo.state === 'locating' && !manual && <Notice tone="info" title={t('Finding your location…')}>{t('Allow location access if your browser asks. This can take up to 15 seconds.')}</Notice>}
           {geo.state === 'error' && !manual && (
-            <Notice tone="warn" title={t('We could not get your location')} action={<><Button size="sm" icon={RefreshCw} onClick={locate}>{t('Try again')}</Button><Button size="sm" variant="secondary" onClick={() => { const a = meta?.areas.find((x) => x.id === user?.area?.id); setManual({ lat: a?.lat ?? 31.515, lng: a?.lng ?? 74.315 }); }}>{t('Set it on the map instead')}</Button></>}>{t(GEO_ERROR[geo.reason])}</Notice>
+            <Notice tone="warn" title={t('We could not get your location')} action={<><Button size="sm" icon={RefreshCw} onClick={locate}>{t('Try again')}</Button><Button size="sm" variant="secondary" onClick={() => { const a = meta?.areas.find((x) => x.id === user?.area?.id) ?? user?.ownArea; setStart(a ? { lat: a.lat, lng: a.lng, zoom: 14 } : { lat: 30.4, lng: 69.4, zoom: 5 }); }}>{t('Set it on the map instead')}</Button></>}>{t(GEO_ERROR[geo.reason])}</Notice>
+          )}
+          {start && !place && (
+            <div>
+              <div className="overflow-hidden rounded-[14px] neu-sm"><Suspense fallback={<Skeleton className="h-64 sm:h-72" />}><PointMap lat={start.lat} lng={start.lng} empty zoom={start.zoom} onMove={(lat, lng, zoom) => { setStart({ lat, lng, zoom }); setManual({ lat, lng }); }} className="h-64 w-full sm:h-72" label={t('Location of the problem')} /></Suspense></div>
+              <p className="mt-2 text-sm font-semibold">{t('Zoom in and tap the exact place of the problem.')}</p>
+            </div>
           )}
           {place && (
             <>
-              <div className="overflow-hidden rounded-[4px] border border-line">
-                <Suspense fallback={<Skeleton className="h-64 sm:h-72" />}><PointMap lat={place.lat} lng={place.lng} accuracy={place.accuracy} zoom={manual ? 14 : 17} onMove={manual ? (lat, lng) => setManual({ lat, lng }) : undefined} className="h-64 w-full sm:h-72" label={t('Location of the problem')} /></Suspense>
+              <div className="overflow-hidden rounded-[14px] neu-sm">
+                <Suspense fallback={<Skeleton className="h-64 sm:h-72" />}><PointMap lat={place.lat} lng={place.lng} accuracy={place.accuracy} zoom={manual ? Math.max(14, start?.zoom ?? 14) : 17} onMove={manual ? (lat, lng) => setManual({ lat, lng }) : undefined} className="h-64 w-full sm:h-72" label={t('Location of the problem')} /></Suspense>
                 <div className="flex items-start gap-3 border-t border-line bg-raised px-4 py-3">
                   <LocateFixed size={18} className="mt-0.5 shrink-0 text-good-ink" aria-hidden />
                   <div className="min-w-0 flex-1">
                     <p dir="auto" className="font-semibold">{address === undefined ? t('Looking up the address…') : address ?? (areaName ? t('Inside {area}. The street address is not available.', { area: f.name(areaName) }) : t('Address not available. The coordinates will be saved.'))}</p>
                     <p className="tnum mt-1 text-sm text-muted"><span dir="ltr">{place.lat.toFixed(5)}, {place.lng.toFixed(5)}</span> · {place.source === 'GPS' ? t('GPS, accurate to about {n} m', { n: f.n(Math.round(place.accuracy!)) }) : t('Set by hand on the map')}</p>
+                    {areaName === null && <p className="mt-1 text-sm text-muted">{t('This place is not in a listed area. That is fine: your report still goes to the right department.')}</p>}
                   </div>
                 </div>
               </div>
@@ -292,12 +302,12 @@ export default function Report() {
         <div key="4" className="anim-page grid gap-5">
           <fieldset>
             <legend className="sr-only">{t('How serious is it?')}</legend>
-            <div className="grid gap-2 sm:grid-cols-2">{SEVERITIES.map((s) => <Choice key={s.value} name="severity" on={d.severity === s.value} onPick={() => set({ severity: s.value })} title={t(s.label)} hint={t(s.hint)} />)}</div>
+            <div className="grid gap-3.5 sm:grid-cols-2">{SEVERITIES.map((s) => <Choice key={s.value} name="severity" on={d.severity === s.value} onPick={() => set({ severity: s.value })} title={t(s.label)} hint={t(s.hint)} />)}</div>
             {errors.severity && <p className="mt-1.5 text-sm text-crit-ink">{t(errors.severity)}</p>}
           </fieldset>
           <fieldset>
             <legend className="mb-2 font-semibold">{t('Who is affected?')}</legend>
-            <div className="grid gap-2 sm:grid-cols-2">{IMPACTS.map((s) => <Choice key={s.value} name="impact" on={d.impact === s.value} onPick={() => set({ impact: s.value })} title={t(s.label)} />)}</div>
+            <div className="grid gap-3.5 sm:grid-cols-2">{IMPACTS.map((s) => <Choice key={s.value} name="impact" on={d.impact === s.value} onPick={() => set({ impact: s.value })} title={t(s.label)} />)}</div>
             {errors.impact && <p className="mt-1.5 text-sm text-crit-ink">{t(errors.impact)}</p>}
           </fieldset>
           <fieldset>
@@ -311,7 +321,7 @@ export default function Report() {
           </fieldset>
           {d.hazard && <EmergencyNotice />}
           {preview && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-line bg-raised p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-raised p-4 neu-in-sm">
               <span className="font-semibold">{t('Starting priority')}</span><PriorityBadge level={preview.level} score={preview.score} />
               <p className="w-full text-sm text-fg/75">{t('Target once verified: {n} hours for {level} priority. Confirmations and time raise the score.', { n: SLA_HOURS[preview.level], level: t(PRIORITY_LABEL[preview.level]) })}</p>
             </div>
@@ -358,5 +368,5 @@ export default function Report() {
 function Thumbs({ files, small }: { files: File[]; small?: boolean }) {
   const urls = useMemo(() => files.map((f) => URL.createObjectURL(f)), [files]);
   useEffect(() => () => urls.forEach((u) => URL.revokeObjectURL(u)), [urls]);
-  return <div className="flex gap-2">{urls.map((u) => <img key={u} src={u} alt="" className={cx('object-cover', small ? 'size-10 rounded-[3px]' : 'size-14 rounded-[3px]')} />)}</div>;
+  return <div className="flex gap-2">{urls.map((u) => <img key={u} src={u} alt="" className={cx('object-cover', small ? 'size-10 rounded-[10px]' : 'size-14 rounded-[10px]')} />)}</div>;
 }

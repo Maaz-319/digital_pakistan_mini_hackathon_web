@@ -17,12 +17,12 @@ const COLUMNS = [
 ] as const;
 
 export function SortButton({ on, down, onClick, children }: { on: boolean; down: boolean; onClick: () => void; children: ReactNode }) {
-  return <button type="button" onClick={onClick} className={cx('inline-flex min-h-8 items-center gap-1.5 font-semibold whitespace-nowrap', on ? 'text-white underline underline-offset-4' : 'hover:underline hover:underline-offset-4')}>{children}{on ? (down ? <ArrowDown size={14} aria-hidden /> : <ArrowUp size={14} aria-hidden />) : <ChevronsUpDown size={14} className="opacity-45" aria-hidden />}</button>;
+  return <button type="button" onClick={onClick} className={cx('inline-flex min-h-8 items-center gap-1.5 font-semibold whitespace-nowrap', on ? 'text-accent underline underline-offset-4' : 'hover:underline hover:underline-offset-4')}>{children}{on ? (down ? <ArrowDown size={14} aria-hidden /> : <ArrowUp size={14} aria-hidden />) : <ChevronsUpDown size={14} className="opacity-45" aria-hidden />}</button>;
 }
 
 /** Three blocks, one for each neighbour who confirmed. */
 const Confirmed = ({ n, label, strong }: { n: number; label: string; strong?: boolean }) => (
-  <span className="inline-grid gap-1.5"><span className={cx('flex items-center gap-1 text-[0.8125rem] leading-tight font-semibold', strong && 'text-good-ink')}>{strong && <BadgeCheck size={15} aria-hidden />}{label}</span><span className="flex h-1.5 gap-[2px]" aria-hidden>{[0, 1, 2].map((i) => <span key={i} className={cx('w-4 rounded-[1px]', i < n ? (strong ? 'bg-good' : 'bg-wait') : 'bg-fg/14')} />)}</span></span>
+  <span className="inline-grid gap-1.5"><span className={cx('flex items-center gap-1 text-[0.8125rem] leading-tight font-semibold', strong && 'text-good-ink')}>{strong && <BadgeCheck size={15} aria-hidden />}{label}</span><span className="flex h-2 w-fit gap-[3px] rounded-full bg-raised p-[1.5px] neu-in-sm" aria-hidden>{[0, 1, 2].map((i) => <span key={i} className={cx('w-4 rounded-full', i < n ? (strong ? 'bg-good' : 'bg-wait') : 'bg-fg/14')} />)}</span></span>
 );
 /** Builds the list query from the filters in the address bar. */
 export const listQuery = (get: (k: string) => string, extra: Record<string, string | number> = {}) => {
@@ -84,7 +84,7 @@ export function ComplaintTable({ path, get, patch, hide = [], action, empty, ext
                       <td className="whitespace-nowrap">{c.communityVerified ? <Confirmed n={VERIFICATIONS_NEEDED} label={t('Verified')} strong /> : <Confirmed n={Math.min(c.confirmations, VERIFICATIONS_NEEDED)} label={t('{n} of 3', { n: Math.min(c.confirmations, VERIFICATIONS_NEEDED) })} />}</td>
                       {cols.some((x) => x.key === 'department') && <td>{t(c.department.name)}</td>}
                       <td><span className="block w-40"><StatusCell status={c.status} /></span></td>
-                      <td className="pe-5! text-end"><Link to={`/complaints/${c.ref}`} aria-label={`${t(action ?? 'Open')} ${c.ref}`} className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-[3px] border border-line-strong px-2.5 font-semibold whitespace-nowrap transition-colors hover:bg-mark hover:text-on-mark">{action ? t(action) : <ArrowRight size={15} className="rtl:rotate-180" aria-hidden />}</Link></td>
+                      <td className="pe-5! text-end"><Link to={`/complaints/${c.ref}`} aria-label={`${t(action ?? 'Open')} ${c.ref}`} className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-[10px] px-3 font-semibold whitespace-nowrap neu-sm transition-shadow hover:text-accent active:neu-in-sm">{action ? t(action) : <ArrowRight size={15} className="rtl:rotate-180" aria-hidden />}</Link></td>
                     </tr>
                   ))}
                 </tbody>

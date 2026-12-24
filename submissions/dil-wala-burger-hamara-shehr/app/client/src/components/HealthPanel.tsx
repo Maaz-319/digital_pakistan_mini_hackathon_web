@@ -64,7 +64,7 @@ export function HealthPanel({ place, open: startOpen = false, at, rows, tone = '
                 {h.factors.map((x) => (
                   <li key={x.key}>
                     <div className="flex items-baseline justify-between gap-3 text-[0.8125rem]"><span className="font-medium">{t(x.label)}</span><span dir="ltr" className="tabular font-semibold whitespace-nowrap">−{x.penalty}<span className="font-normal text-muted"> / {x.max}</span></span></div>
-                    <div className="mt-1.5 h-1.5 rounded-[1px] bg-fg/12"><div className="anim-grow h-full rounded-[1px] bg-fg" style={{ width: `${(x.penalty / x.max) * 100}%` }} /></div>
+                    <div className="mt-1.5 h-1.5 rounded-full bg-fg/12"><div className="anim-grow h-full rounded-full bg-fg" style={{ width: `${(x.penalty / x.max) * 100}%` }} /></div>
                   </li>
                 ))}
               </ul>

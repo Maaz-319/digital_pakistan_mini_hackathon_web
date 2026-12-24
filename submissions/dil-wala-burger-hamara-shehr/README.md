@@ -40,7 +40,7 @@ Hamara Shehr is a citizen-powered civic responsibility platform that allows peop
 - Reports saved offline and sent when the internet returns
 - English and Urdu with right-to-left layout
 
-All starting data is fictional and labelled. No government department is connected, and phone numbers are not verified. The full list of limits is in [app/README.md](app/README.md#what-is-simulated-or-limited).
+The site starts with 119 fictional reports in 12 cities, each marked *Demo record*, so there is something to explore at once. Everything you add joins the same live figures. No government department is connected, and phone numbers are not verified. The full list of limits is in [app/README.md](app/README.md#what-is-simulated-or-limited).
 
 ## How to Run the Project
 
@@ -56,20 +56,23 @@ Open **http://localhost:4000**.
 
 ## How to Test It
 
-Every demo account uses the password `HamaraDemo2026`.
+Every demo account uses the password `HamaraDemo2026`, and the sign-in page has a one-tap button for each of these:
 
-| Role | Email |
-| --- | --- |
-| Citizen who reports | `citizen@demo.example` |
-| Neighbours | `citizen2@demo.example`, `citizen3@demo.example`, `citizen4@demo.example` |
-| Sanitation officer | `officer@demo.example` |
-| Administrator | `admin@demo.example` |
+| Role | Name | Email |
+| --- | --- | --- |
+| Citizen who reports | Ayesha Nadeem | `citizen@demo.example` |
+| Citizens who confirm | Bilal Ahmed, Sana Aslam, Hamza Raza | `citizen2@demo.example`, `citizen3@demo.example`, `citizen4@demo.example` |
+| Officer, Sanitation | Naveed Aslam | `officer@demo.example` |
+| Officer, Roads | Shazia Anwar | `officer.roads@demo.example` |
+| Administrator | Farhan Qureshi | `admin@demo.example` |
 
-1. Sign in as `citizen@demo.example` and report a *Garbage and sanitation* problem. Allow location access. You get a tracking ID.
-2. Open the Civic Grid and find the report on the map.
-3. In a private window, confirm it as `citizen2`, `citizen3` and `citizen4`. The priority rises and the deadline starts.
-4. As `officer@demo.example`, accept it, assign a team, add an update and submit the repair with a photo.
-5. Back as the first citizen, open the notification and choose **Yes, it is fixed**. The report becomes *Resolved*, and the dashboards and Civic Impact page update.
+1. Sign in as **Ayesha Nadeem**. Report a *Garbage and sanitation* problem with a photo and allow location access. You get a tracking ID, and the report appears on the Civic Grid.
+2. Sign in as **Bilal**, **Sana** and **Hamza** in turn and confirm the report. The priority rises and the deadline starts.
+3. Sign in as **Naveed Aslam**. Accept the report, assign a team, add an update and submit the repair with a photo.
+4. Back as Ayesha, open the notification and choose **Yes, it is fixed**. The report becomes *Resolved*, and the dashboards and Civic Impact page update.
+5. Sign in as **Farhan Qureshi** to settle disputes and manage officers, departments and areas.
+
+You can also create your own account with **Get Started**. Made-up emails such as `one@test.example` work, because no email is sent.
 
 More things to try are in [app/README.md](app/README.md#five-minute-walkthrough).
 
@@ -82,6 +85,6 @@ Developed by team Dil Wala Burger for the Digital Pakistan Mini Hackathon 2026.
 - **Icons:** Lucide.
 - **Fonts:** Amaranth, Geist and Noto Nastaliq Urdu.
 - **Main libraries:** React, React Router, Vite, Tailwind CSS, Recharts, Express and Zod. The full list is in [app/package.json](app/package.json).
-- **Demo complaint pictures:** drawn for this project.
+- **Sample report photographs:** public domain or CC0, from Wikimedia Commons, listed in the same file. They show the same kind of problem, not the place in the report. The names of demo people are invented.
 - **AI tools:** Claude Code, for planning, writing and testing the code.
 - **Quotes:** none. We name the Quaid's principle in our own words and do not quote him.

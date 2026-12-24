@@ -49,8 +49,8 @@ const KINDS: Record<string, [string, string, string, number, number, string, str
   dark: ['Street lights not working', 'Every light on this stretch is off. It is completely dark after sunset.', 'lighting', 3, 2, 'Service road', 'Fuse and four lamps replaced.'],
   crossing: ['No light at the busy crossing', 'Drivers cannot see people crossing here at night because the only light has failed.', 'lighting', 3, 3, 'Main crossing', 'Lamp replaced and aimed at the crossing.'],
   wire: ['Loose electric wire near a shop', 'A bare wire hangs at head height outside the shop and sparks when the wind blows.', 'lighting', 4, 2, 'Bazaar street', 'Wire isolated and secured.'],
-  bench: ['Broken railing in the public park', 'The railing beside the steps has come off and older people have nothing to hold.', 'property', 2, 2, 'Public park', 'Railing welded and repainted.'],
-  wall: ['Boundary wall leaning at the playground', 'The wall leans over the path where children play and bricks have already fallen.', 'property', 4, 2, 'Playground', 'Unsafe section removed and rebuilt.'],
+  bench: ['Broken hand pump in the public park', 'The top of the hand pump is missing, so visitors and gardeners cannot get water.', 'property', 2, 2, 'Public park', 'New pump head fitted and tested.'],
+  wall: ['Broken fence at the playground', 'Part of the fence has come down beside the path where children play.', 'property', 4, 2, 'Playground', 'Unsafe section removed and rebuilt.'],
 };
 type Stage = 'new' | 'one' | 'verified' | 'accepted' | 'assigned' | 'working' | 'awaiting' | 'unconfirmed' | 'fixed' | 'disputed' | 'rejected';
 const HAZARD: Record<string, string> = { manhole: 'OPEN_MANHOLE', wire: 'LIVE_WIRE' };

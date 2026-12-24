@@ -12,9 +12,9 @@ function LangSwitch() {
   const { lang, setLang, forced } = useI18n();
   if (forced) return null;
   return (
-    <div role="group" aria-label="Language / زبان" className="inline-flex overflow-hidden rounded-[4px] border border-line-strong">
+    <div role="group" aria-label="Language / زبان" className="inline-flex gap-1 rounded-[14px] bg-raised p-1 neu-in-sm">
       {([['en', 'English'], ['ur', 'اردو']] as [Lang, string][]).map(([k, l]) => (
-        <button key={k} type="button" lang={k} aria-pressed={lang === k} onClick={() => setLang(k)} className={cx('min-h-9 min-w-20 px-3 text-[0.8125rem] leading-none font-semibold transition-colors', lang === k ? 'bg-mark text-on-mark' : 'hover:bg-fg/8')}>{l}</button>
+        <button key={k} type="button" lang={k} aria-pressed={lang === k} onClick={() => setLang(k)} className={cx('min-h-9 min-w-20 rounded-[10px] px-3 text-[0.8125rem] leading-none font-semibold transition-colors', lang === k ? 'bg-mark text-on-mark neu-sm' : 'text-muted hover:text-fg')}>{l}</button>
       ))}
     </div>
   );
@@ -58,18 +58,18 @@ export default function Awareness() {
         <CategoryIcon k={ARTICLES[i].icon} size={32} />
         <div><h1 className="headline max-w-3xl">{a.title}</h1><p className="mt-2 max-w-2xl text-base text-muted">{a.summary}</p></div>
       </div>
-      <div className="mt-3 grid grid-cols-1 items-start gap-3 lg:grid-cols-[minmax(0,1fr)_19rem]">
+      <div className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="tile divide-y divide-line px-4 sm:px-7">
           {a.sections.map((s, n) => (
             <section key={s.h} className="grid gap-x-4 gap-y-3 py-6 sm:grid-cols-[2.5rem_1fr]">
-              <span className="tabular grid size-8 place-items-center rounded-[4px] bg-pine text-sm font-bold text-cornsilk max-sm:hidden" aria-hidden>{n + 1}</span>
+              <span className="tabular grid size-8 place-items-center rounded-[14px] bg-pine text-sm font-bold text-cornsilk max-sm:hidden" aria-hidden>{n + 1}</span>
               <div className="max-w-[62ch]"><h2 className="feature mb-4">{s.h}</h2>
               {s.p && <p className="text-fg/90">{s.p}</p>}
               {s.list && <ul className="border-b border-line">{s.list.map((x) => <li key={x} className="border-t border-line py-2 text-fg/90">{x}</li>)}</ul>}</div>
             </section>
           ))}
         </div>
-        <aside className="grid gap-3 lg:sticky lg:top-20">
+        <aside className="grid gap-5 lg:sticky lg:top-20">
           {user?.role !== 'OFFICER' && user?.role !== 'ADMIN' && <div className="tile gap-4 p-4 sm:p-5"><p className="feature">{t('Seen a problem?')}</p><LinkButton to="/report">{t('Report an Issue')}</LinkButton></div>}
           <nav aria-label={t('More guides')} className="tile overflow-hidden">
             <h2 className="px-4 py-3 text-[0.9375rem] sm:px-5">{t('More guides')}</h2>

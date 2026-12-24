@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -32,8 +32,16 @@ export const config = {
   secureCookie: env.COOKIE_SECURE === 'true',
   trustProxy: Number(env.TRUST_PROXY || 0),
   demoMode: env.DEMO_MODE !== 'false',
+  /** Fictional, labelled reports and people. With SAMPLE_DATA=false the first start creates only the administrator. */
+  sampleData: env.DEMO_MODE !== 'false' && env.SAMPLE_DATA !== 'false',
   jwtSecret: secret(),
   geocoderUrl: env.GEOCODER_URL ?? 'https://nominatim.openstreetmap.org',
   geocoderAgent: env.GEOCODER_USER_AGENT || 'civic-report-prototype/1.0',
   dbFile: resolve(DATA_DIR, 'app.db'),
 };
+
+/** A new database numbers its users from 1 again, so cookies from the old one must stop working. */
+export function renewSessions() {
+  rmSync(resolve(DATA_DIR, '.session-secret'), { force: true });
+  config.jwtSecret = secret();
+}

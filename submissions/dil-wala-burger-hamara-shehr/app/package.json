@@ -16,7 +16,7 @@
     "demo": "npm run build && npm start",
     "seed": "tsx scripts/reset-demo.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test server/test/rules.test.ts server/test/lifecycle.test.ts server/test/security.test.ts"
+    "test": "tsx --test server/test/rules.test.ts server/test/lifecycle.test.ts server/test/security.test.ts server/test/clean.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",

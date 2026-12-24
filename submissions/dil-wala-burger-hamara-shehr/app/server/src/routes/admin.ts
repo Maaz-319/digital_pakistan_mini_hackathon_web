@@ -2,12 +2,14 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import { z } from 'zod';
-import { inPakistan } from '../../../shared/rules.ts';
+import { cityFor } from '../../../shared/cities.ts';
+import { distanceM, inPakistan } from '../../../shared/rules.ts';
 import { UPLOAD_DIR, config } from '../config.ts';
 import { all, get, insert, run, tx } from '../db.ts';
 import { requireRole } from '../lib/auth.ts';
 import { bad, conflict, notFound } from '../lib/errors.ts';
 import { id, optionalText, paging, parse, text, writeLimit } from '../lib/http.ts';
+import { settle } from '../services/areas.ts';
 import { areaFor, decideFlag, parseRef, ref, ruleOnDispute } from '../services/complaints.ts';
 import { analytics, healthScores } from '../services/stats.ts';
 import { email, password } from './auth.ts';
@@ -29,6 +31,7 @@ admin.get('/overview', (_req, res) => {
     disputes: count("SELECT COUNT(*) n FROM complaints WHERE status = 'DISPUTED'"),
     flags: count("SELECT COUNT(*) n FROM flags WHERE status = 'OPEN'"),
     duplicates: count("SELECT COUNT(*) n FROM duplicates WHERE status = 'OPEN'"),
+    areaRequests: count("SELECT COUNT(*) n FROM area_requests WHERE status = 'OPEN'"),
     recent: audit('', '', 8, 0).items,
   });
 });
@@ -85,13 +88,13 @@ admin.get('/complaints', (req, res) => {
 
 admin.get('/users', (req, res) => {
   const f = parse(paging.extend({ q: z.string().trim().max(80).default(''), role: z.enum(['CITIZEN', 'OFFICER', 'ADMIN']).optional(), sort: z.enum(['name', 'role', 'place', 'active', 'reports', 'confirmations', 'status']).default('role'), dir: z.enum(['asc', 'desc']).default('asc') }), req.query);
-  const by = { name: 'u.name', role: 'u.role', place: 'COALESCE(d.name, a.name)', active: 'u.last_active_at', reports: 'reports', confirmations: 'confirmations', status: 'u.active' }[f.sort];
+  const by = { name: 'u.name', role: 'u.role', place: 'COALESCE(d.name, a.name, r.name)', active: 'u.last_active_at', reports: 'reports', confirmations: 'confirmations', status: 'u.active' }[f.sort];
   const where = `WHERE (u.name LIKE ? ESCAPE '\\' OR u.email LIKE ? ESCAPE '\\') ${f.role ? 'AND u.role = ?' : ''}`;
   const p = [like(f.q), like(f.q), ...(f.role ? [f.role] : [])];
   res.json({
-    items: all(`SELECT u.id, u.name, u.email, u.role, u.active, u.is_demo isDemo, u.department_id departmentId, d.name department, a.name area, u.created_at createdAt, u.last_active_at lastActiveAt,
+    items: all(`SELECT u.id, u.name, u.email, u.role, u.active, u.is_demo isDemo, u.department_id departmentId, d.name department, COALESCE(a.name, r.name || ' (not listed)') area, u.created_at createdAt, u.last_active_at lastActiveAt,
       (SELECT COUNT(*) FROM complaints c WHERE c.reporter_id = u.id) reports, (SELECT COUNT(*) FROM verifications v WHERE v.user_id = u.id) confirmations
-      FROM users u LEFT JOIN departments d ON d.id = u.department_id LEFT JOIN areas a ON a.id = u.area_id ${where} ORDER BY ${by} ${f.dir}, u.name LIMIT ? OFFSET ?`, ...p, f.pageSize, (f.page - 1) * f.pageSize),
+      FROM users u LEFT JOIN departments d ON d.id = u.department_id LEFT JOIN areas a ON a.id = u.area_id LEFT JOIN area_requests r ON r.user_id = u.id ${where} ORDER BY ${by} ${f.dir}, u.name LIMIT ? OFFSET ?`, ...p, f.pageSize, (f.page - 1) * f.pageSize),
     total: get<{ n: number }>(`SELECT COUNT(*) n FROM users u ${where}`, ...p)!.n, page: f.page, pageSize: f.pageSize,
   });
 });
@@ -215,9 +218,47 @@ const refile = () => {
     if (a !== c.area_id) run('UPDATE complaints SET area_id = ? WHERE id = ?', a, c.id);
   }
 };
+const openRequest = (n: number) => {
+  const r = get("SELECT * FROM area_requests WHERE id = ? AND status = 'OPEN'", n);
+  if (!r) throw notFound('This request was already answered, or the citizen changed it.');
+  return r;
+};
+admin.get('/area-requests', (_req, res) => {
+  const unfiled = all('SELECT lat, lng FROM complaints WHERE area_id IS NULL');
+  res.json({ items: all("SELECT r.id, r.name, r.lat, r.lng, r.created_at createdAt, u.name person FROM area_requests r JOIN users u ON u.id = r.user_id WHERE r.status = 'OPEN' ORDER BY r.created_at, r.id")
+    .map((r) => {
+      const inside = areaFor(r.lat, r.lng);
+      return { ...r, city: cityFor(r.lat, r.lng)?.key ?? null, inside: inside ? { id: inside.id, name: inside.name } : null, reports: unfiled.filter((c) => distanceM(r.lat, r.lng, c.lat, c.lng) <= 1500).length };
+    }) });
+});
+/** Answers without adding an area: the citizen is moved to a listed one, or told why not. */
+admin.post('/area-requests/:id', (req, res) => {
+  const b = parse(z.object({ areaId: id('Area').nullable(), note: optionalText(300) }), req.body);
+  const r = openRequest(Number(req.params.id));
+  const listed = b.areaId ? get('SELECT * FROM areas WHERE id = ?', b.areaId) : undefined;
+  if (b.areaId && !listed) throw bad('Choose an area.', { areaId: 'Choose an area.' });
+  if (!listed && b.note.length < 10) throw bad('Reason needs at least 10 characters.', { note: 'Reason needs at least 10 characters.' });
+  tx(() => {
+    settle(r, req.user!.id, listed ? { status: 'LINKED', area: listed } : { status: 'DECLINED' }, b.note);
+    log(req.user!.id, listed ? 'AREA_REQUEST_LINKED' : 'AREA_REQUEST_DECLINED', listed ? `${r.name}: ${listed.name}` : `${r.name}: ${b.note}`);
+  });
+  res.json({ ok: true });
+});
 admin.post('/areas', (req, res) => {
   const row = saveArea(parse(area, req.body));
-  try { tx(() => { insert('areas', row); refile(); log(req.user!.id, 'AREA_CREATED', row.name); }); } catch (e) { unique(e, 'An area with this name already exists.'); }
+  const { requestId } = parse(z.object({ requestId: id('Request').optional() }), req.body);
+  const asked = requestId ? openRequest(requestId) : null;
+  try {
+    tx(() => {
+      const made = { id: insert('areas', row), ...row };
+      refile();
+      log(req.user!.id, 'AREA_CREATED', row.name);
+      // Neighbours who asked for the same name inside the new boundary are answered together.
+      const names = [row.name, asked?.name].map((n) => n?.toLowerCase());
+      for (const r of all("SELECT * FROM area_requests WHERE status = 'OPEN'"))
+        if (r.id === asked?.id || (names.includes(r.name.toLowerCase()) && distanceM(r.lat, r.lng, row.lat, row.lng) <= row.radius_m)) settle(r, req.user!.id, { status: 'ADDED', area: made }, '');
+    });
+  } catch (e) { unique(e, 'An area with this name already exists.'); }
   res.status(201).json({ ok: true });
 });
 admin.put('/areas/:id', (req, res) => {

@@ -30,7 +30,7 @@ export default function Impact() {
   return (
     <div className={user ? '' : 'container-page'}>
       <PageHead title={title}>{t('Open figures on what was reported, what was fixed, and who was on time.')}</PageHead>
-      <div className="mb-4 flex flex-wrap items-center gap-2.5">
+      <div className="mb-6 flex flex-wrap items-center gap-4">
         <PeriodPick get={get} patch={patch} /><PlacePick get={get} patch={patch} onCity={save} />
         <ResetFilters on={['city', 'areaId', 'period'].some((k) => get(k))} onClick={() => patch({ city: '', areaId: '', period: '', from: '', to: '' })} />
       </div>
@@ -51,8 +51,8 @@ export default function Impact() {
                 <Tile at="12 12 6" tone="deep" className="pin-corner justify-between gap-6">
                   <h2 className="headline">{t('{n} of {total} reports are resolved', { n: a.totals.resolved, total: a.totals.total })}</h2>
                   <div>
-                    <div className="flex h-5 gap-[2px] overflow-hidden rounded-[3px]" aria-hidden>{parts(a).map(([l, n, c]) => n > 0 && <span key={l} className="anim-grow h-full" style={{ flex: n, background: c }} />)}</div>
-                    <dl className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 sm:pe-6">{parts(a).map(([l, n, c]) => <div key={l}><dd className="figure-sm">{n}</dd><dt className="mt-1 flex items-start gap-1.5 text-xs leading-snug text-muted"><span className="mt-0.5 h-3 w-1.5 shrink-0 rounded-[1px]" style={{ background: c }} aria-hidden />{t(l)}</dt></div>)}</dl>
+                    <div className="flex h-5 gap-[2px] overflow-hidden rounded-[10px]" aria-hidden>{parts(a).map(([l, n, c]) => n > 0 && <span key={l} className="anim-grow h-full" style={{ flex: n, background: c }} />)}</div>
+                    <dl className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 sm:pe-6">{parts(a).map(([l, n, c]) => <div key={l}><dd className="figure-sm">{n}</dd><dt className="mt-1 flex items-start gap-1.5 text-xs leading-snug text-muted"><span className="mt-0.5 h-3 w-1.5 shrink-0 rounded-full" style={{ background: c }} aria-hidden />{t(l)}</dt></div>)}</dl>
                   </div>
                 </Tile>
                 <StatTile at="6 4 2" tone="pine" icon={AlarmClockCheck} label={t('Repairs on time')} value={a.totals.onTimePct === null ? null : `${a.totals.onTimePct}%`} note={t('against their deadline')} />

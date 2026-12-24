@@ -55,7 +55,7 @@ function Manage({ view }: { view: 'departments' | 'categories' }) {
                     const run = () => api(`/admin/workers/${w.id}`, { method: 'PATCH', body: { active: !w.active } });
                     if (w.active) setAsk({ title: `Retire ${w.name}?`, text: 'Officers can no longer assign new work to this team. Work it already has is not changed, and you can restore it later.', button: 'Retire team', run, done: `${w.name} retired.` });
                     else act(run, `${w.name} restored.`);
-                  }} className={cx('min-h-8 rounded-[3px] border px-2.5 py-1 text-[0.8125rem] font-medium transition-colors', w.active ? 'border-line-strong hover:border-crit hover:text-crit-ink' : 'border-dashed border-line-strong text-muted line-through')}>{w.name}</button></li>)}
+                  }} className={cx('min-h-8 rounded-[10px] px-3 py-1 text-[0.8125rem] font-medium transition-[box-shadow,color]', w.active ? 'neu-sm hover:text-crit-ink' : 'bg-raised text-muted line-through neu-in-sm')}>{w.name}</button></li>)}
                     <li><Button size="sm" variant="ghost" icon={Plus} onClick={() => open({ kind: 'team', departmentId: String(x.id) })}>Add team</Button></li></ul></div>
                 </Tile>
               );

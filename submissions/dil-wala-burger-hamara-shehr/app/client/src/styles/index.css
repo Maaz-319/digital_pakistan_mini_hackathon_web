@@ -9,6 +9,10 @@
  * surface they sit on: see .on-pine and .on-corn.
  * The values in @theme are the light theme. The dark theme replaces the same roles further down.
  * The six condition colours belong to statuses, priorities, scores and errors. They are never decoration.
+ *
+ * The look is soft UI (neumorphism): page and tiles share one colour, and light from the top left does the rest.
+ *   neu, neu-sm        raised: tiles, buttons, badges          neu-in, neu-in-sm   pressed in: fields, tracks, what is selected
+ * --neu-d is the shaded side and --neu-l the lit side of whatever surface the element sits on.
  */
 @theme {
   --font-sans: 'Geist Variable', 'Helvetica Neue', 'Noto Nastaliq Urdu', ui-sans-serif, system-ui, sans-serif;
@@ -18,14 +22,14 @@
   --color-pine: #004643;
   --color-cornsilk: #faf4d3;
 
-  --color-canvas: #fbf9ee;
-  --color-surface: #ffffff;
-  --color-raised: #f3efdc;
-  --color-deep: #e6efe6;
+  --color-canvas: #ebe8da;
+  --color-surface: #ebe8da;
+  --color-raised: #e2dfcf;
+  --color-deep: #dde6db;
   --color-fg: #0c1618;
   --color-inv: #fffdf3;
-  --color-muted: #4b5a56;
-  --color-line: rgb(12 22 24 / 0.14);
+  --color-muted: #46544f;
+  --color-line: rgb(12 22 24 / 0.1);
   --color-line-strong: rgb(12 22 24 / 0.5);
   --color-accent: #004643;
   --color-fill: #004643;
@@ -35,8 +39,8 @@
   --color-mark: #004643;
   --color-mark-hover: #006560;
   --color-on-mark: #faf4d3;
-  --color-hover: #dfebe3;
-  --color-tint: #eaf2ea;
+  --color-hover: #dce3d5;
+  --color-tint: #e3e6d8;
   /* Two chart series that need their own step in each theme: all reports, and the amber line. */
   --color-series: #0c1618;
   --color-series-wait: #b86e00;
@@ -48,23 +52,30 @@
   --color-crit: #ef4444;
   --color-idle: #94a3b8;
   /* The same six as text. A light or teal surface needs a darker or paler step to stay readable. */
-  --color-good-ink: #146c35;
-  --color-active-ink: #1d4fbf;
-  --color-wait-ink: #855400;
-  --color-high-ink: #a8430a;
-  --color-crit-ink: #b32020;
-  --color-idle-ink: #475569;
+  --color-good-ink: #11602f;
+  --color-active-ink: #1b49b3;
+  --color-wait-ink: #754900;
+  --color-high-ink: #983b07;
+  --color-crit-ink: #a81b1b;
+  --color-idle-ink: #414e61;
 
-  --radius-control: 3px;
-  --radius-panel: 5px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 5px;
-  --radius-2xl: 5px;
-  --shadow-float: 0 14px 34px -14px rgb(12 22 24 / 0.32);
+  --radius-control: 14px;
+  --radius-panel: 24px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --shadow-float: 0 18px 40px -12px rgb(74 66 34 / 0.45), 0 2px 8px rgb(74 66 34 / 0.18);
   --ease-calm: cubic-bezier(0.22, 0.8, 0.3, 1);
   --breakpoint-xs: 26rem;
 }
+
+/* Raised and pressed surfaces. Tailwind variants work on them, for example active:neu-in-sm. */
+@utility neu { box-shadow: 7px 7px 16px var(--neu-d), -7px -7px 16px var(--neu-l); }
+@utility neu-sm { box-shadow: 3px 3px 7px var(--neu-d), -3px -3px 7px var(--neu-l); }
+@utility neu-glow { box-shadow: 0 8px 22px -6px var(--glow-pine), 3px 3px 7px var(--neu-d), -3px -3px 7px var(--neu-l); }
+@utility neu-in { box-shadow: inset 5px 5px 11px var(--neu-d), inset -5px -5px 11px var(--neu-l); }
+@utility neu-in-sm { box-shadow: inset 2.5px 2.5px 6px var(--neu-d), inset -2.5px -2.5px 6px var(--neu-l); }
 
 /* The brand typeface, as published by Google Fonts. */
 .amaranth-regular { font-family: "Amaranth", sans-serif; font-weight: 400; font-style: normal; }
@@ -75,8 +86,12 @@
 html[lang='ur'] :is(.amaranth-regular, .amaranth-bold, .amaranth-regular-italic, .amaranth-bold-italic) { font-family: var(--font-display); font-style: normal; }
 
 @layer base {
-  html { background: var(--color-canvas); color: var(--color-fg); color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+  html { --glow-a: rgb(0 150 136 / 0.34); --glow-b: rgb(255 176 58 / 0.4); --glow-pine: rgb(0 118 108 / 0.5); --neu-d: rgb(131 122 86 / 0.42); --neu-l: rgb(255 255 255 / 0.92); --page-glow: var(--glow-pine); --page-d: var(--neu-d); --page-l: var(--neu-l); background: var(--color-canvas); color: var(--color-fg); color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
   body { font-size: 0.9375rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  /* Ambient light: a teal glow and a warm one behind the page. They drift slowly, and stand still when motion is reduced. */
+  body::before, body::after { content: ''; position: fixed; z-index: -1; width: 95vmax; height: 95vmax; border-radius: 50%; pointer-events: none; }
+  body::before { top: -42vmax; inset-inline-start: -28vmax; background: radial-gradient(closest-side, var(--glow-a), transparent); animation: drift-a 26s ease-in-out infinite alternate; }
+  body::after { bottom: -45vmax; inset-inline-end: -30vmax; background: radial-gradient(closest-side, var(--glow-b), transparent); animation: drift-b 32s ease-in-out infinite alternate; }
   h1, h2, h3, h4 { text-wrap: balance; overflow-wrap: anywhere; letter-spacing: -0.008em; line-height: 1.25; font-weight: 600; }
   h1 { font-family: var(--font-display); font-weight: 700; }
   html[lang='ur'] :is(h1, h2, h3, h4) { line-height: 1.95; }
@@ -92,22 +107,26 @@ html[lang='ur'] :is(.amaranth-regular, .amaranth-bold, .amaranth-regular-italic,
 @layer components {
   /* The dark theme: Ink Black carries the page and Cornsilk the text. */
   html[data-theme='dark'] {
-    --color-canvas: #0c1618; --color-surface: #122023; --color-raised: #1b2b2d; --color-deep: #06302f; --color-fg: #faf4d3; --color-inv: #0c1618; --color-muted: #b0bcb4; --color-line: rgb(250 244 211 / 0.13); --color-line-strong: rgb(250 244 211 / 0.38); --color-accent: #faf4d3;
-    --color-fill-hover: #005f5a; --color-mark: #faf4d3; --color-mark-hover: #ffffff; --color-on-mark: #0c1618; --color-hover: #004643; --color-tint: rgb(0 70 67 / 0.45); --color-series: #faf4d3; --color-series-wait: #fbbf24;
+    --glow-a: rgb(0 190 170 / 0.3); --glow-b: rgb(250 190 90 / 0.17); --glow-pine: rgb(0 170 152 / 0.42);
+    --neu-d: rgb(2 7 8 / 0.62); --neu-l: rgb(146 190 184 / 0.105);
+    --color-canvas: #16252a; --color-surface: #16252a; --color-raised: #1d2f34; --color-deep: #10363a; --color-fg: #faf4d3; --color-inv: #0c1618; --color-muted: #b0bcb4; --color-line: rgb(250 244 211 / 0.09); --color-line-strong: rgb(250 244 211 / 0.38); --color-accent: #faf4d3;
+    --color-fill-hover: #005f5a; --color-mark: #faf4d3; --color-mark-hover: #ffffff; --color-on-mark: #0c1618; --color-hover: #0f3b3d; --color-tint: rgb(0 70 67 / 0.4); --color-series: #faf4d3; --color-series-wait: #fbbf24;
     --color-good-ink: #4ade80; --color-active-ink: #7db6fb; --color-wait-ink: #fbbf24; --color-high-ink: #fb923c; --color-crit-ink: #f98080; --color-idle-ink: #a9b6c8;
-    --shadow-float: 0 14px 34px -16px rgb(0 0 0 / 0.7);
+    --shadow-float: 0 18px 40px -12px rgb(0 0 0 / 0.75), 0 2px 8px rgb(0 0 0 / 0.35);
     color-scheme: dark;
   }
   /* The role colours on a Pine Teal surface, the same in both themes: the main button turns Cornsilk so it still stands out. */
   .on-pine {
-    --color-canvas: #0c1618; --color-surface: rgb(12 22 24 / 0.28); --color-raised: rgb(250 244 211 / 0.1); --color-deep: #06302f; --color-fg: #faf4d3; --color-inv: #0c1618; --color-muted: #bfd0c5; --color-line: rgb(250 244 211 / 0.18); --color-line-strong: rgb(250 244 211 / 0.45); --color-accent: #faf4d3;
+    --glow-pine: rgb(250 220 150 / 0.4); --neu-d: rgb(0 22 21 / 0.62); --neu-l: rgb(96 178 166 / 0.22);
+    --color-canvas: #004643; --color-surface: #004643; --color-raised: rgb(250 244 211 / 0.1); --color-deep: #06302f; --color-fg: #faf4d3; --color-inv: #0c1618; --color-muted: #bfd0c5; --color-line: rgb(250 244 211 / 0.18); --color-line-strong: rgb(250 244 211 / 0.45); --color-accent: #faf4d3;
     --color-fill: #faf4d3; --color-fill-hover: #ffffff; --color-on-fill: #0c1618; --color-mark: #faf4d3; --color-mark-hover: #ffffff; --color-on-mark: #0c1618; --color-hover: rgb(250 244 211 / 0.12); --color-tint: rgb(250 244 211 / 0.08); --color-series: #faf4d3; --color-series-wait: #fbbf24;
     --color-good-ink: #6ee79b; --color-active-ink: #a5cdfd; --color-wait-ink: #fbbf24; --color-high-ink: #fdb27a; --color-crit-ink: #fcb1b1; --color-idle-ink: #c3cddb;
     color: #faf4d3; color-scheme: dark;
   }
   /* The role colours on Cornsilk, a light surface in both themes. */
   .on-corn {
-    --color-canvas: #faf4d3; --color-surface: #fffbe8; --color-raised: rgb(12 22 24 / 0.07); --color-deep: #e6efe6; --color-fg: #0c1618; --color-inv: #faf4d3; --color-muted: #47544f; --color-line: rgb(12 22 24 / 0.17); --color-line-strong: rgb(12 22 24 / 0.5); --color-accent: #004643;
+    --neu-d: rgb(150 132 58 / 0.42); --neu-l: rgb(255 255 255 / 0.95);
+    --color-canvas: #faf4d3; --color-surface: #faf4d3; --color-raised: rgb(12 22 24 / 0.07); --color-deep: #e6efe6; --color-fg: #0c1618; --color-inv: #faf4d3; --color-muted: #47544f; --color-line: rgb(12 22 24 / 0.17); --color-line-strong: rgb(12 22 24 / 0.5); --color-accent: #004643;
     --color-fill: #004643; --color-fill-hover: #006560; --color-on-fill: #faf4d3; --color-mark: #004643; --color-mark-hover: #006560; --color-on-mark: #faf4d3; --color-hover: rgb(0 70 67 / 0.12); --color-tint: rgb(0 70 67 / 0.07); --color-series: #0c1618; --color-series-wait: #b86e00;
     --color-good-ink: #146c35; --color-active-ink: #1d4fbf; --color-wait-ink: #855400; --color-high-ink: #a8430a; --color-crit-ink: #b32020; --color-idle-ink: #475569;
     color: #0c1618; color-scheme: light;
@@ -118,16 +137,29 @@ html[lang='ur'] :is(.amaranth-regular, .amaranth-bold, .amaranth-regular-italic,
    * Container queries are used because the sidebar changes the space without changing the screen.
    */
   .bento-box { container-type: inline-size; }
-  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.625rem; }
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.125rem; }
   .bento > * { grid-column: span var(--s, 12); min-width: 0; }
-  @container (min-width: 40rem) { .bento { gap: 0.75rem; } .bento > * { grid-column: span var(--m, 6); } }
+  @container (min-width: 40rem) { .bento { gap: 1.5rem; } .bento > * { grid-column: span var(--m, 6); } }
   @container (min-width: 60rem) { .bento > * { grid-column: span var(--l, var(--m, 4)); grid-row: span var(--r, 1); } }
-  .tile { position: relative; display: flex; min-width: 0; flex-direction: column; border-radius: var(--radius-panel); background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-fg); }
-  .tile-link { transition: background-color 180ms, border-color 180ms; }
-  .tile-link:hover { border-color: var(--color-line-strong); }
+  .tile { position: relative; display: flex; min-width: 0; flex-direction: column; border-radius: var(--radius-panel); background: var(--color-surface); border: 0 solid transparent; color: var(--color-fg); box-shadow: var(--tile-shadow); }
+  /* A tile throws its shadow on the page, whatever its own colour is. */
+  .tile, .panel, .on-page { --tile-shadow: 7px 7px 16px var(--page-d), -7px -7px 16px var(--page-l); }
+  .on-page { box-shadow: var(--tile-shadow); }
+  /* Teal surfaces give off a little of their own light. */
+  .tile.on-pine, .on-page.on-pine { --tile-shadow: 0 16px 44px -10px var(--page-glow), 7px 7px 16px var(--page-d), -7px -7px 16px var(--page-l); }
+  /* Plain tiles let some of the ambient light through. */
+  .tile, .panel { background-color: color-mix(in oklab, var(--color-surface) 80%, transparent); }
+  .on-page-sm, select.field.on-page-sm { box-shadow: 3px 3px 7px var(--page-d), -3px -3px 7px var(--page-l); }
+  /* A slight curve: a little light at the top left and shade at the bottom right. */
+  .tile, .panel { background-image: linear-gradient(145deg, rgb(255 255 255 / 0.32), transparent 38%, rgb(131 122 86 / 0.07)); }
+  .tile.on-pine { background-image: linear-gradient(145deg, rgb(130 205 190 / 0.13), transparent 45%, rgb(0 15 15 / 0.22)); }
+  html[data-theme='dark'] :is(.tile, .panel):not(.on-pine, .on-corn) { background-image: linear-gradient(145deg, rgb(160 205 200 / 0.055), transparent 45%, rgb(0 0 0 / 0.14)); }
+  .tile-link { transition: background-color 180ms, box-shadow 220ms, transform 220ms var(--ease-calm); }
+  .tile-link:hover { --tile-shadow: 10px 10px 22px var(--page-d), -10px -10px 22px var(--page-l); transform: translateY(-2px); }
+  .tile-link:active { --tile-shadow: inset 5px 5px 11px var(--neu-d), inset -5px -5px 11px var(--neu-l); transform: none; }
   /* The signature corner: three square corners and one round, the outline of a map pin. One per page. */
-  .pin-corner { border-end-end-radius: clamp(1.75rem, 4vw, 3.25rem); }
-  .rule { border-top: 1px solid var(--color-line-strong); }
+  .pin-corner { border-end-end-radius: clamp(3rem, 6vw, 5rem); }
+  .rule { border-top: 1px solid var(--color-line); }
 
   /* Type. Amaranth for headings, Geist for everything else; sizes stay in the middle of the scale. */
   .display { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.125rem, 1.65rem + 2vw, 3rem); letter-spacing: -0.012em; line-height: 1.06; }
@@ -143,19 +175,24 @@ html[lang='ur'] :is(.amaranth-regular, .amaranth-bold, .amaranth-regular-italic,
   .figure-lg { font-size: 2.25rem; font-weight: 550; letter-spacing: -0.035em; line-height: 1; }
   .figure-sm { font-size: 1.25rem; font-weight: 550; letter-spacing: -0.02em; line-height: 1.1; }
 
-  .panel { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-panel); }
+  .panel { background: var(--color-surface); border-radius: var(--radius-panel); box-shadow: var(--tile-shadow); }
   .container-page { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1rem, 2.6vw, 2rem); }
-  .field { width: 100%; min-height: 2.625rem; background: var(--color-surface); border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); padding: 0.45rem 0.75rem; font-size: 0.9375rem; transition: border-color 160ms, box-shadow 160ms; }
+  .field { width: 100%; min-height: 2.75rem; background-color: var(--color-raised); border: 1.5px solid transparent; border-radius: var(--radius-control); box-shadow: inset 3px 3px 7px var(--neu-d), inset -3px -3px 7px var(--neu-l); padding: 0.45rem 0.9rem; font-size: 0.9375rem; transition: border-color 160ms, box-shadow 160ms; }
   .field::placeholder { color: var(--color-muted); opacity: 0.85; }
-  .field:hover { border-color: var(--color-fg); }
-  .field:focus { outline: none; border-color: var(--color-fg); box-shadow: inset 0 0 0 1px var(--color-fg); }
+  .field:hover { border-color: var(--color-line-strong); }
+  .field:focus { outline: none; border-color: var(--color-accent); }
+  /* A list opens something, so it is raised like a button. */
+  select.field { background-color: var(--color-surface); box-shadow: 3px 3px 7px var(--neu-d), -3px -3px 7px var(--neu-l); }
   .field[aria-invalid='true'] { border-color: var(--color-crit); }
   select.field { appearance: none; padding-inline-end: 2.1rem; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230c1618' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.65rem center; }
   :is(html[data-theme='dark'], .on-pine) select.field, select.field.on-pine { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23faf4d3' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); }
   .on-corn select.field { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230c1618' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); }
   [dir='rtl'] select.field { background-position: left 0.65rem center; }
   select option { color: #0c1618; background: #ffffff; }
-  html[data-theme='dark'] select option { color: #faf4d3; background: #122023; }
+  html[data-theme='dark'] select option { color: #faf4d3; background: #16252a; }
+  .check { appearance: none; display: grid; flex-shrink: 0; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 7px; background: var(--color-raised); box-shadow: inset 2.5px 2.5px 6px var(--neu-d), inset -2.5px -2.5px 6px var(--neu-l); }
+  .check:checked { background: var(--color-mark); box-shadow: 2px 2px 5px var(--neu-d), -2px -2px 5px var(--neu-l); }
+  .check:checked::before { content: ''; width: 0.75rem; height: 0.4rem; margin-top: -0.15rem; border: solid var(--color-on-mark); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
   /* The tall Urdu line height is set on every element, and must not reach numbers inside a figure. */
   .tnum { line-height: inherit; }
   td.tnum, .tabular { font-variant-numeric: tabular-nums; }
@@ -165,9 +202,9 @@ html[lang='ur'] :is(.amaranth-regular, .amaranth-bold, .amaranth-regular-italic,
   /* Late work is hatched as well as red, so it never depends on colour alone. */
   .hatch { background-image: repeating-linear-gradient(135deg, rgb(12 22 24 / 0.42) 0 2px, transparent 2px 6px); }
 
-  /* Data tables: a teal head, ruled rows and nothing decorative. */
+  /* Data tables: the head is a band pressed into the panel. */
   .grid-table { width: 100%; font-size: 0.8125rem; line-height: 1.45; }
-  .grid-table thead { background: var(--color-pine); color: var(--color-cornsilk); }
+  .grid-table thead { background: var(--color-raised); color: var(--color-accent); box-shadow: inset 0 4px 8px -3px var(--neu-d), inset 0 -4px 8px -3px var(--neu-l); }
   .grid-table thead th { text-align: start; font-weight: 600; padding: 0.2rem 0.7rem; white-space: nowrap; height: 2.375rem; }
   .grid-table tbody tr { border-top: 1px solid var(--color-line); transition: background-color 140ms; }
   .grid-table tbody tr:first-child { border-top: 0; }
@@ -186,6 +223,8 @@ html[lang='ur'] {
 html[lang='ur'] :is(h1, h2, h3, h4) { letter-spacing: 0; }
 
 /* ---------- Motion ---------- */
+@keyframes drift-a { to { transform: translate(9vmax, 7vmax) scale(1.12); } }
+@keyframes drift-b { to { transform: translate(-8vmax, -9vmax) scale(1.1); } }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-14px); } }
@@ -211,7 +250,7 @@ html[lang='ur'] :is(h1, h2, h3, h4) { letter-spacing: 0; }
 .anim-drop { animation: drop 420ms var(--ease-calm); }
 .anim-pop { animation: pop 180ms var(--ease-calm); }
 .anim-fade { animation: fade 200ms ease-out; }
-.skeleton { background: linear-gradient(90deg, var(--color-raised) 25%, color-mix(in oklab, var(--color-raised), var(--color-fg) 9%) 45%, var(--color-raised) 65%) 0 0 / 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: 2px; }
+.skeleton { background: linear-gradient(90deg, var(--color-raised) 25%, color-mix(in oklab, var(--color-raised), var(--color-fg) 9%) 45%, var(--color-raised) 65%) 0 0 / 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: 12px; }
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-calm), transform 600ms var(--ease-calm); }
 .reveal.in { opacity: 1; transform: none; }
 
@@ -228,7 +267,7 @@ dialog::backdrop { background: rgb(4 9 10 / 0.66); animation: fade 200ms ease-ou
 .leaflet-heat-pane { mix-blend-mode: multiply; pointer-events: none; }
 .heat { transition: opacity 180ms; }
 .leaflet-control-attribution { font-size: 10px; }
-.leaflet-bar { border: 0 !important; border-radius: 4px !important; overflow: hidden; box-shadow: var(--shadow-float); }
+.leaflet-bar { border: 0 !important; border-radius: 14px !important; overflow: hidden; box-shadow: var(--shadow-float); }
 .leaflet-bar a { width: 36px !important; height: 36px !important; line-height: 36px !important; background: var(--color-canvas) !important; color: var(--color-fg) !important; border-color: var(--color-line) !important; }
 .leaflet-bar a:hover { background: var(--color-hover) !important; }
 .leaflet-bar a.leaflet-disabled { color: var(--color-muted) !important; }
@@ -236,7 +275,7 @@ dialog::backdrop { background: rgb(4 9 10 / 0.66); animation: fade 200ms ease-ou
 .leaflet-marker-icon:hover .pin, .leaflet-marker-icon:focus-visible .pin { transform: scale(1.12); }
 .pin.is-selected { transform: scale(1.3); }
 /* Groups are squares, so they are never mistaken for one report. */
-.cluster { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 4px; background: var(--color-inkblack); outline: 2px solid var(--color-cornsilk); font-weight: 600; font-size: 14px; color: var(--color-cornsilk); transition: background-color 140ms; }
+.cluster { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--color-inkblack); outline: 2px solid var(--color-cornsilk); font-weight: 600; font-size: 14px; color: var(--color-cornsilk); transition: background-color 140ms; }
 .leaflet-marker-icon:hover .cluster { background: var(--color-pine); }
 .cluster.is-large { background: var(--color-pine); }
 .here { position: relative; width: 18px; height: 18px; border-radius: 50%; background: var(--color-pine); border: 3px solid #fff; box-shadow: 0 1px 4px rgb(12 22 24 / 0.4); }
@@ -245,7 +284,11 @@ dialog::backdrop { background: rgb(4 9 10 / 0.66); animation: fade 200ms ease-ou
 .dot::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--fill); border: 2px solid var(--ring); box-shadow: 0 0 0 1px rgb(12 22 24 / 0.35); transition: transform 160ms var(--ease-calm); }
 .leaflet-marker-icon:hover .dot::before, .leaflet-marker-icon:focus-visible .dot::before { transform: scale(1.4); }
 .dot.is-selected::before { transform: scale(1.8); outline: 3px solid rgb(12 22 24 / 0.6); outline-offset: 1px; }
-.area-name { width: max-content; transform: translate(-50%, -50%); padding: 1px 6px; background: rgb(12 22 24 / 0.88); color: var(--color-cornsilk); font-size: 11px; font-weight: 600; line-height: 1.5; border-radius: 2px; pointer-events: none; }
+.area-name { width: max-content; transform: translate(-50%, -50%); padding: 1px 6px; background: rgb(12 22 24 / 0.88); color: var(--color-cornsilk); font-size: 11px; font-weight: 600; line-height: 1.5; border-radius: 8px; pointer-events: none; }
+
+/* Soft shadows are hard to see for some people, and forced colours remove them. Both get real outlines. */
+@media (prefers-contrast: more) { .tile, .panel, .field, button, .neu, .neu-sm, .neu-in, .neu-in-sm { outline: 1px solid var(--color-line-strong); outline-offset: -1px; } }
+@media (forced-colors: active) { .tile, .panel, .field, button, .neu, .neu-sm, .neu-in, .neu-in-sm { border: 1px solid; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

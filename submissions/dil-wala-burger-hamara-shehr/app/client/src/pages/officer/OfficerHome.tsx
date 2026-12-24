@@ -22,9 +22,9 @@ function Pipeline({ s }: { s: Data['stats'] }) {
       {steps.map(([l, n, v, c, I], i) => (
         <li key={v} className="bg-surface">
           <Link to={`${VIEW}${v}`} className="group relative flex h-full flex-col gap-3 p-4 transition-colors hover:bg-hover sm:px-5">
-            <span className="flex items-center gap-2 text-[0.8125rem] leading-snug font-semibold"><span className={cx('grid size-7 shrink-0 place-items-center rounded-[4px] text-inkblack', markOf[c])}><I size={15} aria-hidden /></span>{l}</span>
+            <span className="flex items-center gap-2 text-[0.8125rem] leading-snug font-semibold"><span className={cx('grid size-7 shrink-0 place-items-center rounded-[14px] text-inkblack', markOf[c])}><I size={15} aria-hidden /></span>{l}</span>
             <span className="figure"><Counter value={n} /></span>
-            {i < 3 && <span className="absolute top-1/2 -end-3 z-10 grid size-6 -translate-y-1/2 place-items-center rounded-[4px] border border-line-strong bg-canvas max-lg:hidden" aria-hidden><ArrowRight size={13} /></span>}
+            {i < 3 && <span className="absolute top-1/2 -end-3 z-10 grid size-6 -translate-y-1/2 place-items-center rounded-full bg-canvas neu-sm max-lg:hidden" aria-hidden><ArrowRight size={13} /></span>}
           </Link>
         </li>
       ))}
@@ -40,7 +40,7 @@ function Compliance({ d }: { d: Department }) {
       {n ? (
         <div>
           <p className="figure-lg">{d.onTimePct}%</p>
-          <div className="mt-3.5 flex h-3.5 gap-[2px] overflow-hidden rounded-[2px]" aria-hidden>{d.onTime > 0 && <span className="anim-grow bg-good" style={{ flex: d.onTime }} />}{d.late > 0 && <span className="anim-grow hatch bg-crit" style={{ flex: d.late }} />}</div>
+          <div className="mt-3.5 flex h-3.5 gap-[2px] overflow-hidden rounded-full" aria-hidden>{d.onTime > 0 && <span className="anim-grow bg-good" style={{ flex: d.onTime }} />}{d.late > 0 && <span className="anim-grow hatch bg-crit" style={{ flex: d.late }} />}</div>
           <p className="tnum mt-2 flex justify-between text-[0.8125rem] font-semibold"><span className="text-good-ink">{d.onTime} on time</span><span className="text-crit-ink">{d.late} late</span></p>
         </div>
       ) : <p className="text-muted">No repair with a deadline has been finished yet.</p>}
@@ -62,7 +62,7 @@ export default function OfficerHome() {
         {(d) => {
           const now = [['Critical and open', d.critical, `${VIEW}open&priority=CRITICAL`, 'crit', Siren], ['Overdue', d.stats.overdue, `${VIEW}overdue`, 'crit', AlarmClockOff], ['Due within 2 days', d.dueSoon, `${VIEW}open&sort=due&dir=asc`, 'wait', Timer], ['My open cases', d.stats.assignedToMe, `${VIEW}mine`, 'active', UserRoundCheck]] as const;
           return (
-            <div className="grid gap-3">
+            <div className="grid gap-6">
               <Pipeline s={d.stats} />
               <Bento>
                 <Tile at="12 12 4" pad={false} className="overflow-hidden">
@@ -78,7 +78,7 @@ export default function OfficerHome() {
                 {d.performance && <Compliance d={d.performance} />}
                 <TrendFigure at="12 12 8" trend={d.trend} title="Reports and repairs in your department" />
                 <PriorityFigure at="12 12 4" levels={d.priorities} />
-                <Tile at="12 12 8" pad={false} className="overflow-hidden">
+                <Tile at="12" pad={false} className="overflow-hidden">
                   <div className="px-4 pt-4 sm:px-5"><TileHead title="Recently repaired" sub="Including repairs that citizens are still checking" action={<More to={`${VIEW}completed`}>All closed</More>} /></div>
                   {d.recentlyResolved.length ? <ul className="border-t border-line">{d.recentlyResolved.slice(0, 4).map((c) => <ReportRow key={c.ref} c={c} />)}</ul> : <Empty icon={PackageCheck} title="No repairs yet" />}
                 </Tile>

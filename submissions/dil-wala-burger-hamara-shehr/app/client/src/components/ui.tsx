@@ -17,16 +17,16 @@ export type Icon = ComponentType<{ size?: number | string; className?: string; '
 
 const variants = {
   /* The fill comes from the surface: Pine Teal on dark and light tiles, Cornsilk on teal ones. */
-  primary: 'bg-fill text-on-fill shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-fill-hover',
-  secondary: 'border border-line-strong text-fg hover:border-fg hover:bg-fg hover:text-inv',
-  ghost: 'text-fg hover:bg-fg/8',
-  danger: 'bg-crit text-inkblack hover:brightness-110',
+  primary: 'bg-fill text-on-fill neu-glow hover:bg-fill-hover active:shadow-[inset_3px_3px_7px_rgb(0_0_0/0.4)]',
+  secondary: 'bg-surface text-fg neu-sm hover:text-accent hover:bg-hover active:neu-in-sm',
+  ghost: 'text-fg hover:neu-sm active:neu-in-sm',
+  danger: 'bg-crit text-inkblack neu-sm hover:brightness-110 active:shadow-[inset_3px_3px_7px_rgb(0_0_0/0.4)]',
   /* The one Cornsilk button of a dark page. */
-  light: 'bg-mark text-on-mark hover:bg-mark-hover',
+  light: 'bg-mark text-on-mark neu-sm hover:bg-mark-hover active:shadow-[inset_3px_3px_7px_rgb(0_0_0/0.4)]',
 };
-const sizes = { sm: 'min-h-9 px-3 text-[0.8125rem] gap-1.5', md: 'min-h-10 px-4 text-sm gap-2', lg: 'min-h-11 px-5 text-[0.9375rem] gap-2' };
+const sizes = { sm: 'min-h-9 px-3.5 text-[0.8125rem] gap-1.5', md: 'min-h-11 px-5 text-sm gap-2', lg: 'min-h-12 px-6 text-[0.9375rem] gap-2' };
 export const btn = (v: keyof typeof variants = 'primary', s: keyof typeof sizes = 'md', extra = '') =>
-  cx('inline-flex items-center justify-center rounded-[var(--radius-control)] font-semibold text-center leading-tight transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.975] disabled:opacity-55 disabled:active:scale-100', variants[v], sizes[s], extra);
+  cx('inline-flex items-center justify-center rounded-[var(--radius-control)] font-semibold text-center leading-tight transition-[background-color,box-shadow,color,transform] duration-150 active:scale-[0.985] disabled:opacity-55 disabled:active:scale-100', variants[v], sizes[s], extra);
 
 export function Button({ variant, size, busy, icon: I, className, children, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof variants; size?: keyof typeof sizes; busy?: boolean; icon?: Icon }) {
   return (
@@ -95,15 +95,15 @@ export function PhotoPicker({ files, onChange, error, label, optional, max = MAX
       <div className="flex flex-wrap gap-3">
         {files.map((f, i) => (
           <figure key={urls[i]} className="anim-pop relative">
-            <img src={urls[i]} alt={t('Selected photo {n}', { n: i + 1 })} className="size-24 rounded-[4px] object-cover" />
+            <img src={urls[i]} alt={t('Selected photo {n}', { n: i + 1 })} className="size-24 rounded-[14px] object-cover" />
             <figcaption dir="ltr" className="mt-1 text-center text-[0.6875rem] text-muted">{kb(f.size)}</figcaption>
-            <button type="button" onClick={() => onChange(files.filter((_, j) => j !== i))} aria-label={t('Remove photo {n}', { n: i + 1 })} className="absolute -end-2 -top-2 grid size-7 place-items-center rounded-[3px] bg-mark text-on-mark hover:bg-crit">
+            <button type="button" onClick={() => onChange(files.filter((_, j) => j !== i))} aria-label={t('Remove photo {n}', { n: i + 1 })} className="absolute -end-2 -top-2 grid size-7 place-items-center rounded-full bg-mark text-on-mark hover:bg-crit">
               <X size={14} />
             </button>
           </figure>
         ))}
         {files.length < max && (
-          <label className={cx('grid size-24 place-items-center rounded-[4px] border border-dashed bg-surface text-center text-sm text-muted transition-colors focus-within:outline-2 focus-within:outline-accent hover:border-accent hover:text-accent', message ? 'border-crit' : 'border-line-strong')}>
+          <label className={cx('grid size-24 place-items-center rounded-[14px] border border-dashed bg-raised neu-in-sm text-center text-sm text-muted transition-colors focus-within:outline-2 focus-within:outline-accent hover:border-accent hover:text-accent', message ? 'border-crit' : 'border-transparent')}>
             <input type="file" accept="image/*" multiple={max > 1} className="sr-only" onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
             <span className="grid justify-items-center gap-1 px-2">
               {busy ? <Loader2 size={20} className="animate-spin" aria-hidden /> : <ImagePlus size={20} aria-hidden />}
@@ -127,7 +127,7 @@ export const pad2 = (n: number) => String(n).padStart(2, '0');
 /** A condition in words: its symbol on a solid block of the colour, then the label on a tint of it. */
 export function CondBlock({ cond, icon: I, children, note }: { cond: Cond; icon: Icon; children: ReactNode; note?: ReactNode }) {
   return (
-    <span className={cx('inline-flex max-w-full items-stretch overflow-hidden rounded-[4px] border text-start align-middle text-[0.8125rem] leading-tight font-semibold', blockOf[cond])}>
+    <span className={cx('inline-flex max-w-full items-stretch overflow-hidden rounded-[14px] text-start align-middle text-[0.8125rem] leading-tight font-semibold neu-sm', blockOf[cond])}>
       <span className={cx('grid w-7 shrink-0 place-items-center text-inkblack', markOf[cond])} aria-hidden><I size={15} /></span>
       <span className="grid min-h-7 content-center px-2.5 py-1 text-fg">{children}{note && <span className="text-xs font-normal opacity-80">{note}</span>}</span>
     </span>
@@ -140,7 +140,7 @@ export function StatusBadge({ status, note }: { status: Status; note?: ReactNode
 /** Six connected segments: finished ones are green, the current one has the colour of the status, later ones are open. */
 export function StageTrack({ status, className }: { status: Status; className?: string }) {
   const n = stageOf(status);
-  return <span className={cx('flex h-1.5 gap-[2px]', className)} aria-hidden>{STAGES.map((s, i) => <span key={s} className={cx('flex-1 rounded-[1px]', status === 'REJECTED' ? (i ? 'bg-fg/14' : 'bg-crit') : i + 1 === n ? markOf[statusCond[status]] : i + 1 < n ? 'bg-good/55' : 'bg-fg/14')} />)}</span>;
+  return <span className={cx('flex h-2 gap-[3px] rounded-full bg-raised p-[1.5px] neu-in-sm', className)} aria-hidden>{STAGES.map((s, i) => <span key={s} className={cx('flex-1 rounded-full', status === 'REJECTED' ? (i ? 'bg-fg/14' : 'bg-crit') : i + 1 === n ? markOf[statusCond[status]] : i + 1 < n ? 'bg-good/55' : 'bg-fg/14')} />)}</span>;
 }
 /** The status column of tables and lists: symbol and words, the position, and the track beneath. */
 export function StatusCell({ status }: { status: Status }) {
@@ -163,8 +163,8 @@ export function PriorityBadge({ level, score }: { level: Priority; score?: numbe
   const I = PRIORITY_ICON[level];
   return (
     <span className="inline-grid w-26 gap-1.5 align-middle">
-      <span className={cx('flex items-center justify-between gap-2 text-[0.8125rem] leading-tight font-semibold whitespace-nowrap', level === 'CRITICAL' ? 'rounded-[3px] bg-crit px-1.5 py-1 text-inkblack' : textOf[c])}><span className="flex items-center gap-1"><I size={15} strokeWidth={2.4} aria-hidden />{t(PRIORITY_LABEL[level])}</span>{score !== undefined && <span className={cx('tabular', level !== 'CRITICAL' && 'text-fg')}>{score}</span>}</span>
-      {level !== 'CRITICAL' && <span className="grid h-1.5 grid-cols-4 gap-[2px]" aria-hidden>{[0, 1, 2, 3].map((i) => <span key={i} className={cx('rounded-[1px]', i < prioBars[level] ? markOf[c] : 'bg-fg/14')} />)}</span>}
+      <span className={cx('flex items-center justify-between gap-2 text-[0.8125rem] leading-tight font-semibold whitespace-nowrap', level === 'CRITICAL' ? 'rounded-[10px] bg-crit px-1.5 py-1 text-inkblack' : textOf[c])}><span className="flex items-center gap-1"><I size={15} strokeWidth={2.4} aria-hidden />{t(PRIORITY_LABEL[level])}</span>{score !== undefined && <span className={cx('tabular', level !== 'CRITICAL' && 'text-fg')}>{score}</span>}</span>
+      {level !== 'CRITICAL' && <span className="grid h-2 grid-cols-4 gap-[3px] rounded-full bg-raised p-[1.5px] neu-in-sm" aria-hidden>{[0, 1, 2, 3].map((i) => <span key={i} className={cx('rounded-full', i < prioBars[level] ? markOf[c] : 'bg-fg/14')} />)}</span>}
     </span>
   );
 }
@@ -174,22 +174,22 @@ export function BandLabel({ band }: { band: HealthBand }) {
   const c = bandCond[band];
   return (
     <span className={cx('inline-flex items-center gap-2 text-[0.8125rem] leading-tight font-semibold', textOf[c])}>
-      <span className="flex shrink-0 items-end gap-[2px]" aria-hidden>{[0, 1, 2, 3].map((i) => <span key={i} className={cx('w-1 rounded-[1px]', i < bandSteps[band] ? markOf[c] : 'bg-fg/16')} style={{ height: 5 + i * 3 }} />)}</span>
+      <span className="flex shrink-0 items-end gap-[2px]" aria-hidden>{[0, 1, 2, 3].map((i) => <span key={i} className={cx('w-1 rounded-full', i < bandSteps[band] ? markOf[c] : 'bg-fg/16')} style={{ height: 5 + i * 3 }} />)}</span>
       {t(BAND_LABEL[band])}
     </span>
   );
 }
 export function DemoTag({ children }: { children?: ReactNode }) {
   const { t } = useI18n();
-  return <span className="inline-block rounded-[3px] border border-dashed border-line-strong px-1.5 py-px text-[0.6875rem] leading-relaxed font-medium whitespace-nowrap text-muted">{children ?? t('Demo record')}</span>;
+  return <span className="inline-block rounded-[10px] border border-dashed border-line-strong px-1.5 py-px text-[0.6875rem] leading-relaxed font-medium whitespace-nowrap text-muted">{children ?? t('Demo record')}</span>;
 }
 
 export function Notice({ tone = 'info', title, children, action }: { tone?: 'info' | 'warn' | 'danger' | 'success'; title?: string; children?: ReactNode; action?: ReactNode }) {
-  const s = { info: 'border-active/40 bg-active/10', warn: 'border-wait/45 bg-wait/10', danger: 'border-crit/55 bg-crit/12', success: 'border-good/45 bg-good/10' }[tone];
+  const s = { info: 'bg-active/12', warn: 'bg-wait/14', danger: 'bg-crit/14', success: 'bg-good/12' }[tone];
   const ink = { info: 'text-active-ink', warn: 'text-wait-ink', danger: 'text-crit-ink', success: 'text-good-ink' }[tone];
   const I = tone === 'success' ? CheckCircle2 : tone === 'info' ? Info : AlertCircle;
   return (
-    <div className={cx('flex gap-3 rounded-[4px] border p-3.5', s)} role={tone === 'danger' ? 'alert' : undefined}>
+    <div className={cx('flex gap-3 rounded-[14px] p-4 neu-sm', s)} role={tone === 'danger' ? 'alert' : undefined}>
       <I size={18} className={cx('mt-0.5 shrink-0', ink)} aria-hidden />
       <div className="min-w-0 flex-1 text-fg">
         {title && <p className="font-semibold">{title}</p>}
@@ -220,7 +220,7 @@ export function LoadingRows({ rows = 4 }: { rows?: number }) {
 export function Empty({ icon: I, title, children, action }: { icon: Icon; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="grid justify-items-center gap-1 px-5 py-9 text-center">
-      <I size={24} className="mb-1.5 text-muted" aria-hidden />
+      <span className="mb-3 grid size-16 place-items-center rounded-full text-muted neu" aria-hidden><I size={24} /></span>
       <p className="font-semibold">{title}</p>
       {children && <p className="max-w-sm text-sm text-muted">{children}</p>}
       {action && <div className="mt-4">{action}</div>}
@@ -246,11 +246,11 @@ export function Async<T>({ q, children, loading }: { q: { data: T | null; error:
 
 export function Tabs<K extends string>({ value, onChange, items, label }: { value: K; onChange: (k: K) => void; items: { key: K; label: string; count?: number }[]; label: string }) {
   return (
-    <div role="group" aria-label={label} className="flex overflow-x-auto [scrollbar-width:none]">
+    <div role="group" aria-label={label} className="flex gap-1.5 overflow-x-auto p-2.5 [scrollbar-width:none]">
       {items.map((i) => (
-        <button key={i.key} type="button" aria-pressed={value === i.key} onClick={() => onChange(i.key)} className={cx('inline-flex min-h-11 items-center gap-1.5 border-b-2 px-3 text-sm font-semibold whitespace-nowrap transition-colors', value === i.key ? 'border-fg on-pine bg-pine' : 'border-transparent text-muted hover:border-line-strong hover:text-fg')}>
+        <button key={i.key} type="button" aria-pressed={value === i.key} onClick={() => onChange(i.key)} className={cx('inline-flex min-h-10 items-center gap-1.5 rounded-[14px] px-3.5 text-sm font-semibold whitespace-nowrap transition-[box-shadow,color]', value === i.key ? 'bg-raised text-accent neu-in-sm' : 'text-muted hover:text-fg hover:neu-sm')}>
           {i.label}
-          {i.count !== undefined && <span className={cx('tabular min-w-5 rounded-[3px] px-1 text-center text-xs leading-5', value === i.key ? 'bg-mark text-on-mark' : 'bg-fg/10 text-fg')}>{i.count}</span>}
+          {i.count !== undefined && <span className={cx('tabular min-w-5 rounded-[10px] px-1 text-center text-xs leading-5', value === i.key ? 'bg-mark text-on-mark' : 'bg-fg/10 text-fg')}>{i.count}</span>}
         </button>
       ))}
     </div>
@@ -308,10 +308,10 @@ export function Modal({ title, onClose, children, footer, wide }: { title: strin
     return () => d.close();
   }, []);
   return (
-    <dialog ref={ref} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); onClose(); }} onMouseDown={(e) => e.target === ref.current && onClose()} className={cx('max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] overflow-hidden rounded-[6px] border border-line-strong bg-surface text-fg shadow-float open:flex open:flex-col', wide ? 'max-w-2xl' : 'max-w-lg')}>
+    <dialog ref={ref} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); onClose(); }} onMouseDown={(e) => e.target === ref.current && onClose()} className={cx('max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] overflow-hidden rounded-[26px] bg-surface text-fg shadow-float open:flex open:flex-col', wide ? 'max-w-2xl' : 'max-w-lg')}>
       <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 py-3.5">
         <h2 id={id} className="feature min-w-0 pt-0.5">{title}</h2>
-        <button type="button" onClick={onClose} aria-label={t('Close')} className="-me-2 -mt-0.5 grid size-9 shrink-0 place-items-center rounded-[3px] hover:bg-fg/10"><X size={18} /></button>
+        <button type="button" onClick={onClose} aria-label={t('Close')} className="-me-2 -mt-0.5 grid size-9 shrink-0 place-items-center rounded-[10px] neu-sm active:neu-in-sm"><X size={18} /></button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
       {footer && <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-line bg-canvas px-5 py-3">{footer}</div>}
@@ -336,7 +336,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-24 z-[60] grid justify-items-center gap-2 md:bottom-6">
         {items.map((i) => (
-          <div key={i.id} className="anim-pop pointer-events-auto flex max-w-md items-start gap-2.5 rounded-[5px] border bg-canvas px-4 py-3 text-sm text-fg shadow-float" style={{ borderColor: `var(--color-${i.tone === 'success' ? 'good' : 'crit'})` }}>
+          <div key={i.id} className="anim-pop pointer-events-auto flex max-w-md items-start gap-2.5 rounded-[20px] bg-canvas px-4 py-3 text-sm text-fg shadow-float">
             {i.tone === 'success' ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-good-ink" aria-hidden /> : <AlertCircle size={18} className="mt-0.5 shrink-0 text-crit-ink" aria-hidden />}
             <span>{i.text}</span>
           </div>
@@ -420,14 +420,14 @@ export function Bento({ children, className }: { children: ReactNode; className?
 const tones = {
   plain: '',
   /* Pine Teal, for the tile that leads. */
-  pine: 'on-pine bg-pine! border-transparent!',
+  pine: 'on-pine bg-pine!',
   /* A step between Ink Black and Pine Teal. */
   deep: 'bg-deep!',
   /* Cornsilk, the light contrast. At most one or two on a page. */
   corn: 'on-corn bg-cornsilk!',
-  /* No fill: the page shows through and only the outline remains. */
-  line: 'bg-transparent!',
-  bare: 'bg-transparent! border-0!',
+  /* Pressed into the page instead of raised from it. */
+  line: 'bg-transparent! neu-in!',
+  bare: 'bg-transparent! shadow-none!',
 };
 export type Tone = keyof typeof tones;
 export function Tile({ at = '12 6 4', rows, tone = 'plain', to, pad = true, className, children, label, as: As = 'section' }: { at?: string; rows?: number; tone?: Tone; to?: string; pad?: boolean; className?: string; children: ReactNode; label?: string; as?: 'section' | 'div' | 'li' }) {
@@ -459,9 +459,9 @@ export function StatTile({ label, value, note, to, at = '6 4 2', tone, cond, ico
 /** A small set of exclusive choices, such as Day, Week and Month. */
 export function Segmented<K extends string>({ value, onChange, items, label, className }: { value: K; onChange: (k: K) => void; items: { key: K; label: string; icon?: Icon }[]; label: string; className?: string }) {
   return (
-    <div role="group" aria-label={label} className={cx('inline-flex overflow-hidden rounded-[4px] border border-line-strong', className)}>
+    <div role="group" aria-label={label} className={cx('inline-flex gap-1 rounded-[14px] bg-raised p-1 neu-in-sm', className)}>
       {items.map((i) => (
-        <button key={i.key} type="button" aria-pressed={value === i.key} onClick={() => onChange(i.key)} className={cx('inline-flex min-h-9 items-center justify-center gap-1.5 border-s border-line-strong px-2.5 text-[0.8125rem] font-semibold whitespace-nowrap transition-colors duration-200 first:border-s-0', value === i.key ? 'bg-mark text-on-mark' : 'text-fg hover:bg-fg/8')}>
+        <button key={i.key} type="button" aria-pressed={value === i.key} onClick={() => onChange(i.key)} className={cx('inline-flex min-h-8.5 items-center justify-center gap-1.5 rounded-[10px] px-3 text-[0.8125rem] font-semibold whitespace-nowrap transition-[background-color,box-shadow,color] duration-200', value === i.key ? 'bg-mark text-on-mark neu-sm' : 'text-muted hover:text-fg')}>
           {i.icon && <i.icon size={15} aria-hidden />}{i.label}
         </button>
       ))}
