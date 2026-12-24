@@ -13,7 +13,7 @@ A child who missed a fractions lesson may count two of four pieces and assume th
 Pupils divide a roti and compare the area they shaded with a half-circle. We add sector angles exactly. Even different-sized pieces can total half. The lesson offers practice with amounts or counting, asks for input when the result is ambiguous, then checks understanding on a rectangular strip.
 
 ## Who benefits
-Primary school pupils in rural Pakistan who need a short catch-up lesson in Urdu or English.
+Primary school pupils in rural Pakistan who need a short catch-up lesson in Urdu, English or Punjabi, and teachers or families sharing one phone at home.
 
 ## How to test it
 From this submission's **app** directory run `python -m http.server 8000 --bind 127.0.0.1` and open http://localhost:8000/ in a modern browser. No accounts or build step. Use localhost or HTTPS for offline support. Opening a file directly will not work.
